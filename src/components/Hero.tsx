@@ -4,10 +4,6 @@ import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
 export function Hero() {
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden hero-gradient">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/20 rounded-full blur-3xl animate-float animation-delay-200" />
-      </div>
 
       <div className="container mx-auto px-4 pt-20 relative z-10">
         <motion.div

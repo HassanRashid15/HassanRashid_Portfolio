@@ -1,62 +1,41 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { ExternalLink, Github, ArrowUpRight } from "lucide-react";
+import { ExternalLink, Github, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const projects = [
   {
     title: "E-Commerce Platform",
-    description: "A modern e-commerce solution with real-time inventory, payment processing, and an intuitive admin dashboard.",
-    tags: ["React", "TypeScript", "Tailwind", "Stripe"],
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
+    description: "A modern e-commerce solution with real-time inventory management, secure payment processing via Stripe, and an intuitive admin dashboard. Features include product filtering, wishlist functionality, and order tracking.",
+    tags: ["React", "TypeScript", "Tailwind", "Stripe", "Node.js"],
+    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop",
     github: "#",
     live: "#",
-    featured: true,
   },
   {
     title: "Task Management App",
-    description: "Collaborative project management tool with real-time updates, drag-and-drop functionality, and team analytics.",
-    tags: ["Next.js", "Prisma", "PostgreSQL", "WebSocket"],
-    image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop",
+    description: "Collaborative project management tool with real-time updates, drag-and-drop functionality, and comprehensive team analytics. Includes Kanban boards, time tracking, and automated workflow features.",
+    tags: ["Next.js", "Prisma", "PostgreSQL", "WebSocket", "Redis"],
+    image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=800&h=600&fit=crop",
     github: "#",
     live: "#",
-    featured: true,
   },
   {
     title: "AI Dashboard",
-    description: "Analytics dashboard for AI model performance tracking with interactive visualizations and real-time metrics.",
-    tags: ["React", "D3.js", "Python", "FastAPI"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+    description: "Analytics dashboard for AI model performance tracking with interactive visualizations and real-time metrics. Features include model comparison tools, A/B testing analytics, and automated reporting.",
+    tags: ["React", "D3.js", "Python", "FastAPI", "TensorFlow"],
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop",
     github: "#",
     live: "#",
-    featured: true,
   },
   {
     title: "Social Media App",
-    description: "Feature-rich social platform with stories, live streaming, and advanced content recommendation.",
-    tags: ["React Native", "Firebase", "Redux"],
-    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=400&fit=crop",
+    description: "Feature-rich social platform with stories, live streaming, and advanced content recommendation algorithms. Includes real-time messaging, notification system, and content moderation tools.",
+    tags: ["React Native", "Firebase", "Redux", "ML Kit"],
+    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=600&fit=crop",
     github: "#",
     live: "#",
-    featured: false,
-  },
-  {
-    title: "Crypto Tracker",
-    description: "Real-time cryptocurrency tracking with portfolio management and price alerts.",
-    tags: ["Vue.js", "Chart.js", "CoinGecko API"],
-    image: "https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=600&h=400&fit=crop",
-    github: "#",
-    live: "#",
-    featured: false,
-  },
-  {
-    title: "Weather App",
-    description: "Beautiful weather application with location-based forecasts and animated backgrounds.",
-    tags: ["React", "OpenWeather API", "Framer Motion"],
-    image: "https://images.unsplash.com/photo-1592210454359-9043f067919b?w=600&h=400&fit=crop",
-    github: "#",
-    live: "#",
-    featured: false,
   },
 ];
 
@@ -73,7 +52,7 @@ export function Projects() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <div className="text-center mb-16">
+          <div className="text-center mb-20">
             <p className="text-primary font-mono text-sm mb-4">02. My Work</p>
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
               Featured <span className="text-gradient">Projects</span>
@@ -82,105 +61,143 @@ export function Projects() {
               A selection of projects I've worked on, from concept to deployment.
             </p>
           </div>
-
-          {/* Featured Projects */}
-          <div className="grid lg:grid-cols-2 gap-8 mb-12">
-            {projects.filter(p => p.featured).map((project, index) => (
-              <motion.article
-                key={project.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="glass-card group overflow-hidden"
-              >
-                <div className="relative h-56 overflow-hidden rounded-xl mb-6">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="absolute bottom-4 right-4 flex gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <a
-                      href={project.github}
-                      className="p-2 glass rounded-full hover:bg-primary/20 transition-colors"
-                      aria-label="View GitHub"
-                    >
-                      <Github className="w-5 h-5" />
-                    </a>
-                    <a
-                      href={project.live}
-                      className="p-2 glass rounded-full hover:bg-primary/20 transition-colors"
-                      aria-label="View Live"
-                    >
-                      <ExternalLink className="w-5 h-5" />
-                    </a>
-                  </div>
-                </div>
-
-                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-muted-foreground mb-4 line-clamp-2">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1 text-xs font-mono bg-primary/10 text-primary rounded-full"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.article>
-            ))}
-          </div>
-
-          {/* Other Projects */}
-          <div className="grid md:grid-cols-3 gap-6">
-            {projects.filter(p => !p.featured).map((project, index) => (
-              <motion.article
-                key={project.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                className="glass-card group"
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="p-3 bg-primary/10 rounded-lg">
-                    <Github className="w-6 h-6 text-primary" />
-                  </div>
-                  <a
-                    href={project.live}
-                    className="p-2 hover:text-primary transition-colors"
-                    aria-label="View project"
-                  >
-                    <ArrowUpRight className="w-5 h-5" />
-                  </a>
-                </div>
-                <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs font-mono text-muted-foreground"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.article>
-            ))}
-          </div>
         </motion.div>
       </div>
+
+      {/* Full Width Project Cards */}
+      <div className="space-y-32">
+        {projects.map((project, index) => (
+          <ProjectCard
+            key={project.title}
+            project={project}
+            index={index}
+            isReversed={index % 2 !== 0}
+          />
+        ))}
+      </div>
     </section>
+  );
+}
+
+interface ProjectCardProps {
+  project: {
+    title: string;
+    description: string;
+    tags: string[];
+    image: string;
+    github: string;
+    live: string;
+  };
+  index: number;
+  isReversed: boolean;
+}
+
+function ProjectCard({ project, index, isReversed }: ProjectCardProps) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 80 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.8, delay: 0.1 }}
+      className="w-full"
+    >
+      <div
+        className={`flex flex-col ${
+          isReversed ? "lg:flex-row-reverse" : "lg:flex-row"
+        } min-h-[600px]`}
+      >
+        {/* Image Section */}
+        <div className="lg:w-1/2 relative group overflow-hidden">
+          <motion.div
+            initial={{ scale: 1.1 }}
+            animate={isInView ? { scale: 1 } : {}}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            className="w-full h-full min-h-[400px] lg:min-h-[600px]"
+          >
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            {/* Overlay gradient */}
+            <div
+              className={`absolute inset-0 bg-gradient-to-${
+                isReversed ? "l" : "r"
+              } from-background via-background/50 to-transparent opacity-60 lg:opacity-80`}
+            />
+            {/* Glow effect on hover */}
+            <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          </motion.div>
+        </div>
+
+        {/* Content Section */}
+        <div
+          className={`lg:w-1/2 flex items-center ${
+            isReversed ? "lg:pr-16 lg:pl-8" : "lg:pl-16 lg:pr-8"
+          }`}
+        >
+          <div className="p-8 lg:p-12 w-full">
+            <motion.div
+              initial={{ opacity: 0, x: isReversed ? -30 : 30 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
+              <span className="text-primary font-mono text-sm">
+                Featured Project {String(index + 1).padStart(2, "0")}
+              </span>
+
+              <h3 className="text-3xl lg:text-4xl font-bold mt-4 mb-6 group-hover:text-primary transition-colors">
+                {project.title}
+              </h3>
+
+              <div className="glass-card mb-8">
+                <p className="text-muted-foreground leading-relaxed">
+                  {project.description}
+                </p>
+              </div>
+
+              {/* Tags */}
+              <div className="flex flex-wrap gap-3 mb-8">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-4 py-2 text-sm font-mono bg-primary/10 text-primary rounded-full border border-primary/20"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex items-center gap-4">
+                <Button
+                  variant="default"
+                  className="glow group/btn"
+                  asChild
+                >
+                  <a href={project.live} target="_blank" rel="noopener noreferrer">
+                    <span>View Live</span>
+                    <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
+                  </a>
+                </Button>
+                <Button
+                  variant="outline"
+                  className="glass"
+                  asChild
+                >
+                  <a href={project.github} target="_blank" rel="noopener noreferrer">
+                    <Github className="w-4 h-4 mr-2" />
+                    <span>Source Code</span>
+                  </a>
+                </Button>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </motion.div>
   );
 }
