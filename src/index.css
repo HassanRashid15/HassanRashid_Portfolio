@@ -1,8 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @layer base {
   :root {
@@ -182,4 +182,154 @@
   .animation-delay-400 {
     animation-delay: 400ms;
   }
+  
+  .delay-150 {
+    animation-delay: 150ms;
+  }
+  
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+}
+
+/* Progress Bar Styles */
+.progress-container {
+  position: relative;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+  border-radius: 9999px;
+  transition: width 1s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Skill Card Specific Styles */
+.skill-card .progress-container {
+  height: 8px;
+  background: #374151;
+}
+
+@media (min-width: 640px) {
+  .skill-card .progress-container {
+    height: 12px;
+  }
+}
+
+/* Progress line animation styles */
+#progress-line {
+  transform-origin: top;
+  background: hsl(var(--primary)) !important;
+  z-index: 10;
+}
+
+/* Static background line */
+.experience-section .absolute.left-8:first-of-type {
+  background: hsl(var(--border)) !important;
+  z-index: 1;
+}
+
+/* Experience item styles */
+.experience-item {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* Custom styles for experience content */
+.experience-item-content-custom {
+  position: relative;
+}
+
+/* Experience section specific styles */
+#experience-section .relative {
+  position: relative;
+}
+
+#experience-section .absolute.left-8 {
+  left: 4rem !important;
+}
+
+/* Number styling */
+.experience-item .text-5xl,
+.experience-item .text-6xl,
+.experience-item .text-7xl,
+.experience-item .text-8xl {
+  background: hsl(var(--background)) !important;
+  position: relative;
+  z-index: 20;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .experience-item {
+    padding-left: 1rem;
+  }
+  
+  .experience-item-content-custom {
+    margin-left: 0 !important;
+  }
+  
+  #experience-section .absolute.left-8 {
+    left: 1.5rem !important;
+  }
+}
+
+/* Typing indicator animation */
+@keyframes typing-pulse {
+  0%, 60%, 100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  30% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: typing-pulse 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Safari and Chrome */
 }
