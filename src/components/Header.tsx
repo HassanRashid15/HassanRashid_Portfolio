@@ -33,7 +33,7 @@ export function Header() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm font-medium"
+                className="link link--metis relative text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm font-medium font-['bely-display'] lowercase tracking-wide"
               >
                 {link.label}
               </a>
@@ -83,7 +83,7 @@ export function Header() {
                 <a
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-muted-foreground hover:text-foreground transition-colors duration-300"
+                  className="link link--metis relative text-muted-foreground hover:text-foreground transition-colors duration-300 py-2 font-['bely-display'] lowercase tracking-wide"
                 >
                   {link.label}
                 </a>
@@ -92,6 +92,8 @@ export function Header() {
           </ul>
         </motion.div>
       )}
+
+    
     </motion.header>
   );
 }
