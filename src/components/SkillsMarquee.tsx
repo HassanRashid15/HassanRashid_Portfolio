@@ -1,97 +1,156 @@
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
 import { useRef } from "react";
+import { cn } from "@/lib/utils";
 
 const skills = [
-  { name: "React", icon: "⚛️" },
-  { name: "TypeScript", icon: "📘" },
-  { name: "Next.js", icon: "▲" },
-  { name: "Tailwind CSS", icon: "🎨" },
-  { name: "Node.js", icon: "💚" },
-  { name: "GraphQL", icon: "◈" },
-  { name: "PostgreSQL", icon: "🐘" },
-  { name: "Docker", icon: "🐳" },
-  { name: "AWS", icon: "☁️" },
-  { name: "Figma", icon: "🎯" },
-  { name: "Git", icon: "🔀" },
-  { name: "Jest", icon: "🃏" },
+  {
+    name: "React",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  },
+  {
+    name: "JavaScript",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+  },
+  {
+    name: "TypeScript",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+  },
+  {
+    name: "HTML5",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+  },
+  {
+    name: "CSS3",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+  },
+  {
+    name: "Tailwind CSS",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+  },
+  {
+    name: "Bootstrap",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
+  },
+  {
+    name: "Ant Design",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/antdesign/antdesign-original.svg",
+  },
+  {
+    name: "Next.js",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+  },
+  {
+    name: "Git",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+  },
+  {
+    name: "VS Code",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
+  },
+
+  // Hosting
+  {
+    name: "Vercel",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg",
+  },
+  {
+    name: "Netlify",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/netlify/netlify-original.svg",
+  },
+
+  // Animation & UI
+  {
+    name: "Framer Motion",
+    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/framer.svg",
+  },
+  {
+    name: "GSAP",
+    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/greensock.svg",
+  },
+
+  // Tools
+  {
+    name: "Cursor",
+    icon: "https://cursor.sh/favicon.ico",
+  },
 ];
 
+
 export function SkillsMarquee() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
-    <section id="skills" className="py-32 relative overflow-hidden">
+    <section className="py-24 bg-gradient-to-b from-background to-muted/20 overflow-hidden">
       <div className="container mx-auto px-4 mb-16">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center"
-        >
-          <p className="text-primary font-mono text-sm mb-4">03. Skills</p>
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Technologies I <span className="text-gradient">Work With</span>
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Constantly learning and adapting to new technologies to build better solutions.
-          </p>
-        </motion.div>
-      </div>
-
-      {/* First Marquee Row */}
-      <div className="marquee mb-8">
-        <div className="marquee-content">
-          {[...skills, ...skills].map((skill, index) => (
-            <div
-              key={`${skill.name}-${index}`}
-              className="glass-card flex items-center gap-3 px-6 py-4 min-w-fit"
-            >
-              <span className="text-2xl">{skill.icon}</span>
-              <span className="font-semibold whitespace-nowrap">{skill.name}</span>
-            </div>
-          ))}
-        </div>
-        <div className="marquee-content" aria-hidden="true">
-          {[...skills, ...skills].map((skill, index) => (
-            <div
-              key={`${skill.name}-dup-${index}`}
-              className="glass-card flex items-center gap-3 px-6 py-4 min-w-fit"
-            >
-              <span className="text-2xl">{skill.icon}</span>
-              <span className="font-semibold whitespace-nowrap">{skill.name}</span>
-            </div>
-          ))}
+        <div className="text-center max-w-2xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <h2 className="text-sm font-semibold text-primary tracking-wide uppercase mb-3">
+              03. Skills
+            </h2>
+            <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-4 tracking-tight">
+              Technologies I Work With
+            </h3>
+            <p className="text-lg text-muted-foreground">
+              Constantly learning and adapting to new technologies to build better solutions.
+            </p>
+          </motion.div>
         </div>
       </div>
 
-      {/* Second Marquee Row - Reversed */}
-      <div className="marquee" style={{ direction: "rtl" }}>
-        <div className="marquee-content" style={{ direction: "ltr" }}>
-          {[...skills.slice().reverse(), ...skills.slice().reverse()].map((skill, index) => (
-            <div
-              key={`${skill.name}-rev-${index}`}
-              className="glass-card flex items-center gap-3 px-6 py-4 min-w-fit"
-            >
-              <span className="text-2xl">{skill.icon}</span>
-              <span className="font-semibold whitespace-nowrap">{skill.name}</span>
-            </div>
-          ))}
-        </div>
-        <div className="marquee-content" aria-hidden="true" style={{ direction: "ltr" }}>
-          {[...skills.slice().reverse(), ...skills.slice().reverse()].map((skill, index) => (
-            <div
-              key={`${skill.name}-rev-dup-${index}`}
-              className="glass-card flex items-center gap-3 px-6 py-4 min-w-fit"
-            >
-              <span className="text-2xl">{skill.icon}</span>
-              <span className="font-semibold whitespace-nowrap">{skill.name}</span>
-            </div>
-          ))}
+      <div className="relative w-full overflow-hidden mask-linear-gradient">
+        {/* 
+           We use two identical sets of content side-by-side.
+           The parent container flexes them.
+           The animation moves EACH set 100% to the left.
+           When the first set moves completely out of view (-100%), 
+           the second set (which started at 0) is now at -100%.
+           The animation loops back to 0 instantly, creating a seamless effect.
+        */}
+        <div className="flex w-max min-w-full">
+          <MarqueeGroup items={skills} />
+          <MarqueeGroup items={skills} />
         </div>
       </div>
+
+      <style>{`
+        .mask-linear-gradient {
+          mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        @keyframes marquee {
+          from { transform: translateX(0); }
+          to { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+          animation: marquee 40s linear infinite;
+        }
+      `}</style>
     </section>
+  );
+}
+
+function MarqueeGroup({ items }: { items: typeof skills }) {
+  return (
+    <div className="flex shrink-0 animate-marquee gap-8 pr-8">
+      {items.map((skill, index) => (
+        <div
+          key={`${skill.name}-${index}`}
+          className="group flex flex-col items-center justify-center gap-4 w-40 h-40 bg-card border border-border/50 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+        >
+          <div className="relative w-16 h-16 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all duration-300 opacity-80 group-hover:opacity-100">
+            <img
+              src={skill.icon}
+              alt={skill.name}
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <span className="text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors">
+            {skill.name}
+          </span>
+        </div>
+      ))}
+    </div>
   );
 }

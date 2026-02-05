@@ -3,6 +3,16 @@
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
+    --primary-custom-color: #6e06f2;
+  --primary-color: var(--primary-custom-color);
+  --primary-color-hover: #6e06f2;
+  --primary-bg-hover: #6e06f2;
+  --primary-color-rgb: 110, 6, 242;
+  --bg-color: #ffffff;
+  --bg-secondary: #f9fafb;
+  --text-color: #111827;
+  --text-secondary: #6b7280;
+  --shadow-color: rgba(0, 0, 0, 0.1);
 }
 
 .logo {
@@ -40,3 +50,14 @@
 .read-the-docs {
   color: #888;
 }
+
+
+
+
+
+
+
+
+
+
+

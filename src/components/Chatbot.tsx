@@ -1,0 +1,675 @@
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import emailjs from '@emailjs/browser';
+
+// Types
+interface Message {
+  id: string;
+  text: string;
+  isUser: boolean;
+  responseType?: string;
+  timestamp: Date;
+}
+
+interface QuickButton {
+  text: string;
+  action: string;
+  isWhatsApp?: boolean;
+}
+
+interface ActionButton {
+  text: string;
+  action: string;
+  isWhatsApp?: boolean;
+  isEndConversation?: boolean;
+}
+
+const Chatbot: React.FC = () => {
+  // State
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isEmailModalOpen, setIsEmailModalOpen] = useState<boolean>(false);
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: '1',
+      text: "Hi! 👋 I'm Hassan's assistant. How can I assist you today?",
+      isUser: false,
+      timestamp: new Date(),
+    },
+    {
+      id: '2',
+      text: "You can ask me about:",
+      isUser: false,
+      timestamp: new Date(),
+    },
+  ]);
+  const [inputValue, setInputValue] = useState<string>('');
+  const [isTyping, setIsTyping] = useState<boolean>(false);
+  const [emailForm, setEmailForm] = useState({
+    clientEmail: '',
+    subject: 'Portfolio Inquiry',
+    message: "Hi Hassan,\n\nI'm interested in your services...",
+  });
+  const [isSendingEmail, setIsSendingEmail] = useState<boolean>(false);
+
+  // Refs
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const chatbotWindowRef = useRef<HTMLDivElement>(null);
+
+  // Constants
+  const WHATSAPP_PHONE = "923349878525";
+  const EMAILJS_PUBLIC_KEY = "FY_OotUce1A8cX5ZG";
+  const EMAILJS_SERVICE_ID = "service_8deos6v";
+  const EMAILJS_TEMPLATE_ID = "template_qet9f3d";
+
+  // Knowledge base
+  const knowledgeBase = {
+    greetings: [
+      "Hello! 👋 How can I help you today?",
+      "Hi there! What would you like to know?",
+      "Hey! I'm here to help. What can I do for you?"
+    ],
+    services: {
+      keywords: ["service", "skill", "technology", "tech", "what can you do", "expertise", "specialize"],
+      response: "Hassan specializes in Frontend Development with expertise in:\n\n• React & Next.js\n• JavaScript (ES6+)\n• HTML5 & CSS3\n• UI/UX Design\n• Responsive Web Design\n• Modern Web Applications\n\nWould you like to know more about any specific technology?"
+    },
+    availability: {
+      keywords: ["available", "hire", "freelance", "project", "work", "collaborate", "when"],
+      response: "Hassan is available for freelance projects and collaborations! 🚀\n\nHe typically responds within 24-48 hours. For urgent inquiries, you can contact him directly via:\n\n• Email: hassanrashid0018@gmail.com\n• WhatsApp: +92-334-9878525\n\nWould you like to discuss a project?"
+    },
+    portfolio: {
+      keywords: ["project", "portfolio", "work", "example", "showcase", "what have you built"],
+      response: "Hassan has worked on various projects including:\n\n• DevStitch - Web Development Agency\n• Jokester - Live Comedy Platform\n• Docmed - Medical Appointment Booking\n• SocialConnect - Professional Networking\n\nCheck out the Projects page to see detailed case studies! Would you like to know more about any specific project?"
+    },
+    contact: {
+      keywords: ["contact", "email", "phone", "reach", "get in touch", "how to contact"],
+      response: "You can reach Hassan through:\n\n📧 Email: hassanrashid0018@gmail.com\n📱 Phone: +92-334-9878525\n💬 WhatsApp: Click the green button below!\n\nHe usually responds within 24-48 hours. For faster response, use WhatsApp! 😊"
+    },
+    default: "I'm not sure I understand. Could you rephrase that? You can ask me about:\n\n• Services & Skills\n• Availability\n• Portfolio Projects\n• Contact Information\n\nOr feel free to contact Hassan directly via WhatsApp for more specific questions!"
+  };
+
+  // Quick buttons
+  const quickButtons: QuickButton[] = [
+    { text: 'Services & Skills', action: 'services' },
+    { text: 'Availability', action: 'availability' },
+    { text: 'Portfolio Projects', action: 'portfolio' },
+    { text: 'Contact Information', action: 'contact' },
+  ];
+
+  // Scroll to bottom of messages
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  // Add message
+  const addMessage = useCallback((text: string, isUser: boolean = false, responseType?: string) => {
+    const newMessage: Message = {
+      id: Date.now().toString(),
+      text,
+      isUser,
+      responseType,
+      timestamp: new Date(),
+    };
+    setMessages(prev => [...prev, newMessage]);
+  }, []);
+
+  // Get bot response
+  const getBotResponse = (userMessage: string) => {
+    const message = userMessage.toLowerCase().trim();
+    let responseType = 'default';
+    let response = '';
+
+    // Check for greetings
+    if (message.match(/^(hi|hello|hey|greetings|good morning|good afternoon|good evening)/)) {
+      response = knowledgeBase.greetings[Math.floor(Math.random() * knowledgeBase.greetings.length)];
+      responseType = 'greeting';
+    }
+    // Check for services
+    else if (knowledgeBase.services.keywords.some(keyword => message.includes(keyword))) {
+      response = knowledgeBase.services.response;
+      responseType = 'services';
+    }
+    // Check for availability
+    else if (knowledgeBase.availability.keywords.some(keyword => message.includes(keyword))) {
+      response = knowledgeBase.availability.response;
+      responseType = 'availability';
+    }
+    // Check for portfolio
+    else if (knowledgeBase.portfolio.keywords.some(keyword => message.includes(keyword))) {
+      response = knowledgeBase.portfolio.response;
+      responseType = 'portfolio';
+    }
+    // Check for contact
+    else if (knowledgeBase.contact.keywords.some(keyword => message.includes(keyword))) {
+      response = knowledgeBase.contact.response;
+      responseType = 'contact';
+    }
+    // Default response
+    else {
+      response = knowledgeBase.default;
+      responseType = 'default';
+    }
+
+    return { text: response, type: responseType };
+  };
+
+  // Get dynamic quick buttons based on conversation context
+  const getDynamicQuickButtons = (): QuickButton[] => {
+    // Always show contextual suggestions after the first exchange
+    if (messages.length >= 3) {
+      const lastBotMessage = messages.slice().reverse().find(m => !m.isUser);
+      console.log('Last bot message:', lastBotMessage?.responseType);
+      
+      if (lastBotMessage?.responseType) {
+        switch(lastBotMessage.responseType) {
+          case 'services':
+            return [
+              { text: 'View Projects', action: 'view-projects' },
+              { text: 'Get Quote', action: 'quote' },
+              { text: 'Tech Stack', action: 'tech-stack' },
+              { text: 'WhatsApp', action: 'whatsapp', isWhatsApp: true }
+            ];
+          case 'availability':
+            return [
+              { text: 'Discuss Project', action: 'whatsapp', isWhatsApp: true },
+              { text: 'View Portfolio', action: 'view-projects' },
+              { text: 'Timeline', action: 'timeline' },
+              { text: 'Pricing', action: 'pricing' }
+            ];
+          case 'portfolio':
+            return [
+              { text: 'All Projects', action: 'view-projects' },
+              { text: 'Case Studies', action: 'case-studies' },
+              { text: 'Tech Used', action: 'tech-stack' },
+              { text: 'Discuss Project', action: 'whatsapp', isWhatsApp: true }
+            ];
+          case 'contact':
+            return [
+              { text: 'WhatsApp', action: 'whatsapp', isWhatsApp: true },
+              { text: 'Send Email', action: 'email' },
+              { text: 'Call Me', action: 'call' },
+              { text: 'Schedule Meeting', action: 'schedule' }
+            ];
+          case 'greeting':
+            return [
+              { text: 'Services', action: 'services' },
+              { text: 'Portfolio', action: 'portfolio' },
+              { text: 'Availability', action: 'availability' },
+              { text: 'Contact', action: 'contact' }
+            ];
+          default:
+            return quickButtons;
+        }
+      }
+    }
+    
+    // Default suggestions for new conversations
+    return quickButtons;
+  };
+  const getActionButtons = (responseType: string): ActionButton[] => {
+    const buttons: ActionButton[] = [];
+
+    switch(responseType) {
+      case 'services':
+        buttons.push(
+          { text: 'View Projects', action: 'view-projects' },
+          { text: 'Get Quote', action: 'quote' },
+          { text: 'Chat on WhatsApp', action: 'whatsapp', isWhatsApp: true }
+        );
+        break;
+      case 'availability':
+        buttons.push(
+          { text: 'Discuss Project', action: 'whatsapp', isWhatsApp: true },
+          { text: 'View Portfolio', action: 'view-projects' },
+          { text: 'Contact Info', action: 'contact' }
+        );
+        break;
+      case 'portfolio':
+        buttons.push(
+          { text: 'View All Projects', action: 'view-projects' },
+          { text: 'Discuss Project', action: 'whatsapp', isWhatsApp: true },
+          { text: 'Get Quote', action: 'quote' }
+        );
+        break;
+      case 'contact':
+        buttons.push(
+          { text: 'Chat on WhatsApp', action: 'whatsapp', isWhatsApp: true },
+          { text: 'Send Email', action: 'email' },
+          { text: 'View Projects', action: 'view-projects' }
+        );
+        break;
+      case 'email-success':
+        buttons.push(
+          { text: 'Chat on WhatsApp', action: 'whatsapp', isWhatsApp: true },
+          { text: 'View Projects', action: 'view-projects' },
+          { text: 'Ask More Questions', action: 'continue-chat' }
+        );
+        break;
+      default:
+        buttons.push(
+          { text: 'Services', action: 'services' },
+          { text: 'Portfolio', action: 'portfolio' },
+          { text: 'Chat on WhatsApp', action: 'whatsapp', isWhatsApp: true }
+        );
+    }
+
+    buttons.push({ text: 'End Conversation', action: 'end-conversation', isEndConversation: true });
+    return buttons;
+  };
+
+  // Handle action button click
+  const handleActionButton = (action: string) => {
+    switch(action) {
+      case 'whatsapp':
+        window.open(`https://wa.me/${WHATSAPP_PHONE}?text=Hi! I'm interested in discussing a project. Let's talk!`, '_blank');
+        break;
+      case 'view-projects':
+        if (window.location.pathname.includes('projects')) {
+          addMessage('You\'re already on the Projects page! Check out the projects above. 🎨', false);
+        } else {
+          window.location.href = '/projects';
+        }
+        break;
+      case 'email':
+        setIsEmailModalOpen(true);
+        break;
+      case 'quote':
+      case 'services':
+      case 'portfolio':
+      case 'contact':
+        const actionMessages: { [key: string]: string } = {
+          'quote': 'I need a quote for a project',
+          'services': 'What services do you offer',
+          'portfolio': 'Show me your portfolio',
+          'contact': 'How can I contact you'
+        };
+        handleUserMessage(actionMessages[action]);
+        break;
+      case 'end-conversation':
+        addMessage('Thank you for chatting! Feel free to reach out anytime. Have a great day! 👋', false);
+        setTimeout(() => setIsOpen(false), 2000);
+        break;
+      case 'continue-chat':
+        inputRef.current?.focus();
+        break;
+    }
+  };
+
+  // Handle user message
+  const handleUserMessage = useCallback((message: string) => {
+    if (!message.trim()) return;
+
+    // Add user message
+    addMessage(message, true);
+    setInputValue('');
+
+    // Show typing indicator
+    setIsTyping(true);
+
+    // Simulate bot thinking
+    setTimeout(() => {
+      setIsTyping(false);
+      const botResponse = getBotResponse(message);
+      addMessage(botResponse.text, false, botResponse.type);
+    }, 800 + Math.random() * 700);
+  }, [addMessage]);
+
+  // Handle quick button click
+  const handleQuickButton = (action: string) => {
+    const actionMessages: { [key: string]: string } = {
+      'services': 'What services do you offer',
+      'availability': 'Are you available for projects',
+      'portfolio': 'Show me your portfolio projects',
+      'contact': 'How can I contact you'
+    };
+
+    if (actionMessages[action]) {
+      handleUserMessage(actionMessages[action]);
+    }
+  };
+
+  // Handle form submit
+  const handleEmailSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSendingEmail(true);
+
+    try {
+      // Initialize EmailJS
+      emailjs.init(EMAILJS_PUBLIC_KEY);
+
+      // Send email
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        to_email: 'hassanrashid0018@gmail.com',
+        from_email: emailForm.clientEmail,
+        subject: emailForm.subject,
+        message: emailForm.message,
+        reply_to: emailForm.clientEmail,
+        time: new Date().toLocaleString(),
+        name: emailForm.clientEmail.split('@')[0]
+      });
+
+      // Success
+      setIsEmailModalOpen(false);
+      addMessage('✅ Email sent successfully! Hassan will get back to you soon.', false, 'email-success');
+      
+      // Reset form
+      setEmailForm({
+        clientEmail: '',
+        subject: 'Portfolio Inquiry',
+        message: "Hi Hassan,\n\nI'm interested in your services..."
+      });
+    } catch (error) {
+      console.error('Email send failed:', error);
+      alert('Failed to send email. Please try WhatsApp instead.');
+    } finally {
+      setIsSendingEmail(false);
+    }
+  };
+
+  // Auto-scroll when messages change
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages, isTyping]);
+
+  // Focus input when chatbot opens
+  useEffect(() => {
+    if (isOpen) {
+      setTimeout(() => {
+        inputRef.current?.focus();
+      }, 300);
+    }
+  }, [isOpen]);
+
+  // Close on escape key
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (isEmailModalOpen) {
+          setIsEmailModalOpen(false);
+        } else if (isOpen) {
+          setIsOpen(false);
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [isOpen, isEmailModalOpen]);
+
+  return (
+    <>
+      {/* Chatbot Toggle Button */}
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 
+          shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center 
+          ${isOpen ? 'scale-90 rotate-90' : 'scale-100 rotate-0'}`}
+        aria-label={isOpen ? "Close chat" : "Open chat"}
+      >
+        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
+            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+        <span className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
+      </button>
+
+      {/* Chatbot Window */}
+      <div
+        ref={chatbotWindowRef}
+        className={`fixed bottom-24 right-6 w-96 h-[600px] bg-white rounded-2xl shadow-2xl 
+          transition-all duration-300 transform ${isOpen ? 'translate-x-0 opacity-100' : 'translate-x-32 opacity-0 pointer-events-none'} 
+          flex flex-col z-50 border border-gray-200`}
+      >
+        {/* Header */}
+        <div className="p-4 border-b border-gray-200 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-t-2xl">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
+                </svg>
+              </div>
+              <div>
+                <h3 className="font-semibold">Hassan's Assistant</h3>
+                <p className="text-sm text-white/80">Online</p>
+              </div>
+            </div>
+            <button
+              onClick={() => setIsOpen(false)}
+              className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+              aria-label="Close chat"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* Messages Container */}
+        <div className="flex-1 overflow-y-auto p-4 bg-gray-50">
+          {messages.map((message) => (
+            <div
+              key={message.id}
+              className={`mb-4 ${message.isUser ? 'flex justify-end' : 'flex justify-start'}`}
+            >
+              <div
+                className={`max-w-[80%] rounded-2xl px-4 py-3 ${message.isUser
+                    ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-br-none'
+                    : 'bg-white text-gray-800 shadow-sm rounded-bl-none border border-gray-200'
+                  }`}
+              >
+                {/* Format text with line breaks */}
+                {message.text.split('\n').map((line, idx) => (
+                  <p key={idx} className={idx > 0 ? 'mt-2' : ''}>
+                    {line}
+                  </p>
+                ))}
+
+                {/* Action Buttons for bot messages */}
+                {!message.isUser && message.responseType && (
+                  <div className="mt-3 space-y-2">
+                    {getActionButtons(message.responseType).map((button, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => handleActionButton(button.action)}
+                        className={`w-full text-sm py-2 px-3 rounded-lg transition-all duration-200 ${button.isWhatsApp
+                            ? 'bg-green-500 hover:bg-green-600 text-white'
+                            : button.isEndConversation
+                              ? 'bg-gray-200 hover:bg-gray-300 text-gray-800'
+                              : 'bg-blue-50 hover:bg-blue-100 text-blue-700'
+                          }`}
+                      >
+                        <div className="flex items-center justify-center space-x-2">
+                          {button.isWhatsApp && (
+                            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
+                            </svg>
+                          )}
+                          {button.isEndConversation && (
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                          )}
+                          <span>{button.text}</span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+          {/* Typing Indicator */}
+          {isTyping && (
+            <div className="flex justify-start mb-4">
+              <div className="bg-white rounded-2xl rounded-bl-none px-4 py-3 shadow-sm border border-gray-200">
+                <div className="flex space-x-2">
+                  <div className="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                  <div className="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                  <div className="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                </div>
+              </div>
+            </div>
+          )}
+          <div ref={messagesEndRef} />
+        </div>
+
+        {/* Input Area */}
+        <div className="p-4 border-t border-gray-200 bg-white">
+          {/* Quick Suggestions */}
+          <div className="mb-3">
+            <div className="flex gap-2 overflow-x-auto scrollbar-hide">
+              {getDynamicQuickButtons().map((btn, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => handleQuickButton(btn.action)}
+                  className={`flex-shrink-0 text-sm py-2 px-3 rounded-lg transition-colors duration-200 whitespace-nowrap ${
+                    btn.isWhatsApp 
+                      ? 'bg-green-50 hover:bg-green-100 text-green-700 border border-green-200' 
+                      : 'bg-blue-50 hover:bg-blue-100 text-blue-700'
+                  }`}
+                >
+                  {btn.text}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="flex space-x-2">
+            <input
+              ref={inputRef}
+              type="text"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyPress={(e) => e.key === 'Enter' && handleUserMessage(inputValue)}
+              placeholder="Type your message..."
+              className="flex-1 px-4 py-3 bg-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              disabled={isTyping}
+            />
+            <button
+              onClick={() => handleUserMessage(inputValue)}
+              disabled={!inputValue.trim() || isTyping}
+              className="px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl hover:opacity-90 
+                disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+              aria-label="Send message"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Email Modal */}
+      {isEmailModalOpen && (
+        <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl">
+            {/* Header */}
+            <div className="p-6 border-b border-gray-200">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xl font-semibold text-gray-900">Send Email to Hassan</h3>
+                <button
+                  onClick={() => setIsEmailModalOpen(false)}
+                  className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                  aria-label="Close email form"
+                >
+                  <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            {/* Form */}
+            <form onSubmit={handleEmailSubmit} className="p-6">
+              <div className="space-y-4">
+                <div>
+                  <label htmlFor="client-email" className="block text-sm font-medium text-gray-700 mb-1">
+                    Your Email *
+                  </label>
+                  <input
+                    type="email"
+                    id="client-email"
+                    required
+                    value={emailForm.clientEmail}
+                    onChange={(e) => setEmailForm({ ...emailForm, clientEmail: e.target.value })}
+                    placeholder="your.email@example.com"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="email-subject" className="block text-sm font-medium text-gray-700 mb-1">
+                    Subject *
+                  </label>
+                  <input
+                    type="text"
+                    id="email-subject"
+                    required
+                    value={emailForm.subject}
+                    onChange={(e) => setEmailForm({ ...emailForm, subject: e.target.value })}
+                    placeholder="Portfolio Inquiry"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="email-message" className="block text-sm font-medium text-gray-700 mb-1">
+                    Message *
+                  </label>
+                  <textarea
+                    id="email-message"
+                    required
+                    rows={5}
+                    value={emailForm.message}
+                    onChange={(e) => setEmailForm({ ...emailForm, message: e.target.value })}
+                    placeholder="Hi Hassan,\n\nI'm interested in your services..."
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSendingEmail}
+                className="w-full mt-6 py-3 px-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl 
+                  hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 
+                  flex items-center justify-center space-x-2"
+              >
+                {isSendingEmail ? (
+                  <>
+                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
+                        d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    <span>Send Email</span>
+                  </>
+                )}
+              </button>
+
+              <div className="mt-4 text-center">
+                <button
+                  type="button"
+                  onClick={() => window.open(`https://wa.me/${WHATSAPP_PHONE}`, '_blank')}
+                  className="text-sm text-green-600 hover:text-green-700 transition-colors flex items-center justify-center space-x-1 mx-auto"
+                >
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.825 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
+                  </svg>
+                  <span>Prefer WhatsApp? Chat directly</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default Chatbot;
