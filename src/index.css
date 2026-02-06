@@ -162,26 +162,60 @@
     }
   }
    
-   /* Smooth blob animations */
-   /* Continuous drifting blob animations */
-   @keyframes blob-drift-1 {
-     0% { transform: translate3d(0, 0, 0); }
-     100% { transform: translate3d(100vw, 50vh, 0); }
+   /* Continuous wandering blob animations - infinite loop */
+   @keyframes blob-wander-1 {
+     0% { transform: translate3d(-10vw, -10vh, 0); }
+     25% { transform: translate3d(60vw, 30vh, 0); }
+     50% { transform: translate3d(40vw, 70vh, 0); }
+     75% { transform: translate3d(-5vw, 50vh, 0); }
+     100% { transform: translate3d(-10vw, -10vh, 0); }
    }
    
-   @keyframes blob-drift-2 {
-     0% { transform: translate3d(0, 0, 0); }
-     100% { transform: translate3d(-100vw, 30vh, 0); }
+   @keyframes blob-wander-2 {
+     0% { transform: translate3d(80vw, 60vh, 0); }
+     25% { transform: translate3d(20vw, 80vh, 0); }
+     50% { transform: translate3d(-5vw, 30vh, 0); }
+     75% { transform: translate3d(50vw, -5vh, 0); }
+     100% { transform: translate3d(80vw, 60vh, 0); }
    }
    
-   @keyframes blob-drift-3 {
-     0% { transform: translate3d(0, 0, 0); }
-     100% { transform: translate3d(80vw, -60vh, 0); }
+   @keyframes blob-wander-3 {
+     0% { transform: translate3d(30vw, 80vh, 0); }
+     25% { transform: translate3d(70vw, 20vh, 0); }
+     50% { transform: translate3d(90vw, 60vh, 0); }
+     75% { transform: translate3d(10vw, 40vh, 0); }
+     100% { transform: translate3d(30vw, 80vh, 0); }
    }
    
-   .animate-blob-drift-1 { animation: blob-drift-1 60s linear infinite alternate; }
-   .animate-blob-drift-2 { animation: blob-drift-2 45s linear infinite alternate; }
-   .animate-blob-drift-3 { animation: blob-drift-3 50s linear infinite alternate; }
+   /* Orbiting blob animations */
+   @keyframes blob-orbit-1 {
+     0% { transform: translate3d(50vw, 50vh, 0) rotate(0deg) translateX(30vw); }
+     100% { transform: translate3d(50vw, 50vh, 0) rotate(360deg) translateX(30vw); }
+   }
+   
+   @keyframes blob-orbit-2 {
+     0% { transform: translate3d(50vw, 50vh, 0) rotate(180deg) translateX(25vw); }
+     100% { transform: translate3d(50vw, 50vh, 0) rotate(-180deg) translateX(25vw); }
+   }
+   
+   /* Pulsing glow animations */
+   @keyframes glow-pulse-1 {
+     0%, 100% { opacity: 0.4; transform: scale(1); }
+     50% { opacity: 0.7; transform: scale(1.3); }
+   }
+   
+   @keyframes glow-pulse-2 {
+     0%, 100% { opacity: 0.35; transform: scale(1.1); }
+     50% { opacity: 0.65; transform: scale(0.9); }
+   }
+   
+   .animate-blob-wander-1 { animation: blob-wander-1 45s ease-in-out infinite; }
+   .animate-blob-wander-2 { animation: blob-wander-2 55s ease-in-out infinite; }
+   .animate-blob-wander-3 { animation: blob-wander-3 50s ease-in-out infinite; }
+   .animate-blob-orbit-1 { animation: blob-orbit-1 70s linear infinite; }
+   .animate-blob-orbit-2 { animation: blob-orbit-2 90s linear infinite; }
+   .animate-glow-pulse-1 { animation: glow-pulse-1 8s ease-in-out infinite; }
+   .animate-glow-pulse-2 { animation: glow-pulse-2 10s ease-in-out infinite; }
 
   .hero-gradient {
     background: radial-gradient(ellipse 80% 50% at 50% -20%, hsl(var(--primary) / 0.3), transparent);
