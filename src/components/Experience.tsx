@@ -1,24 +1,23 @@
 import { useEffect, useRef } from 'react';
-import cybernestLogo from './Assets/cybernest.webp';
-import devstitchLogo from './Assets/devstitch.webp';
+import { motion, useInView } from 'framer-motion';
 
 export function Experience() {
   const progressLineRef = useRef(null);
   const experienceSectionRef = useRef(null);
-  const experienceItemsRef = useRef([]);
+  const experienceItemsRef = useRef<HTMLDivElement[]>([]);
   const tickingRef = useRef(false);
-  const observerRef = useRef(null);
+  const observerRef = useRef<MutationObserver | null>(null);
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
-  // Add item to experienceItemsRef
-  const addToRefs = (el) => {
+  const addToRefs = (el: HTMLDivElement | null) => {
     if (el && !experienceItemsRef.current.includes(el)) {
       experienceItemsRef.current.push(el);
     }
   };
 
-  // Update progress line
   const updateProgressLine = () => {
-    const progressLine = progressLineRef.current;
+    const progressLine = progressLineRef.current as HTMLDivElement | null;
     const experienceItems = experienceItemsRef.current;
     
     if (!progressLine || experienceItems.length === 0) return;
@@ -26,7 +25,6 @@ export function Experience() {
     const scrolled = window.pageYOffset;
     const windowHeight = window.innerHeight;
     
-    // Get the first and last experience items
     const firstItem = experienceItems[0];
     const lastItem = experienceItems[experienceItems.length - 1];
     
@@ -36,12 +34,10 @@ export function Experience() {
     const firstItemTop = firstItemRect.top + scrolled;
     const lastItemBottom = lastItemRect.bottom + scrolled;
     
-    // Calculate the actual content height
     const contentStart = firstItemTop - windowHeight * 0.5;
     const contentEnd = lastItemBottom - windowHeight * 0.5;
     const contentHeight = lastItemBottom - firstItemTop;
     
-    // Calculate progress through the content area
     let progress = 0;
     
     if (scrolled >= contentStart && scrolled <= contentEnd) {
@@ -50,7 +46,6 @@ export function Experience() {
       progress = 1;
     }
     
-    // Apply the progress to the line height
     const currentHeight = Math.max(0, Math.min(contentHeight, contentHeight * progress));
     
     if (progressLine) {
@@ -58,7 +53,6 @@ export function Experience() {
     }
   };
 
-  // Throttled scroll handler
   const handleScroll = () => {
     if (!tickingRef.current) {
       requestAnimationFrame(() => {
@@ -69,7 +63,6 @@ export function Experience() {
     }
   };
 
-  // Handle resize
   const handleResize = () => {
     if (!tickingRef.current) {
       requestAnimationFrame(() => {
@@ -80,13 +73,10 @@ export function Experience() {
     }
   };
 
-  // Initialize progress line animation
   useEffect(() => {
-    // Set up event listeners
     window.addEventListener('scroll', handleScroll);
     window.addEventListener('resize', handleResize);
     
-    // Set up MutationObserver
     observerRef.current = new MutationObserver(() => {
       if (!tickingRef.current) {
         requestAnimationFrame(() => {
@@ -106,228 +96,288 @@ export function Experience() {
       });
     }
     
-    // Initial update with delay
-    const timer1 = setTimeout(() => {
-      updateProgressLine();
-    }, 100);
+    const timer1 = setTimeout(() => updateProgressLine(), 100);
+    const timer2 = setTimeout(() => updateProgressLine(), 200);
     
-    const timer2 = setTimeout(() => {
-      updateProgressLine();
-    }, 200);
-    
-    // Cleanup
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
-      
-      if (observerRef.current) {
-        observerRef.current.disconnect();
-      }
-      
+      if (observerRef.current) observerRef.current.disconnect();
       clearTimeout(timer1);
       clearTimeout(timer2);
     };
   }, []);
 
-  // Re-run when experience items change
   useEffect(() => {
-    const timer = setTimeout(() => {
-      updateProgressLine();
-    }, 300);
-    
+    const timer = setTimeout(() => updateProgressLine(), 300);
     return () => clearTimeout(timer);
   }, [experienceItemsRef.current.length]);
 
-  // Helper functions (for debugging if needed)
-  const refreshProgressLine = () => {
-    updateProgressLine();
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.3,
+        delayChildren: 0.2,
+      },
+    },
   };
 
-  const debugProgressLine = () => {
-    const progressLine = progressLineRef.current;
-    const experienceItems = experienceItemsRef.current;
-    
-    if (!progressLine) {
-      console.log('❌ Progress line element not found');
-      return;
-    }
-    
-    if (experienceItems.length === 0) {
-      console.log('❌ No experience items found');
-      return;
-    }
-    
-    const firstItem = experienceItems[0];
-    const lastItem = experienceItems[experienceItems.length - 1];
-    
-    const firstItemRect = firstItem.getBoundingClientRect();
-    const lastItemRect = lastItem.getBoundingClientRect();
-    
-    const scrolled = window.pageYOffset;
-    const firstItemTop = firstItemRect.top + scrolled;
-    const lastItemBottom = lastItemRect.bottom + scrolled;
-    const contentHeight = lastItemBottom - firstItemTop;
-    
-    console.log('🔍 Progress Line Debug Info:');
-    console.log('- Experience items count:', experienceItems.length);
-    console.log('- First item top:', firstItemTop);
-    console.log('- Last item bottom:', lastItemBottom);
-    console.log('- Content height:', contentHeight);
-    console.log('- Current scroll:', scrolled);
-    console.log('- Progress line height:', progressLine.style.height);
-    console.log('- Progress line computed height:', window.getComputedStyle(progressLine).height);
+  const itemVariants = {
+    hidden: { opacity: 0, x: -50 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: 0.8,
+        ease: "easeOut" as const,
+      },
+    },
+  };
+
+  const numberVariants = {
+    hidden: { opacity: 0, scale: 0.5 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: {
+        duration: 0.6,
+        ease: "backOut" as const,
+      },
+    },
   };
 
   return (
     <section 
       id="experience-section" 
-      ref={experienceSectionRef}
+      ref={(el) => {
+        experienceSectionRef.current = el;
+        sectionRef.current = el;
+      }}
       className="py-20 min-h-auto"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-start" style={{color: 'hsl(var(--foreground))'}}>
-            My Experience<span className="text-primary">.</span>
-          </h2>
-        </div>
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6"
+          >
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            <p className="text-primary font-mono text-sm md:text-base font-semibold">03. Career</p>
+          </motion.div>
+          
+          <motion.h2 
+            className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-start"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            style={{color: 'hsl(var(--foreground))'}}
+          >
+            My <span className="text-gradient glow-text">Experience</span><span className="text-primary">.</span>
+          </motion.h2>
+        </motion.div>
 
-        {/* Continuous vertical line with dynamic height adjustment */}
+        {/* Timeline */}
         <div className="relative">
           <div 
             className="absolute left-8 top-0 w-1"
             style={{height: '100%', backgroundColor: 'hsl(var(--border))'}}
-          ></div>
-          <div 
+          />
+          <motion.div 
             id="progress-line"
             ref={progressLineRef}
             className="absolute left-8 top-0 w-1 h-0 transition-all duration-300 ease-out"
             style={{backgroundColor: 'hsl(var(--primary))'}}
-          ></div>
+          />
 
-          <div className="space-y-20 pl-20">
+          <motion.div 
+            className="space-y-20 pl-20"
+            variants={containerVariants}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+          >
             {/* Experience 1 */}
-            <div 
+            <motion.div 
               className="experience-item"
               ref={addToRefs}
+              variants={itemVariants}
             >
               <div className="flex items-start space-x-8">
-                <div className="flex-shrink-0 -ml-20 relative">
-                  <div 
+                <motion.div 
+                  className="flex-shrink-0 -ml-20 relative"
+                  variants={numberVariants}
+                >
+                  <motion.div 
                     className="text-5xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-none relative z-10 px-2"
                     style={{color: 'hsl(var(--foreground))', backgroundColor: 'hsl(var(--background))'}}
+                    whileHover={{ scale: 1.1, color: 'hsl(var(--primary))' }}
+                    transition={{ duration: 0.3 }}
                   >
                     01
-                  </div>
-                </div>
-                <div className="flex-1 mt-3 ml-0 sm:ml-4 experience-item-content-custom">
-                  <div className="mb-4">
+                  </motion.div>
+                </motion.div>
+                <motion.div 
+                  className="flex-1 mt-3 ml-0 sm:ml-4 experience-item-content-custom"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.6, delay: 0.4 }}
+                >
+                  <motion.div 
+                    className="mb-4 glass-card rounded-2xl p-6"
+                    whileHover={{ scale: 1.02, boxShadow: "0 20px 60px hsl(var(--glow-color))" }}
+                    transition={{ duration: 0.3 }}
+                  >
                     <div className="flex items-center justify-between flex-wrap">
                       <div>
-                        <h3 className="text-xl font-semibold text-primary mb-2">Jr Frontend Developer</h3>
-                        <h4 className="text-3xl font-bold flex items-center" style={{color: 'hsl(var(--foreground))'}}>
-                          {/* <img src={cybernestLogo} alt="CyberNest Icon" className="w-11 h-11 mr-1" /> */}
+                        <motion.h3 
+                          className="text-xl font-semibold text-primary mb-2"
+                          initial={{ opacity: 0, x: -20 }}
+                          animate={isInView ? { opacity: 1, x: 0 } : {}}
+                          transition={{ delay: 0.5 }}
+                        >
+                          Jr Frontend Developer
+                        </motion.h3>
+                        <motion.h4 
+                          className="text-3xl font-bold flex items-center"
+                          style={{color: 'hsl(var(--foreground))'}}
+                          initial={{ opacity: 0 }}
+                          animate={isInView ? { opacity: 1 } : {}}
+                          transition={{ delay: 0.6 }}
+                        >
                           CyberNest<span className="text-primary text-4xl">.</span>
-                        </h4>
+                        </motion.h4>
                       </div>
-                      <div className="flex items-end flex-col gap-1">
+                      <motion.div 
+                        className="flex items-end flex-col gap-1"
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={isInView ? { opacity: 1, x: 0 } : {}}
+                        transition={{ delay: 0.7 }}
+                      >
                         <h2 className="text-sm mt-2 font-semibold" style={{color: 'hsl(var(--muted-foreground))'}}>
                           October 2023 - October 2024
                         </h2>
-                        <h2 
+                        <motion.h2 
                           className="text-sm mt-2 px-8 py-1 rounded-full font-bold"
                           style={{backgroundColor: 'hsl(var(--secondary))', color: 'hsl(var(--foreground))'}}
+                          whileHover={{ scale: 1.05, backgroundColor: 'hsl(var(--primary))', color: 'hsl(var(--primary-foreground))' }}
                         >
                           1 year
-                        </h2>
-                      </div>
+                        </motion.h2>
+                      </motion.div>
                     </div>
-                  </div>
-                  <div className="space-y-4">
-                    <p className="leading-10 text-lg" style={{color: 'hsl(var(--foreground))'}}>
-                      I began my professional journey at <span className="text-primary font-semibold">CyberNest</span> as a
-                      <span className="text-primary font-semibold"> Frontend Intern</span>, where I quickly adapted to real-world projects
-                      and development workflows. Through dedication, consistency, and continuous learning, I was promoted to
-                      <span className="text-primary font-semibold"> Junior Frontend Developer</span>. During this time, I gained hands-on
-                      experience in building responsive and visually polished web applications while applying
-                      <span className="text-primary font-semibold"> frontend tools</span>,
-                      <span className="text-primary font-semibold"> modern UI frameworks</span>, and
-                      <span className="text-primary font-semibold"> best coding practices</span>.
-                      Working under the mentorship of experienced seniors, I developed a strong understanding of
-                      <span className="text-primary font-semibold"> design accuracy</span>,
-                      <span className="text-primary font-semibold"> cross-browser compatibility</span>, and
-                      <span className="text-primary font-semibold"> performance optimization</span>.
-                      I also incorporated <span className="text-primary font-semibold">AI-powered tools</span> to streamline tasks
-                      and improve efficiency. Alongside this, I actively continued
-                      <span className="text-primary font-semibold"> learning JavaScript</span> to strengthen my ability to
-                      build more dynamic, interactive, and user-friendly applications,
-                      which significantly contributed to my professional growth at CyberNest.
-                    </p>
-                  </div>
-                </div>
+                    <motion.div 
+                      className="space-y-4 mt-6"
+                      initial={{ opacity: 0 }}
+                      animate={isInView ? { opacity: 1 } : {}}
+                      transition={{ delay: 0.8 }}
+                    >
+                      <p className="leading-8 text-lg" style={{color: 'hsl(var(--foreground))'}}>
+                        I began my professional journey at <span className="text-primary font-semibold">CyberNest</span> as a
+                        <span className="text-primary font-semibold"> Frontend Intern</span>, where I quickly adapted to real-world projects
+                        and development workflows. Through dedication, consistency, and continuous learning, I was promoted to
+                        <span className="text-primary font-semibold"> Junior Frontend Developer</span>.
+                      </p>
+                    </motion.div>
+                  </motion.div>
+                </motion.div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Experience 2 */}
-            <div 
+            <motion.div 
               className="experience-item"
               ref={addToRefs}
+              variants={itemVariants}
             >
               <div className="flex items-start space-x-8">
-                <div className="flex-shrink-0 -ml-20 relative">
-                  <div 
+                <motion.div 
+                  className="flex-shrink-0 -ml-20 relative"
+                  variants={numberVariants}
+                >
+                  <motion.div 
                     className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-none relative z-10 px-2"
                     style={{color: 'hsl(var(--foreground))', backgroundColor: 'hsl(var(--background))'}}
+                    whileHover={{ scale: 1.1, color: 'hsl(var(--primary))' }}
+                    transition={{ duration: 0.3 }}
                   >
                     02
-                  </div>
-                </div>
-                <div className="flex-1 mt-3 ml-0 sm:ml-4 experience-item-content-custom">
-                  <div className="mb-4">
+                  </motion.div>
+                </motion.div>
+                <motion.div 
+                  className="flex-1 mt-3 ml-0 sm:ml-4 experience-item-content-custom"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.6, delay: 0.6 }}
+                >
+                  <motion.div 
+                    className="mb-4 glass-card rounded-2xl p-6"
+                    whileHover={{ scale: 1.02, boxShadow: "0 20px 60px hsl(var(--glow-color))" }}
+                    transition={{ duration: 0.3 }}
+                  >
                     <div className="flex items-center justify-between flex-wrap">
                       <div>
-                        <h3 className="text-lg font-semibold text-primary mb-2">Jr Frontend Developer</h3>
-                        <h4 className="text-3xl font-bold flex items-center" style={{color: 'hsl(var(--foreground))'}}>
-                          {/* <img src={devstitchLogo} alt="DevStitch Icon" className="w-10 h-10 mr-1" /> */}
+                        <motion.h3 
+                          className="text-lg font-semibold text-primary mb-2"
+                          initial={{ opacity: 0, x: -20 }}
+                          animate={isInView ? { opacity: 1, x: 0 } : {}}
+                          transition={{ delay: 0.7 }}
+                        >
+                          Jr Frontend Developer
+                        </motion.h3>
+                        <motion.h4 
+                          className="text-3xl font-bold flex items-center"
+                          style={{color: 'hsl(var(--foreground))'}}
+                          initial={{ opacity: 0 }}
+                          animate={isInView ? { opacity: 1 } : {}}
+                          transition={{ delay: 0.8 }}
+                        >
                           DevStitch<span className="text-primary text-4xl">.</span>
-                        </h4>
+                        </motion.h4>
                       </div>
-                      <div className="flex items-end flex-col experience-item-year-custom">
+                      <motion.div 
+                        className="flex items-end flex-col experience-item-year-custom"
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={isInView ? { opacity: 1, x: 0 } : {}}
+                        transition={{ delay: 0.9 }}
+                      >
                         <h2 className="text-sm font-semibold mt-2" style={{color: 'hsl(var(--muted-foreground))'}}>
                           October 2024
                         </h2>
-                        <div 
+                        <motion.div 
                           className="text-sm mt-2 px-8 py-1 rounded-full font-bold"
-                          style={{backgroundColor: 'hsl(var(--secondary))', color: 'hsl(var(--foreground))'}}
+                          style={{backgroundColor: 'hsl(var(--primary))', color: 'hsl(var(--primary-foreground))'}}
+                          animate={{ scale: [1, 1.05, 1] }}
+                          transition={{ duration: 2, repeat: Infinity }}
                         >
                           Present
-                        </div>
-                      </div>
+                        </motion.div>
+                      </motion.div>
                     </div>
-                  </div>
-                  <div className="space-y-4">
-                    <p className="leading-10 text-lg" style={{color: 'hsl(var(--foreground))'}}>
-                      Currently working as a <span className="text-primary font-semibold">Junior Frontend Developer</span> at
-                      <span className="text-primary font-semibold"> DevStitch</span>, where I specialize in converting complex
-                      <span className="text-primary font-semibold"> Figma designs</span> into pixel-perfect, fully responsive web interfaces
-                      with a strong emphasis on <span className="text-primary font-semibold">cross-browser</span> and
-                      <span className="text-primary font-semibold"> cross-device compatibility</span>.
-                      My responsibilities include
-                      <span className="text-primary font-semibold"> debugging</span> and refining UI components to ensure seamless user
-                      experiences and maintaining visually polished designs that align with professional standards.
-                      With a sharp eye for <span className="text-primary font-semibold">design accuracy</span> and
-                      <span className="text-primary font-semibold"> attention to detail</span>, I collaborate closely with designers and
-                      developers to uphold high-quality <span className="text-primary font-semibold">UI/UX standards</span> across all
-                      projects. I also utilize <span className="text-primary font-semibold">modern frontend tools</span> and
-                      <span className="text-primary font-semibold"> AI-powered technologies</span> to accelerate development, improve
-                      productivity, and deliver <span className="text-primary font-semibold">scalable, maintainable, and performance-optimized solutions</span>. Additionally, I am actively
-                      <span className="text-primary font-semibold"> learning JavaScript</span> to strengthen my technical foundation and
-                      expand my ability to build <span className="text-primary font-semibold">dynamic, interactive user experiences</span>.
-                    </p>
-                  </div>
-                </div>
+                    <motion.div 
+                      className="space-y-4 mt-6"
+                      initial={{ opacity: 0 }}
+                      animate={isInView ? { opacity: 1 } : {}}
+                      transition={{ delay: 1 }}
+                    >
+                      <p className="leading-8 text-lg" style={{color: 'hsl(var(--foreground))'}}>
+                        Currently working as a <span className="text-primary font-semibold">Junior Frontend Developer</span> at
+                        <span className="text-primary font-semibold"> DevStitch</span>, where I specialize in converting complex
+                        <span className="text-primary font-semibold"> Figma designs</span> into pixel-perfect, fully responsive web interfaces.
+                      </p>
+                    </motion.div>
+                  </motion.div>
+                </motion.div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>
