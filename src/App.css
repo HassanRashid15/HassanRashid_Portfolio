@@ -11,8 +11,13 @@
   --bg-color: #ffffff;
   --bg-secondary: #f9fafb;
   --text-color: #111827;
+  
   --text-secondary: #6b7280;
   --shadow-color: rgba(0, 0, 0, 0.1);
+    --primary-color: #6e06f2;
+  --primary-color-hover: #5d05d6;
+  --text-color: #000;
+  --text-secondary: #666;
 }
 
 .logo {
@@ -50,6 +55,7 @@
 .read-the-docs {
   color: #888;
 }
+
 
 
 
