@@ -1,31 +1,111 @@
-import { Github, Linkedin, Twitter, Heart } from "lucide-react";
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
+import { Github, Linkedin, Twitter, Heart, ArrowUp } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+        ease: "easeOut" as const,
+      },
+    },
+  };
 
   return (
- <footer className="py-5 pb-2 px-3 md:px-0">
-                <div className="max-w-full px-4 sm:px-6 lg:px-8">
-<div className="grid grid-cols-1 md:grid-cols-1 gap-0 place-items-center px-3 md:px-0">
-                        {/* Left Side */}
-                        
-                        {/* Right Side */}
-                        <div className="space-y-4 w-full py-0 pb-0">
-                            {/* Social Media Icons */}
-                            <div className="flex justify-end">
-                              
-                            </div>
-                            
-                            <div className="text-center">
-                                {/* <p className="font-medium mb-0" style={{ color: "var(--text-secondary)" }}>&copy; {new Date().getFullYear()} All Rights Reserved.Made by <span className="text-primary font-bold"> HRTECH.</span></p> */}
-                                                               <p className="font-medium mb-0" style={{ color: "var(--text-secondary)" }}>&copy; 2025 All Rights Reserved.Made by <span className="text-primary font-bold"> HRTECH.</span></p>
+    <motion.footer 
+      ref={ref}
+      className="py-8 pb-4 px-3 md:px-0 border-t border-border/50"
+      variants={containerVariants}
+      initial="hidden"
+      animate={isInView ? "visible" : "hidden"}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div 
+          className="flex flex-col md:flex-row items-center justify-between gap-6"
+          variants={itemVariants}
+        >
+          {/* Social Links */}
+          <motion.div 
+            className="flex items-center gap-4"
+            variants={itemVariants}
+          >
+            {[
+              { icon: Github, href: "https://github.com", label: "GitHub" },
+              { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
+              { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
+            ].map((social, index) => (
+              <motion.a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-lg bg-secondary/50 hover:bg-primary/10 transition-colors"
+                aria-label={social.label}
+                whileHover={{ scale: 1.1, y: -3 }}
+                whileTap={{ scale: 0.95 }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 0.2 + index * 0.1 }}
+              >
+                <social.icon className="w-5 h-5 text-muted-foreground hover:text-primary transition-colors" />
+              </motion.a>
+            ))}
+          </motion.div>
 
-                                   
-                          
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </footer>
+          {/* Copyright */}
+          <motion.div 
+            className="text-center"
+            variants={itemVariants}
+          >
+            <motion.p 
+              className="font-medium text-muted-foreground flex items-center gap-2"
+              initial={{ opacity: 0 }}
+              animate={isInView ? { opacity: 1 } : {}}
+              transition={{ delay: 0.4 }}
+            >
+              &copy; {currentYear} All Rights Reserved. Made with 
+              <motion.span
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ duration: 1, repeat: Infinity }}
+              >
+                <Heart className="w-4 h-4 text-destructive fill-destructive" />
+              </motion.span>
+              by <span className="text-primary font-bold">HRTECH.</span>
+            </motion.p>
+          </motion.div>
+
+          {/* Back to top */}
+          <motion.button
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="px-4 py-2 rounded-full bg-primary/10 text-primary font-medium text-sm hover:bg-primary/20 transition-colors flex items-center gap-2"
+            whileHover={{ scale: 1.05, y: -2 }}
+            whileTap={{ scale: 0.95 }}
+            variants={itemVariants}
+          >
+            Back to Top <ArrowUp className="w-4 h-4" />
+          </motion.button>
+        </motion.div>
+      </div>
+    </motion.footer>
   );
 }
