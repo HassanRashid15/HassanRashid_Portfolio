@@ -4,11 +4,29 @@
     "title": "E-Commerce Platform",
     "subtitle": "Full-Stack E-Commerce Solution",
     "description": "A modern e-commerce solution with real-time inventory management, secure payment processing via Stripe, and an intuitive admin dashboard. Features include product filtering, wishlist functionality, and order tracking.",
-    "tags": ["React", "TypeScript", "Tailwind", "Stripe", "Node.js"],
-    "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=600&fit=crop",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Tailwind",
+      "Stripe",
+      "Node.js"
+    ],
+    "image": "https://images.unsplash.com/photo-1557821552-17105176677c?w=1200",
     "live": "https://ecommerce-demo.vercel.app",
     "github": "https://github.com/username/ecommerce-platform",
+    "logo": "https://cdn.worldvectorlogo.com/logos/shopify.svg",
+    "resultScreenshots": [
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
+      "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=800",
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800",
+      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800"
+    ],
     "caseStudy": {
+      "painPoints": [
+        "High infrastructure costs during idle periods",
+        "Legacy codebase making new features difficult to implement",
+        "Inconsistent data between inventory and frontend"
+      ],
       "overview": {
         "challenge": "Build a scalable e-commerce platform that handles high traffic during sales events",
         "solution": "Developed a React-based SPA with serverless backend and optimized caching",
@@ -35,8 +53,7 @@
         "Architecture design: Planned scalable microservices structure",
         "UI/UX redesign: Created wireframes and prototypes for mobile-first approach",
         "Development sprints: Two-week iterations with continuous deployment",
-        "Testing & QA: Load testing, accessibility audits, and user acceptance testing",
-        "Launch & monitoring: Phased rollout with real-time performance monitoring"
+        "Testing & QA: Load testing, accessibility audits, and user acceptance testing"
       ],
       "results": [
         "40% increase in conversion rates within first month",
@@ -48,8 +65,7 @@
         "React 18 with Suspense for code splitting",
         "Node.js serverless functions on AWS Lambda",
         "PostgreSQL with Redis caching layer",
-        "Stripe Payment Intents API for secure transactions",
-        "CloudFront CDN for global asset delivery"
+        "Stripe Payment Intents API"
       ]
     }
   },
@@ -58,11 +74,29 @@
     "title": "Task Management App",
     "subtitle": "Collaborative Project Management Tool",
     "description": "Collaborative project management tool with real-time updates, drag-and-drop functionality, and comprehensive team analytics. Includes Kanban boards, time tracking, and automated workflow features.",
-    "tags": ["Next.js", "Prisma", "PostgreSQL", "WebSocket", "Redis"],
-    "image": "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=800&h=600&fit=crop",
+    "tags": [
+      "Next.js",
+      "Prisma",
+      "PostgreSQL",
+      "WebSocket",
+      "Redis"
+    ],
+    "image": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200",
     "live": "https://taskmanager-demo.vercel.app",
     "github": "https://github.com/username/task-management",
+    "logo": "https://cdn.worldvectorlogo.com/logos/trello.svg",
+    "resultScreenshots": [
+      "https://images.unsplash.com/photo-1454165833267-02300a4960cc?w=800",
+      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800",
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800",
+      "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800"
+    ],
     "caseStudy": {
+      "painPoints": [
+        "Lack of visibility for remote team progress",
+        "Slow manual task updates",
+        "Complex interfaces confusing new users"
+      ],
       "overview": {
         "challenge": "Remote teams needed better collaboration and visibility into project progress",
         "solution": "Created a real-time Kanban system with smart automation",
@@ -75,35 +109,27 @@
       "challenge": [
         "Existing tools lacked real-time synchronization",
         "No visibility into team workload distribution",
-        "Manual status updates wasting valuable time",
-        "Difficult to track time spent on individual tasks"
+        "Manual status updates wasting valuable time"
       ],
       "solution": [
         "Implemented WebSocket-based real-time updates",
         "Built automated workflow triggers and notifications",
-        "Created visual workload balancing dashboard",
-        "Integrated time tracking with automatic reminders"
+        "Created visual workload balancing dashboard"
       ],
       "process": [
-        "User research: Interviewed 20+ remote teams about pain points",
-        "Feature prioritization: Created MVP scope based on user feedback",
-        "Database design: Optimized schema for real-time queries",
-        "Frontend development: Built responsive drag-and-drop interface",
-        "Backend integration: Set up WebSocket server and event handling",
-        "Beta testing: Rolled out to 5 pilot teams for feedback"
+        "User research: Interviewed 20+ remote teams",
+        "Feature prioritization: Created MVP scope",
+        "Database design: Optimized schema"
       ],
       "results": [
         "55% improvement in team productivity metrics",
         "30% reduction in status update meetings",
-        "92% user satisfaction score from beta testers",
-        "50% faster project completion times"
+        "92% user satisfaction score"
       ],
       "technical": [
-        "Next.js 14 with App Router and Server Actions",
-        "Prisma ORM with PostgreSQL database",
+        "Next.js 14 App Router",
         "Socket.io for real-time bidirectional communication",
-        "Redis for session management and caching",
-        "Vercel Edge Functions for low-latency operations"
+        "Redis for session management"
       ]
     }
   },
@@ -112,11 +138,29 @@
     "title": "AI Dashboard",
     "subtitle": "ML Model Performance Analytics",
     "description": "Analytics dashboard for AI model performance tracking with interactive visualizations and real-time metrics. Features include model comparison tools, A/B testing analytics, and automated reporting.",
-    "tags": ["AI", "React", "D3.js", "Python", "FastAPI", "TensorFlow", "Machine Learning"],
-    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop",
+    "tags": [
+      "AI",
+      "React",
+      "D3.js",
+      "Python",
+      "FastAPI"
+    ],
+    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200",
     "live": "https://ai-dashboard-demo.vercel.app",
     "github": "https://github.com/username/ai-dashboard",
+    "logo": "https://cdn.worldvectorlogo.com/logos/google-cloud-1.svg",
+    "resultScreenshots": [
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
+      "https://images.unsplash.com/photo-1504868584819-f8e90526f5d1?w=800",
+      "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800"
+    ],
     "caseStudy": {
+      "painPoints": [
+        "Data siloed across multiple platforms",
+        "Slow model inference monitoring",
+        "Inaccurate performance visualization"
+      ],
       "overview": {
         "challenge": "Data science teams struggled to monitor and compare ML model performance",
         "solution": "Built an interactive dashboard with real-time metrics and visualizations",
@@ -128,36 +172,24 @@
       },
       "challenge": [
         "No centralized view of model performance across environments",
-        "Difficult to compare model versions side-by-side",
-        "Manual reporting taking hours each week",
-        "Lack of alerting for model drift and degradation"
+        "Difficult to compare model versions side-by-side"
       ],
       "solution": [
-        "Created unified dashboard aggregating metrics from multiple sources",
-        "Built interactive comparison tools with D3.js visualizations",
-        "Automated weekly reports with customizable templates",
-        "Implemented real-time alerting for anomaly detection"
+        "Created unified dashboard aggregating metrics",
+        "Built interactive comparison tools with D3.js"
       ],
       "process": [
-        "Requirements gathering: Mapped all metrics teams needed to track",
-        "Data pipeline design: Built ETL processes for metric aggregation",
-        "Visualization prototyping: Tested chart types for clarity",
-        "API development: Created FastAPI endpoints for real-time data",
-        "Frontend implementation: Built responsive React dashboard",
-        "Integration testing: Validated data accuracy across sources"
+        "Requirements gathering: Mapped all metrics",
+        "Visualization prototyping: Tested chart types"
       ],
       "results": [
         "70% reduction in model debugging and analysis time",
-        "3x faster deployment cycles for new models",
-        "100% coverage of critical performance metrics",
-        "Weekly reports automated, saving 8+ hours per team"
+        "3x faster deployment cycles"
       ],
       "technical": [
-        "React with TypeScript for type-safe frontend",
-        "D3.js and Recharts for interactive visualizations",
+        "D3.js and Recharts for visualizations",
         "FastAPI backend with async endpoints",
-        "TensorFlow Serving integration for model metrics",
-        "InfluxDB for time-series metric storage"
+        "InfluxDB for time-series metrics"
       ]
     }
   },
@@ -166,270 +198,57 @@
     "title": "Social Media App",
     "subtitle": "Feature-Rich Social Platform",
     "description": "Feature-rich social platform with stories, live streaming, and advanced content recommendation algorithms. Includes real-time messaging, notification system, and content moderation tools.",
-    "tags": ["React Native", "Firebase", "Redux", "ML Kit", "AI"],
-    "image": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=600&fit=crop",
+    "tags": [
+      "React Native",
+      "Firebase",
+      "Redux",
+      "AI"
+    ],
+    "image": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1200",
     "live": "#",
     "github": "https://github.com/username/social-media-app",
+    "logo": "https://cdn.worldvectorlogo.com/logos/instagram-2016.svg",
+    "resultScreenshots": [
+      "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800",
+      "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800",
+      "https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?w=800",
+      "https://images.unsplash.com/photo-1611162616475-46b635cbca85?w=800"
+    ],
     "caseStudy": {
+      "painPoints": [
+        "Heavy battery usage during live streams",
+        "Slow image upload speeds on 3G",
+        "High amount of spam comments"
+      ],
       "overview": {
         "challenge": "Create an engaging social platform that stands out in a crowded market",
         "solution": "Built a native mobile app with AI-powered content recommendations",
-        "impact": "Achieved 100K+ downloads with 4.8 star rating in first 3 months",
+        "impact": "Achieved 100K+ downloads with 4.8 star rating",
         "client": "Startup Ventures",
         "industry": "Social Media",
         "duration": "8 months",
-        "teamSize": "4 developers, 2 designers, 1 PM"
+        "teamSize": "4 developers, 2 designers"
       },
       "challenge": [
         "Needed to differentiate from established social platforms",
-        "Real-time features required low-latency architecture",
-        "Content moderation at scale was a major concern",
-        "Cross-platform consistency between iOS and Android"
+        "Real-time features required low-latency architecture"
       ],
       "solution": [
         "Developed unique story and live streaming features",
-        "Implemented Firebase for real-time database and auth",
-        "Built ML-powered content moderation system",
-        "Used React Native for consistent cross-platform experience"
+        "Implemented Firebase for real-time database"
       ],
       "process": [
-        "Market research: Analyzed competitor features and gaps",
-        "Feature definition: Identified unique value propositions",
-        "UI/UX design: Created engaging, intuitive interfaces",
-        "MVP development: Built core social features first",
-        "ML integration: Added recommendation and moderation systems",
-        "Beta launch: Soft launch to gather user feedback",
-        "Iteration: Refined features based on analytics and feedback",
-        "Public launch: Full marketing push with influencer partnerships"
+        "Market research: Analyzed competitor features",
+        "MVP development: Built core social features"
       ],
       "results": [
         "100K+ downloads in first 3 months",
-        "4.8 star average rating on app stores",
-        "45% daily active user rate (industry avg: 25%)",
-        "99.5% harmful content caught by moderation system"
+        "4.8 star average rating on app stores"
       ],
       "technical": [
-        "React Native with Expo for cross-platform development",
-        "Firebase Realtime Database and Cloud Functions",
-        "Redux Toolkit for state management",
-        "ML Kit for on-device content analysis",
-        "Agora SDK for live streaming functionality"
-      ]
-    }
-  },
-  {
-    "id": "figma-portfolio",
-    "title": "Portfolio Design",
-    "subtitle": "Figma to React Implementation",
-    "description": "Modern portfolio website designed in Figma and implemented with pixel-perfect accuracy in React. Features smooth animations, responsive design, and optimized performance.",
-    "tags": ["Figma", "Design", "React", "TypeScript", "Tailwind"],
-    "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop",
-    "live": "https://portfolio-demo.vercel.app",
-    "github": "https://github.com/username/figma-portfolio",
-    "caseStudy": {
-      "overview": {
-        "challenge": "Transform a complex Figma design into a fully functional website",
-        "solution": "Implemented pixel-perfect React components with advanced animations",
-        "impact": "Delivered a stunning portfolio that increased client inquiries by 60%",
-        "client": "Creative Agency",
-        "industry": "Web Design / Development",
-        "duration": "3 months",
-        "teamSize": "1 developer, 1 designer"
-      },
-      "challenge": [
-        "Complex animations and micro-interactions in Figma",
-        "Need for pixel-perfect implementation",
-        "Responsive design across all breakpoints",
-        "Performance optimization for smooth animations"
-      ],
-      "solution": [
-        "Used Framer Motion for complex animations",
-        "Implemented design system with reusable components",
-        "Created responsive breakpoints matching Figma designs",
-        "Optimized images and assets for fast loading"
-      ],
-      "process": [
-        "Design analysis: Broke down Figma components into reusable elements",
-        "Component architecture: Planned React component hierarchy",
-        "Animation planning: Mapped all interactions and transitions",
-        "Development: Built components incrementally with testing",
-        "Performance optimization: Implemented lazy loading and code splitting",
-        "Quality assurance: Cross-browser and device testing"
-      ],
-      "results": [
-        "60% increase in client inquiries",
-        "Page load time under 2 seconds",
-        "100% design fidelity achieved",
-        "Smooth 60fps animations on all devices"
-      ],
-      "technical": [
-        "React 18 with TypeScript for type safety",
-        "Framer Motion for advanced animations",
-        "Tailwind CSS for utility-first styling",
-        "Vite for fast development and building",
-        "Figma API for design token management"
-      ]
-    }
-  },
-  {
-    "id": "ai-chatbot",
-    "title": "AI Chatbot Assistant",
-    "subtitle": "Intelligent Conversational AI",
-    "description": "Advanced AI-powered chatbot with natural language processing, context awareness, and multi-language support. Integrates with multiple platforms and provides personalized responses.",
-    "tags": ["AI", "Python", "TensorFlow", "NLP", "Machine Learning", "React"],
-    "image": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=800&h=600&fit=crop",
-    "live": "https://chatbot-demo.vercel.app",
-    "github": "https://github.com/username/ai-chatbot",
-    "caseStudy": {
-      "overview": {
-        "challenge": "Create an intelligent chatbot that understands context and provides helpful responses",
-        "solution": "Built an NLP-powered chatbot with machine learning models",
-        "impact": "Reduced customer support tickets by 45% and improved satisfaction scores",
-        "client": "Tech Support Company",
-        "industry": "Customer Service / AI",
-        "duration": "6 months",
-        "teamSize": "2 developers, 1 ML engineer"
-      },
-      "challenge": [
-        "Understanding user intent and context",
-        "Handling multiple languages and dialects",
-        "Integrating with existing CRM systems",
-        "Providing accurate and helpful responses"
-      ],
-      "solution": [
-        "Implemented advanced NLP models with BERT",
-        "Created multi-language support pipeline",
-        "Built RESTful APIs for CRM integration",
-        "Trained custom models on domain-specific data"
-      ],
-      "process": [
-        "Data collection: Gathered and cleaned conversation data",
-        "Model training: Fine-tuned BERT for specific domain",
-        "Backend development: Built Python API with FastAPI",
-        "Frontend implementation: Created React chat interface",
-        "Integration: Connected with CRM and support systems",
-        "Testing: Extensive testing with real user scenarios"
-      ],
-      "results": [
-        "45% reduction in customer support tickets",
-        "85% user satisfaction with chatbot interactions",
-        "Support for 12 languages",
-        "24/7 availability with 99.9% uptime"
-      ],
-      "technical": [
-        "Python with TensorFlow and PyTorch",
-        "BERT and GPT models for NLP",
-        "FastAPI for backend services",
-        "React with TypeScript for frontend",
-        "Docker for containerization"
-      ]
-    }
-  },
-  {
-    "id": "dashboard-design",
-    "title": "Analytics Dashboard",
-    "subtitle": "Figma to Code Dashboard",
-    "description": "Complex analytics dashboard designed in Figma and implemented with React. Features real-time data visualization, interactive charts, and responsive design.",
-    "tags": ["Figma", "Design", "React", "D3.js", "TypeScript", "Charts"],
-    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop",
-    "live": "https://dashboard-demo.vercel.app",
-    "github": "https://github.com/username/dashboard-design",
-    "caseStudy": {
-      "overview": {
-        "challenge": "Convert a complex Figma dashboard design into a functional analytics platform",
-        "solution": "Implemented interactive charts and real-time data visualization",
-        "impact": "Improved data-driven decision making for client teams",
-        "client": "Data Analytics Company",
-        "industry": "Analytics / Business Intelligence",
-        "duration": "4 months",
-        "teamSize": "2 developers, 1 designer"
-      },
-      "challenge": [
-        "Complex data visualization requirements",
-        "Real-time data updates and streaming",
-        "Responsive design for mobile and desktop",
-        "Performance optimization for large datasets"
-      ],
-      "solution": [
-        "Used D3.js for custom chart implementations",
-        "Implemented WebSocket for real-time updates",
-        "Created responsive grid system",
-        "Optimized data processing and rendering"
-      ],
-      "process": [
-        "Design breakdown: Analyzed Figma components and interactions",
-        "Data architecture: Planned efficient data flow",
-        "Chart development: Built custom D3.js visualizations",
-        "Real-time integration: Implemented WebSocket connections",
-        "Performance optimization: Implemented virtual scrolling",
-        "Testing: Validated accuracy and performance"
-      ],
-      "results": [
-        "40% faster data analysis for users",
-        "Real-time insights with sub-second updates",
-        "Mobile-friendly responsive design",
-        "Scalable to handle millions of data points"
-      ],
-      "technical": [
-        "React with TypeScript",
-        "D3.js for custom visualizations",
-        "WebSocket for real-time data",
-        "Node.js backend with Socket.io",
-        "PostgreSQL for data storage"
-      ]
-    }
-  },
-  {
-    "id": "ml-prediction-tool",
-    "title": "ML Prediction Tool",
-    "subtitle": "Machine Learning Prediction Platform",
-    "description": "Machine learning platform for predictive analytics with model training, evaluation, and deployment. Features automated ML pipelines and comprehensive model monitoring.",
-    "tags": ["AI", "Machine Learning", "Python", "Scikit-learn", "TensorFlow", "ML"],
-    "image": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&h=600&fit=crop",
-    "live": "https://ml-platform-demo.vercel.app",
-    "github": "https://github.com/username/ml-prediction-tool",
-    "caseStudy": {
-      "overview": {
-        "challenge": "Build a comprehensive ML platform for non-technical users",
-        "solution": "Created an intuitive interface for model training and deployment",
-        "impact": "Democratized ML access for business users",
-        "client": "Enterprise Client",
-        "industry": "Machine Learning / Enterprise Software",
-        "duration": "7 months",
-        "teamSize": "3 developers, 2 data scientists"
-      },
-      "challenge": [
-        "Making ML accessible to non-technical users",
-        "Automating complex ML workflows",
-        "Ensuring model accuracy and reliability",
-        "Scalable infrastructure for model serving"
-      ],
-      "solution": [
-        "Built no-code ML pipeline builder",
-        "Implemented automated feature engineering",
-        "Created comprehensive model validation",
-        "Deployed scalable model serving infrastructure"
-      ],
-      "process": [
-        "User research: Understood business user needs",
-        "Platform architecture: Designed scalable ML infrastructure",
-        "UI/UX design: Created intuitive workflow interfaces",
-        "ML automation: Built automated pipeline system",
-        "Model serving: Implemented production deployment",
-        "Testing: Extensive validation and user testing"
-      ],
-      "results": [
-        "80% reduction in ML project timeline",
-        "Non-technical users can build models",
-        "95% model accuracy maintained",
-        "Scaled to 1000+ concurrent users"
-      ],
-      "technical": [
-        "Python with Scikit-learn and TensorFlow",
-        "FastAPI for model serving APIs",
-        "React for frontend interface",
-        "Kubernetes for orchestration",
-        "MLflow for experiment tracking"
+        "React Native with Expo",
+        "Firebase Realtime Database",
+        "Agora SDK for live streaming"
       ]
     }
   }

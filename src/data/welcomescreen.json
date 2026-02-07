@@ -1,0 +1,100 @@
+{
+  "settings": {
+    "localStorageKey": "welcomeScreenShown",
+    "animationDuration": {
+      "languageChange": 0.5,
+      "languageDelay": 0.25,
+      "buttonDelay": 3000,
+      "dismissDuration": 1.2
+    },
+    "classes": {
+      "active": "welcome-screen-active",
+      "hidden": "welcome-screen-hidden"
+    }
+  },
+  "languages": [
+    {
+      "text": "Hello",
+      "lang": "English",
+      "code": "en"
+    },
+    {
+      "text": "Olá",
+      "lang": "Portuguese",
+      "code": "pt"
+    },
+    {
+      "text": "Hola",
+      "lang": "Spanish",
+      "code": "es"
+    },
+    {
+      "text": "Bonjour",
+      "lang": "French",
+      "code": "fr"
+    },
+    {
+      "text": "Ciao",
+      "lang": "Italian",
+      "code": "it"
+    },
+    {
+      "text": "Aloha",
+      "lang": "Hawaiian",
+      "code": "haw"
+    },
+    {
+      "text": "Namaste",
+      "lang": "Hindi",
+      "code": "hi"
+    },
+    {
+      "text": "Salaam",
+      "lang": "Arabic",
+      "code": "ar"
+    },
+    {
+      "text": "Hallo",
+      "lang": "German",
+      "code": "de"
+    },
+    {
+      "text": "Hej",
+      "lang": "Swedish",
+      "code": "sv"
+    },
+    {
+      "text": "Zdravstvuyte",
+      "lang": "Russian",
+      "code": "ru"
+    },
+    {
+      "text": "Ni Hao",
+      "lang": "Chinese",
+      "code": "zh"
+    }
+  ],
+  "texts": {
+    "continueButton": "Continue",
+    "welcomeMessage": "Welcome"
+  },
+  "styles": {
+    "helloFontSize": {
+      "desktop": "5rem",
+      "tablet": "3.5rem",
+      "mobile": "2.5rem"
+    },
+    "containerHeight": {
+      "desktop": "140px",
+      "tablet": "100px",
+      "mobile": "80px"
+    },
+    "colors": {
+      "primary": "var(--primary-color)",
+      "primaryHover": "var(--primary-color-hover)",
+      "text": "var(--text-color)",
+      "textSecondary": "var(--text-secondary)",
+      "buttonShadow": "rgba(110, 6, 242, 0.3)"
+    }
+  }
+}

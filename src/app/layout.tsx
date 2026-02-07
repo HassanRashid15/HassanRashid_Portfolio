@@ -1,0 +1,115 @@
+import type { Metadata } from "next";
+import { Inter, Space_Grotesk, JetBrains_Mono, Bai_Jamjuree } from "next/font/google";
+import "@/index.css";
+import { Providers } from "@/components/Providers";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const baiJamjuree = Bai_Jamjuree({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-bai-jamjuree"
+});
+
+export const metadata: Metadata = {
+  title: "Hire Hassan - Frontend Developer and Designer Consultant | Portfolio",
+  description: "Personal portfolio showcasing projects, skills, and professional work by Hassan Rashid",
+  authors: [{ name: "Hassan Rashid" }],
+  openGraph: {
+    title: "Aura Portfolio - Hassan Rashid",
+    description: "Personal portfolio showcasing projects, skills, and professional work by Hassan Rashid",
+    type: "website",
+    images: "/Assets/Images/og-image.jpg",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@HassanRashid15",
+    images: "/Assets/Images/og-image.jpg",
+  },
+};
+
+import { AnimatedBackground } from "@/components/AnimatedBackground";
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                const wasShown = localStorage.getItem('welcomeScreenShown') === 'true';
+                if (!wasShown && window.location.pathname === '/') {
+                  document.documentElement.classList.add('welcome-loading');
+                  const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                  document.addEventListener('DOMContentLoaded', function() {
+                    const staticScreen = document.getElementById('welcome-screen-static');
+                    if (staticScreen && theme === 'dark') {
+                      staticScreen.classList.add('dark');
+                    }
+                  });
+                }
+              })();
+            `,
+          }}
+        />
+        <style
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html: `
+              html.welcome-loading .main-content-wrapper,
+              html.welcome-loading .global-bg-container {
+                display: none !important;
+              }
+              #welcome-screen-static {
+                position: fixed;
+                inset: 0;
+                z-index: 99;
+                background: white;
+                display: none;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                font-family: sans-serif;
+              }
+              #welcome-screen-static.dark {
+                background: #0a0a0a;
+              }
+              #welcome-screen-static.dark .static-hello {
+                color: white;
+              }
+              html.welcome-loading #welcome-screen-static {
+                display: flex;
+              }
+              .static-hello {
+                font-size: 5rem;
+                font-weight: 600;
+                color: black;
+                letter-spacing: -0.02em;
+                font-family: 'Bai Jamjuree', sans-serif;
+              }
+              #welcome-screen-static.dark .static-hello {
+                color: white;
+              }
+            `,
+          }}
+        />
+      </head>
+      <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${baiJamjuree.variable} font-sans antialiased bg-background text-foreground`}>
+        <Providers>
+          <div className="global-bg-container">
+            <AnimatedBackground />
+          </div>
+          <div id="root" className="relative z-10">
+            {children}
+          </div>
+        </Providers>
+      </body>
+    </html>
+  );
+}
