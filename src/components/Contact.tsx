@@ -90,21 +90,21 @@ export function Contact() {
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
               <p className="text-primary font-mono text-sm md:text-base font-semibold">05. Contact</p>
             </motion.div>
-            
-            <motion.h2 
+
+            <motion.h2
               className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6"
               variants={itemVariants}
             >
               Get In <span className="text-gradient glow-text">Touch</span>
             </motion.h2>
-            
-            <motion.p 
+
+            <motion.p
               className="text-muted-foreground max-w-2xl mx-auto text-lg"
               variants={itemVariants}
             >
               Have a project in mind or want to collaborate? I'd love to hear from you.
             </motion.p>
-            
+
             <motion.div
               initial={{ scaleX: 0 }}
               animate={isInView ? { scaleX: 1 } : {}}
@@ -116,7 +116,7 @@ export function Contact() {
           <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
             {/* Contact Info */}
             <motion.div variants={cardVariants}>
-              <motion.div 
+              <motion.div
                 className="glass-card h-full relative overflow-hidden"
                 whileHover={{ scale: 1.02, boxShadow: "0 25px 80px hsl(var(--glow-color))" }}
                 transition={{ duration: 0.3 }}
@@ -127,9 +127,9 @@ export function Contact() {
                   whileHover={{ opacity: 1 }}
                   transition={{ duration: 0.5 }}
                 />
-                
+
                 <div className="relative z-10">
-                  <motion.h3 
+                  <motion.h3
                     className="text-2xl font-bold mb-6 flex items-center gap-2"
                     initial={{ opacity: 0, x: -20 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -138,19 +138,19 @@ export function Contact() {
                     <Sparkles className="w-6 h-6 text-primary" />
                     Let's Talk
                   </motion.h3>
-                  
-                  <motion.p 
+
+                  <motion.p
                     className="text-muted-foreground mb-8"
                     initial={{ opacity: 0 }}
                     animate={isInView ? { opacity: 1 } : {}}
                     transition={{ delay: 0.5 }}
                   >
-                    I'm currently available for freelance work and open to discussing 
-                    new opportunities. Whether you have a question or just want to say hi, 
+                    I'm currently available for freelance work and open to discussing
+                    new opportunities. Whether you have a question or just want to say hi,
                     I'll try my best to get back to you!
                   </motion.p>
 
-                  <motion.div 
+                  <motion.div
                     className="space-y-6"
                     variants={containerVariants}
                     initial="hidden"
@@ -168,7 +168,7 @@ export function Contact() {
                         whileHover={{ x: 10 }}
                         transition={{ duration: 0.2 }}
                       >
-                        <motion.div 
+                        <motion.div
                           className="p-3 bg-primary/10 rounded-xl"
                           whileHover={{ scale: 1.1, backgroundColor: "hsl(var(--primary) / 0.2)" }}
                         >
@@ -177,8 +177,8 @@ export function Contact() {
                         <div>
                           <p className="text-sm text-muted-foreground">{item.label}</p>
                           {item.href ? (
-                            <motion.a 
-                              href={item.href} 
+                            <motion.a
+                              href={item.href}
                               className="font-medium hover:text-primary transition-colors"
                               whileHover={{ scale: 1.02 }}
                             >
@@ -197,13 +197,13 @@ export function Contact() {
 
             {/* Contact Form */}
             <motion.div variants={cardVariants}>
-              <motion.form 
-                onSubmit={handleSubmit} 
+              <motion.form
+                onSubmit={handleSubmit}
                 className="glass-card relative overflow-hidden"
                 whileHover={{ scale: 1.02, boxShadow: "0 25px 80px hsl(var(--glow-color))" }}
                 transition={{ duration: 0.3 }}
               >
-                <motion.div 
+                <motion.div
                   className="space-y-6 relative z-10"
                   variants={containerVariants}
                   initial="hidden"
@@ -226,12 +226,9 @@ export function Contact() {
                         onFocus={() => setFocusedField(field.id)}
                         onBlur={() => setFocusedField(null)}
                         required
-                        className="w-full px-4 py-3 bg-secondary/50 border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+                        className="w-full px-4 py-3 bg-secondary/50 border border-border rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/50 transition-all"
                         placeholder={field.placeholder}
                         whileFocus={{ scale: 1.02 }}
-                        animate={{
-                          borderColor: focusedField === field.id ? "hsl(var(--primary))" : "hsl(var(--border))",
-                        }}
                       />
                     </motion.div>
                   ))}
@@ -249,12 +246,9 @@ export function Contact() {
                       onBlur={() => setFocusedField(null)}
                       required
                       rows={5}
-                      className="w-full px-4 py-3 bg-secondary/50 border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
+                      className="w-full px-4 py-3 bg-secondary/50 border border-border rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/50 transition-all resize-none"
                       placeholder="Tell me about your project..."
                       whileFocus={{ scale: 1.02 }}
-                      animate={{
-                        borderColor: focusedField === "message" ? "hsl(var(--primary))" : "hsl(var(--border))",
-                      }}
                     />
                   </motion.div>
 

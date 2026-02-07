@@ -1,0 +1,354 @@
+"use client";
+
+import React, { useState, useEffect, useRef, Suspense } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
+import projectData from '@/lib/project-data';
+import Link from 'next/link';
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, ExternalLink, Globe, User, Clock, Briefcase, ChevronLeft, ChevronRight, X, Quote } from 'lucide-react';
+import gsap from 'gsap';
+
+function ProjectDetailContent() {
+    const searchParams = useSearchParams();
+    const router = useRouter();
+    const [project, setProject] = useState<any>(null);
+    const [moreProjects, setMoreProjects] = useState<any[]>([]);
+    const [previewImage, setPreviewImage] = useState<{ src: string, alt: string } | null>(null);
+    const projectId = searchParams.get('id');
+    const moreProjectsRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (!projectId || !projectData[projectId]) {
+            router.push('/projects');
+            return;
+        }
+
+        const currentProject = projectData[projectId];
+        setProject(currentProject);
+
+        // Update page title
+        document.title = `${currentProject.title} - Portfolio`;
+
+        // Load more projects
+        const otherIds = Object.keys(projectData).filter(id => id !== projectId);
+        const selectedIds = otherIds.sort(() => Math.random() - 0.5).slice(0, 3);
+        setMoreProjects(selectedIds.map(id => ({ ...projectData[id], id })));
+
+        window.scrollTo(0, 0);
+    }, [projectId, router]);
+
+    const openImagePreview = (src: string, alt: string) => {
+        setPreviewImage({ src, alt });
+    };
+
+    if (!project) return (
+        <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
+            <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+        </div>
+    );
+
+    return (
+        <div className="min-h-screen bg-transparent text-foreground font-sans selection:bg-primary/30">
+            <Header />
+
+            <main className="pt-24 pb-20">
+                <div className="container mx-auto px-6 max-w-7xl">
+
+                    {/* Header Section - Matches top of image */}
+                    <div className="max-w-4xl mx-auto text-center mb-12">
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="flex items-center justify-center gap-4 mb-4"
+                        >
+                            {project.logo && (
+                                <div className="w-10 h-10 overflow-hidden">
+                                    <img src={project.logo} alt="" className="w-full h-full object-contain" />
+                                </div>
+                            )}
+                            <h1 className="text-3xl md:text-4xl font-bold flex items-center gap-3">
+                                {project.title}
+                                {project.link !== '#' && (
+                                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-primary text-xs font-bold uppercase tracking-tighter hover:underline flex items-center">
+                                        Visit Website <ExternalLink size={10} className="ml-1" />
+                                    </a>
+                                )}
+                            </h1>
+                        </motion.div>
+                        <p className="text-[#888] text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+                            {project.description}
+                        </p>
+                    </div>
+
+                    {/* Hero Mockup Image */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 40 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.2 }}
+                        className="mb-32 flex justify-center"
+                    >
+                        <div className="relative w-full max-w-5xl group">
+                            <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-accent/20 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+                            <div className="relative rounded-xl overflow-hidden shadow-2xl bg-[#111] border border-white/5 aspect-video flex items-center justify-center">
+                                <img
+                                    src={project.image}
+                                    alt={project.title}
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
+                        </div>
+                    </motion.div>
+
+                    {/* Content Section - 2 columns for metadata and about */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24 max-w-6xl mx-auto">
+                        {/* Sticky Left Sidebar for Metadata */}
+                        <aside className="lg:col-span-3">
+                            <div className="sticky top-32 p-6 rounded-2xl bg-card border border-border space-y-8">
+                                <MetaItem
+                                    label={project.clientType === 'individual' ? 'Client' : 'Organization'}
+                                    value={project.client}
+                                    icon={<User size={14} />}
+                                />
+                                <MetaItem
+                                    label="Year"
+                                    value={project.year || "2024"}
+                                    icon={<Clock size={14} />}
+                                />
+                                <MetaItem
+                                    label="Role"
+                                    value={project.role || "Developer"}
+                                    icon={<Briefcase size={14} />}
+                                />
+                            </div>
+                        </aside>
+
+                        {/* Right Column Content */}
+                        <div className="lg:col-span-9 space-y-20">
+                            {/* About */}
+                            <section>
+                                <h2 className="text-2xl font-bold mb-6">About</h2>
+                                <div className="space-y-4 text-[#aaa] leading-relaxed text-lg">
+                                    {project.about?.map((para: string, i: number) => (
+                                        <p key={i}>{para}</p>
+                                    ))}
+                                </div>
+                            </section>
+
+                            {/* Our Organization / Client Detail */}
+                            <section>
+                                <h2 className="text-2xl font-bold mb-6">Our {project.clientType === 'individual' ? 'Client' : 'Organization'}</h2>
+                                <div className="space-y-4 text-[#aaa] leading-relaxed">
+                                    {project.clientInfo?.map((para: string, i: number) => (
+                                        <p key={i}>{para}</p>
+                                    ))}
+                                </div>
+                            </section>
+
+                            {/* Challenges */}
+                            <section>
+                                <h2 className="text-2xl font-bold mb-6">Challenges</h2>
+                                <div className="space-y-4 text-[#aaa] leading-relaxed">
+                                    {project.challenges?.map((item: string, i: number) => (
+                                        <p key={i} className="flex gap-4">
+                                            <span className="text-primary mt-1">•</span>
+                                            {item}
+                                        </p>
+                                    ))}
+                                </div>
+                            </section>
+
+                            {/* Results */}
+                            <section>
+                                <h2 className="text-2xl font-bold mb-6">Results</h2>
+                                <div className="space-y-4 text-[#aaa] leading-relaxed">
+                                    {project.results?.map((item: string, i: number) => (
+                                        <p key={i} className="flex gap-4">
+                                            <span className="text-primary mt-1">•</span>
+                                            {item}
+                                        </p>
+                                    ))}
+                                </div>
+                            </section>
+
+                            {/* Pain Points */}
+                            {project.painPoints && project.painPoints.length > 0 && (
+                                <section>
+                                    <h2 className="text-2xl font-bold mb-6">Pain Points</h2>
+                                    <div className="space-y-4 text-[#aaa] leading-relaxed">
+                                        {project.painPoints.map((item: string, i: number) => (
+                                            <p key={i} className="flex gap-4">
+                                                <span className="text-primary mt-1">•</span>
+                                                {item}
+                                            </p>
+                                        ))}
+                                    </div>
+                                </section>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Bottom Results Gallery */}
+                    <section className="mb-32">
+                        <h2 className="text-2xl font-bold mb-12 text-center">Results</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                            {project.resultScreenshots?.slice(0, 4).map((item: string, i: number) => {
+                                const srcMatch = item.match(/src="([^"]*)"/);
+                                const src = srcMatch ? srcMatch[1] : item;
+                                return (
+                                    <motion.div
+                                        key={i}
+                                        whileHover={{ y: -5 }}
+                                        className="rounded-xl p-2 bg-card border border-border cursor-pointer"
+                                        onClick={() => openImagePreview(src, `Gallery ${i + 1}`)}
+                                    >
+                                        <div className="rounded-lg overflow-hidden border border-white/5">
+                                            <img src={src} alt="" className="w-full h-auto" />
+                                        </div>
+                                    </motion.div>
+                                );
+                            })}
+                        </div>
+                    </section>
+
+                    {/* Testimonial Section - As seen in image */}
+                    <section className="mb-40 py-20 border-y border-white/5">
+                        <div className="max-w-3xl mx-auto text-center px-6">
+                            <Quote className="text-primary mx-auto mb-8 opacity-20" size={48} />
+                            <p className="text-xl md:text-2xl italic text-white/90 leading-relaxed mb-10">
+                                "The project execution was flawless. Hassan understood our requirements perfectly
+                                and delivered a high-quality solution that far exceeded our expectations.
+                                A true professional who cares about detail."
+                            </p>
+                            <div className="flex flex-col items-center">
+                                <div className="w-12 h-12 rounded-full overflow-hidden mb-4 border border-primary/30">
+                                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=random" alt="" />
+                                </div>
+                                <h4 className="font-bold">John Doe</h4>
+                                <p className="text-xs text-primary uppercase tracking-widest font-bold">CEO at {project.client}</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* More Projects Section */}
+                    <div className="max-w-6xl mx-auto">
+                        <div className="flex items-center justify-between mb-12">
+                            <h2 className="text-3xl font-bold flex items-center gap-3">
+                                More Projects<span className="text-primary text-sm tracking-widest opacity-40 uppercase font-normal ml-4">See what else I've built</span>
+                            </h2>
+                            <Link href="/projects" className="text-xs font-bold uppercase tracking-widest text-[#888] hover:text-white transition-all flex items-center gap-2">
+                                See All <ArrowRight size={14} />
+                            </Link>
+                        </div>
+                        <div
+                            ref={moreProjectsRef}
+                            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+                        >
+                            {moreProjects.map((p, i) => (
+                                <ProjectCardSimple key={p.id} project={p} />
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <Footer />
+
+            {/* Image Preview Modal */}
+            <AnimatePresence>
+                {previewImage && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-6 md:p-12 cursor-zoom-out"
+                        onClick={() => setPreviewImage(null)}
+                    >
+                        <button className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors">
+                            <X size={32} />
+                        </button>
+                        <motion.img
+                            initial={{ scale: 0.9, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 0.9, opacity: 0 }}
+                            src={previewImage.src}
+                            alt={previewImage.alt}
+                            className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+                        />
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </div>
+    );
+}
+
+function MetaItem({ label, value, icon }: { label: string, value: string, icon: React.ReactNode }) {
+    return (
+        <div className="space-y-1">
+            <div className="flex items-center gap-2 text-[10px] uppercase font-bold tracking-[0.2em] text-[#555]">
+                <span className="text-primary">{icon}</span>
+                {label}
+            </div>
+            <div className="text-sm font-semibold text-white/90">{value}</div>
+        </div>
+    );
+}
+
+function ProjectCardSimple({ project }: { project: any }) {
+    const cardRef = useRef<HTMLDivElement>(null);
+    const contentRef = useRef<HTMLDivElement>(null);
+    const defaultRef = useRef<HTMLDivElement>(null);
+
+    const onMouseEnter = () => {
+        if (!cardRef.current || !contentRef.current || !defaultRef.current) return;
+        const tl = gsap.timeline();
+        tl.to(defaultRef.current, { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" })
+            .to(contentRef.current, { y: "0%", opacity: 1, duration: 0.5, ease: "power2.out" }, "-=0.2");
+    };
+
+    const onMouseLeave = () => {
+        if (!cardRef.current || !contentRef.current || !defaultRef.current) return;
+        const tl = gsap.timeline();
+        tl.to(contentRef.current, { y: "100%", opacity: 0, duration: 0.3, ease: "power2.in" })
+            .to(defaultRef.current, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, "-=0.1");
+    };
+
+    return (
+        <Link href={`/project-detail?id=${project.id}`} className="block">
+            <div
+                ref={cardRef} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}
+                className="relative h-[400px] rounded-2xl overflow-hidden bg-card border border-border group cursor-pointer"
+            >
+                <img src={project.image} alt={project.title} className="absolute inset-0 w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+
+                <div ref={defaultRef} className="absolute bottom-6 left-6 right-6 flex items-center gap-3">
+                    <div className="text-lg font-bold text-white uppercase tracking-tight">{project.title}</div>
+                </div>
+
+                <div ref={contentRef} className="absolute inset-0 bg-primary/95 flex flex-col justify-between p-8 translate-y-full opacity-0">
+                    <div>
+                        <h3 className="text-2xl font-bold text-white mb-4">{project.title}.</h3>
+                        <p className="text-white/80 text-sm line-clamp-4 leading-relaxed mb-6">{project.description}</p>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                        {project.tags?.slice(0, 3).map((tag: string) => (
+                            <span key={tag} className="px-2 py-0.5 bg-white/10 text-white text-[9px] uppercase tracking-wider font-bold rounded-full">
+                                {tag}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </Link>
+    );
+}
+
+export default function ProjectDetailPage() {
+    return (
+        <Suspense fallback={<div className="min-h-screen bg-[#050505]" />}>
+            <ProjectDetailContent />
+        </Suspense>
+    );
+}
