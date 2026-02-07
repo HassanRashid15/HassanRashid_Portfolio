@@ -1,0 +1,13 @@
+var R=require("../../chunks/ssr/[turbopack]_runtime.js")("server/app/_not-found/page.js")
+R.c("server/chunks/ssr/Documents_Vercel_aura-portfolio_43fd6deb._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__91996b9c._.js")
+R.c("server/chunks/ssr/92fbf_next_dist_esm_build_templates_app-page_29f664de.js")
+R.c("server/chunks/ssr/[root-of-the-server]__5a5e7ee7._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__63635481._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__117b3eac._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__3afbf9e2._.js")
+R.c("server/chunks/ssr/Documents_Vercel_aura-portfolio_src_app_not-found_tsx_c70e618b._.js")
+R.c("server/chunks/ssr/92fbf_next_dist_client_components_7e008fb2._.js")
+R.c("server/chunks/ssr/06d4a_aura-portfolio__next-internal_server_app__not-found_page_actions_9f332bcf.js")
+R.m(46859)
+module.exports=R.m(46859).exports

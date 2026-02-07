@@ -125,6 +125,7 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
                   })}
                 </div>
               )}
+              
             </TabsContent>
 
             <TabsContent value="technical" className="mt-6">
