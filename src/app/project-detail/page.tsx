@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ExternalLink, Globe, User, Clock, Briefcase, ChevronLeft, ChevronRight, X, Quote } from 'lucide-react';
 import gsap from 'gsap';
+import { CaseStudyModal } from "@/components/CaseStudyModal";
 
 function ProjectDetailContent() {
     const searchParams = useSearchParams();
@@ -296,6 +297,7 @@ function MetaItem({ label, value, icon }: { label: string, value: string, icon: 
 }
 
 function ProjectCardSimple({ project }: { project: any }) {
+    const [modalOpen, setModalOpen] = useState(false);
     const cardRef = useRef<HTMLDivElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
     const defaultRef = useRef<HTMLDivElement>(null);
@@ -315,33 +317,64 @@ function ProjectCardSimple({ project }: { project: any }) {
     };
 
     return (
-        <Link href={`/project-detail?id=${project.id}`} className="block">
+        <>
             <div
                 ref={cardRef} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}
+                onClick={() => setModalOpen(true)}
                 className="relative h-[400px] rounded-2xl overflow-hidden bg-card border border-border group cursor-pointer"
             >
                 <img src={project.image} alt={project.title} className="absolute inset-0 w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
                 <div ref={defaultRef} className="absolute bottom-6 left-6 right-6 flex items-center gap-3">
+                    {project.logo && (
+                        <div className="w-8 h-8 rounded-lg overflow-hidden bg-white/10 p-1.5 border border-white/20">
+                            <img src={project.logo} alt="" className="w-full h-full object-contain" />
+                        </div>
+                    )}
                     <div className="text-lg font-bold text-white uppercase tracking-tight">{project.title}</div>
                 </div>
 
                 <div ref={contentRef} className="absolute inset-0 bg-primary/95 flex flex-col justify-between p-8 translate-y-full opacity-0">
                     <div>
-                        <h3 className="text-2xl font-bold text-white mb-4">{project.title}.</h3>
+                        <div className="flex items-center gap-3 mb-4">
+                            {project.logo && (
+                                <div className="w-10 h-10 rounded-xl overflow-hidden bg-white/20 p-2 border border-white/30">
+                                    <img src={project.logo} alt="" className="w-full h-full object-contain" />
+                                </div>
+                            )}
+                            <h3 className="text-2xl font-bold text-white">{project.title}.</h3>
+                        </div>
                         <p className="text-white/80 text-sm line-clamp-4 leading-relaxed mb-6">{project.description}</p>
                     </div>
-                    <div className="flex flex-wrap gap-1.5">
-                        {project.tags?.slice(0, 3).map((tag: string) => (
-                            <span key={tag} className="px-2 py-0.5 bg-white/10 text-white text-[9px] uppercase tracking-wider font-bold rounded-full">
-                                {tag}
-                            </span>
-                        ))}
+                    <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap gap-1.5">
+                            {project.tags?.slice(0, 3).map((tag: string) => (
+                                <span key={tag} className="px-2 py-0.5 bg-white/10 text-white text-[9px] uppercase tracking-wider font-bold rounded-full">
+                                    {tag}
+                                </span>
+                            ))}
+                        </div>
+                        <div className="text-white/60 group-hover:text-white transition-colors">
+                            <ArrowRight size={20} />
+                        </div>
                     </div>
                 </div>
             </div>
-        </Link>
+
+            <CaseStudyModal
+                open={modalOpen}
+                onOpenChange={setModalOpen}
+                id={project.id}
+                title={project.title}
+                subtitle={project.subtitle}
+                caseStudy={project.caseStudy}
+                live={project.live}
+                github={project.github}
+                logo={project.logo}
+                resultScreenshots={project.resultScreenshots}
+            />
+        </>
     );
 }
 

@@ -116,7 +116,7 @@ export function Testimonials() {
   };
 
   return (
-    <section ref={ref} id="testimonials" className="py-20 px-4 md:px-8 lg:px-16 bg-background relative overflow-hidden">
+    <section ref={ref} id="testimonials" className="py-20 px-4 md:px-8 lg:px-16 bg-transparent relative overflow-hidden">
       {/* Background decorations */}
       <motion.div
         className="absolute inset-0 -z-10"
@@ -145,18 +145,18 @@ export function Testimonials() {
             <Star className="w-4 h-4 text-primary fill-primary" />
             <p className="text-primary font-mono text-sm md:text-base font-semibold">04. Testimonials</p>
           </motion.div>
-          
+
           <motion.h2
             className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4"
             variants={itemVariants}
           >
             What People <span className="text-gradient glow-text">Say</span>
           </motion.h2>
-          
+
           <motion.p className="text-muted-foreground max-w-2xl mx-auto text-lg" variants={itemVariants}>
             Feedback from clients and colleagues I've had the pleasure to work with.
           </motion.p>
-          
+
           <motion.div
             initial={{ scaleX: 0 }}
             animate={isInView ? { scaleX: 1 } : {}}
@@ -173,7 +173,7 @@ export function Testimonials() {
           <Slider {...settings}>
             {recommendations.map((testimonial, index) => (
               <div key={index} className="px-3 h-full">
-                <motion.div 
+                <motion.div
                   className="testimonial-card bg-card border border-border rounded-2xl p-6 h-full flex flex-col shadow-sm hover:shadow-xl transition-all duration-300 relative overflow-hidden group"
                   whileHover={{ y: -5, scale: 1.02 }}
                   initial={{ opacity: 0, y: 30 }}
@@ -184,10 +184,10 @@ export function Testimonials() {
                   <motion.div
                     className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                   />
-                  
+
                   <div className="relative z-10">
                     {/* Quote Icon */}
-                    <motion.div 
+                    <motion.div
                       className="mb-4"
                       initial={{ rotate: -10, scale: 0.8 }}
                       animate={isInView ? { rotate: 0, scale: 1 } : {}}
@@ -206,7 +206,7 @@ export function Testimonials() {
                     {/* Author Info */}
                     <div className="pt-4 border-t border-border mt-auto">
                       <div className="flex items-start gap-4">
-                        <motion.div 
+                        <motion.div
                           className="flex-shrink-0"
                           whileHover={{ scale: 1.1 }}
                         >

@@ -34,7 +34,7 @@ const WelcomeScreen = ({ onDismiss }) => {
     return () => clearTimeout(timer);
   }, []);
 
-  // Language animation - GSAP version matching your vanilla JS
+  // Language animation - GSAP version with enhanced smoothness
   useEffect(() => {
     if (!isVisible || !helloRef.current) return;
 
@@ -47,11 +47,16 @@ const WelcomeScreen = ({ onDismiss }) => {
         langIndex = 0;
       }
 
-      // If we are at the first word, we want to skip the 'show' animation phase 
-      // since it's already visible from the static HTML / initial state
       const isFirstWord = langIndex === 0;
       const language = config.languages[langIndex];
-      helloRef.current.innerText = language.text;
+
+      // Clear and split text into spans for staggered animation
+      helloRef.current.innerHTML = language.text
+        .split('')
+        .map(char => `<span class="welcome-char">${char === ' ' ? '&nbsp;' : char}</span>`)
+        .join('');
+
+      const chars = helloRef.current.querySelectorAll('.welcome-char');
 
       const tl = gsap.timeline({
         onComplete: () => {
@@ -61,25 +66,42 @@ const WelcomeScreen = ({ onDismiss }) => {
       });
 
       if (!isFirstWord) {
-        // Normal enter animation for subsequent words
-        tl.to(helloRef.current, {
-          duration: 0.5,
-          opacity: 1,
-          y: 0,
-          ease: "power2.out"
-        });
+        // Staggered enter animation for letters
+        tl.fromTo(chars,
+          {
+            opacity: 0,
+            y: 40,
+            rotateX: -90,
+            scale: 0.8,
+            filter: 'blur(10px)'
+          },
+          {
+            duration: 0.8,
+            opacity: 1,
+            y: 0,
+            rotateX: 0,
+            scale: 1,
+            filter: 'blur(0px)',
+            stagger: 0.05,
+            ease: "expo.out"
+          }
+        );
       } else {
-        // For first word, ensure it's visible without animation
-        gsap.set(helloRef.current, { opacity: 1, y: 0 });
+        // For first word, ensure letters are visible
+        gsap.set(chars, { opacity: 1, y: 0, scale: 1, rotateX: 0, filter: 'blur(0px)' });
       }
 
-      // Both cases need the exit animation
-      tl.to(helloRef.current, {
-        duration: 0.3,
+      // Staggered exit animation
+      tl.to(chars, {
+        duration: 0.6,
         opacity: 0,
-        y: -20,
-        delay: isFirstWord ? 0.8 : 0.25, // Slightly longer delay for the first word
-        ease: "power2.in"
+        y: -40,
+        rotateX: 90,
+        scale: 1.2,
+        filter: 'blur(10px)',
+        stagger: 0.03,
+        delay: isFirstWord ? 1.5 : 0.8,
+        ease: "expo.in"
       });
     };
 
@@ -87,35 +109,40 @@ const WelcomeScreen = ({ onDismiss }) => {
     animateLanguages();
 
     return () => {
-      // Cleanup will be handled by GSAP timeline completion
+      // Cleanup
     };
   }, [isVisible]);
 
-  // Show button after 3 seconds - GSAP version
+  // Show button with a more elegant entrance
   useEffect(() => {
     if (!isVisible || !buttonRef.current) return;
 
     const buttonTimer = setTimeout(() => {
       if (buttonRef.current) {
         buttonRef.current.style.visibility = 'visible';
-        gsap.to(buttonRef.current, {
-          duration: 0.8,
-          opacity: 1,
-          y: 0,
-          ease: "power3.out"
-        });
+        gsap.fromTo(buttonRef.current,
+          {
+            opacity: 0,
+            y: 30,
+            scale: 0.8
+          },
+          {
+            duration: 1,
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            ease: "elastic.out(1, 0.75)"
+          }
+        );
       }
-    }, 3000);
+    }, 2500); // Slightly earlier than 3s
 
     return () => clearTimeout(buttonTimer);
   }, [isVisible]);
 
   const handleDismiss = () => {
     if (screenRef.current) {
-      gsap.to(screenRef.current, {
-        duration: 1.2,
-        opacity: 0,
-        ease: "power4.inOut",
+      const tl = gsap.timeline({
         onComplete: () => {
           setIsVisible(false);
           document.documentElement.classList.remove(config.settings.classes.active);
@@ -128,6 +155,23 @@ const WelcomeScreen = ({ onDismiss }) => {
           }
         }
       });
+
+      // Dramatic exit: scale up, fade out, and blur increase
+      tl.to(screenRef.current, {
+        duration: 1.5,
+        opacity: 0,
+        scale: 1.1,
+        filter: "blur(20px)",
+        ease: "expo.inOut"
+      });
+
+      // Also scale down the content slightly
+      tl.to(".welcome-content", {
+        duration: 1,
+        scale: 0.9,
+        opacity: 0,
+        ease: "power2.inOut"
+      }, 0);
     }
   };
 

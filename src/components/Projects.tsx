@@ -8,7 +8,7 @@ import projectsData from "@/data/projects.json";
 
 export function Projects() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, amount: 0.2 });
   const [featuredProjects, setFeaturedProjects] = useState<any[]>([]);
 
   useEffect(() => {
@@ -34,16 +34,16 @@ export function Projects() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="text-center mb-16 md:mb-24">
             {/* Enhanced Section Badge */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: 0.4, delay: 0.1 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6"
             >
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
@@ -51,31 +51,31 @@ export function Projects() {
                 02. My Work
               </p>
             </motion.div>
-            
-            <motion.h2 
+
+            <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
               className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 md:mb-8"
             >
               Featured <span className="text-gradient glow-text">Projects</span>
             </motion.h2>
-            
-            <motion.p 
+
+            <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.4 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
               className="text-muted-foreground max-w-2xl mx-auto text-lg md:text-xl leading-relaxed"
             >
-              A curated selection of projects showcasing my expertise in building 
+              A curated selection of projects showcasing my expertise in building
               modern web applications from concept to deployment.
             </motion.p>
-            
+
             {/* Decorative line */}
             <motion.div
               initial={{ scaleX: 0 }}
               animate={isInView ? { scaleX: 1 } : {}}
-              transition={{ duration: 0.8, delay: 0.6 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
               className="mt-8 mx-auto w-24 h-1 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full"
             />
           </div>
@@ -131,9 +131,10 @@ export function Projects() {
 
       {/* Stats Bar */}
       <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.6, delay: 1 }}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
         className="container mx-auto px-4 mt-24 md:mt-32"
       >
         <div className="glass-card rounded-2xl p-6 md:p-8">
@@ -187,6 +188,8 @@ interface ProjectCardProps {
       results: string[];
       technical: string[];
     };
+    logo?: string;
+    resultScreenshots?: string[];
   };
   index: number;
   isReversed: boolean;
@@ -195,7 +198,7 @@ interface ProjectCardProps {
 
 function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, amount: 0.2 });
   const [modalOpen, setModalOpen] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
 
@@ -203,26 +206,25 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
     <>
       <motion.div
         ref={ref}
-        initial={{ opacity: 0, y: 80 }}
+        initial={{ opacity: 0, y: 40 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.8, delay: 0.1 * (index + 1) }}
-        className="w-full relative group"
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full relative group will-change-transform"
       >
         {/* Enhanced background hover effect */}
         <div className="absolute inset-0 bg-gradient-to-r from-primary/8 via-accent/5 to-primary/8 opacity-0 group-hover:opacity-100 transition-all duration-700 rounded-3xl blur-sm" />
         <div className="absolute inset-0 border border-primary/0 group-hover:border-primary/20 rounded-3xl transition-all duration-500" />
-        
+
         <div
-          className={`flex flex-col ${
-            isReversed ? "lg:flex-row-reverse" : "lg:flex-row"
-          } min-h-[500px] lg:min-h-[600px] relative p-4 md:p-6`}
+          className={`flex flex-col ${isReversed ? "lg:flex-row-reverse" : "lg:flex-row"
+            } min-h-[500px] lg:min-h-[600px] relative p-4 md:p-6`}
         >
           {/* Image Section - Enhanced */}
           <div className="lg:w-1/2 relative overflow-hidden">
             <motion.div
-              initial={{ scale: 1.1, opacity: 0 }}
+              initial={{ scale: 1.05, opacity: 0 }}
               animate={isInView ? { scale: 1, opacity: 1 } : {}}
-              transition={{ duration: 1.2, ease: "easeOut", delay: 0.2 * (index + 1) }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
               className="w-full h-full min-h-[320px] md:min-h-[450px] lg:min-h-full relative overflow-hidden"
             >
               {/* Image Container with enhanced styling */}
@@ -233,42 +235,41 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer" />
                   </div>
                 )}
-                
+
                 {/* Main Image */}
                 <img
                   src={project.image}
                   alt={project.title}
-                  className={`w-full h-full object-cover transition-all duration-700 ${
-                    imageLoaded ? 'opacity-100' : 'opacity-0'
-                  } group-hover:scale-110 group-hover:brightness-105`}
+                  className={`w-full h-full object-cover transition-all duration-700 ${imageLoaded ? 'opacity-100' : 'opacity-0'
+                    } group-hover:scale-105 group-hover:brightness-105 will-change-transform`}
                   onLoad={() => setImageLoaded(true)}
                   loading="lazy"
                 />
-                
+
                 {/* Enhanced Image Overlays */}
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 opacity-0 group-hover:opacity-30 transition-opacity duration-500" />
-                
+
                 {/* Tech Stack Badges on Image - Enhanced */}
                 <div className="absolute top-4 left-4 flex flex-wrap gap-2">
                   {project.tags.slice(0, 3).map((tag, i) => (
                     <motion.span
                       key={tag}
-                      initial={{ opacity: 0, y: -20 }}
+                      initial={{ opacity: 0, y: -10 }}
                       animate={isInView ? { opacity: 1, y: 0 } : {}}
-                      transition={{ duration: 0.4, delay: 0.5 + i * 0.1 }}
+                      transition={{ duration: 0.3, delay: 0.4 + i * 0.1 }}
                       className="px-3 py-1.5 text-xs font-semibold bg-background/95 backdrop-blur-md text-foreground rounded-full border border-primary/20 shadow-lg"
                     >
                       {tag}
                     </motion.span>
                   ))}
                 </div>
-                
+
                 {/* Project number badge */}
                 <motion.div
-                  initial={{ opacity: 0, scale: 0 }}
+                  initial={{ opacity: 0, scale: 0.8 }}
                   animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                  transition={{ duration: 0.5, delay: 0.6 }}
+                  transition={{ duration: 0.4, delay: 0.5 }}
                   className="absolute top-4 right-4 w-12 h-12 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center shadow-lg"
                 >
                   <span className="text-primary-foreground font-bold text-lg">{String(index + 1).padStart(2, "0")}</span>
@@ -280,9 +281,9 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 15 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.4, delay: 0.8 }}
+                transition={{ duration: 0.3, delay: 0.6 }}
                 whileHover={{ scale: 1.1, rotate: 5 }}
                 whileTap={{ scale: 0.95 }}
                 className="absolute bottom-6 right-6 bg-gradient-to-r from-primary to-accent text-primary-foreground p-4 rounded-2xl shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/40 transition-all duration-300 group/link"
@@ -297,26 +298,24 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
           </div>
 
           {/* Content Section - Enhanced */}
-          {/* Content Section - Enhanced */}
           <div
-            className={`lg:w-1/2 flex items-center ${
-              isReversed 
-                ? "lg:pr-8 xl:pr-12 lg:pl-4" 
-                : "lg:pl-8 xl:pl-12 lg:pr-4"
-            } py-8 lg:py-0`}
+            className={`lg:w-1/2 flex items-center ${isReversed
+              ? "lg:pr-8 xl:pr-12 lg:pl-4"
+              : "lg:pl-8 xl:pl-12 lg:pr-4"
+              } py-8 lg:py-0`}
           >
             <div className="p-4 md:p-8 lg:p-10 w-full">
               <motion.div
-                initial={{ opacity: 0, x: isReversed ? -30 : 30 }}
+                initial={{ opacity: 0, x: isReversed ? -20 : 20 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
                 className="space-y-6"
               >
                 {/* Category Badge */}
                 <motion.div
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -10 }}
                   animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.4 }}
+                  transition={{ duration: 0.3, delay: 0.4 }}
                   className="inline-flex items-center gap-2"
                 >
                   <span className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-primary/20 to-accent/20 text-primary rounded-full border border-primary/30">
@@ -325,9 +324,16 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
                 </motion.div>
 
                 {/* Title - Enhanced */}
-                <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text group-hover:from-primary group-hover:to-accent transition-all duration-500">
-                  {project.title}
-                </h3>
+                <div className="flex items-center gap-4">
+                  {project.logo && (
+                    <div className="w-12 h-12 rounded-xl overflow-hidden bg-secondary/50 p-2 border border-border group-hover:border-primary/30 transition-colors flex items-center justify-center shrink-0">
+                      <img src={project.logo} alt="" className="w-full h-full object-contain" />
+                    </div>
+                  )}
+                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text group-hover:from-primary group-hover:to-accent transition-all duration-500">
+                    {project.title}
+                  </h3>
+                </div>
 
                 {/* Subtitle with icon */}
                 <div className="flex items-center gap-3">
@@ -352,9 +358,9 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
                   {project.tags.map((tag, i) => (
                     <motion.span
                       key={tag}
-                      initial={{ opacity: 0, scale: 0.8 }}
+                      initial={{ opacity: 0, scale: 0.9 }}
                       animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ duration: 0.3, delay: 0.4 + i * 0.05 }}
+                      transition={{ duration: 0.2, delay: 0.5 + i * 0.05 }}
                       whileHover={{ scale: 1.05, y: -2 }}
                       className="px-4 py-2 text-sm font-semibold bg-secondary/80 text-foreground rounded-xl border border-border/50 hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-all duration-300 cursor-default shadow-sm"
                     >
@@ -377,7 +383,7 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
                       </a>
                     </Button>
                   </motion.div>
-                  
+
                   <div className="flex gap-3">
                     <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                       <Button
@@ -389,7 +395,7 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
                         <span>Case Study</span>
                       </Button>
                     </motion.div>
-                    
+
                     {project.github && (
                       <motion.div whileHover={{ scale: 1.1, rotate: 5 }} whileTap={{ scale: 0.95 }}>
                         <Button
@@ -414,9 +420,10 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
         {/* View All Projects Link - Enhanced */}
         {isLast && (
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.5 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-16 md:mt-24 pt-8 md:pt-12 border-t border-border/50"
           >
             <div className="text-center space-y-4">
@@ -438,14 +445,19 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
           </motion.div>
         )}
       </motion.div>
-      
+
       {/* Case Study Modal */}
       <CaseStudyModal
         open={modalOpen}
         onOpenChange={setModalOpen}
+        id={project.id}
         title={project.title}
         subtitle={project.subtitle}
         caseStudy={project.caseStudy}
+        live={project.live}
+        github={project.github}
+        logo={project.logo}
+        resultScreenshots={project.resultScreenshots}
       />
     </>
   );

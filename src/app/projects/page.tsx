@@ -63,15 +63,15 @@ export default function ProjectsPage() {
     if (!isMounted) return null;
 
     return (
-        <div className="min-h-screen bg-background text-foreground">
+        <div className="min-h-screen bg-transparent text-foreground">
             <Header />
             {/* Hero Section */}
             <section className="py-32 relative">
                 <div className="container mx-auto px-4">
                     <motion.div
                         ref={ref}
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : {}}
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                     >
                         <div className="text-center mb-16">
@@ -229,9 +229,9 @@ function ProjectCard({ project, index }: any) {
         <>
             <motion.div
                 ref={ref}
-                initial={{ opacity: 0, y: 80 }}
+                initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.8, delay: index * 0.1 }}
+                transition={{ duration: 0.6, delay: index * 0.05 }}
                 className="group"
             >
                 <div className="glass-card p-8 h-full flex flex-col hover:shadow-2xl transition-all duration-300 border border-border/50 hover:border-primary/30">
@@ -272,9 +272,16 @@ function ProjectCard({ project, index }: any) {
                     {/* Content */}
                     <div className="flex-1 flex flex-col">
                         <div className="mb-4">
-                            <h3 className="text-2xl font-bold mt-2 mb-2 group-hover:text-primary transition-colors">
-                                {project.title}
-                            </h3>
+                            <div className="flex items-center gap-3 mb-2">
+                                {project.logo && (
+                                    <div className="w-8 h-8 rounded-lg overflow-hidden bg-primary/5 p-1.5 border border-primary/10 group-hover:border-primary/30 transition-colors flex items-center justify-center shrink-0">
+                                        <img src={project.logo} alt="" className="w-full h-full object-contain" />
+                                    </div>
+                                )}
+                                <h3 className="text-2xl font-bold group-hover:text-primary transition-colors">
+                                    {project.title}
+                                </h3>
+                            </div>
                             <p className="text-muted-foreground text-sm">
                                 {project.subtitle}
                             </p>

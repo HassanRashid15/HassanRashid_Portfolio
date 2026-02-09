@@ -4,10 +4,12 @@ import { motion } from "framer-motion";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { useState } from "react";
+import Link from "next/link";
 
 const navLinks = [
   { href: "/#about", label: "About" },
   { href: "/projects", label: "Projects" },
+  { href: "/#experience", label: "Experience" },
   { href: "/#skills", label: "Skills" },
   { href: "/#testimonials", label: "Testimonials" },
   { href: "/#contact", label: "Contact" },
@@ -33,12 +35,12 @@ export function Header() {
         <ul className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a
+              <Link
                 href={link.href}
                 className="link link--metis relative text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm font-medium font-['bely-display'] lowercase tracking-wide"
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -82,13 +84,13 @@ export function Header() {
           <ul className="flex flex-col gap-4">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className="link link--metis relative text-muted-foreground hover:text-foreground transition-colors duration-300 py-2 font-['bely-display'] lowercase tracking-wide"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

@@ -2,10 +2,10 @@
   "settings": {
     "localStorageKey": "welcomeScreenShown",
     "animationDuration": {
-      "languageChange": 0.5,
-      "languageDelay": 0.25,
-      "buttonDelay": 3000,
-      "dismissDuration": 1.2
+      "languageChange": 0.8,
+      "languageDelay": 1.5,
+      "buttonDelay": 2500,
+      "dismissDuration": 1.5
     },
     "classes": {
       "active": "welcome-screen-active",

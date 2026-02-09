@@ -1,3 +1,0 @@
-module.exports=[48776,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(4022);a.n(d("[project]/Documents/Vercel/aura-portfolio/node_modules/next/dist/client/components/builtin/global-error.js <module evaluation>"))},83730,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(4022);a.n(d("[project]/Documents/Vercel/aura-portfolio/node_modules/next/dist/client/components/builtin/global-error.js"))},49696,a=>{"use strict";a.i(48776);var b=a.i(83730);a.n(b)}];
-
-//# sourceMappingURL=92fbf_next_dist_client_components_builtin_global-error_71412557.js.map

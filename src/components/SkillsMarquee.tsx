@@ -78,7 +78,7 @@ const skills = [
 
 export function SkillsMarquee() {
   return (
-    <section className="py-24 bg-gradient-to-b from-background to-muted/20 overflow-hidden">
+    <section id="skills" className="py-24 bg-transparent overflow-hidden">
       <div className="container mx-auto px-4 mb-16">
         <div className="text-center max-w-2xl mx-auto">
           <motion.div

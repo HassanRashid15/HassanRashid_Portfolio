@@ -8,7 +8,7 @@ import Link from "next/link";
 
 const NotFound = () => {
     return (
-        <div className="min-h-screen flex items-center justify-center bg-background px-4">
+        <div className="min-h-screen flex items-center justify-center bg-transparent px-4">
             <div className="text-center">
                 <h1 className="text-9xl font-bold text-primary mb-4">404</h1>
                 <p className="text-2xl font-semibold mb-8">Oops! Page not found</p>

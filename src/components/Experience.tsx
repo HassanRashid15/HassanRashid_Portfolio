@@ -20,39 +20,39 @@ export function Experience() {
   const updateProgressLine = () => {
     const progressLine = progressLineRef.current;
     const experienceItems = experienceItemsRef.current;
-    
+
     if (!progressLine || experienceItems.length === 0) return;
-    
+
     const scrolled = window.pageYOffset;
     const windowHeight = window.innerHeight;
-    
+
     // Get the first and last experience items
     const firstItem = experienceItems[0];
     const lastItem = experienceItems[experienceItems.length - 1];
-    
+
     const firstItemRect = firstItem.getBoundingClientRect();
     const lastItemRect = lastItem.getBoundingClientRect();
-    
+
     const firstItemTop = firstItemRect.top + scrolled;
     const lastItemBottom = lastItemRect.bottom + scrolled;
-    
+
     // Calculate the actual content height
     const contentStart = firstItemTop - windowHeight * 0.5;
     const contentEnd = lastItemBottom - windowHeight * 0.5;
     const contentHeight = lastItemBottom - firstItemTop;
-    
+
     // Calculate progress through the content area
     let progress = 0;
-    
+
     if (scrolled >= contentStart && scrolled <= contentEnd) {
       progress = (scrolled - contentStart) / (contentEnd - contentStart);
     } else if (scrolled > contentEnd) {
       progress = 1;
     }
-    
+
     // Apply the progress to the line height
     const currentHeight = Math.max(0, Math.min(contentHeight, contentHeight * progress));
-    
+
     if (progressLine) {
       progressLine.style.height = `${currentHeight}px`;
     }
@@ -85,7 +85,7 @@ export function Experience() {
     // Set up event listeners
     window.addEventListener('scroll', handleScroll);
     window.addEventListener('resize', handleResize);
-    
+
     // Set up MutationObserver
     observerRef.current = new MutationObserver(() => {
       if (!tickingRef.current) {
@@ -96,7 +96,7 @@ export function Experience() {
         tickingRef.current = true;
       }
     });
-    
+
     if (experienceSectionRef.current) {
       observerRef.current.observe(experienceSectionRef.current, {
         childList: true,
@@ -105,25 +105,25 @@ export function Experience() {
         attributeFilter: ['class', 'style']
       });
     }
-    
+
     // Initial update with delay
     const timer1 = setTimeout(() => {
       updateProgressLine();
     }, 100);
-    
+
     const timer2 = setTimeout(() => {
       updateProgressLine();
     }, 200);
-    
+
     // Cleanup
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
-      
+
       if (observerRef.current) {
         observerRef.current.disconnect();
       }
-      
+
       clearTimeout(timer1);
       clearTimeout(timer2);
     };
@@ -134,7 +134,7 @@ export function Experience() {
     const timer = setTimeout(() => {
       updateProgressLine();
     }, 300);
-    
+
     return () => clearTimeout(timer);
   }, [experienceItemsRef.current.length]);
 
@@ -146,28 +146,28 @@ export function Experience() {
   const debugProgressLine = () => {
     const progressLine = progressLineRef.current;
     const experienceItems = experienceItemsRef.current;
-    
+
     if (!progressLine) {
       console.log('❌ Progress line element not found');
       return;
     }
-    
+
     if (experienceItems.length === 0) {
       console.log('❌ No experience items found');
       return;
     }
-    
+
     const firstItem = experienceItems[0];
     const lastItem = experienceItems[experienceItems.length - 1];
-    
+
     const firstItemRect = firstItem.getBoundingClientRect();
     const lastItemRect = lastItem.getBoundingClientRect();
-    
+
     const scrolled = window.pageYOffset;
     const firstItemTop = firstItemRect.top + scrolled;
     const lastItemBottom = lastItemRect.bottom + scrolled;
     const contentHeight = lastItemBottom - firstItemTop;
-    
+
     console.log('🔍 Progress Line Debug Info:');
     console.log('- Experience items count:', experienceItems.length);
     console.log('- First item top:', firstItemTop);
@@ -179,42 +179,42 @@ export function Experience() {
   };
 
   return (
-    <section 
-      id="experience-section" 
+    <section
+      id="experience"
       ref={experienceSectionRef}
       className="py-20 min-h-auto"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-start" style={{color: 'hsl(var(--foreground))'}}>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-start" style={{ color: 'hsl(var(--foreground))' }}>
             My Experience<span className="text-primary">.</span>
           </h2>
         </div>
 
         {/* Continuous vertical line with dynamic height adjustment */}
         <div className="relative">
-          <div 
+          <div
             className="absolute left-8 top-0 w-1"
-            style={{height: '100%', backgroundColor: 'hsl(var(--border))'}}
+            style={{ height: '100%', backgroundColor: 'hsl(var(--border))' }}
           ></div>
-          <div 
+          <div
             id="progress-line"
             ref={progressLineRef}
             className="absolute left-8 top-0 w-1 h-0 transition-all duration-300 ease-out"
-            style={{backgroundColor: 'hsl(var(--primary))'}}
+            style={{ backgroundColor: 'hsl(var(--primary))' }}
           ></div>
 
           <div className="space-y-20 pl-20">
             {/* Experience 1 */}
-            <div 
+            <div
               className="experience-item"
               ref={addToRefs}
             >
               <div className="flex items-start space-x-8">
                 <div className="flex-shrink-0 -ml-20 relative">
-                  <div 
+                  <div
                     className="text-5xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-none relative z-10 px-2"
-                    style={{color: 'hsl(var(--foreground))', backgroundColor: 'hsl(var(--background))'}}
+                    style={{ color: 'hsl(var(--foreground))', backgroundColor: 'hsl(var(--background))' }}
                   >
                     01
                   </div>
@@ -224,18 +224,18 @@ export function Experience() {
                     <div className="flex items-center justify-between flex-wrap">
                       <div>
                         <h3 className="text-xl font-semibold text-primary mb-2">Jr Frontend Developer</h3>
-                        <h4 className="text-3xl font-bold flex items-center" style={{color: 'hsl(var(--foreground))'}}>
+                        <h4 className="text-3xl font-bold flex items-center" style={{ color: 'hsl(var(--foreground))' }}>
                           {/* <img src={cybernestLogo} alt="CyberNest Icon" className="w-11 h-11 mr-1" /> */}
                           CyberNest<span className="text-primary text-4xl">.</span>
                         </h4>
                       </div>
                       <div className="flex items-end flex-col gap-1">
-                        <h2 className="text-sm mt-2 font-semibold" style={{color: 'hsl(var(--muted-foreground))'}}>
+                        <h2 className="text-sm mt-2 font-semibold" style={{ color: 'hsl(var(--muted-foreground))' }}>
                           October 2023 - October 2024
                         </h2>
-                        <h2 
+                        <h2
                           className="text-sm mt-2 px-8 py-1 rounded-full font-bold"
-                          style={{backgroundColor: 'hsl(var(--secondary))', color: 'hsl(var(--foreground))'}}
+                          style={{ backgroundColor: 'hsl(var(--secondary))', color: 'hsl(var(--foreground))' }}
                         >
                           1 year
                         </h2>
@@ -243,7 +243,7 @@ export function Experience() {
                     </div>
                   </div>
                   <div className="space-y-4">
-                    <p className="leading-10 text-lg" style={{color: 'hsl(var(--foreground))'}}>
+                    <p className="leading-10 text-lg" style={{ color: 'hsl(var(--foreground))' }}>
                       I began my professional journey at <span className="text-primary font-semibold">CyberNest</span> as a
                       <span className="text-primary font-semibold"> Frontend Intern</span>, where I quickly adapted to real-world projects
                       and development workflows. Through dedication, consistency, and continuous learning, I was promoted to
@@ -268,15 +268,15 @@ export function Experience() {
             </div>
 
             {/* Experience 2 */}
-            <div 
+            <div
               className="experience-item"
               ref={addToRefs}
             >
               <div className="flex items-start space-x-8">
                 <div className="flex-shrink-0 -ml-20 relative">
-                  <div 
+                  <div
                     className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-none relative z-10 px-2"
-                    style={{color: 'hsl(var(--foreground))', backgroundColor: 'hsl(var(--background))'}}
+                    style={{ color: 'hsl(var(--foreground))', backgroundColor: 'hsl(var(--background))' }}
                   >
                     02
                   </div>
@@ -286,18 +286,18 @@ export function Experience() {
                     <div className="flex items-center justify-between flex-wrap">
                       <div>
                         <h3 className="text-lg font-semibold text-primary mb-2">Jr Frontend Developer</h3>
-                        <h4 className="text-3xl font-bold flex items-center" style={{color: 'hsl(var(--foreground))'}}>
+                        <h4 className="text-3xl font-bold flex items-center" style={{ color: 'hsl(var(--foreground))' }}>
                           {/* <img src={devstitchLogo} alt="DevStitch Icon" className="w-10 h-10 mr-1" /> */}
                           DevStitch<span className="text-primary text-4xl">.</span>
                         </h4>
                       </div>
                       <div className="flex items-end flex-col experience-item-year-custom">
-                        <h2 className="text-sm font-semibold mt-2" style={{color: 'hsl(var(--muted-foreground))'}}>
+                        <h2 className="text-sm font-semibold mt-2" style={{ color: 'hsl(var(--muted-foreground))' }}>
                           October 2024
                         </h2>
-                        <div 
+                        <div
                           className="text-sm mt-2 px-8 py-1 rounded-full font-bold"
-                          style={{backgroundColor: 'hsl(var(--secondary))', color: 'hsl(var(--foreground))'}}
+                          style={{ backgroundColor: 'hsl(var(--secondary))', color: 'hsl(var(--foreground))' }}
                         >
                           Present
                         </div>
@@ -305,7 +305,7 @@ export function Experience() {
                     </div>
                   </div>
                   <div className="space-y-4">
-                    <p className="leading-10 text-lg" style={{color: 'hsl(var(--foreground))'}}>
+                    <p className="leading-10 text-lg" style={{ color: 'hsl(var(--foreground))' }}>
                       Currently working as a <span className="text-primary font-semibold">Junior Frontend Developer</span> at
                       <span className="text-primary font-semibold"> DevStitch</span>, where I specialize in converting complex
                       <span className="text-primary font-semibold"> Figma designs</span> into pixel-perfect, fully responsive web interfaces

@@ -50,18 +50,43 @@ const skills = [
 export function About() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const leftColumnRef = useRef<HTMLDivElement>(null);
+  const rightColumnRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const adjustColumnHeights = () => {
-      const leftColumn = document.querySelector('.left-column');
-      const rightColumn = document.querySelector('.right-column');
-      // Add height adjustment logic here if needed
+    const leftColumn = leftColumnRef.current;
+    const rightColumn = rightColumnRef.current;
+
+    if (!leftColumn || !rightColumn) return;
+
+    const syncHeight = () => {
+      if (window.innerWidth >= 1024) { // lg breakpoint
+        const height = leftColumn.offsetHeight;
+        rightColumn.style.height = `${height}px`;
+      } else {
+        rightColumn.style.height = 'auto';
+      }
     };
 
-    window.addEventListener('resize', adjustColumnHeights);
-    adjustColumnHeights();
+    // Use ResizeObserver for more accurate tracking of content changes
+    const observer = new ResizeObserver(() => {
+      syncHeight();
+    });
 
-    return () => window.removeEventListener('resize', adjustColumnHeights);
+    observer.observe(leftColumn);
+
+    // Initial sync and window resize listener
+    syncHeight();
+    window.addEventListener('resize', syncHeight);
+
+    // Occasional check to ensure fonts/images didn't shift things without triggering ResizeObserver
+    const timer = setTimeout(syncHeight, 1000);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', syncHeight);
+      clearTimeout(timer);
+    };
   }, []);
 
   const SkillCard = ({ skill, index }: { skill: typeof skills[0]; index: number }) => {
@@ -84,27 +109,22 @@ export function About() {
         className="skill-card bg-[var(--card-dark)] border border-gray-700 hover:border-[var(--primary-color)] hover:translate-y-[-4px] hover:shadow-[0_10px_30px_rgba(var(--primary-color-rgb),0.2)] transition-all duration-300 p-4 sm:p-5 md:p-6 cursor-pointer rounded-lg sm:rounded-xl relative technical-skill-boxes"
       >
         <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
-          {/* Icon - Hidden as per original comment */}
-          {/* <div className="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center bg-gradient-to-br from-[var(--primary-color)]/10 to-[var(--primary-color)]/5 rounded-lg sm:rounded-xl text-xl sm:text-2xl flex-shrink-0">
-            {skill.icon}
-          </div> */}
-          
           <div className="flex-1 min-w-0 w-full">
             <div className="top-bar-container mb-2">
               <div className="top-bar h-1 w-12 bg-gradient-to-r from-[var(--primary-color)] to-transparent rounded-full"></div>
             </div>
-            
+
             <h4 className="text-base sm:text-lg md:text-xl font-semibold mb-2 sm:mb-3" style={{ color: "var(--text-color)" }}>
               {skill.title}
             </h4>
-            
+
             {/* Progress Section */}
             <div className="mb-3 sm:mb-4">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-xs sm:text-sm font-medium" style={{ color: "var(--text-color)" }}>
                   Proficiency
                 </span>
-                <motion.span 
+                <motion.span
                   initial={{ opacity: 0 }}
                   animate={isVisible ? { opacity: 1 } : {}}
                   transition={{ duration: 0.5, delay: index * 0.1 + 0.5 }}
@@ -113,7 +133,7 @@ export function About() {
                   {skill.percentage}%
                 </motion.span>
               </div>
-              
+
               {/* Progress Bar Container */}
               <div className="progress-container">
                 <motion.div
@@ -124,11 +144,11 @@ export function About() {
                 />
               </div>
             </div>
-            
+
             <p className="text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4" style={{ color: "var(--text-color)" }}>
               {skill.description}
             </p>
-            
+
             {/* Tags - Responsive grid */}
             {skill.tags.length > 0 && (
               <div className="flex flex-wrap gap-2 sm:gap-2.5">
@@ -152,223 +172,129 @@ export function About() {
   };
 
   return (
-    <section className="technical-skills-section py-8 sm:py-12 md:py-16 md:pt-0">
+    <section id="about" className="technical-skills-section py-8 sm:py-12 md:py-16 md:pt-0">
       <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-full mx-auto relative">
           <div className="p-4 sm:p-6 md:p-8 lg:p-12 pt-0 sm:pt-0 md:pt-0 lg:pt-0 px-0">
-            <div className="flex gap-6 sm:gap-8 lg:gap-12 technical-skills-custom-box pb-10">
+            <div className="flex flex-col lg:flex-row lg:items-start gap-6 sm:gap-8 lg:gap-12 technical-skills-custom-box pb-10">
 
               {/* Left Side - About & What Sets Me Apart */}
-              <div className="left-column w-full lg:w-1/2 h-full">
-                <div className="flex flex-col gap-6 sm:gap-8 h-full">
+              <div ref={leftColumnRef} className="left-column w-full lg:w-1/2">
+                <div className="flex flex-col gap-10 sm:gap-12 md:gap-16">
                   {/* About Section */}
-                  <div>
-                    <div className="space-y-4 sm:space-y-6 text-base sm:text-lg leading-relaxed px-2 sm:px-0"
-                         style={{ color: "var(--text-color)" }}>
-                      <div className="mb-8 sm:mb-10 md:mb-12">
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold mb-0 px-2 sm:px-0"
-                            style={{ color: "var(--text-color)" }}>
+                  <div className="w-full">
+                    <div className="space-y-6 sm:space-y-8 text-base sm:text-lg leading-relaxed px-2 sm:px-0"
+                      style={{ color: "var(--text-color)" }}>
+                      <div className="mb-6 sm:mb-8 md:mb-10 text-center sm:text-left">
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-0"
+                          style={{ color: "var(--text-color)" }}>
                           My Journey<span className="text-primary">.</span>
                         </h2>
                       </div>
 
-                      {/* New First Paragraph */}
-                      <p>
-                        I began my professional journey as a <span
-                          className="font-semibold"
-                          style={{ color: "var(--primary-color)" }}>Front-End
-                          Intern</span>
-                        in
-                        <span className="font-semibold"
-                              style={{ color: "var(--primary-color)" }}>2024</span> at
-                        <span className="font-semibold"
-                              style={{ color: "var(--primary-color)" }}>Cybernest</span>,
-                        where
-                        I gained hands-on experience working on real-world projects.
-                        During my internship, I strengthened my foundation in
-                        front-end
-                        development, improved my problem-solving skills, and learned
-                        how
-                        to collaborate effectively within a professional development
-                        team.
-                      </p>
+                      <div className="space-y-6 text-foreground/80">
+                        <p>
+                          I began my professional journey as a <span
+                            className="font-semibold text-primary">Front-End
+                            Intern</span> in <span className="font-semibold text-primary">2024</span> at <span className="font-semibold text-primary">Cybernest</span>,
+                          where I gained hands-on experience working on real-world projects.
+                          I strengthened my foundation in development and learned to collaborate effectively within professional teams.
+                        </p>
 
-                      <p>
-                        I'm a passionate <span className="font-semibold"
-                                              style={{ color: "var(--primary-color)" }}>Front-End Web
-                          Designer</span> focused on crafting visually appealing,
-                        responsive, and user-friendly digital experiences. I enjoy
-                        creating clean, modern interfaces that adapt seamlessly
-                        across
-                        devices while continuously improving my design and
-                        development
-                        skills.
-                      </p>
+                        <p>
+                          I'm a passionate <span className="font-semibold text-primary">Front-End Web
+                            Designer</span> focused on crafting visually appealing,
+                          responsive, and user-friendly digital experiences. I enjoy
+                          creating clean, modern interfaces that adapt seamlessly across devices.
+                        </p>
 
-                      <p>
-                        I have worked on projects such as
-                        <span className="font-semibold"
-                              style={{ color: "var(--primary-color)" }}>Buoyant
-                          Health</span>,
-                        <span className="font-semibold"
-                              style={{ color: "var(--primary-color)" }}>Jokester</span>,
-                        and
-                        <span className="font-semibold"
-                              style={{ color: "var(--primary-color)" }}>Devstitch</span>,
-                        where
-                        I applied modern design principles, responsive layouts, and
-                        attention to detail to deliver high-quality front-end
-                        solutions.
-                      </p>
+                        <p>
+                          I have worked on projects such as <span className="font-semibold text-primary">Buoyant Health</span>, <span className="font-semibold text-primary">Jokester</span>, and <span className="font-semibold text-primary">Devstitch</span>, where
+                          I applied modern design principles and attention to detail to deliver high-quality front-end solutions.
+                        </p>
 
-                      <p>
-                        During my experience as a <span className="font-semibold"
-                                                      style={{ color: "var(--primary-color)" }}>Junior Front-End
-                          Developer</span>, I contributed to internal company
-                        projects
-                        as a front-end designer. This experience helped me
-                        strengthen my
-                        understanding of team collaboration, task coordination, and
-                        consistently meeting project deadlines while maintaining
-                        design
-                        quality.
-                      </p>
-
-                      <p>
-                        Currently, I am seeking opportunities to <span
-                          className="font-semibold"
-                          style={{ color: "var(--primary-color)" }}>work with
-                          companies</span> to further grow my skills and gain
-                        real-world experience. Alongside this, I am also starting my
-                        <span className="font-semibold"
-                              style={{ color: "var(--primary-color)" }}>freelancing
-                          journey</span>, collaborating with individuals and small
-                        businesses to turn ideas into responsive, engaging, and
-                        functional web experiences.
-                      </p>
-
+                        <p>
+                          Currently, I'm seeking opportunities to <span className="font-semibold text-primary">work with
+                            companies</span> to further grow my skills. I am also starting my <span className="font-semibold text-primary">freelancing
+                              journey</span>, collaborating with individuals to turn ideas into engaging web experiences.
+                        </p>
+                      </div>
                     </div>
-
                   </div>
 
                   {/* Section Divider */}
-                  <div
-                    className="h-0.5 bg-gradient-to-r from-[var(--primary-color)] via-transparent to-[var(--primary-color)] animate-gradient-x">
-                  </div>
+                  <div className="h-0.5 bg-gradient-to-r from-primary via-primary/20 to-primary animate-gradient-x opacity-30"></div>
 
                   {/* What Makes Me Stand Out */}
-                  <div className="flex-1">
-                    <h3 className="text-xl sm:text-2xl md:text-xl lg:text-2xl font-bold mb-6 sm:mb-8 px-2 sm:px-0"
-                        style={{ color: "var(--text-color)" }}>
-                      What Makes Me Stand Out<span
-                        style={{ color: "var(--primary-color)" }}>.</span>
+                  <div className="w-full text-center sm:text-left">
+                    <h3 className="text-2xl sm:text-3xl font-bold mb-8 md:mb-10"
+                      style={{ color: "var(--text-color)" }}>
+                      What Makes Me Stand Out<span className="text-primary">.</span>
                     </h3>
 
-                    <div
-                      className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mx-2 sm:mx-0">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                       {/* Card 1 */}
-                      <div
-                        className="p-4 sm:p-5 rounded-xl transition-all duration-300 hover:shadow-lg hover:translate-y-[-4px] card-custombox">
-                        <div className="flex items-start gap-3">
-                          <span
-                            className="text-primary font-bold text-2xl flex-shrink-0">●</span>
+                      <div className="p-5 rounded-2xl transition-all duration-300 hover:shadow-xl hover:translate-y-[-4px] card-custombox group">
+                        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+                          <span className="text-primary font-bold text-3xl opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0">01</span>
                           <div>
-                            <p className="font-medium"
-                               style={{ color: "var(--text-color)" }}>Web Design
-                              Principles</p>
-                            <p className="text-xs sm:text-sm mt-1"
-                               style={{ color: "var(--text-color)" }}>Modern UI
-                              layouts
-                              and design standards</p>
+                            <p className="font-bold text-lg" style={{ color: "var(--text-color)" }}>Web Design Principles</p>
+                            <p className="text-sm mt-1 opacity-70" style={{ color: "var(--text-color)" }}>Modern UI layouts and design standards for excellence</p>
                           </div>
                         </div>
                       </div>
 
                       {/* Card 2 */}
-                      <div
-                        className="p-4 sm:p-5 rounded-xl transition-all duration-300 hover:shadow-lg hover:translate-y-[-4px] card-custombox">
-                        <div className="flex items-start gap-3">
-                          <span
-                            className="text-primary font-bold text-2xl flex-shrink-0">●</span>
+                      <div className="p-5 rounded-2xl transition-all duration-300 hover:shadow-xl hover:translate-y-[-4px] card-custombox group">
+                        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+                          <span className="text-primary font-bold text-3xl opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0">02</span>
                           <div>
-                            <p className="font-medium"
-                               style={{ color: "var(--text-color)" }}>Responsive
-                              Design
-                            </p>
-                            <p className="text-xs sm:text-sm mt-1"
-                               style={{ color: "var(--text-color)" }}>Mobile-first
-                              approach for all devices</p>
+                            <p className="font-bold text-lg" style={{ color: "var(--text-color)" }}>Responsive Design</p>
+                            <p className="text-sm mt-1 opacity-70" style={{ color: "var(--text-color)" }}>Mobile-first approach optimized for all screen sizes</p>
                           </div>
                         </div>
                       </div>
 
                       {/* Card 3 */}
-                      <div
-                        className="p-4 sm:p-5 rounded-xl transition-all duration-300 hover:shadow-lg hover:translate-y-[-4px] card-custombox">
-                        <div className="flex items-start gap-3">
-                          <span
-                            className="text-primary font-bold text-2xl flex-shrink-0">●</span>
+                      <div className="p-5 rounded-2xl transition-all duration-300 hover:shadow-xl hover:translate-y-[-4px] card-custombox group">
+                        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+                          <span className="text-primary font-bold text-3xl opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0">03</span>
                           <div>
-                            <p className="font-medium"
-                               style={{ color: "var(--text-color)" }}>CSS Frameworks
-                            </p>
-                            <p className="text-xs sm:text-sm mt-1"
-                               style={{ color: "var(--text-color)" }}>Tailwind CSS &
-                              Bootstrap expertise</p>
+                            <p className="font-bold text-lg" style={{ color: "var(--text-color)" }}>CSS Frameworks</p>
+                            <p className="text-sm mt-1 opacity-70" style={{ color: "var(--text-color)" }}>Expertise in Tailwind CSS and Bootstrap development</p>
                           </div>
                         </div>
                       </div>
 
                       {/* Card 4 */}
-                      <div
-                        className="p-4 sm:p-5 rounded-xl transition-all duration-300 hover:shadow-lg hover:translate-y-[-4px] card-custombox">
-                        <div className="flex items-start gap-3">
-                          <span
-                            className="text-primary font-bold text-2xl flex-shrink-0">●</span>
+                      <div className="p-5 rounded-2xl transition-all duration-300 hover:shadow-xl hover:translate-y-[-4px] card-custombox group">
+                        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+                          <span className="text-primary font-bold text-3xl opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0">04</span>
                           <div>
-                            <p className="font-medium"
-                               style={{ color: "var(--text-color)" }}>Pixel Perfect
-                            </p>
-                            <p className="text-xs sm:text-sm mt-1"
-                               style={{ color: "var(--text-color)" }}>Cross-browser
-                              compatibility focus</p>
+                            <p className="font-bold text-lg" style={{ color: "var(--text-color)" }}>Pixel Perfect</p>
+                            <p className="text-sm mt-1 opacity-70" style={{ color: "var(--text-color)" }}>High attention to detail across multiple browsers</p>
                           </div>
                         </div>
                       </div>
 
                       {/* Card 5 */}
-                      <div
-                        className="p-4 sm:p-5 rounded-xl transition-all duration-300 hover:shadow-lg hover:translate-y-[-4px] card-custombox">
-                        <div className="flex items-start gap-3">
-                          <span
-                            className="text-primary font-bold text-2xl flex-shrink-0">●</span>
+                      <div className="p-5 rounded-2xl transition-all duration-300 hover:shadow-xl hover:translate-y-[-4px] card-custombox group">
+                        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+                          <span className="text-primary font-bold text-3xl opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0">05</span>
                           <div>
-                            <p className="font-medium"
-                               style={{ color: "var(--text-color)" }}>Team
-                              Collaboration
-                            </p>
-                            <p className="text-xs sm:text-sm mt-1"
-                               style={{ color: "var(--text-color)" }}>Effective
-                              coordination & communication</p>
+                            <p className="font-bold text-lg" style={{ color: "var(--text-color)" }}>Team Collaboration</p>
+                            <p className="text-sm mt-1 opacity-70" style={{ color: "var(--text-color)" }}>Effective coordination and clear communication habits</p>
                           </div>
                         </div>
                       </div>
 
                       {/* Card 6 */}
-                      <div
-                        className="p-4 sm:p-5 rounded-xl transition-all duration-300 hover:shadow-lg hover:translate-y-[-4px] card-custombox">
-                        <div className="flex items-start gap-3">
-                          <span
-                            className="text-primary font-bold text-2xl flex-shrink-0">●</span>
+                      <div className="p-5 rounded-2xl transition-all duration-300 hover:shadow-xl hover:translate-y-[-4px] card-custombox group">
+                        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+                          <span className="text-primary font-bold text-3xl opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0">06</span>
                           <div>
-                            <p className="font-medium"
-                               style={{ color: "var(--text-color)" }}>Deadline
-                              Driven
-                            </p>
-                            <p className="text-xs sm:text-sm mt-1"
-                               style={{ color: "var(--text-color)" }}>Consistent
-                              project
-                              completion track record</p>
+                            <p className="font-bold text-lg" style={{ color: "var(--text-color)" }}>Deadline Driven</p>
+                            <p className="text-sm mt-1 opacity-70" style={{ color: "var(--text-color)" }}>Consistently meeting project completion milestones</p>
                           </div>
                         </div>
                       </div>
@@ -378,15 +304,19 @@ export function About() {
               </div>
 
               {/* Right Side - Skills Cards */}
-              <div className="right-column w-full lg:w-1/2 h-full flex flex-col">
-                <h3 className="text-xl sm:text-2xl md:text-xl lg:text-2xl font-bold mb-6 sm:mb-8 px-2 sm:px-0"
+              <div ref={rightColumnRef} className="right-column w-full lg:w-1/2 flex flex-col relative overflow-hidden lg:h-full mt-12 lg:mt-0">
+                <div className="sticky top-0 z-10 bg-[var(--card-dark)]/90 backdrop-blur-md py-4 mb-6 text-center sm:text-left">
+                  <h3 className="text-2xl sm:text-3xl font-bold"
                     style={{ color: "var(--text-color)" }}>
-                  Technical Expertise<span style={{ color: "var(--primary-color)" }}>.</span>
-                </h3>
-                <div className="scrollbar-hidden flex flex-col gap-4 sm:gap-6 flex-1 pb-2">
-                  {skills.map((skill, index) => (
-                    <SkillCard key={index} skill={skill} index={index} />
-                  ))}
+                    Technical Expertise<span className="text-primary">.</span>
+                  </h3>
+                </div>
+                <div className="scroll-content flex-1 overflow-y-auto pr-2 scrollbar-hide">
+                  <div className="flex flex-col gap-4 sm:gap-6 pb-4">
+                    {skills.map((skill, index) => (
+                      <SkillCard key={index} skill={skill} index={index} />
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -394,6 +324,21 @@ export function About() {
           </div>
         </div>
       </div>
+
+      {/* Gradient fade overlay for the scroll area */}
+      <style jsx>{`
+        .right-column::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          height: 60px;
+          background: linear-gradient(to top, var(--background, #0a0a0a), transparent);
+          pointer-events: none;
+          z-index: 5;
+        }
+      `}</style>
     </section>
   );
 }
