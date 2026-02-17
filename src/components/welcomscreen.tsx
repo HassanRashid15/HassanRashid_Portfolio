@@ -5,7 +5,11 @@ import { gsap } from 'gsap';
 import config from '../data/welcomescreen.json';
 import './WelcomeScreen.css';
 
-const WelcomeScreen = memo(({ onDismiss }) => {
+interface WelcomeScreenProps {
+  onDismiss?: () => void;
+}
+
+const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
   const [isVisible, setIsVisible] = useState(true);
   const [theme, setTheme] = useState('light');
   const [showButton, setShowButton] = useState(false);
@@ -104,10 +108,10 @@ const WelcomeScreen = memo(({ onDismiss }) => {
         delay: isFirstWord ? 1.5 : 0.8,
         ease: "expo.in"
       });
-    };
-
+    }, [helloRef, config.languages]);
+    
     // Start animation
-    animateLanguages();;
+    animateLanguages();
 
     return () => {
       // Cleanup
