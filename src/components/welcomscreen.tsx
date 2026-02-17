@@ -107,7 +107,7 @@ const WelcomeScreen = memo(({ onDismiss }) => {
     };
 
     // Start animation
-    animateLanguages();
+    animateLanguages();;
 
     return () => {
       // Cleanup
