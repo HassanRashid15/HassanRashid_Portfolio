@@ -403,6 +403,7 @@ const Chatbot: React.FC = () => {
         className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 
           shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center 
           ${isOpen ? 'scale-90 rotate-90' : 'scale-100 rotate-0'}`}
+        style={{ transform: "translate3d(0,0,0)" }}
         aria-label={isOpen ? "Close chat" : "Open chat"}
       >
         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -418,6 +419,7 @@ const Chatbot: React.FC = () => {
         className={`fixed bottom-24 right-6 w-96 h-[600px] bg-white rounded-2xl shadow-2xl 
           transition-all duration-300 transform ${isOpen ? 'translate-x-0 opacity-100' : 'translate-x-32 opacity-0 pointer-events-none'} 
           flex flex-col z-50 border border-gray-200`}
+        style={{ transform: "translate3d(0,0,0)", backfaceVisibility: "hidden" }}
       >
         {/* Header */}
         <div className="p-4 border-b border-gray-200 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-t-2xl">

@@ -37,6 +37,7 @@ export function Projects() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transform: "translate3d(0,0,0)" }}
         >
           <div className="text-center mb-16 md:mb-24">
             {/* Enhanced Section Badge */}
@@ -209,7 +210,8 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
         initial={{ opacity: 0, y: 40 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full relative group will-change-transform"
+        className="w-full relative group"
+        style={{ transform: "translate3d(0,0,0)", backfaceVisibility: "hidden" }}
       >
         {/* Enhanced background hover effect */}
         <div className="absolute inset-0 bg-gradient-to-r from-primary/8 via-accent/5 to-primary/8 opacity-0 group-hover:opacity-100 transition-all duration-700 rounded-3xl blur-sm" />

@@ -52,11 +52,11 @@ export function AnimatedBackground() {
         animate={{
           x: ["20vw", "70vw", "50vw", "10vw", "20vw"],
           y: ["10vh", "40vh", "80vh", "50vh", "10vh"],
-          scale: [1, 1.2, 0.9, 1.1, 1],
+          scale: [1, 1.1, 0.95, 1.05, 1],
         }}
         transition={{
           duration: 40,
-          ease: "easeInOut",
+          ease: "linear",
           repeat: Infinity,
           repeatType: "loop",
         }}
@@ -66,11 +66,11 @@ export function AnimatedBackground() {
         animate={{
           x: ["60vw", "10vw", "40vw", "80vw", "60vw"],
           y: ["70vh", "20vh", "50vh", "10vh", "70vh"],
-          scale: [1.1, 0.9, 1.2, 1, 1.1],
+          scale: [1.05, 0.95, 1.1, 1, 1.05],
         }}
         transition={{
           duration: 35,
-          ease: "easeInOut",
+          ease: "linear",
           repeat: Infinity,
           repeatType: "loop",
         }}
@@ -82,12 +82,12 @@ export function AnimatedBackground() {
         animate={{
           x: ["25vw", "45vw", "15vw", "55vw", "25vw"],
           y: ["25vh", "55vh", "75vh", "35vh", "25vh"],
-          opacity: [0.4, 0.7, 0.5, 0.8, 0.4],
-          scale: [1, 1.3, 0.9, 1.2, 1],
+          opacity: [0.4, 0.6, 0.5, 0.7, 0.4],
+          scale: [1, 1.1, 0.95, 1.05, 1],
         }}
         transition={{
           duration: 30,
-          ease: "easeInOut",
+          ease: "linear",
           repeat: Infinity,
           repeatType: "loop",
         }}
@@ -97,12 +97,12 @@ export function AnimatedBackground() {
         animate={{
           x: ["65vw", "35vw", "75vw", "25vw", "65vw"],
           y: ["65vh", "25vh", "45vh", "85vh", "65vh"],
-          opacity: [0.35, 0.65, 0.45, 0.7, 0.35],
-          scale: [1.1, 0.9, 1.2, 1, 1.1],
+          opacity: [0.35, 0.55, 0.45, 0.6, 0.35],
+          scale: [1.05, 0.95, 1.1, 1, 1.05],
         }}
         transition={{
           duration: 25,
-          ease: "easeInOut",
+          ease: "linear",
           repeat: Infinity,
           repeatType: "loop",
         }}
@@ -118,7 +118,7 @@ export function AnimatedBackground() {
         }}
         transition={{
           duration: 20,
-          ease: "easeInOut",
+          ease: "linear",
           repeat: Infinity,
           repeatType: "loop",
         }}
@@ -134,7 +134,7 @@ export function AnimatedBackground() {
         }}
         transition={{
           duration: 20,
-          ease: "easeInOut",
+          ease: "linear",
           repeat: Infinity,
           repeatType: "loop",
         }}
@@ -148,7 +148,7 @@ export function AnimatedBackground() {
         }}
         transition={{
           duration: 25,
-          ease: "easeInOut",
+          ease: "linear",
           repeat: Infinity,
           repeatType: "loop",
         }}
