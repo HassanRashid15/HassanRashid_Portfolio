@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useMemo, memo } from "react";
 import { Github, Linkedin, Twitter, Heart, ArrowUp } from "lucide-react";
 
-export function Footer() {
-  const currentYear = new Date().getFullYear();
+export const Footer = memo(function Footer() {
+  const currentYear = useMemo(() => new Date().getFullYear(), []);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
@@ -108,4 +108,6 @@ export function Footer() {
       </div>
     </motion.footer>
   );
-}
+});
+
+Footer.displayName = 'Footer';

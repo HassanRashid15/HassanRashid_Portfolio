@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import emailjs from '@emailjs/browser';
 
 // Types
@@ -23,7 +23,7 @@ interface ActionButton {
   isEndConversation?: boolean;
 }
 
-const Chatbot: React.FC = () => {
+const Chatbot: React.FC = memo(() => {
   // State
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isEmailModalOpen, setIsEmailModalOpen] = useState<boolean>(false);
@@ -54,6 +54,7 @@ const Chatbot: React.FC = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const chatbotWindowRef = useRef<HTMLDivElement>(null);
+  const closeTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Constants
   const WHATSAPP_PHONE = "923349878525";
@@ -100,17 +101,20 @@ const Chatbot: React.FC = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  // Generate unique ID for messages
+  const generateMessageId = useCallback(() => Date.now().toString(), []);
+
   // Add message
   const addMessage = useCallback((text: string, isUser: boolean = false, responseType?: string) => {
     const newMessage: Message = {
-      id: Date.now().toString(),
+      id: generateMessageId(),
       text,
       isUser,
       responseType,
       timestamp: new Date(),
     };
     setMessages(prev => [...prev, newMessage]);
-  }, []);
+  }, [generateMessageId]);
 
   // Get bot response
   const getBotResponse = (userMessage: string) => {
@@ -153,7 +157,7 @@ const Chatbot: React.FC = () => {
   };
 
   // Get dynamic quick buttons based on conversation context
-  const getDynamicQuickButtons = (): QuickButton[] => {
+  const getDynamicQuickButtons = useCallback((): QuickButton[] => {
     // Always show contextual suggestions after the first exchange
     if (messages.length >= 3) {
       const lastBotMessage = messages.slice().reverse().find(m => !m.isUser);
@@ -203,8 +207,8 @@ const Chatbot: React.FC = () => {
     
     // Default suggestions for new conversations
     return quickButtons;
-  };
-  const getActionButtons = (responseType: string): ActionButton[] => {
+  }, [messages.length]);
+  const getActionButtons = useCallback((responseType: string): ActionButton[] => {
     const buttons: ActionButton[] = [];
 
     switch(responseType) {
@@ -253,10 +257,29 @@ const Chatbot: React.FC = () => {
 
     buttons.push({ text: 'End Conversation', action: 'end-conversation', isEndConversation: true });
     return buttons;
-  };
+  }, []);
+
+  // Handle user message
+  const handleUserMessage = useCallback((message: string) => {
+    if (!message.trim()) return;
+
+    // Add user message
+    addMessage(message, true);
+    setInputValue('');
+
+    // Show typing indicator
+    setIsTyping(true);
+
+    // Simulate bot thinking
+    setTimeout(() => {
+      setIsTyping(false);
+      const botResponse = getBotResponse(message);
+      addMessage(botResponse.text, false, botResponse.type);
+    }, 800 + Math.random() * 700);
+  }, [addMessage]);
 
   // Handle action button click
-  const handleActionButton = (action: string) => {
+  const handleActionButton = useCallback((action: string) => {
     switch(action) {
       case 'whatsapp':
         window.open(`https://wa.me/${WHATSAPP_PHONE}?text=Hi! I'm interested in discussing a project. Let's talk!`, '_blank');
@@ -285,35 +308,16 @@ const Chatbot: React.FC = () => {
         break;
       case 'end-conversation':
         addMessage('Thank you for chatting! Feel free to reach out anytime. Have a great day! 👋', false);
-        setTimeout(() => setIsOpen(false), 2000);
+        closeTimerRef.current = setTimeout(() => setIsOpen(false), 2000);
         break;
       case 'continue-chat':
         inputRef.current?.focus();
         break;
     }
-  };
-
-  // Handle user message
-  const handleUserMessage = useCallback((message: string) => {
-    if (!message.trim()) return;
-
-    // Add user message
-    addMessage(message, true);
-    setInputValue('');
-
-    // Show typing indicator
-    setIsTyping(true);
-
-    // Simulate bot thinking
-    setTimeout(() => {
-      setIsTyping(false);
-      const botResponse = getBotResponse(message);
-      addMessage(botResponse.text, false, botResponse.type);
-    }, 800 + Math.random() * 700);
-  }, [addMessage]);
+  }, [addMessage, handleUserMessage]);
 
   // Handle quick button click
-  const handleQuickButton = (action: string) => {
+  const handleQuickButton = useCallback((action: string) => {
     const actionMessages: { [key: string]: string } = {
       'services': 'What services do you offer',
       'availability': 'Are you available for projects',
@@ -324,7 +328,7 @@ const Chatbot: React.FC = () => {
     if (actionMessages[action]) {
       handleUserMessage(actionMessages[action]);
     }
-  };
+  }, [handleUserMessage]);
 
   // Handle form submit
   const handleEmailSubmit = async (e: React.FormEvent) => {
@@ -390,7 +394,12 @@ const Chatbot: React.FC = () => {
     };
 
     document.addEventListener('keydown', handleEscape);
-    return () => document.removeEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('keydown', handleEscape);
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+      }
+    };
   }, [isOpen, isEmailModalOpen]);
 
   return (
@@ -670,6 +679,8 @@ const Chatbot: React.FC = () => {
       )}
     </>
   );
-};
+});
+
+Chatbot.displayName = 'Chatbot';
 
 export default Chatbot;

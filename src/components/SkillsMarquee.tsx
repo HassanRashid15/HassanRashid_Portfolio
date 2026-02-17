@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useMemo, memo } from "react";
 import { cn } from "@/lib/utils";
+import "./SkillsMarquee.css";
 
 const skills = [
   {
@@ -75,8 +76,40 @@ const skills = [
   },
 ];
 
+const MemoizedMarqueeGroup = memo(function MarqueeGroup({ items }: { items: typeof skills }) {
+  return (
+    <div className="flex shrink-0 animate-marquee gap-8 pr-8">
+      {items.map((skill) => (
+        <div
+          key={skill.name}
+          className="group flex flex-col items-center justify-center gap-4 w-40 h-40 bg-card border border-border/50 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+        >
+          <div className="relative w-16 h-16 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all duration-300 opacity-80 group-hover:opacity-100">
+            <img
+              src={skill.icon}
+              alt={skill.name}
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <span className="text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors">
+            {skill.name}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+});
 
-export function SkillsMarquee() {
+MemoizedMarqueeGroup.displayName = 'MarqueeGroup';
+
+export const SkillsMarquee = memo(function SkillsMarquee() {
+  const marqueeContent = useMemo(() => (
+    <>
+      <MemoizedMarqueeGroup items={skills} />
+      <MemoizedMarqueeGroup items={skills} />
+    </>
+  ), []);
+
   return (
     <section id="skills" className="py-24 bg-transparent overflow-hidden">
       <div className="container mx-auto px-4 mb-16">
@@ -110,47 +143,11 @@ export function SkillsMarquee() {
            The animation loops back to 0 instantly, creating a seamless effect.
         */}
         <div className="flex w-max min-w-full">
-          <MarqueeGroup items={skills} />
-          <MarqueeGroup items={skills} />
+          {marqueeContent}
         </div>
       </div>
-
-      <style>{`
-        .mask-linear-gradient {
-          mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-        }
-        @keyframes marquee {
-          from { transform: translateX(0); }
-          to { transform: translateX(-100%); }
-        }
-        .animate-marquee {
-          animation: marquee 40s linear infinite;
-        }
-      `}</style>
     </section>
   );
-}
+});
 
-function MarqueeGroup({ items }: { items: typeof skills }) {
-  return (
-    <div className="flex shrink-0 animate-marquee gap-8 pr-8">
-      {items.map((skill, index) => (
-        <div
-          key={`${skill.name}-${index}`}
-          className="group flex flex-col items-center justify-center gap-4 w-40 h-40 bg-card border border-border/50 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
-        >
-          <div className="relative w-16 h-16 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all duration-300 opacity-80 group-hover:opacity-100">
-            <img
-              src={skill.icon}
-              alt={skill.name}
-              className="w-full h-full object-contain"
-            />
-          </div>
-          <span className="text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors">
-            {skill.name}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
+SkillsMarquee.displayName = 'SkillsMarquee';

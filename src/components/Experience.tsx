@@ -48,11 +48,12 @@ export function Experience() {
       progress = 1;
     }
 
-    // Apply the progress to the line height
+    // Apply the progress to the line height with smooth transition
     const currentHeight = Math.max(0, Math.min(contentHeight, contentHeight * progress));
 
     if (progressLine) {
       progressLine.style.height = `${currentHeight}px`;
+      progressLine.style.transition = 'height 0.1s ease-out';
     }
   };
 
@@ -131,14 +132,11 @@ export function Experience() {
     };
   }, []);
 
-  // Re-run when experience items change
+  // Re-run when experience items change - using a more stable dependency
   useEffect(() => {
-    const timer = setTimeout(() => {
-      updateProgressLine();
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [experienceItemsRef.current.length]);
+    // Update immediately without delay for smoother animation
+    updateProgressLine();
+  }, [experienceItemsRef]);
 
   // Helper functions (for debugging if needed)
   const refreshProgressLine = () => {

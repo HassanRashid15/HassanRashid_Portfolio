@@ -41,12 +41,12 @@ export const metadata: Metadata = {
     title: "Aura Portfolio - Hassan Rashid",
     description: "Personal portfolio showcasing projects, skills, and professional work by Hassan Rashid",
     type: "website",
-    images: "/Assets/Images/og-image.jpg",
+    images: "/Assets/Images/portfolioimg.webp",
   },
   twitter: {
     card: "summary_large_image",
     site: "@HassanRashid15",
-    images: "/Assets/Images/og-image.jpg",
+    images: "/Assets/Images/portfolioimg.webp",
   },
 };
 
@@ -60,6 +60,26 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Critical CSS for above-the-fold content */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+              body { font-family: var(--font-space-grotesk), sans-serif; }
+              .critical-fade-in { animation: fadeIn 0.6s ease-in; }
+              @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+            `,
+          }}
+        />
+        
+        {/* Preload critical resources */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preload" href="/Assets/Images/portfolioimg.webp" as="image" type="image/webp" />
+                
+        {/* Resource hints for better performance */}
+        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+        <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+        
         <script
           dangerouslySetInnerHTML={{
             __html: `

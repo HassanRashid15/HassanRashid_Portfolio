@@ -14,7 +14,7 @@
     "image": "https://images.unsplash.com/photo-1557821552-17105176677c?w=1200",
     "live": "https://ecommerce-demo.vercel.app",
     "github": "https://github.com/username/ecommerce-platform",
-    "logo": "https://cdn.worldvectorlogo.com/logos/shopify.svg",
+    "logo": "/Assets/Images/portfolioimg.webp",
     "resultScreenshots": [
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
       "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=800",
@@ -84,7 +84,7 @@
     "image": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200",
     "live": "https://taskmanager-demo.vercel.app",
     "github": "https://github.com/username/task-management",
-    "logo": "https://cdn.worldvectorlogo.com/logos/trello.svg",
+    "logo": "/Assets/Images/portfolioimg.webp",
     "resultScreenshots": [
       "https://images.unsplash.com/photo-1454165833267-02300a4960cc?w=800",
       "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800",
@@ -148,7 +148,7 @@
     "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200",
     "live": "https://ai-dashboard-demo.vercel.app",
     "github": "https://github.com/username/ai-dashboard",
-    "logo": "https://cdn.worldvectorlogo.com/logos/google-cloud-1.svg",
+    "logo": "/Assets/Images/portfolioimg.webp",
     "resultScreenshots": [
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
@@ -207,7 +207,7 @@
     "image": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1200",
     "live": "#",
     "github": "https://github.com/username/social-media-app",
-    "logo": "https://cdn.worldvectorlogo.com/logos/instagram-2016.svg",
+    "logo": "/Assets/Images/portfolioimg.webp",
     "resultScreenshots": [
       "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800",
       "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800",

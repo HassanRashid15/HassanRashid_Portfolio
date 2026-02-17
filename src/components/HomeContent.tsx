@@ -11,8 +11,7 @@ import WelcomeScreen from "@/components/welcomscreen";
 
 // Lazy load heavy components
 const Projects = dynamic(() => import("@/components/Projects").then(mod => ({ default: mod.Projects })), {
-  loading: () => <div className="py-20 text-center">Loading projects...</div>,
-  ssr: false
+  loading: () => <div className="py-20 text-center">Loading projects...</div>
 });
 
 const Experience = dynamic(() => import("@/components/Experience").then(mod => ({ default: mod.Experience })), {

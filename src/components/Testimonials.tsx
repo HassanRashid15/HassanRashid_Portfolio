@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useCallback, memo } from "react";
 import { Quote, ExternalLink, Star } from "lucide-react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -47,7 +47,7 @@ function PrevArrow(props: ArrowProps) {
   );
 }
 
-export function Testimonials() {
+export const Testimonials = memo(function Testimonials() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -73,7 +73,7 @@ export function Testimonials() {
     dotsClass: "slick-dots !bottom-[-40px]",
   };
 
-  const equalizeCardHeights = () => {
+  const equalizeCardHeights = useCallback(() => {
     if (typeof window !== "undefined") {
       const cards = document.querySelectorAll(".testimonial-card");
       let maxCardHeight = 0;
@@ -84,19 +84,19 @@ export function Testimonials() {
       });
       cards.forEach(card => { (card as HTMLElement).style.height = `${maxCardHeight}px`; });
     }
-  };
+  }, []);
 
   useEffect(() => {
     equalizeCardHeights();
-    window.addEventListener("resize", equalizeCardHeights);
+    window.addEventListener("resize", equalizeCardHeights, { passive: true });
     const handleSlideChange = () => setTimeout(equalizeCardHeights, 100);
     const slider = document.querySelector(".slick-slider");
-    if (slider) slider.addEventListener("transitionend", handleSlideChange);
+    if (slider) slider.addEventListener("transitionend", handleSlideChange, { passive: true });
     return () => {
       window.removeEventListener("resize", equalizeCardHeights);
       if (slider) slider.removeEventListener("transitionend", handleSlideChange);
     };
-  }, []);
+  }, [equalizeCardHeights]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -256,4 +256,6 @@ export function Testimonials() {
       </motion.div>
     </section>
   );
-}
+});
+
+Testimonials.displayName = 'Testimonials';

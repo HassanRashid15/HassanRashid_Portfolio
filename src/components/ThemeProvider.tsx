@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState, useCallback } from "react";
 
 type Theme = "dark" | "light";
 
@@ -9,20 +9,29 @@ type ThemeProviderContextType = {
 
 const ThemeProviderContext = createContext<ThemeProviderContextType | undefined>(undefined);
 
+// Optimized localStorage helpers
+const getStorageTheme = useCallback((): Theme => {
+  if (typeof window !== "undefined") {
+    return (localStorage.getItem("theme") as Theme) || "dark";
+  }
+  return "dark";
+}, []);
+
+const setStorageTheme = useCallback((theme: Theme) => {
+  if (typeof window !== "undefined") {
+    localStorage.setItem("theme", theme);
+  }
+}, []);
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window !== "undefined") {
-      return (localStorage.getItem("theme") as Theme) || "dark";
-    }
-    return "dark";
-  });
+  const [theme, setTheme] = useState<Theme>(getStorageTheme);
 
   useEffect(() => {
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
     root.classList.add(theme);
-    localStorage.setItem("theme", theme);
-  }, [theme]);
+    setStorageTheme(theme);
+  }, [theme, setStorageTheme]);
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));

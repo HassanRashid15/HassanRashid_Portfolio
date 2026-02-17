@@ -1,34 +1,152 @@
-import { motion } from "framer-motion";
+"use client";
+
+import { motion, Variants } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useMemo, memo } from "react";
 import { ArrowRight, FileText, ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyModal } from "./CaseStudyModal";
 import projectsData from "@/data/projects.json";
 
+// TypeScript interfaces for better type safety
+interface Project {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  tags: string[];
+  image: string;
+  live: string;
+  github: string;
+  caseStudy: {
+    overview: {
+      challenge: string;
+      solution: string;
+      impact: string;
+      client: string;
+      industry: string;
+      duration: string;
+      teamSize: string;
+    };
+    challenge: string[];
+    solution: string[];
+    process: string[];
+    results: string[];
+    technical: string[];
+  };
+  logo?: string;
+  resultScreenshots?: string[];
+}
+
+// Memoized function to get featured projects (deterministic to avoid hydration mismatch)
+const getFeaturedProjects = (projects: Project[], count: number): Project[] => {
+  return projects.slice(0, count);
+};
+
+// Optimized animation variants
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+      delayChildren: 0.3
+    }
+  }
+};
+
+const itemVariants: Variants = {
+  hidden: { 
+    opacity: 0, 
+    y: 50,
+    scale: 0.95
+  },
+  visible: (index: number) => ({ 
+    opacity: 1, 
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.8,
+      type: "spring" as const,
+      stiffness: 60,
+      damping: 15,
+      delay: index * 0.1
+    }
+  })
+};
+
 export function Projects() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
-  const [featuredProjects, setFeaturedProjects] = useState<any[]>([]);
-
-  useEffect(() => {
-    // Get random 4 projects from the projects data
-    const getRandomProjects = (count: number) => {
-      // Create a copy of the projects array to avoid mutating the original
-      const shuffled = [...projectsData].sort(() => 0.5 - Math.random());
-      return shuffled.slice(0, count);
-    };
-
-    setFeaturedProjects(getRandomProjects(4));
-  }, []);
+  
+  // Memoized data to prevent unnecessary recalculations
+  const allProjects = useMemo(() => projectsData as Project[], []);
+  const featuredProjects = useMemo(() => getFeaturedProjects(allProjects, 4), [allProjects]);
 
   return (
     <section id="projects" className="py-20 md:py-32 relative overflow-hidden">
-      {/* Enhanced background decorative elements */}
+      {/* Enhanced background with sophisticated gradients */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-accent/10 to-primary/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/3 rounded-full blur-[120px]"></div>
+        {/* Animated gradient orbs */}
+        <motion.div 
+          animate={{
+            x: [0, 100, 0],
+            y: [0, -50, 0],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute -top-40 -right-40 w-96 h-96 bg-gradient-to-br from-primary/15 via-purple-500/10 to-accent/15 rounded-full blur-3xl"
+        />
+        <motion.div 
+          animate={{
+            x: [0, -80, 0],
+            y: [0, 60, 0],
+          }}
+          transition={{
+            duration: 25,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-accent/15 via-blue-500/10 to-primary/15 rounded-full blur-3xl"
+        />
+        {/* Central glow effect */}
+        <motion.div 
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.5, 0.3],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial from-primary/5 via-transparent to-transparent rounded-full blur-[120px]"
+        />
+        {/* Floating particles */}
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={i}
+            animate={{
+              y: [0, -100, 0],
+              opacity: [0, 0.5, 0],
+              scale: [0.5, 1, 0.5],
+            }}
+            transition={{
+              duration: 3 + i * 0.5,
+              repeat: Infinity,
+              delay: i * 0.3,
+              ease: "easeInOut"
+            }}
+            className="absolute w-2 h-2 bg-primary/30 rounded-full blur-sm"
+            style={{
+              left: `${15 + i * 12}%`,
+              top: `${20 + i * 10}%`,
+            }}
+          />
+        ))}
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,168 +158,231 @@ export function Projects() {
           style={{ transform: "translate3d(0,0,0)" }}
         >
           <div className="text-center mb-16 md:mb-24">
-            {/* Enhanced Section Badge */}
+            {/* Enhanced Section Badge with glow effect */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.4, delay: 0.1 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6"
+              initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
+              animate={isInView ? { opacity: 1, scale: 1, rotate: 0 } : {}}
+              transition={{ 
+                duration: 0.6, 
+                delay: 0.1,
+                type: "spring",
+                stiffness: 100,
+                damping: 10
+              }}
+              whileHover={{ 
+                scale: 1.05,
+                boxShadow: "0 0 30px rgba(59, 130, 246, 0.3)"
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 mb-6 backdrop-blur-sm"
             >
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              <p className="text-primary font-mono text-sm md:text-base font-semibold">
+              <motion.span 
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className="w-2 h-2 rounded-full bg-gradient-to-r from-primary to-accent"
+              />
+              <p className="text-primary font-mono text-sm md:text-base font-semibold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                 02. My Work
               </p>
             </motion.div>
 
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              initial={{ opacity: 0, y: 30, scale: 0.95 }}
+              animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
+              transition={{ 
+                duration: 0.7, 
+                delay: 0.2,
+                type: "spring",
+                stiffness: 80,
+                damping: 12
+              }}
               className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 md:mb-8"
             >
-              Featured <span className="text-gradient glow-text">Projects</span>
+              <motion.span 
+                className="inline-block"
+                whileHover={{ scale: 1.05 }}
+                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+              >
+                Featured 
+              </motion.span>
+              {" "}
+              <motion.span 
+                className="text-gradient glow-text inline-block"
+                whileHover={{ 
+                  scale: 1.05,
+                  textShadow: "0 0 30px rgba(59, 130, 246, 0.5)"
+                }}
+                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+              >
+                Projects
+              </motion.span>
             </motion.h2>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.3 }}
+              transition={{ 
+                duration: 0.8, 
+                delay: 0.3,
+                type: "spring",
+                stiffness: 60,
+                damping: 15
+              }}
               className="text-muted-foreground max-w-2xl mx-auto text-lg md:text-xl leading-relaxed"
             >
               A curated selection of projects showcasing my expertise in building
               modern web applications from concept to deployment.
             </motion.p>
 
-            {/* Decorative line */}
+            {/* Enhanced decorative line with gradient animation */}
             <motion.div
-              initial={{ scaleX: 0 }}
-              animate={isInView ? { scaleX: 1 } : {}}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="mt-8 mx-auto w-24 h-1 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full"
-            />
+              initial={{ scaleX: 0, opacity: 0 }}
+              animate={isInView ? { scaleX: 1, opacity: 1 } : {}}
+              transition={{ 
+                duration: 0.8, 
+                delay: 0.4,
+                type: "spring",
+                stiffness: 50,
+                damping: 20
+              }}
+              className="mt-8 mx-auto h-1 w-24 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full relative overflow-hidden"
+            >
+              <motion.div
+                animate={{ x: [-100, 100] }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "linear"
+                }}
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent"
+              />
+            </motion.div>
           </div>
         </motion.div>
       </div>
 
       {/* Full Width Project Cards */}
       <div className="container mx-auto px-0">
-        {featuredProjects.length > 0 ? (
-          <div className="space-y-16 md:space-y-24 lg:space-y-32">
-            {featuredProjects.map((project, index) => (
+        <motion.div 
+          className="space-y-16 md:space-y-24 lg:space-y-32"
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          variants={containerVariants}
+        >
+          {featuredProjects.map((project, index) => (
+            <motion.div
+              key={project.id}
+              variants={itemVariants}
+              custom={index}
+            >
               <ProjectCard
-                key={`${project.id}-${index}`}
                 project={project}
                 index={index}
                 isReversed={index % 2 !== 0}
                 isLast={index === featuredProjects.length - 1}
+                cachedData={allProjects}
               />
-            ))}
-          </div>
-        ) : (
-          // Loading skeleton
-          <div className="space-y-16 md:space-y-24 lg:space-y-32">
-            {[...Array(4)].map((_, index) => (
-              <div
-                key={index}
-                className="flex flex-col lg:flex-row min-h-[500px] lg:min-h-[550px] animate-pulse"
-              >
-                <div className="lg:w-1/2 bg-muted/20 h-[300px] md:h-[400px] lg:h-full"></div>
-                <div className="lg:w-1/2 p-6 md:p-8 lg:p-12">
-                  <div className="h-3 w-28 bg-muted/20 rounded mb-6"></div>
-                  <div className="h-7 w-3/4 bg-muted/20 rounded mb-4"></div>
-                  <div className="space-y-2 mb-8">
-                    <div className="h-3 w-full bg-muted/20 rounded"></div>
-                    <div className="h-3 w-5/6 bg-muted/20 rounded"></div>
-                    <div className="h-3 w-4/6 bg-muted/20 rounded"></div>
-                  </div>
-                  <div className="flex gap-2 mb-8">
-                    {[...Array(4)].map((_, i) => (
-                      <div key={i} className="h-7 w-16 bg-muted/20 rounded-full"></div>
-                    ))}
-                  </div>
-                  <div className="flex gap-3">
-                    <div className="h-9 w-32 bg-muted/20 rounded"></div>
-                    <div className="h-9 w-32 bg-muted/20 rounded"></div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
 
-      {/* Stats Bar */}
+      {/* Enhanced Stats Bar */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
+        transition={{ 
+          duration: 0.8,
+          type: "spring",
+          stiffness: 50,
+          damping: 20
+        }}
         className="container mx-auto px-4 mt-24 md:mt-32"
       >
-        <div className="glass-card rounded-2xl p-6 md:p-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div className="text-center">
-              <p className="text-3xl md:text-4xl font-bold text-gradient mb-2">{projectsData.length}+</p>
-              <p className="text-sm md:text-base text-muted-foreground">Total Projects</p>
-            </div>
-            <div className="text-center">
-              <p className="text-3xl md:text-4xl font-bold text-gradient mb-2">100%</p>
-              <p className="text-sm md:text-base text-muted-foreground">Client Satisfaction</p>
-            </div>
-            <div className="text-center">
-              <p className="text-3xl md:text-4xl font-bold text-gradient mb-2">4</p>
-              <p className="text-sm md:text-base text-muted-foreground">Featured</p>
-            </div>
-            <div className="text-center">
-              <p className="text-3xl md:text-4xl font-bold text-gradient mb-2">50+</p>
-              <p className="text-sm md:text-base text-muted-foreground">Technologies Used</p>
-            </div>
+        <motion.div 
+          className="glass-card rounded-2xl p-6 md:p-8 relative overflow-hidden group"
+          whileHover={{ 
+            scale: 1.02,
+            boxShadow: "0 20px 40px rgba(59, 130, 246, 0.1)"
+          }}
+          transition={{ type: "spring", stiffness: 400, damping: 10 }}
+        >
+          {/* Animated background gradient */}
+          <motion.div
+            animate={{
+              background: [
+                "linear-gradient(45deg, transparent, rgba(59, 130, 246, 0.05), transparent)",
+                "linear-gradient(45deg, transparent, rgba(168, 85, 247, 0.05), transparent)",
+                "linear-gradient(45deg, transparent, rgba(59, 130, 246, 0.05), transparent)"
+              ]
+            }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "linear"
+            }}
+            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          />
+          
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 relative z-10">
+            {useMemo(() => [
+              { value: `${allProjects.length}+`, label: "Total Projects", delay: 0.1 },
+              { value: "100%", label: "Client Satisfaction", delay: 0.2 },
+              { value: "4", label: "Featured", delay: 0.3 },
+              { value: "50+", label: "Technologies Used", delay: 0.4 }
+            ], [allProjects.length]).map((stat, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ 
+                  delay: stat.delay,
+                  duration: 0.6,
+                  type: "spring",
+                  stiffness: 100,
+                  damping: 10
+                }}
+                whileHover={{ 
+                  scale: 1.1,
+                  y: -5
+                }}
+                className="text-center"
+              >
+                <motion.p 
+                  className="text-3xl md:text-4xl font-bold text-gradient mb-2"
+                  whileHover={{ 
+                    scale: 1.1,
+                    textShadow: "0 0 20px rgba(59, 130, 246, 0.5)"
+                  }}
+                  transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                >
+                  {stat.value}
+                </motion.p>
+                <p className="text-sm md:text-base text-muted-foreground">{stat.label}</p>
+              </motion.div>
+            ))}
           </div>
-        </div>
+        </motion.div>
       </motion.div>
     </section>
   );
 }
 
 interface ProjectCardProps {
-  project: {
-    id: string;
-    title: string;
-    subtitle: string;
-    description: string;
-    tags: string[];
-    image: string;
-    live: string;
-    github: string;
-    caseStudy: {
-      overview: {
-        challenge: string;
-        solution: string;
-        impact: string;
-        client: string;
-        industry: string;
-        duration: string;
-        teamSize: string;
-      };
-      challenge: string[];
-      solution: string[];
-      process: string[];
-      results: string[];
-      technical: string[];
-    };
-    logo?: string;
-    resultScreenshots?: string[];
-  };
+  project: Project;
   index: number;
   isReversed: boolean;
   isLast: boolean;
+  cachedData: Project[];
 }
 
-function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
+const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLast, cachedData }: ProjectCardProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
   const [modalOpen, setModalOpen] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [logoError, setLogoError] = useState(false);
 
   return (
     <>
@@ -218,8 +399,7 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
         <div className="absolute inset-0 border border-primary/0 group-hover:border-primary/20 rounded-3xl transition-all duration-500" />
 
         <div
-          className={`flex flex-col ${isReversed ? "lg:flex-row-reverse" : "lg:flex-row"
-            } min-h-[500px] lg:min-h-[600px] relative p-4 md:p-6`}
+          className={`flex flex-col ${isReversed ? "lg:flex-row-reverse" : "lg:flex-row"} min-h-[500px] lg:min-h-[600px] relative p-4 md:p-6`}
         >
           {/* Image Section - Enhanced */}
           <div className="lg:w-1/2 relative overflow-hidden">
@@ -242,8 +422,7 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
                 <img
                   src={project.image}
                   alt={project.title}
-                  className={`w-full h-full object-cover transition-all duration-700 ${imageLoaded ? 'opacity-100' : 'opacity-0'
-                    } group-hover:scale-105 group-hover:brightness-105 will-change-transform`}
+                  className={`w-full h-full object-cover transition-all duration-700 ${imageLoaded ? 'opacity-100' : 'opacity-0'} group-hover:scale-105 group-hover:brightness-105 will-change-transform`}
                   onLoad={() => setImageLoaded(true)}
                   loading="lazy"
                 />
@@ -301,10 +480,7 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
 
           {/* Content Section - Enhanced */}
           <div
-            className={`lg:w-1/2 flex items-center ${isReversed
-              ? "lg:pr-8 xl:pr-12 lg:pl-4"
-              : "lg:pl-8 xl:pl-12 lg:pr-4"
-              } py-8 lg:py-0`}
+            className={`lg:w-1/2 flex items-center ${isReversed ? "lg:pr-8 xl:pr-12 lg:pl-4" : "lg:pl-8 xl:pl-12 lg:pr-4"} py-8 lg:py-0`}
           >
             <div className="p-4 md:p-8 lg:p-10 w-full">
               <motion.div
@@ -327,9 +503,14 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
 
                 {/* Title - Enhanced */}
                 <div className="flex items-center gap-4">
-                  {project.logo && (
+                  {project.logo && !logoError && (
                     <div className="w-12 h-12 rounded-xl overflow-hidden bg-secondary/50 p-2 border border-border group-hover:border-primary/30 transition-colors flex items-center justify-center shrink-0">
-                      <img src={project.logo} alt="" className="w-full h-full object-contain" />
+                      <img 
+                        src={project.logo} 
+                        alt="" 
+                        className="w-full h-full object-contain" 
+                        onError={() => setLogoError(true)}
+                      />
                     </div>
                   )}
                   <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text group-hover:from-primary group-hover:to-accent transition-all duration-500">
@@ -437,7 +618,7 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
                 className="group inline-flex items-center gap-3 text-xl font-semibold text-primary hover:text-primary/80 transition-colors"
                 whileHover={{ scale: 1.02 }}
               >
-                <span>Explore All {projectsData.length} Projects</span>
+                <span>Explore All {cachedData?.length || 0} Projects</span>
                 <ExternalLink className="w-6 h-6 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </motion.a>
               <p className="text-sm text-muted-foreground">
@@ -463,4 +644,6 @@ function ProjectCard({ project, index, isReversed, isLast }: ProjectCardProps) {
       />
     </>
   );
-}
+});
+
+ProjectCard.displayName = 'ProjectCard';

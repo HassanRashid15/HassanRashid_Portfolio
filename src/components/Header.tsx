@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
-import { useState } from "react";
+import { useState, useCallback, memo } from "react";
 import Link from "next/link";
 
 const navLinks = [
@@ -15,9 +15,17 @@ const navLinks = [
   { href: "/#contact", label: "Contact" },
 ];
 
-export function Header() {
+export const Header = memo(function Header() {
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const toggleMobileMenu = useCallback(() => {
+    setMobileMenuOpen(prev => !prev);
+  }, []);
+
+  const closeMobileMenu = useCallback(() => {
+    setMobileMenuOpen(false);
+  }, []);
 
   return (
     <motion.header
@@ -60,7 +68,7 @@ export function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={toggleMobileMenu}
             className="md:hidden p-2 rounded-full glass"
             aria-label="Toggle menu"
           >
@@ -86,7 +94,7 @@ export function Header() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={closeMobileMenu}
                   className="link link--metis relative text-muted-foreground hover:text-foreground transition-colors duration-300 py-2 font-['bely-display'] lowercase tracking-wide"
                 >
                   {link.label}
@@ -100,4 +108,6 @@ export function Header() {
 
     </motion.header>
   );
-}
+});
+
+Header.displayName = 'Header';

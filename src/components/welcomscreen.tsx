@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { gsap } from 'gsap';
 import config from '../data/welcomescreen.json';
 import './WelcomeScreen.css';
 
-const WelcomeScreen = ({ onDismiss }) => {
+const WelcomeScreen = memo(({ onDismiss }) => {
   const [isVisible, setIsVisible] = useState(true);
   const [theme, setTheme] = useState('light');
   const [showButton, setShowButton] = useState(false);
@@ -39,8 +39,9 @@ const WelcomeScreen = ({ onDismiss }) => {
     if (!isVisible || !helloRef.current) return;
 
     let langIndex = 0;
+    let animationFrame: number;
 
-    const animateLanguages = () => {
+    const animateLanguages = useCallback(() => {
       if (!helloRef.current) return;
 
       if (langIndex >= config.languages.length) {
@@ -215,6 +216,8 @@ const WelcomeScreen = ({ onDismiss }) => {
       </div>
     </div>
   );
-};
+});
+
+WelcomeScreen.displayName = 'WelcomeScreen';
 
 export default WelcomeScreen;
