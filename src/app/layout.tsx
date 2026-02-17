@@ -3,18 +3,39 @@ import { Inter, Space_Grotesk, JetBrains_Mono, Bai_Jamjuree } from "next/font/go
 import "@/index.css";
 import { Providers } from "@/components/Providers";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const inter = Inter({ 
+  subsets: ["latin"], 
+  variable: "--font-inter",
+  display: 'swap',
+  preload: true
+});
+
+const spaceGrotesk = Space_Grotesk({ 
+  subsets: ["latin"], 
+  variable: "--font-space-grotesk",
+  display: 'swap',
+  preload: true
+});
+
+const jetbrainsMono = JetBrains_Mono({ 
+  subsets: ["latin"], 
+  variable: "--font-mono",
+  display: 'swap',
+  preload: false // Load on demand
+});
+
 const baiJamjuree = Bai_Jamjuree({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-bai-jamjuree"
+  variable: "--font-bai-jamjuree",
+  display: 'swap',
+  preload: true
 });
 
 export const metadata: Metadata = {
   title: "Hire Hassan - Frontend Developer and Designer Consultant | Portfolio",
   description: "Personal portfolio showcasing projects, skills, and professional work by Hassan Rashid",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://your-domain.com'),
   authors: [{ name: "Hassan Rashid" }],
   openGraph: {
     title: "Aura Portfolio - Hassan Rashid",

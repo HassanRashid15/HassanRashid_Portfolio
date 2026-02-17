@@ -4,13 +4,31 @@ import { useState, useEffect } from 'react';
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
-import { Projects } from "@/components/Projects";
-import { Experience } from "@/components/Experience";
+import dynamic from "next/dynamic";
 import { SkillsMarquee } from "@/components/SkillsMarquee";
-import { Testimonials } from "@/components/Testimonials";
-import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import WelcomeScreen from "@/components/welcomscreen";
+
+// Lazy load heavy components
+const Projects = dynamic(() => import("@/components/Projects").then(mod => ({ default: mod.Projects })), {
+  loading: () => <div className="py-20 text-center">Loading projects...</div>,
+  ssr: false
+});
+
+const Experience = dynamic(() => import("@/components/Experience").then(mod => ({ default: mod.Experience })), {
+  loading: () => <div className="py-20 text-center">Loading experience...</div>,
+  ssr: false
+});
+
+const Testimonials = dynamic(() => import("@/components/Testimonials").then(mod => ({ default: mod.Testimonials })), {
+  loading: () => <div className="py-20 text-center">Loading testimonials...</div>,
+  ssr: false
+});
+
+const Contact = dynamic(() => import("@/components/Contact").then(mod => ({ default: mod.Contact })), {
+  loading: () => <div className="py-20 text-center">Loading contact...</div>,
+  ssr: false
+});
 
 export function HomeContent() {
     const [welcomeScreenDismissed, setWelcomeScreenDismissed] = useState(true);

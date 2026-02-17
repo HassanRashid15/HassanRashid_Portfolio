@@ -5,8 +5,14 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import Chatbot from "@/components/Chatbot";
+import dynamic from "next/dynamic";
 import { useState } from "react";
+
+// Lazy load Chatbot component
+const Chatbot = dynamic(() => import("@/components/Chatbot").then(mod => ({ default: mod.default })), {
+  loading: () => null,
+  ssr: false
+});
 
 export function Providers({ children }: { children: React.ReactNode }) {
     const [queryClient] = useState(() => new QueryClient());

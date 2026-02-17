@@ -1,6 +1,5 @@
 "use client";
 
-import { useLocation } from "react-router-dom"; // This will need to change eventually but for now let's make it static
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";

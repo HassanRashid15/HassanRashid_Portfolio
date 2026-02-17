@@ -157,7 +157,6 @@ const Chatbot: React.FC = () => {
     // Always show contextual suggestions after the first exchange
     if (messages.length >= 3) {
       const lastBotMessage = messages.slice().reverse().find(m => !m.isUser);
-      console.log('Last bot message:', lastBotMessage?.responseType);
       
       if (lastBotMessage?.responseType) {
         switch(lastBotMessage.responseType) {
@@ -358,7 +357,6 @@ const Chatbot: React.FC = () => {
         message: "Hi Hassan,\n\nI'm interested in your services..."
       });
     } catch (error) {
-      console.error('Email send failed:', error);
       alert('Failed to send email. Please try WhatsApp instead.');
     } finally {
       setIsSendingEmail(false);

@@ -1,6 +1,4 @@
 import { useEffect, useRef } from 'react';
-import cybernestLogo from './Assets/cybernest.webp';
-import devstitchLogo from './Assets/devstitch.webp';
 
 export function Experience() {
   const progressLineRef = useRef(null);
@@ -82,11 +80,25 @@ export function Experience() {
 
   // Initialize progress line animation
   useEffect(() => {
-    // Set up event listeners
-    window.addEventListener('scroll', handleScroll);
-    window.addEventListener('resize', handleResize);
+    // Set up Intersection Observer to detect when experience section is visible
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          // Only set up listeners when section is visible
+          window.addEventListener('scroll', handleScroll, { passive: true });
+          window.addEventListener('resize', handleResize, { passive: true });
+          // Initial update
+          updateProgressLine();
+        } else {
+          // Remove listeners when section is not visible
+          window.removeEventListener('scroll', handleScroll);
+          window.removeEventListener('resize', handleResize);
+        }
+      },
+      { threshold: 0.1 }
+    );
 
-    // Set up MutationObserver
+    // Set up MutationObserver for DOM changes
     observerRef.current = new MutationObserver(() => {
       if (!tickingRef.current) {
         requestAnimationFrame(() => {
@@ -98,6 +110,7 @@ export function Experience() {
     });
 
     if (experienceSectionRef.current) {
+      intersectionObserver.observe(experienceSectionRef.current);
       observerRef.current.observe(experienceSectionRef.current, {
         childList: true,
         subtree: true,
@@ -106,26 +119,15 @@ export function Experience() {
       });
     }
 
-    // Initial update with delay
-    const timer1 = setTimeout(() => {
-      updateProgressLine();
-    }, 100);
-
-    const timer2 = setTimeout(() => {
-      updateProgressLine();
-    }, 200);
-
     // Cleanup
     return () => {
+      intersectionObserver.disconnect();
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
 
       if (observerRef.current) {
         observerRef.current.disconnect();
       }
-
-      clearTimeout(timer1);
-      clearTimeout(timer2);
     };
   }, []);
 
@@ -148,12 +150,10 @@ export function Experience() {
     const experienceItems = experienceItemsRef.current;
 
     if (!progressLine) {
-      console.log('❌ Progress line element not found');
       return;
     }
 
     if (experienceItems.length === 0) {
-      console.log('❌ No experience items found');
       return;
     }
 
@@ -167,15 +167,6 @@ export function Experience() {
     const firstItemTop = firstItemRect.top + scrolled;
     const lastItemBottom = lastItemRect.bottom + scrolled;
     const contentHeight = lastItemBottom - firstItemTop;
-
-    console.log('🔍 Progress Line Debug Info:');
-    console.log('- Experience items count:', experienceItems.length);
-    console.log('- First item top:', firstItemTop);
-    console.log('- Last item bottom:', lastItemBottom);
-    console.log('- Content height:', contentHeight);
-    console.log('- Current scroll:', scrolled);
-    console.log('- Progress line height:', progressLine.style.height);
-    console.log('- Progress line computed height:', window.getComputedStyle(progressLine).height);
   };
 
   return (
