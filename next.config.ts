@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
                         name: 'vendors',
                         chunks: 'all',
                         priority: 10,
+                        enforce: true,
                     },
                     common: {
                         name: 'common',
@@ -43,9 +44,30 @@ const nextConfig: NextConfig = {
                         chunks: 'all',
                         priority: 5,
                         reuseExistingChunk: true,
+                        enforce: true,
+                    },
+                    // Split framer-motion separately as it's large
+                    framer: {
+                        test: /[\\/]node_modules[\\/]framer-motion/,
+                        name: 'framer-motion',
+                        chunks: 'all',
+                        priority: 20,
+                        enforce: true,
+                    },
+                    // Split lucide-react icons
+                    icons: {
+                        test: /[\\/]node_modules[\\/]lucide-react/,
+                        name: 'icons',
+                        chunks: 'all',
+                        priority: 15,
+                        enforce: true,
                     },
                 },
             };
+            
+            // Reduce unused code
+            config.optimization.usedExports = true;
+            config.optimization.sideEffects = false;
         }
         
         return config;

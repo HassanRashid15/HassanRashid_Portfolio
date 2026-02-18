@@ -61,37 +61,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Critical CSS for above-the-fold content */}
+        {/* Critical CSS only */}
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              body { font-family: system-ui, -apple-system, sans-serif; } /* Fallback font */
+              body { font-family: system-ui, -apple-system, sans-serif; }
               .critical-fade-in { animation: fadeIn 0.6s ease-in; }
               @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-              /* Prevent layout shift */
               .hero-gradient { min-height: 100vh; }
-              .loading-skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: loading 1.5s infinite; }
-              @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-            `,
-          }}
-        />
-        
-        {/* Preload critical resources only */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        
-        {/* Optimized service worker management */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              // Optimized service worker cleanup
-              if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
-                navigator.serviceWorker.getRegistrations().then(function(registrations) {
-                  for(let registration of registrations) {
-                    registration.unregister();
-                  }
-                });
-              }
             `,
           }}
         />

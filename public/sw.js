@@ -1,4 +1,12 @@
-// Minimal Service Worker - Clean up only
+// Service Worker disabled for performance
+self.addEventListener('install', () => {
+  self.skipWaiting();
+});
+
 self.addEventListener('activate', () => {
-  self.unregister();
+  self.clients.matchAll({
+    includeUncontrolled: true
+  }).then(clients => {
+    clients.forEach(client => client.navigate(client.url));
+  });
 });
