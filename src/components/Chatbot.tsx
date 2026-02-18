@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import emailjs from '@emailjs/browser';
+import Typewriter from 'typewriter-effect';
 
 // Types
 interface Message {
@@ -42,13 +43,15 @@ const Chatbot: React.FC = memo(() => {
     },
   ]);
   const [inputValue, setInputValue] = useState<string>('');
-  const [isTyping, setIsTyping] = useState<boolean>(false);
   const [emailForm, setEmailForm] = useState({
     clientEmail: '',
     subject: 'Portfolio Inquiry',
     message: "Hi Hassan,\n\nI'm interested in your services...",
   });
   const [isSendingEmail, setIsSendingEmail] = useState<boolean>(false);
+
+  // Typewriter ref for stopping animation
+  const typewriterRef = useRef<any>(null);
 
   // Refs
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -301,17 +304,10 @@ const Chatbot: React.FC = memo(() => {
         const actionMessages: { [key: string]: string } = {
           'quote': 'I need a quote for a project',
           'services': 'What services do you offer',
-          'portfolio': 'Show me your portfolio',
+          'portfolio': 'Show me your portfolio projects',
           'contact': 'How can I contact you'
         };
         handleUserMessage(actionMessages[action]);
-        break;
-      case 'end-conversation':
-        addMessage('Thank you for chatting! Feel free to reach out anytime. Have a great day! 👋', false);
-        closeTimerRef.current = setTimeout(() => setIsOpen(false), 2000);
-        break;
-      case 'continue-chat':
-        inputRef.current?.focus();
         break;
     }
   }, [addMessage, handleUserMessage]);
@@ -370,7 +366,7 @@ const Chatbot: React.FC = memo(() => {
   // Auto-scroll when messages change
   useEffect(() => {
     scrollToBottom();
-  }, [messages, isTyping]);
+  }, [messages]);
 
   // Focus input when chatbot opens
   useEffect(() => {
@@ -509,7 +505,7 @@ const Chatbot: React.FC = memo(() => {
             </div>
           ))}
           {/* Typing Indicator */}
-          {isTyping && (
+          {false && (
             <div className="flex justify-start mb-4">
               <div className="bg-white rounded-2xl rounded-bl-none px-4 py-3 shadow-sm border border-gray-200">
                 <div className="flex space-x-2">
@@ -544,19 +540,40 @@ const Chatbot: React.FC = memo(() => {
             </div>
           </div>
           <div className="flex space-x-2">
-            <input
-              ref={inputRef}
-              type="text"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && handleUserMessage(inputValue)}
-              placeholder="Type your message..."
-              className="flex-1 px-4 py-3 bg-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              disabled={isTyping}
-            />
+            <div className="flex-1">
+              <Typewriter
+                options={{
+                  strings: [
+                    'Type your message...',
+                    'Ask me anything...',
+                    'How can I help?',
+                    'Send a message...',
+                    'Start typing...'
+                  ],
+                  autoStart: true,
+                  loop: true,
+                  delay: 75,
+                  deleteSpeed: 50,
+                  cursor: '|',
+                  cursorClassName: 'text-blue-500',
+                  wrapperClassName: "text-gray-500",
+                  devMode: false
+                }}
+              />
+              <input
+                ref={inputRef}
+                type="text"
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                onKeyPress={(e) => e.key === 'Enter' && handleUserMessage(inputValue)}
+                placeholder="Type your message..."
+                className="flex-1 px-4 py-3 bg-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                disabled={isTyping}
+              />
+            </div>
             <button
               onClick={() => handleUserMessage(inputValue)}
-              disabled={!inputValue.trim() || isTyping}
+              disabled={!inputValue.trim()}
               className="px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl hover:opacity-90 
                 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
               aria-label="Send message"
