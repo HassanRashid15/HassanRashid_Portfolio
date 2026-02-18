@@ -83,6 +83,13 @@ export default function RootLayout({
         
         {/* Preload critical CSS */}
         <link rel="preload" href="/_next/static/css/app/layout.css" as="style" />
+        
+        {/* Preload critical fonts */}
+        <link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" as="style" />
+        <link 
+          rel="stylesheet" 
+          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" 
+        />
                 
         {/* Resource hints for better performance */}
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
@@ -98,6 +105,18 @@ export default function RootLayout({
                   for(let registration of registrations) {
                     registration.unregister();
                   }
+                });
+              }
+              
+              // Preload critical resources for LCP
+              if ('requestIdleCallback' in window) {
+                requestIdleCallback(() => {
+                  // Preload non-critical resources during idle time
+                  const preloadLink = document.createElement('link');
+                  preloadLink.rel = 'preload';
+                  preloadLink.href = '/Assets/Images/portfolioimg.webp';
+                  preloadLink.as = 'image';
+                  document.head.appendChild(preloadLink);
                 });
               }
             `,

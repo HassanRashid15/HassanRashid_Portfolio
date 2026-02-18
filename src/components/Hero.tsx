@@ -113,7 +113,8 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 1 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          className="absolute bottom-8 left-1/2"
+          style={{ transform: 'translateX(-50%)' }}
         >
           <a
             href="#about"
@@ -142,21 +143,23 @@ function CircleImage() {
 
         {/* Circular image content */}
         <div className="w-full h-full relative transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] rounded-full overflow-hidden group-hover:scale-105">
-          {/* Profile image */}
+          {/* Profile image - Optimized for LCP */}
           <picture>
             <source
-              srcSet="Assets/Images/portfolioimg.webp 1x, Assets/Images/portfolioimg.webp 1.5x, Assets/Images/portfolioimg.webp 2x"
+              srcSet="/Assets/Images/portfolioimg.webp 1x, /Assets/Images/portfolioimg.webp 1.5x, /Assets/Images/portfolioimg.webp 2x"
               type="image/webp"
               sizes="(max-width: 440px) 224px, (max-width: 1024px) 320px, 448px"
             />
             <img
-              src="Assets/Images/portfolioimg.webp"
+              src="/Assets/Images/portfolioimg.webp"
               alt="Profile Image"
               className="w-full h-full object-cover"
-              loading="lazy"
+              loading="eager"
               width="448"
               height="448"
               sizes="(max-width: 440px) 224px, (max-width: 1024px) 320px, 448px"
+              decoding="async"
+              fetchPriority="high"
             />
           </picture>
 
