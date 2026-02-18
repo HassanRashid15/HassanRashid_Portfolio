@@ -1,19 +1,53 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { About } from "@/components/About";
+import { useState, useEffect, useCallback } from 'react';
 import dynamic from "next/dynamic";
-import { SkillsMarquee } from "@/components/SkillsMarquee";
-import { Footer } from "@/components/Footer";
-import WelcomeScreen from "@/components/welcomscreen";
-import { Providers } from "@/components/Providers";
-import { ServicesAndMetrics } from "@/components/ServicesAndMetrics";
 
-// Lazy load heavy components
+// Lazy load all components to reduce initial bundle size
+const Header = dynamic(() => import("@/components/Header").then(mod => ({ default: mod.Header })), {
+  loading: () => <div className="h-16 bg-background/80 backdrop-blur-sm" />,
+  ssr: true // Critical for layout
+});
+
+const Hero = dynamic(() => import("@/components/Hero").then(mod => ({ default: mod.Hero })), {
+  loading: () => <div className="min-h-screen flex items-center justify-center"><div className="animate-pulse">Loading...</div></div>,
+  ssr: true // Above the fold
+});
+
+const About = dynamic(() => import("@/components/About").then(mod => ({ default: mod.About })), {
+  loading: () => <div className="py-20 text-center">Loading about...</div>,
+  ssr: false
+});
+
+const ServicesAndMetrics = dynamic(() => import("@/components/ServicesAndMetrics").then(mod => ({ default: mod.ServicesAndMetrics })), {
+  loading: () => <div className="py-20 text-center">Loading services...</div>,
+  ssr: false
+});
+
+const SkillsMarquee = dynamic(() => import("@/components/SkillsMarquee").then(mod => ({ default: mod.SkillsMarquee })), {
+  loading: () => <div className="py-20 text-center">Loading skills...</div>,
+  ssr: false
+});
+
+const Footer = dynamic(() => import("@/components/Footer").then(mod => ({ default: mod.Footer })), {
+  loading: () => <div className="h-20 bg-background/80 backdrop-blur-sm" />,
+  ssr: true // Critical for layout
+});
+
+const WelcomeScreen = dynamic(() => import("@/components/welcomscreen").then(mod => ({ default: mod.default })), {
+  loading: () => null,
+  ssr: false
+});
+
+const Providers = dynamic(() => import("@/components/Providers").then(mod => ({ default: mod.Providers })), {
+  loading: () => <div className="min-h-screen">Loading...</div>,
+  ssr: false
+});
+
+// Lazy load heavy components with intersection observer
 const Projects = dynamic(() => import("@/components/Projects").then(mod => ({ default: mod.Projects })), {
-  loading: () => <div className="py-20 text-center">Loading projects...</div>
+  loading: () => <div className="py-20 text-center">Loading projects...</div>,
+  ssr: false
 });
 
 const Experience = dynamic(() => import("@/components/Experience").then(mod => ({ default: mod.Experience })), {
@@ -36,37 +70,52 @@ export function HomeContent() {
     const [showWelcomeScreen, setShowWelcomeScreen] = useState(false);
 
     useEffect(() => {
-        // Only run on client
+        // Optimize DOM operations to prevent forced reflows
         const wasShown = localStorage.getItem('welcomeScreenShown') === 'true';
 
         if (!wasShown) {
-            setWelcomeScreenDismissed(false);
-            setShowWelcomeScreen(true);
+            // Batch DOM updates to prevent reflows
+            requestAnimationFrame(() => {
+                setWelcomeScreenDismissed(false);
+                setShowWelcomeScreen(true);
+            });
         } else {
             // Ensure classes are clean for returning users
-            document.documentElement.classList.remove('welcome-loading');
+            if (typeof document !== 'undefined') {
+                document.documentElement.classList.remove('welcome-loading');
+            }
 
-            // Handle scroll to hash if present in URL
-            if (window.location.hash) {
+            // Optimize scroll handling to prevent layout thrashing
+            if (typeof window !== 'undefined' && window.location.hash) {
                 const id = window.location.hash.substring(1);
-                // Large enough delay to ensure components like Experience are fully rendered and measured
-                setTimeout(() => {
+                
+                // Use requestAnimationFrame to prevent forced reflows
+                requestAnimationFrame(() => {
                     const element = document.getElementById(id);
                     if (element) {
-                        element.scrollIntoView({ behavior: 'smooth' });
+                        // Use scrollIntoView with reduced options for better performance
+                        element.scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
                     }
-                }, 800);
+                });
             }
         }
     }, []);
 
-    const handleWelcomeScreenDismiss = () => {
+    const handleWelcomeScreenDismiss = useCallback(() => {
+        // Batch state updates to prevent multiple re-renders
         setWelcomeScreenDismissed(true);
         setShowWelcomeScreen(false);
-        if (typeof document !== 'undefined') {
-            document.documentElement.classList.remove('welcome-loading');
-        }
-    };
+        
+        // Use requestAnimationFrame for DOM operations
+        requestAnimationFrame(() => {
+            if (typeof document !== 'undefined') {
+                document.documentElement.classList.remove('welcome-loading');
+            }
+        });
+    }, []);
 
     return (
         <Providers showChatbot={welcomeScreenDismissed}>

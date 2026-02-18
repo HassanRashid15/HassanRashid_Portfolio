@@ -2,18 +2,20 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono, Bai_Jamjuree } from "next/font/google";
 import "@/index.css";
 
+// Optimize font loading to reduce render-blocking
 const inter = Inter({ 
   subsets: ["latin"], 
   variable: "--font-inter",
   display: 'swap',
-  preload: true
+  preload: false // Load on demand to reduce blocking
 });
 
 const spaceGrotesk = Space_Grotesk({ 
   subsets: ["latin"], 
   variable: "--font-space-grotesk",
   display: 'swap',
-  preload: true
+  preload: true, // Critical font, preload it
+  weight: ['300', '400', '500', '600', '700'], // Specify weights to reduce payload
 });
 
 const jetbrainsMono = JetBrains_Mono({ 
@@ -25,10 +27,10 @@ const jetbrainsMono = JetBrains_Mono({
 
 const baiJamjuree = Bai_Jamjuree({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600"], // Reduced weights for smaller payload
   variable: "--font-bai-jamjuree",
   display: 'swap',
-  preload: true
+  preload: false // Load on demand
 });
 
 export const metadata: Metadata = {
@@ -63,9 +65,13 @@ export default function RootLayout({
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              body { font-family: var(--font-space-grotesk), sans-serif; }
+              body { font-family: system-ui, -apple-system, sans-serif; } /* Fallback font */
               .critical-fade-in { animation: fadeIn 0.6s ease-in; }
               @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+              /* Prevent layout shift */
+              .hero-gradient { min-height: 100vh; }
+              .loading-skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: loading 1.5s infinite; }
+              @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
             `,
           }}
         />
@@ -74,32 +80,23 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preload" href="/Assets/Images/portfolioimg.webp" as="image" type="image/webp" />
+        
+        {/* Preload critical CSS */}
+        <link rel="preload" href="/_next/static/css/app/layout.css" as="style" />
                 
         {/* Resource hints for better performance */}
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
         <link rel="dns-prefetch" href="//fonts.gstatic.com" />
         
-        {/* Unregister service workers for development */}
+        {/* Optimized service worker management */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              // Aggressive service worker cleanup
-              if ('serviceWorker' in navigator) {
-                // Unregister all service workers
+              // Optimized service worker cleanup
+              if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
                 navigator.serviceWorker.getRegistrations().then(function(registrations) {
                   for(let registration of registrations) {
                     registration.unregister();
-                  }
-                }).then(function() {
-                  // Also clear any caches
-                  if ('caches' in window) {
-                    caches.keys().then(function(cacheNames) {
-                      return Promise.all(
-                        cacheNames.map(function(cacheName) {
-                          return caches.delete(cacheName);
-                        })
-                      );
-                    });
                   }
                 });
               }

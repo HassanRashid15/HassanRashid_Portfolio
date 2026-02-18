@@ -6,16 +6,83 @@ const nextConfig: NextConfig = {
         formats: ['image/webp', 'image/avif'],
         deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
         imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+        minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
     },
     allowedDevOrigins: ["*.replit.dev", "*.repl.co"],
     // Enable compression and optimization
     compress: true,
     poweredByHeader: false,
-    // Optimize bundle splitting
+    
+    // Optimize bundle splitting and reduce unused code
     experimental: {
         optimizePackageImports: ['framer-motion', 'lucide-react'],
+        optimizeCss: true,
     },
-    // Remove cache headers for development to fix initial load issues
+    
+    // Configure webpack for better optimization
+    webpack: (config, { dev, isServer }) => {
+        // Reduce bundle size by optimizing imports
+        if (!dev && !isServer) {
+            config.optimization.splitChunks = {
+                chunks: 'all',
+                cacheGroups: {
+                    vendor: {
+                        test: /[\\/]node_modules[\\/]/,
+                        name: 'vendors',
+                        chunks: 'all',
+                        priority: 10,
+                    },
+                    common: {
+                        name: 'common',
+                        minChunks: 2,
+                        chunks: 'all',
+                        priority: 5,
+                        reuseExistingChunk: true,
+                    },
+                },
+            };
+        }
+        
+        return config;
+    },
+    
+    // Headers for efficient caching
+    async headers() {
+        return [
+            {
+                source: '/_next/static/(.*)',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=31536000, immutable',
+                    },
+                ],
+            },
+            {
+                source: '/Assets/Images/(.*)',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=31536000, immutable',
+                    },
+                ],
+            },
+            {
+                source: '/(.*\\.(css|js|woff|woff2|ttf|eot))',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=31536000, immutable',
+                    },
+                ],
+            },
+        ];
+    },
+    
+    // Redirects for better SEO and performance
+    async redirects() {
+        return [];
+    },
 };
 
 export default nextConfig;
