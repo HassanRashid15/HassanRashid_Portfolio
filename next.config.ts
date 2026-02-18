@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
     experimental: {
         optimizePackageImports: ['framer-motion', 'lucide-react'],
     },
+    // Remove cache headers for development to fix initial load issues
 };
 
 export default nextConfig;

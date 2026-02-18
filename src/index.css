@@ -46,13 +46,6 @@
 
   }
 
-  /* Prevent flash of main content when welcome screen is showing */
-  html.welcome-loading .main-content-wrapper {
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
-
   .dark {
     --background: 240 10% 4%;
     --foreground: 0 0% 98%;

@@ -270,12 +270,8 @@ const Chatbot: React.FC = memo(() => {
     addMessage(message, true);
     setInputValue('');
 
-    // Show typing indicator
-    setIsTyping(true);
-
     // Simulate bot thinking
     setTimeout(() => {
-      setIsTyping(false);
       const botResponse = getBotResponse(message);
       addMessage(botResponse.text, false, botResponse.type);
     }, 800 + Math.random() * 700);
@@ -298,16 +294,38 @@ const Chatbot: React.FC = memo(() => {
         setIsEmailModalOpen(true);
         break;
       case 'quote':
+        handleUserMessage('I need a quote for a project');
+        break;
       case 'services':
+        handleUserMessage('What services do you offer');
+        break;
       case 'portfolio':
+        handleUserMessage('Show me your portfolio projects');
+        break;
       case 'contact':
-        const actionMessages: { [key: string]: string } = {
-          'quote': 'I need a quote for a project',
-          'services': 'What services do you offer',
-          'portfolio': 'Show me your portfolio projects',
-          'contact': 'How can I contact you'
-        };
-        handleUserMessage(actionMessages[action]);
+        handleUserMessage('How can I contact you');
+        break;
+      case 'end-conversation':
+        addMessage('Thank you for chatting! Feel free to reach out anytime. 😊', false);
+        setTimeout(() => {
+          // Clear conversation and reset to initial state
+          setMessages([
+            {
+              id: '1',
+              text: "Hi! 👋 I'm Hassan's assistant. How can I assist you today?",
+              isUser: false,
+              timestamp: new Date(),
+            },
+            {
+              id: '2',
+              text: "You can ask me about:",
+              isUser: false,
+              timestamp: new Date(),
+            },
+          ]);
+          setInputValue('');
+          setIsOpen(false);
+        }, 2000);
         break;
     }
   }, [addMessage, handleUserMessage]);
@@ -541,41 +559,20 @@ const Chatbot: React.FC = memo(() => {
           </div>
           <div className="flex space-x-2">
             <div className="flex-1">
-              <Typewriter
-                options={{
-                  strings: [
-                    'Type your message...',
-                    'Ask me anything...',
-                    'How can I help?',
-                    'Send a message...',
-                    'Start typing...'
-                  ],
-                  autoStart: true,
-                  loop: true,
-                  delay: 75,
-                  deleteSpeed: 50,
-                  cursor: '|',
-                  cursorClassName: 'text-blue-500',
-                  wrapperClassName: "text-gray-500",
-                  devMode: false
-                }}
-              />
               <input
-                ref={inputRef}
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && handleUserMessage(inputValue)}
+                onKeyPress={(e) => e.key === 'Enter' && !e.shiftKey && handleUserMessage(inputValue)}
                 placeholder="Type your message..."
-                className="flex-1 px-4 py-3 bg-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                disabled={isTyping}
+                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+                aria-label="Send message"
               />
             </div>
             <button
               onClick={() => handleUserMessage(inputValue)}
               disabled={!inputValue.trim()}
-              className="px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl hover:opacity-90 
-                disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+              className="px-4 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
               aria-label="Send message"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -585,8 +582,6 @@ const Chatbot: React.FC = memo(() => {
           </div>
         </div>
       </div>
-
-      {/* Email Modal */}
       {isEmailModalOpen && (
         <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl">

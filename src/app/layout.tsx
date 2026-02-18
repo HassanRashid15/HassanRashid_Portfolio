@@ -79,62 +79,29 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="//fonts.googleapis.com" />
         <link rel="dns-prefetch" href="//fonts.gstatic.com" />
         
+        {/* Unregister service workers for development */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              (function () {
-                const wasShown = localStorage.getItem('welcomeScreenShown') === 'true';
-                if (!wasShown && window.location.pathname === '/') {
-                  document.documentElement.classList.add('welcome-loading');
-                  const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-                  document.addEventListener('DOMContentLoaded', function() {
-                    const staticScreen = document.getElementById('welcome-screen-static');
-                    if (staticScreen && theme === 'dark') {
-                      staticScreen.classList.add('dark');
-                    }
-                  });
-                }
-              })();
-            `,
-          }}
-        />
-        <style
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{
-            __html: `
-              html.welcome-loading .main-content-wrapper,
-              html.welcome-loading .global-bg-container {
-                display: none !important;
-              }
-              #welcome-screen-static {
-                position: fixed;
-                inset: 0;
-                z-index: 99;
-                background: white;
-                display: none;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                font-family: sans-serif;
-              }
-              #welcome-screen-static.dark {
-                background: #0a0a0a;
-              }
-              #welcome-screen-static.dark .static-hello {
-                color: white;
-              }
-              html.welcome-loading #welcome-screen-static {
-                display: flex;
-              }
-              .static-hello {
-                font-size: 5rem;
-                font-weight: 600;
-                color: black;
-                letter-spacing: -0.02em;
-                font-family: 'Bai Jamjuree', sans-serif;
-              }
-              #welcome-screen-static.dark .static-hello {
-                color: white;
+              // Aggressive service worker cleanup
+              if ('serviceWorker' in navigator) {
+                // Unregister all service workers
+                navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                  for(let registration of registrations) {
+                    registration.unregister();
+                  }
+                }).then(function() {
+                  // Also clear any caches
+                  if ('caches' in window) {
+                    caches.keys().then(function(cacheNames) {
+                      return Promise.all(
+                        cacheNames.map(function(cacheName) {
+                          return caches.delete(cacheName);
+                        })
+                      );
+                    });
+                  }
+                });
               }
             `,
           }}
