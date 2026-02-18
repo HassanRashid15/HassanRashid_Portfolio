@@ -216,7 +216,7 @@ export const Testimonials = memo(function Testimonials() {
                         </motion.div>
 
                         <div className="flex-1 min-w-0">
-                          <h4 className="font-semibold text-foreground mb-1">{testimonial.name}</h4>
+                          <div className="font-semibold text-foreground mb-1">{testimonial.name}</div>
                           <p className="text-sm text-muted-foreground line-clamp-2">{testimonial.title}</p>
                           <p className="text-sm text-primary/70">{testimonial.company}</p>
                         </div>

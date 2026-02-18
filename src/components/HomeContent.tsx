@@ -71,10 +71,18 @@ export function HomeContent() {
     return (
         <Providers showChatbot={welcomeScreenDismissed}>
             <main className="bg-transparent relative">
+                {/* Skip to main content link for keyboard navigation */}
+                <a 
+                    href="#main-content" 
+                    className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary text-primary-foreground px-4 py-2 rounded-md z-50"
+                >
+                    Skip to main content
+                </a>
                 {showWelcomeScreen && <WelcomeScreen onDismiss={handleWelcomeScreenDismiss} />}
                 <div
                     className={`main-content-wrapper relative z-10 transition-opacity duration-1000 ${welcomeScreenDismissed ? 'opacity-100' : 'opacity-0 pointer-events-none'
                         }`}
+                    id="main-content"
                 >
                     <Header />
                     <Hero />

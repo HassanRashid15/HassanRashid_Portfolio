@@ -452,7 +452,7 @@ const Chatbot: React.FC = memo(() => {
                 </svg>
               </div>
               <div>
-                <h3 className="font-semibold">Hassan's Assistant</h3>
+                <div className="font-semibold">Hassan's Assistant</div>
                 <p className="text-sm text-white/80">Online</p>
               </div>
             </div>
@@ -588,7 +588,7 @@ const Chatbot: React.FC = memo(() => {
             {/* Header */}
             <div className="p-6 border-b border-gray-200">
               <div className="flex items-center justify-between">
-                <h3 className="text-xl font-semibold text-gray-900">Send Email to Hassan</h3>
+                <h2 className="text-xl font-semibold text-gray-900">Send Email to Hassan</h2>
                 <button
                   onClick={() => setIsEmailModalOpen(false)}
                   className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
