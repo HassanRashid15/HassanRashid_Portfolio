@@ -61,14 +61,137 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Critical CSS only */}
+        {/* Critical CSS inlined to prevent render blocking */}
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              body { font-family: system-ui, -apple-system, sans-serif; }
-              .critical-fade-in { animation: fadeIn 0.6s ease-in; }
-              @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-              .hero-gradient { min-height: 100vh; }
+              /* Critical above-the-fold styles */
+              * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+              }
+              
+              body {
+                font-family: system-ui, -apple-system, sans-serif;
+                line-height: 1.5;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+              }
+              
+              .min-h-screen {
+                min-height: 100vh;
+              }
+              
+              .flex {
+                display: flex;
+              }
+              
+              .items-center {
+                align-items: center;
+              }
+              
+              .justify-center {
+                justify-content: center;
+              }
+              
+              .relative {
+                position: relative;
+              }
+              
+              .overflow-hidden {
+                overflow: hidden;
+              }
+              
+              .container {
+                width: 100%;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 1rem;
+              }
+              
+              @media (min-width: 640px) {
+                .container {
+                  padding: 0 1.5rem;
+                }
+              }
+              
+              .text-center {
+                text-align: center;
+              }
+              
+              @media (min-width: 1024px) {
+                .text-center {
+                  text-align: left;
+                }
+              }
+              
+              .hero-gradient {
+                position: relative;
+              }
+              
+              .hero-gradient::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.1);
+                z-index: 1;
+              }
+              
+              .relative.z-10 {
+                position: relative;
+                z-index: 10;
+              }
+              
+              .grid {
+                display: grid;
+              }
+              
+              @media (min-width: 1024px) {
+                .lg\\:grid-cols-2 {
+                  grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+              }
+              
+              .gap-12 {
+                gap: 3rem;
+              }
+              
+              @media (min-width: 1024px) {
+                .lg\\:gap-16 {
+                  gap: 4rem;
+                }
+              }
+              
+              .max-w-7xl {
+                max-width: 80rem;
+              }
+              
+              .mx-auto {
+                margin-left: auto;
+                margin-right: auto;
+              }
+              
+              .animate-fade-in {
+                animation: fadeIn 0.6s ease-in;
+              }
+              
+              @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+              }
+              
+              /* Prevent layout shift */
+              .skeleton {
+                background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+                background-size: 200% 100%;
+                animation: loading 1.5s infinite;
+              }
+              
+              @keyframes loading {
+                0% { background-position: 200% 0; }
+                100% { background-position: -200% 0; }
+              }
             `,
           }}
         />

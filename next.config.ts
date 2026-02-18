@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
     experimental: {
         optimizePackageImports: ['framer-motion', 'lucide-react'],
         optimizeCss: true,
+        optimizeServerReact: true,
     },
     
     // Configure webpack for better optimization
