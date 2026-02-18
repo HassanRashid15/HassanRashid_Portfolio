@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
+import Image from "next/image";
 
 export function Hero() {
   return (
@@ -144,24 +145,17 @@ function CircleImage() {
         {/* Circular image content */}
         <div className="w-full h-full relative transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] rounded-full overflow-hidden group-hover:scale-105">
           {/* Profile image - Optimized for LCP */}
-          <picture>
-            <source
-              srcSet="/Assets/Images/portfolioimg.webp 1x, /Assets/Images/portfolioimg.webp 1.5x, /Assets/Images/portfolioimg.webp 2x"
-              type="image/webp"
-              sizes="(max-width: 440px) 224px, (max-width: 1024px) 320px, 448px"
-            />
-            <img
-              src="/Assets/Images/portfolioimg.webp"
-              alt="Profile Image"
-              className="w-full h-full object-cover"
-              loading="eager"
-              width="448"
-              height="448"
-              sizes="(max-width: 440px) 224px, (max-width: 1024px) 320px, 448px"
-              decoding="async"
-              fetchPriority="high"
-            />
-          </picture>
+          <Image
+            src="/Assets/Images/portfolioimg.webp"
+            alt="Profile Image"
+            fill
+            className="object-cover"
+            sizes="(max-width: 440px) 224px, (max-width: 1024px) 320px, 448px"
+            priority={true}
+            quality={85}
+            placeholder="blur"
+            blurDataURL="data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAQAcJaQAA3AA/v3AgAA="
+          />
 
           {/* Hover overlay */}
           <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-primary/10 opacity-0 transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] rounded-full pointer-events-none group-hover:opacity-100" />
