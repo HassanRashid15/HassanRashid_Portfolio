@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
     compress: true,
     poweredByHeader: false,
     
+    // Fix turbopack root warning
+    turbopack: {
+        root: process.cwd(),
+    },
+    
     // Optimize bundle splitting and reduce unused code
     experimental: {
         optimizePackageImports: ['framer-motion', 'lucide-react'],
@@ -68,7 +73,7 @@ const nextConfig: NextConfig = {
                 ],
             },
             {
-                source: '/(.*\\.(css|js|woff|woff2|ttf|eot))',
+                source: '/:path*.(css|js|woff|woff2|ttf|eot)',
                 headers: [
                     {
                         key: 'Cache-Control',
