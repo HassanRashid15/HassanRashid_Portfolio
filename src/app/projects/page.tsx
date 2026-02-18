@@ -11,6 +11,7 @@ import { Footer } from "@/components/Footer";
 import projectsData from "@/data/projects.json";
 import { FaFigma, FaReact, FaNodeJs, FaPython, FaAws, FaDocker, FaGitAlt, FaSass } from "react-icons/fa";
 import { SiTypescript, SiNextdotjs, SiTailwindcss, SiMongodb, SiPostgresql, SiGraphql, SiJest, SiCypress } from "react-icons/si";
+import { Providers } from "@/components/Providers";
 
 // Define project type
 type ProjectType = 'all' | 'live' | 'figma' | 'ai';
@@ -63,8 +64,9 @@ export default function ProjectsPage() {
     if (!isMounted) return null;
 
     return (
-        <div className="min-h-screen bg-transparent text-foreground">
-            <Header />
+        <Providers>
+            <div className="min-h-screen bg-transparent text-foreground">
+                <Header />
             {/* Hero Section */}
             <section className="py-32 relative">
                 <div className="container mx-auto px-4">
@@ -202,7 +204,8 @@ export default function ProjectsPage() {
                 </div>
             </section>
             <Footer />
-        </div>
+            </div>
+        </Providers>
     );
 }
 

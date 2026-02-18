@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono, Bai_Jamjuree } from "next/font/google";
 import "@/index.css";
-import { Providers } from "@/components/Providers";
 
 const inter = Inter({ 
   subsets: ["latin"], 
@@ -142,14 +141,12 @@ export default function RootLayout({
         />
       </head>
       <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${baiJamjuree.variable} font-sans antialiased bg-background text-foreground`}>
-        <Providers>
-          <div className="global-bg-container">
-            <AnimatedBackground />
-          </div>
-          <div id="root" className="relative z-10">
-            {children}
-          </div>
-        </Providers>
+        <div className="global-bg-container">
+          <AnimatedBackground />
+        </div>
+        <div id="root" className="relative z-10">
+          {children}
+        </div>
       </body>
     </html>
   );

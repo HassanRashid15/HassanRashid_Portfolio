@@ -1,0 +1,158 @@
+"use client";
+
+import React from 'react';
+import { motion } from 'framer-motion';
+import { useInView } from 'framer-motion';
+import servicesMetricsData from '@/data/services.json';
+
+interface ServiceCardProps {
+    title: string;
+    description: string;
+    technologies?: string;
+    color: string;
+}
+
+const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, technologies, color }) => {
+    const ref = React.useRef(null);
+    const isInView = useInView(ref, { once: true, amount: 0.3 });
+
+    return (
+        <motion.div
+            ref={ref}
+            className="relative p-6 rounded-xl shadow-lg overflow-hidden backdrop-filter backdrop-blur-sm bg-white/[0.05] group"
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            whileHover={{ scale: 1.02, boxShadow: '0 0 40px rgba(0,255,255,0.2)' }}
+            transition={{ duration: 0.6 }}
+        >
+            <div className={`h-1 w-12 rounded-full mb-2 transition-all duration-300 group-hover:w-16`} style={{ backgroundColor: color }}></div>
+            <h3 className="text-xl font-bold text-white mb-2 mt-4">{title}</h3>
+            <p className="text-gray-300 text-sm mb-4">{description}</p>
+            {technologies && (
+                <div className="flex flex-wrap gap-1.5 mt-3">
+                    {technologies.split(', ').map((tech, index) => (
+                        <span
+                            key={index}
+                            className="px-2 py-1 text-xs font-medium rounded-full border"
+                            style={{
+                                backgroundColor: `${color}20`,
+                                borderColor: `${color}40`,
+                                color: `${color}`
+                            }}
+                        >
+                            {tech}
+                        </span>
+                    ))}
+                </div>
+            )}
+        </motion.div>
+    );
+};
+
+interface MetricProps {
+    value: string;
+    label: string;
+    color: string;
+}
+
+const Metric: React.FC<MetricProps> = ({ value, label, color }) => {
+    const ref = React.useRef(null);
+    const isInView = useInView(ref, { once: true, amount: 0.5 });
+
+    return (
+        <div className="text-center" ref={ref}>
+            <motion.p
+                className="text-5xl font-bold mb-2"
+                style={{ color }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6 }}
+            >
+                {value}
+            </motion.p>
+            <motion.p
+                className="text-gray-400 text-sm uppercase tracking-wider"
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.2 }}
+            >
+                {label}
+            </motion.p>
+        </div>
+    );
+};
+
+export const ServicesAndMetrics: React.FC = () => {
+    const { services, metrics } = servicesMetricsData;
+
+    return (
+        <section className="py-20 relative overflow-hidden">
+            {/* Diagonal light streak effect */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-transparent via-blue-500/10 to-transparent transform rotate-12 scale-150"></div>
+                <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-transparent via-purple-500/10 to-transparent transform -rotate-12 scale-150"></div>
+            </div>
+
+            <div className="container mx-auto px-4 relative z-10">
+                {/* Services Section */}
+                <div className="mb-20">
+                    <motion.div
+                        className="text-center mb-12"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6 }}
+                    >
+                        <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                            My <span className="text-gradient">Services</span>
+                        </h2>
+                        <p className="text-gray-400 max-w-2xl mx-auto">
+                            Comprehensive solutions tailored to transform your business challenges into opportunities
+                        </p>
+                    </motion.div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {services.map((service) => (
+                            <ServiceCard
+                                key={service.title}
+                                title={service.title}
+                                description={service.description}
+                                technologies={service.technologies}
+                                color={service.color}
+                            />
+                        ))}
+                    </div>
+                </div>
+
+                {/* Metrics Section */}
+                <div>
+                    <motion.div
+                        className="text-center mb-12"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6 }}
+                    >
+                        <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                            Key <span className="text-gradient">Metrics</span>
+                        </h2>
+                        <p className="text-gray-400 max-w-2xl mx-auto">
+                            Quantifiable results that demonstrate expertise and impact
+                        </p>
+                    </motion.div>
+
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                        {metrics.map((metric) => (
+                            <Metric
+                                key={metric.label}
+                                value={metric.value}
+                                label={metric.label}
+                                color={metric.color}
+                            />
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};

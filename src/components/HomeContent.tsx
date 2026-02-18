@@ -8,6 +8,8 @@ import dynamic from "next/dynamic";
 import { SkillsMarquee } from "@/components/SkillsMarquee";
 import { Footer } from "@/components/Footer";
 import WelcomeScreen from "@/components/welcomscreen";
+import { Providers } from "@/components/Providers";
+import { ServicesAndMetrics } from "@/components/ServicesAndMetrics";
 
 // Lazy load heavy components
 const Projects = dynamic(() => import("@/components/Projects").then(mod => ({ default: mod.Projects })), {
@@ -67,22 +69,26 @@ export function HomeContent() {
     };
 
     return (
-        <main className="bg-transparent relative">
-            {showWelcomeScreen && <WelcomeScreen onDismiss={handleWelcomeScreenDismiss} />}
-            <div
-                className={`main-content-wrapper relative z-10 transition-opacity duration-1000 ${welcomeScreenDismissed ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                    }`}
-            >
-                <Header />
-                <Hero />
-                <About />
-                <Projects />
-                <Experience />
-                <SkillsMarquee />
-                <Testimonials />
-                <Contact />
-                <Footer />
-            </div>
-        </main>
+        <Providers showChatbot={welcomeScreenDismissed}>
+            <main className="bg-transparent relative">
+                {showWelcomeScreen && <WelcomeScreen onDismiss={handleWelcomeScreenDismiss} />}
+                <div
+                    className={`main-content-wrapper relative z-10 transition-opacity duration-1000 ${welcomeScreenDismissed ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                        }`}
+                >
+                    <Header />
+                    <Hero />
+                       <ServicesAndMetrics />
+                    <About />
+                 
+                    <Projects />
+                    <Experience />
+                    <SkillsMarquee />
+                    <Testimonials />
+                    <Contact />
+                    <Footer />
+                </div>
+            </main>
+        </Providers>
     );
 }

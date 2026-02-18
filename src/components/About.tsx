@@ -108,7 +108,9 @@ export function About() {
         transition={{ duration: 0.6, delay: index * 0.1 }}
         className="skill-card bg-[var(--card-dark)] border border-gray-700 hover:border-[var(--primary-color)] hover:translate-y-[-4px] hover:shadow-[0_10px_30px_rgba(var(--primary-color-rgb),0.2)] transition-all duration-300 p-4 sm:p-5 md:p-6 cursor-pointer rounded-lg sm:rounded-xl relative technical-skill-boxes"
       >
+
         <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
+
           <div className="flex-1 min-w-0 w-full">
             <div className="top-bar-container mb-2">
               <div className="top-bar h-1 w-12 bg-gradient-to-r from-[var(--primary-color)] to-transparent rounded-full"></div>
@@ -173,7 +175,28 @@ export function About() {
 
   return (
     <section id="about" className="technical-skills-section py-8 sm:py-12 md:py-16 md:pt-0">
+
       <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12 sm:mb-16">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6"
+            style={{ color: "var(--text-color)" }}
+          >
+            About <span className="text-primary">Me</span>
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed"
+            style={{ color: "var(--text-color)" }}
+          >
+            Passionate frontend developer crafting beautiful, responsive web experiences with modern technologies
+          </motion.p>
+        </div>
         <div className="max-w-full mx-auto relative">
           <div className="p-4 sm:p-6 md:p-8 lg:p-12 pt-0 sm:pt-0 md:pt-0 lg:pt-0 px-0">
             <div className="flex flex-col lg:flex-row lg:items-start gap-6 sm:gap-8 lg:gap-12 technical-skills-custom-box pb-10">

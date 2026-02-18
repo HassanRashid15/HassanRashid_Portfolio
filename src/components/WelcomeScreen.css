@@ -82,7 +82,6 @@ html.welcome-screen-active::-webkit-scrollbar {
 }
 
 .welcome-hello-container {
-  margin-bottom: 2rem;
   height: 160px;
   display: flex;
   align-items: center;
@@ -114,7 +113,6 @@ html.welcome-screen-active::-webkit-scrollbar {
   will-change: opacity, transform, filter;
   filter: blur(0px);
   display: flex;
-  gap: 0.1em;
 }
 
 .welcome-char {
@@ -129,7 +127,6 @@ html.welcome-screen-active::-webkit-scrollbar {
 }
 
 .welcome-continue-btn {
-  margin-top: 2rem;
   padding: 0.8rem 4rem;
   font-size: 1.2rem;
   font-weight: 600;

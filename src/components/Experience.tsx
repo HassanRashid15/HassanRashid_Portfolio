@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export function Experience() {
   const progressLineRef = useRef(null);
@@ -6,6 +6,8 @@ export function Experience() {
   const experienceItemsRef = useRef([]);
   const tickingRef = useRef(false);
   const observerRef = useRef(null);
+  const number01Ref = useRef(null);
+  const [is01Transparent, setIs01Transparent] = useState(false);
 
   // Add item to experienceItemsRef
   const addToRefs = (el) => {
@@ -99,6 +101,18 @@ export function Experience() {
       { threshold: 0.1 }
     );
 
+    // Set up observer for "01" element transparency
+    const number01Observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIs01Transparent(true);
+        } else {
+          setIs01Transparent(false);
+        }
+      },
+      { threshold: 0.5 } // Trigger when 50% of the element is visible
+    );
+
     // Set up MutationObserver for DOM changes
     observerRef.current = new MutationObserver(() => {
       if (!tickingRef.current) {
@@ -106,8 +120,8 @@ export function Experience() {
           updateProgressLine();
           tickingRef.current = false;
         });
-        tickingRef.current = true;
       }
+      tickingRef.current = true;
     });
 
     if (experienceSectionRef.current) {
@@ -120,9 +134,14 @@ export function Experience() {
       });
     }
 
+    if (number01Ref.current) {
+      number01Observer.observe(number01Ref.current);
+    }
+
     // Cleanup
     return () => {
       intersectionObserver.disconnect();
+      number01Observer.disconnect();
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
 
@@ -202,8 +221,12 @@ export function Experience() {
               <div className="flex items-start space-x-8">
                 <div className="flex-shrink-0 -ml-20 relative">
                   <div
-                    className="text-5xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-none relative z-10 px-2"
-                    style={{ color: 'hsl(var(--foreground))', backgroundColor: 'hsl(var(--background))' }}
+                    ref={number01Ref}
+                    className="text-5xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-none relative z-10 px-2 transition-all duration-500 ease-out"
+                    style={{ 
+                      color: 'hsl(var(--foreground))', 
+                      backgroundColor: is01Transparent ? 'transparent' : 'hsl(var(--background))'
+                    }}
                   >
                     01
                   </div>

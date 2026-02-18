@@ -18,34 +18,12 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
   const buttonRef = useRef(null);
   const screenRef = useRef(null);
 
-  // Set classes on mount
-  useEffect(() => {
-    // Determine theme immediately on mount
-    const savedTheme = localStorage.getItem('theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    setTheme(savedTheme);
-
-    document.documentElement.classList.add(config.settings.classes.active);
-    document.body.classList.add(config.settings.classes.active);
-
-    // Small delay to ensure React has rendered the interactive screen before hiding the static one
-    const timer = setTimeout(() => {
-      if (typeof document !== 'undefined') {
-        document.documentElement.classList.remove('welcome-loading');
-      }
-    }, 100);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Language animation - GSAP version with enhanced smoothness
-  useEffect(() => {
-    if (!isVisible || !helloRef.current) return;
+  const animateLanguages = useCallback(() => {
+    if (!helloRef.current) return;
 
     let langIndex = 0;
-    let animationFrame: number;
-
-    const animateLanguages = useCallback(() => {
+    
+    const runAnimation = () => {
       if (!helloRef.current) return;
 
       if (langIndex >= config.languages.length) {
@@ -66,7 +44,7 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
       const tl = gsap.timeline({
         onComplete: () => {
           langIndex++;
-          animateLanguages();
+          runAnimation();
         }
       });
 
@@ -108,15 +86,37 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
         delay: isFirstWord ? 1.5 : 0.8,
         ease: "expo.in"
       });
-    }, [helloRef, config.languages]);
-    
-    // Start animation
-    animateLanguages();
-
-    return () => {
-      // Cleanup
     };
-  }, [isVisible]);
+
+    runAnimation();
+  }, [helloRef, config.languages]);
+
+  // Set classes on mount
+  useEffect(() => {
+    // Determine theme immediately on mount
+    const savedTheme = localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    setTheme(savedTheme);
+
+    document.documentElement.classList.add(config.settings.classes.active);
+    document.body.classList.add(config.settings.classes.active);
+
+    // Small delay to ensure React has rendered the interactive screen before hiding the static one
+    const timer = setTimeout(() => {
+      if (typeof document !== 'undefined') {
+        document.documentElement.classList.remove('welcome-loading');
+      }
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Language animation - GSAP version with enhanced smoothness
+  useEffect(() => {
+    if (!isVisible) return;
+    
+    animateLanguages();
+  }, [isVisible, animateLanguages]);
 
   // Show button with a more elegant entrance
   useEffect(() => {

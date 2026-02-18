@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ExternalLink, Globe, User, Clock, Briefcase, ChevronLeft, ChevronRight, X, Quote } from 'lucide-react';
 import gsap from 'gsap';
 import { CaseStudyModal } from "@/components/CaseStudyModal";
+import { Providers } from "@/components/Providers";
 
 function ProjectDetailContent() {
     const searchParams = useSearchParams();
@@ -51,8 +52,9 @@ function ProjectDetailContent() {
     );
 
     return (
-        <div className="min-h-screen bg-transparent text-foreground font-sans selection:bg-primary/30">
-            <Header />
+        <Providers>
+            <div className="min-h-screen bg-transparent text-foreground font-sans selection:bg-primary/30">
+                <Header />
 
             <main className="pt-24 pb-20">
                 <div className="container mx-auto px-6 max-w-7xl">
@@ -280,7 +282,8 @@ function ProjectDetailContent() {
                     </motion.div>
                 )}
             </AnimatePresence>
-        </div>
+            </div>
+        </Providers>
     );
 }
 

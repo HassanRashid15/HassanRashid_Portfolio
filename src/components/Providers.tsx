@@ -14,7 +14,7 @@ const Chatbot = dynamic(() => import("@/components/Chatbot").then(mod => ({ defa
   ssr: false
 });
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ children, showChatbot = true }: { children: React.ReactNode; showChatbot?: boolean }) {
     const [queryClient] = useState(() => new QueryClient());
 
     return (
@@ -24,7 +24,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
                     {children}
                     <Toaster />
                     <Sonner />
-                    <Chatbot />
+                    {showChatbot && <Chatbot />}
                 </TooltipProvider>
             </ThemeProvider>
         </QueryClientProvider>
