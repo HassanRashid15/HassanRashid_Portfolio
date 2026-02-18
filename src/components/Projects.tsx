@@ -587,7 +587,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                           className="rounded-2xl h-14 w-14 border border-border/50 hover:border-primary/50 hover:bg-primary/10 transition-all duration-300"
                           asChild
                         >
-                          <a href={project.github} target="_blank" rel="noopener noreferrer">
+                          <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`}>
                             <Github className="w-6 h-6" />
                           </a>
                         </Button>

@@ -242,15 +242,15 @@ export function Experience() {
                         </h4>
                       </div>
                       <div className="flex items-end flex-col gap-1">
-                        <h2 className="text-sm mt-2 font-semibold" style={{ color: 'hsl(var(--muted-foreground))' }}>
+                        <p className="text-sm mt-2 font-semibold" style={{ color: 'hsl(var(--muted-foreground))' }}>
                           October 2023 - October 2024
-                        </h2>
-                        <h2
+                        </p>
+                        <p
                           className="text-sm mt-2 px-8 py-1 rounded-full font-bold"
                           style={{ backgroundColor: 'hsl(var(--secondary))', color: 'hsl(var(--foreground))' }}
                         >
                           1 year
-                        </h2>
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -304,9 +304,9 @@ export function Experience() {
                         </h4>
                       </div>
                       <div className="flex items-end flex-col experience-item-year-custom">
-                        <h2 className="text-sm font-semibold mt-2" style={{ color: 'hsl(var(--muted-foreground))' }}>
+                        <p className="text-sm font-semibold mt-2" style={{ color: 'hsl(var(--muted-foreground))' }}>
                           October 2024
-                        </h2>
+                        </p>
                         <div
                           className="text-sm mt-2 px-8 py-1 rounded-full font-bold"
                           style={{ backgroundColor: 'hsl(var(--secondary))', color: 'hsl(var(--foreground))' }}
