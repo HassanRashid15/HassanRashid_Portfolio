@@ -40,7 +40,7 @@ export const Header = memo(function Header() {
       className="fixed top-0 left-0 right-0 z-50 px-4 py-4"
     >
       <nav className="glass rounded-full max-w-5xl mx-auto px-6 py-3 flex items-center justify-between">
-        <a href="#" className="text-xl font-bold text-gradient">
+        <a href="#" className="text-xl font-bold text-gradient" aria-label="Go to homepage">
           {"<Dev />"}
         </a>
 
