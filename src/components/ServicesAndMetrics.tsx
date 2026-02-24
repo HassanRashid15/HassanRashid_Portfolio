@@ -3,6 +3,17 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
+import { 
+  FaShieldAlt, 
+  FaCheckCircle, 
+  FaReact, 
+  FaMobileAlt,
+  FaBriefcase,
+  FaUsers,
+  FaUser,
+  FaBuilding,
+  FaCheck
+} from 'react-icons/fa';
 import servicesMetricsData from '@/data/services.json';
 
 interface ServiceCardProps {
@@ -10,11 +21,26 @@ interface ServiceCardProps {
     description: string;
     technologies?: string;
     color: string;
+    icon?: string;
 }
 
-const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, technologies, color }) => {
+const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, technologies, color, icon }) => {
     const ref = React.useRef(null);
     const isInView = useInView(ref, { once: true, amount: 0.3 });
+
+    // Map icon names to React Icon components
+    const iconMap: { [key: string]: React.ComponentType<any> } = {
+        'FaShieldAlt': FaShieldAlt,
+        'FaCheckCircle': FaCheckCircle,
+        'FaReact': FaReact,
+        'FaMobileAlt': FaMobileAlt,
+        'FaBriefcase': FaBriefcase,
+        'FaUser': FaUser,
+        'FaBuilding': FaBuilding,
+        'FaCheck': FaCheck
+    };
+
+    const IconComponent = icon ? iconMap[icon] : null;
 
     return (
         <motion.div
@@ -25,6 +51,19 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, technolog
             whileHover={{ scale: 1.02, boxShadow: '0 0 40px rgba(0,255,255,0.2)' }}
             transition={{ duration: 0.6 }}
         >
+            {IconComponent && (
+                <motion.div
+                    className="mb-4"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                    transition={{ duration: 0.6 }}
+                >
+                    <IconComponent 
+                        size={32} 
+                        style={{ color }} 
+                    />
+                </motion.div>
+            )}
             <div className={`h-1 w-12 rounded-full mb-2 transition-all duration-300 group-hover:w-16`} style={{ backgroundColor: color }}></div>
             <h3 className="text-xl font-bold text-white mb-2 mt-4">{title}</h3>
             <p className="text-gray-300 text-sm mb-4">{description}</p>
@@ -53,14 +92,43 @@ interface MetricProps {
     value: string;
     label: string;
     color: string;
+    icon?: string;
 }
 
-const Metric: React.FC<MetricProps> = ({ value, label, color }) => {
+const Metric: React.FC<MetricProps> = ({ value, label, color, icon }) => {
     const ref = React.useRef(null);
     const isInView = useInView(ref, { once: true, amount: 0.5 });
 
+    // Map icon names to React Icon components
+    const iconMap: { [key: string]: React.ComponentType<any> } = {
+        'FaShieldAlt': FaShieldAlt,
+        'FaCheckCircle': FaCheckCircle,
+        'FaReact': FaReact,
+        'FaMobileAlt': FaMobileAlt,
+        'FaBriefcase': FaBriefcase,
+        'FaUsers': FaUsers,
+        'FaUser': FaUser,
+        'FaBuilding': FaBuilding,
+        'FaCheck': FaCheck
+    };
+
+    const IconComponent = icon ? iconMap[icon] : null;
+
     return (
         <div className="text-center" ref={ref}>
+            {IconComponent && (
+                <motion.div
+                    className="mb-4 flex justify-center"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                    transition={{ duration: 0.6 }}
+                >
+                    <IconComponent 
+                        size={32} 
+                        style={{ color }} 
+                    />
+                </motion.div>
+            )}
             <motion.p
                 className="text-5xl font-bold mb-2"
                 style={{ color }}
@@ -119,6 +187,7 @@ export const ServicesAndMetrics: React.FC = () => {
                                 description={service.description}
                                 technologies={service.technologies}
                                 color={service.color}
+                                icon={service.icon}
                             />
                         ))}
                     </div>
@@ -148,6 +217,7 @@ export const ServicesAndMetrics: React.FC = () => {
                                 value={metric.value}
                                 label={metric.label}
                                 color={metric.color}
+                                icon={metric.icon}
                             />
                         ))}
                     </div>

@@ -55,7 +55,7 @@ export const Testimonials = memo(function Testimonials() {
     dots: true,
     infinite: true,
     speed: 500,
-    slidesToShow: 4,
+    slidesToShow: 3,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 4000,
@@ -143,17 +143,17 @@ export const Testimonials = memo(function Testimonials() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6"
           >
             <Star className="w-4 h-4 text-primary fill-primary" />
-            <p className="text-primary font-mono text-sm md:text-base font-semibold">04. Testimonials</p>
+            <p className="text-primary font-mono text-sm font-semibold">04. Testimonials</p>
           </motion.div>
 
           <motion.h2
-            className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4"
+            className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold mb-4"
             variants={itemVariants}
           >
             What People <span className="text-gradient glow-text">Say</span>
           </motion.h2>
 
-          <motion.p className="text-muted-foreground max-w-2xl mx-auto text-lg" variants={itemVariants}>
+          <motion.p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg" variants={itemVariants}>
             Feedback from clients and colleagues I've had the pleasure to work with.
           </motion.p>
 
@@ -198,7 +198,7 @@ export const Testimonials = memo(function Testimonials() {
 
                     {/* Testimonial Text */}
                     <div className="flex-grow min-h-[120px] mb-6">
-                      <p className="text-muted-foreground line-clamp-6 leading-relaxed">
+                      <p className="text-muted-foreground line-clamp-6 leading-relaxed text-sm md:text-base">
                         "{testimonial.text}"
                       </p>
                     </div>
@@ -216,9 +216,9 @@ export const Testimonials = memo(function Testimonials() {
                         </motion.div>
 
                         <div className="flex-1 min-w-0">
-                          <div className="font-semibold text-foreground mb-1">{testimonial.name}</div>
+                          <div className="font-semibold text-foreground mb-1 text-base">{testimonial.name}</div>
                           <p className="text-sm text-muted-foreground line-clamp-2">{testimonial.title}</p>
-                          <p className="text-sm text-primary/70">{testimonial.company}</p>
+                          <p className="text-xs text-primary/70">{testimonial.company}</p>
                         </div>
 
                         {testimonial.linkedInUrl && (

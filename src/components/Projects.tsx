@@ -195,7 +195,7 @@ export function Projects() {
                 stiffness: 80,
                 damping: 12
               }}
-              className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 md:mb-8"
+              className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-8"
             >
               <motion.span 
                 className="inline-block"
@@ -227,7 +227,7 @@ export function Projects() {
                 stiffness: 60,
                 damping: 15
               }}
-              className="text-muted-foreground max-w-2xl mx-auto text-lg md:text-xl leading-relaxed"
+              className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg leading-relaxed"
             >
               A curated selection of projects showcasing my expertise in building
               modern web applications from concept to deployment.
@@ -513,7 +513,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                       />
                     </div>
                   )}
-                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text group-hover:from-primary group-hover:to-accent transition-all duration-500">
+                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text group-hover:from-primary group-hover:to-accent transition-all duration-500">
                     {project.title}
                   </h3>
                 </div>
@@ -521,7 +521,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 {/* Subtitle with icon */}
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-[2px] bg-gradient-to-r from-primary to-accent rounded-full" />
-                  <p className="text-xl md:text-2xl text-primary font-semibold">
+                  <p className="text-lg md:text-xl text-primary font-semibold">
                     {project.subtitle}
                   </p>
                 </div>
@@ -530,7 +530,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 <div className="relative group/card">
                   <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-accent/10 rounded-2xl blur-xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-500" />
                   <div className="relative glass rounded-2xl p-6 border border-border/50 hover:border-primary/40 transition-all duration-300 backdrop-blur-xl">
-                    <p className="text-muted-foreground leading-relaxed md:leading-loose text-base md:text-lg">
+                    <p className="text-muted-foreground leading-relaxed md:leading-loose text-sm md:text-base">
                       {project.description}
                     </p>
                   </div>
@@ -545,7 +545,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                       animate={isInView ? { opacity: 1, scale: 1 } : {}}
                       transition={{ duration: 0.2, delay: 0.5 + i * 0.05 }}
                       whileHover={{ scale: 1.05, y: -2 }}
-                      className="px-4 py-2 text-sm font-semibold bg-secondary/80 text-foreground rounded-xl border border-border/50 hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-all duration-300 cursor-default shadow-sm"
+                      className="px-4 py-2 text-xs font-semibold bg-secondary/80 text-foreground rounded-xl border border-border/50 hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-all duration-300 cursor-default shadow-sm"
                     >
                       {tag}
                     </motion.span>
@@ -560,7 +560,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                       asChild
                     >
                       <a href={project.live} target="_blank" rel="noopener noreferrer">
-                        <span className="relative z-10 text-base">Visit Live Site</span>
+                        <span className="relative z-10 text-sm">Visit Live Site</span>
                         <ArrowRight className="relative z-10 w-5 h-5 ml-2 transition-transform group-hover/btn:translate-x-1" />
                         <div className="absolute inset-0 bg-gradient-to-r from-accent to-primary opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300" />
                       </a>
@@ -610,12 +610,12 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
             className="mt-16 md:mt-24 pt-8 md:pt-12 border-t border-border/50"
           >
             <div className="text-center space-y-4">
-              <p className="text-lg md:text-xl text-muted-foreground">
+              <p className="text-base md:text-lg text-muted-foreground">
                 Interested in seeing all my work?
               </p>
               <motion.a
                 href="/projects"
-                className="group inline-flex items-center gap-3 text-xl font-semibold text-primary hover:text-primary/80 transition-colors"
+                className="group inline-flex items-center gap-3 text-lg font-semibold text-primary hover:text-primary/80 transition-colors"
                 whileHover={{ scale: 1.02 }}
               >
                 <span>Explore All {cachedData?.length || 0} Projects</span>

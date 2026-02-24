@@ -1,74 +1,67 @@
 [
-  {
-    "id": "ecommerce-platform",
-    "title": "E-Commerce Platform",
-    "subtitle": "Full-Stack E-Commerce Solution",
-    "description": "A modern e-commerce solution with real-time inventory management, secure payment processing via Stripe, and an intuitive admin dashboard. Features include product filtering, wishlist functionality, and order tracking.",
-    "tags": [
-      "React",
-      "TypeScript",
-      "Tailwind",
-      "Stripe",
-      "Node.js"
+ {
+  "id": "docmed",
+  "title": "Docmed",
+  "subtitle": "Healthcare E-Commerce & Pharmacy Management Platform",
+  "description": "Docmed is a scalable healthcare e-commerce platform designed for pharmacies and medical suppliers. It enables real-time medicine inventory tracking, secure online prescription-based purchases, Stripe-powered payment processing, and a comprehensive admin dashboard for managing orders, stock, and users. The system ensures accuracy, compliance readiness, and high availability during peak healthcare demand periods.",
+  "tags": [
+    "React", "TypeScript",
+    "Tailwind CSS",
+    "Node.js"
+  ],
+  "image": "https://images.unsplash.com/photo-1557821552-17105176677c?w=1200",
+  "live": "https://docmed-2ydp02dba-hassanrashid15s-projects.vercel.app/",
+  "github": "https://github.com/username/ecommerce-platform",
+  "logo": "/Assets/Images/portfolioimg.webp",
+  "resultScreenshots": [
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
+    "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=800",
+    "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800",
+    "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800"
+  ],
+  "caseStudy": {
+    "painPoints": [
+      "Manual inventory tracking leading to stock discrepancies in pharmacies",
+      "Delayed updates on medicine availability",
+      "Complex checkout process for prescription-based orders",
+      "Scalability issues during high-demand healthcare seasons"
     ],
-    "image": "https://images.unsplash.com/photo-1557821552-17105176677c?w=1200",
-    "live": "https://ecommerce-demo.vercel.app",
-    "github": "https://github.com/username/ecommerce-platform",
-    "logo": "/Assets/Images/portfolioimg.webp",
-    "resultScreenshots": [
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
-      "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=800",
-      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800",
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800"
+    "overview": {
+      "challenge": "Develop a secure and scalable healthcare e-commerce system capable of handling prescription validation, real-time medicine inventory, and high concurrent users.",
+      "solution": "Built a React-based SPA integrated with serverless backend services, real-time stock synchronization, and secure Stripe payment processing.",
+      "impact": "Improved operational efficiency, reduced medicine stock errors, and enhanced patient purchasing experience.",
+      "client": "Docmed Healthcare Solutions",
+      "industry": "Healthcare & Pharmacy Technology",
+      "duration": "6 Months",
+      "teamSize": "3 Developers, 1 UI/UX Designer"
+    },
+    "challenge": [
+      "Inaccurate stock visibility causing overselling of medicines",
+      "Poor mobile experience affecting patient accessibility",
+      "Lack of automation in pharmacy order management",
+      "System downtime during peak seasonal demand"
     ],
-    "caseStudy": {
-      "painPoints": [
-        "High infrastructure costs during idle periods",
-        "Legacy codebase making new features difficult to implement",
-        "Inconsistent data between inventory and frontend"
-      ],
-      "overview": {
-        "challenge": "Build a scalable e-commerce platform that handles high traffic during sales events",
-        "solution": "Developed a React-based SPA with serverless backend and optimized caching",
-        "impact": "Increased conversion rates by 40% and reduced page load times by 60%",
-        "client": "TechRetail Inc.",
-        "industry": "E-Commerce",
-        "duration": "6 months",
-        "teamSize": "3 developers, 1 designer"
-      },
-      "challenge": [
-        "Existing platform couldn't handle traffic spikes during flash sales",
-        "Poor mobile experience leading to high bounce rates",
-        "Complex checkout flow causing cart abandonment",
-        "Lack of real-time inventory updates causing overselling"
-      ],
-      "solution": [
-        "Built a React-based SPA with optimistic UI updates",
-        "Implemented serverless architecture for auto-scaling",
-        "Designed mobile-first responsive interface",
-        "Integrated real-time WebSocket connections for inventory"
-      ],
-      "process": [
-        "Discovery phase: Analyzed existing platform pain points and user behavior",
-        "Architecture design: Planned scalable microservices structure",
-        "UI/UX redesign: Created wireframes and prototypes for mobile-first approach",
-        "Development sprints: Two-week iterations with continuous deployment",
-        "Testing & QA: Load testing, accessibility audits, and user acceptance testing"
-      ],
-      "results": [
-        "40% increase in conversion rates within first month",
-        "60% faster page load times across all devices",
-        "99.9% uptime during major sale events",
-        "35% reduction in cart abandonment rate"
-      ],
-      "technical": [
-        "React 18 with Suspense for code splitting",
-        "Node.js serverless functions on AWS Lambda",
-        "PostgreSQL with Redis caching layer",
-        "Stripe Payment Intents API"
-      ]
-    }
-  },
+    "solution": [
+      "Implemented real-time inventory management with WebSocket integration",
+      "Designed a mobile-first responsive healthcare storefront"
+    ],
+    "process": [
+      "Requirement gathering with pharmacy workflow analysis",
+      "Designing HIPAA-aware architecture considerations",
+      "Creating accessible and user-friendly UI for patients"
+    ],
+    "results": [
+      "35% improvement in order processing efficiency",
+      "50% faster medicine search and filtering",
+      "99.9% system uptime during peak demand",
+      "Reduced inventory mismatch incidents by 40%"
+    ],
+    "technical": [
+      "Frontend: React 18, Tailwind CSS",
+      "Backend: Node.js serverless architecture"
+    ]
+  }
+},
   {
     "id": "task-management-app",
     "title": "Task Management App",

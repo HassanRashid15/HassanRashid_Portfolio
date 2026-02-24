@@ -56,8 +56,8 @@ export default function ProjectsPage() {
 
     const tabs = [
         { id: 'all' as ProjectType, label: 'All Projects', icon: <Globe className="w-4 h-4" />, count: projectsData.length },
-        { id: 'live' as ProjectType, label: 'Live Projects', icon: <ExternalLink className="w-4 h-4" />, count: projectsData.filter(p => p.live !== "#").length },
-        { id: 'figma' as ProjectType, label: 'Figma to Code', icon: <FaFigma className="w-4 h-4" />, count: projectsData.filter(p => p.tags.includes("Figma") || p.tags.includes("Design")).length },
+        { id: 'live' as ProjectType, label: 'Live Projects', icon: <div className="relative flex items-center"><div className="w-4 h-4" /><span className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></span></div>, count: projectsData.filter(p => p.live !== "#").length },
+        { id: 'figma' as ProjectType, label: 'Figma Convertor', icon: <FaFigma className="w-4 h-4" />, count: projectsData.filter(p => p.tags.includes("Figma") || p.tags.includes("Design")).length },
         { id: 'ai' as ProjectType, label: 'AI Featured', icon: <Cpu className="w-4 h-4" />, count: projectsData.filter(p => p.tags.includes("AI") || p.tags.includes("Machine Learning") || p.tags.includes("ML")).length }
     ];
 
@@ -68,7 +68,7 @@ export default function ProjectsPage() {
             <div className="min-h-screen bg-transparent text-foreground">
                 <Header />
             {/* Hero Section */}
-            <section className="py-32 relative">
+            <section className="py-32 relative !pb-0">
                 <div className="container mx-auto px-4">
                     <motion.div
                         ref={ref}
@@ -86,27 +86,13 @@ export default function ProjectsPage() {
                                 Each project represents unique challenges and innovative solutions.
                             </p>
 
-                            {/* Technology Stack Icons */}
-                            <div className="flex justify-center flex-wrap gap-6 mb-12">
-                                <div className="flex items-center gap-2 px-4 py-2 glass rounded-full">
-                                    <FaReact className="w-5 h-5 text-[#61DAFB]" />
-                                    <SiNextdotjs className="w-5 h-5 text-black dark:text-white" />
-                                    <SiTypescript className="w-5 h-5 text-[#3178C6]" />
-                                    <SiTailwindcss className="w-5 h-5 text-[#06B6D4]" />
-                                    <FaNodeJs className="w-5 h-5 text-[#339933]" />
-                                    <FaPython className="w-5 h-5 text-[#3776AB]" />
-                                    <SiMongodb className="w-5 h-5 text-[#47A248]" />
-                                    <FaAws className="w-5 h-5 text-[#FF9900]" />
-                                </div>
-                            </div>
-
                             {/* Tabs */}
-                            <div className="inline-flex items-center glass p-1.5 rounded-xl mb-16">
+                            <div className="inline-flex items-center glass p-1.5 rounded-full mb-3 overflow-x-auto scrollbar-hide max-w-full gap-2">
                                 {tabs.map((tab) => (
                                     <button
                                         key={tab.id}
                                         onClick={() => setActiveTab(tab.id)}
-                                        className={`flex items-center gap-2 px-6 py-3 rounded-lg transition-all duration-300 ${activeTab === tab.id
+                                        className={`flex items-center gap-2 px-4 py-3 rounded-lg transition-all duration-300 whitespace-nowrap flex-shrink-0 ${activeTab === tab.id
                                             ? 'bg-primary text-primary-foreground shadow-lg'
                                             : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
                                             }`}
@@ -237,7 +223,7 @@ function ProjectCard({ project, index }: any) {
                 transition={{ duration: 0.6, delay: index * 0.05 }}
                 className="group"
             >
-                <div className="glass-card p-8 h-full flex flex-col hover:shadow-2xl transition-all duration-300 border border-border/50 hover:border-primary/30">
+                <div className="glass-card p-5 h-full flex flex-col hover:shadow-2xl transition-all duration-300 border border-border/50 hover:border-primary/30">
                     {/* Project Type Badge */}
                     <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-2">
@@ -334,13 +320,15 @@ function ProjectCard({ project, index }: any) {
                         <div className="flex items-center gap-3">
                             <Button variant="default" size="sm" className="glow group/btn flex-1" asChild>
                                 <a href={project.live} target="_blank" rel="noopener noreferrer">
-                                    <span>View Live</span>
+                                    <span className="hidden sm:inline">View Live</span>
+                                    <span className="sm:hidden">Live</span>
                                     <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
                                 </a>
                             </Button>
                             <Button variant="outline" size="sm" className="glass flex-1" onClick={() => setModalOpen(true)}>
                                 <FileText className="w-4 h-4 mr-2" />
-                                <span>Case Study</span>
+                                <span className="hidden sm:inline">Case Study</span>
+                                <span className="sm:hidden">Study</span>
                             </Button>
                         </div>
                     </div>

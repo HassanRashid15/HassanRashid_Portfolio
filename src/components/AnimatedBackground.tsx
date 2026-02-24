@@ -4,11 +4,17 @@ import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 export function AnimatedBackground() {
-  const [isVisible, setIsVisible] = useState(true);
+  const [isVisible, setIsVisible] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Delay background animation to prioritize main content
+    const timer = setTimeout(() => {
+      setIsLoaded(true);
+    }, 100);
+
     observerRef.current = new IntersectionObserver(
       ([entry]) => {
         setIsVisible(entry.isIntersecting);
@@ -21,11 +27,16 @@ export function AnimatedBackground() {
     }
 
     return () => {
+      clearTimeout(timer);
       if (observerRef.current) {
         observerRef.current.disconnect();
       }
     };
   }, []);
+
+  if (!isLoaded) {
+    return <div ref={containerRef} className="fixed inset-0 overflow-hidden pointer-events-none z-0" />;
+  }
 
   return (
     <div ref={containerRef} className="fixed inset-0 overflow-hidden pointer-events-none z-0">

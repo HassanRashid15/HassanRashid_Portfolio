@@ -116,7 +116,7 @@ export function About() {
               <div className="top-bar h-1 w-12 bg-gradient-to-r from-[var(--primary-color)] to-transparent rounded-full"></div>
             </div>
 
-            <h4 className="text-base sm:text-lg md:text-xl font-semibold mb-2 sm:mb-3" style={{ color: "var(--text-color)" }}>
+            <h4 className="text-sm sm:text-base md:text-lg font-semibold mb-2 sm:mb-3" style={{ color: "var(--text-color)" }}>
               {skill.title}
             </h4>
 
@@ -182,7 +182,7 @@ export function About() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6"
             style={{ color: "var(--text-color)" }}
           >
             About <span className="text-primary">Me</span>
@@ -191,7 +191,7 @@ export function About() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed"
+            className="text-base sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed"
             style={{ color: "var(--text-color)" }}
           >
             Passionate frontend developer crafting beautiful, responsive web experiences with modern technologies
@@ -209,39 +209,41 @@ export function About() {
                     <div className="space-y-6 sm:space-y-8 text-base sm:text-lg leading-relaxed px-2 sm:px-0"
                       style={{ color: "var(--text-color)" }}>
                       <div className="mb-6 sm:mb-8 md:mb-10 text-center sm:text-left">
-                        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-0"
+                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-0"
                           style={{ color: "var(--text-color)" }}>
                           My Journey<span className="text-primary">.</span>
                         </h2>
                       </div>
 
-                      <div className="space-y-6 text-foreground/80">
-                        <p>
-                          I began my professional journey as a <span
-                            className="font-semibold text-primary">Front-End
-                            Intern</span> in <span className="font-semibold text-primary">2024</span> at <span className="font-semibold text-primary">Cybernest</span>,
-                          where I gained hands-on experience working on real-world projects.
-                          I strengthened my foundation in development and learned to collaborate effectively within professional teams.
-                        </p>
+                <div className="space-y-6 text-foreground/80">
+  <p>
+    I began my professional journey as a <span
+      className="font-semibold text-primary">Front-End
+      Intern</span> in <span className="font-semibold text-primary">2024</span> at <span className="font-semibold text-primary">Cybernest</span>,
+    where I gained hands-on experience working on real-world projects.
+    I strengthened my foundation in development and learned to collaborate effectively within professional teams.
+  </p>
 
-                        <p>
-                          I'm a passionate <span className="font-semibold text-primary">Front-End Web
-                            Designer</span> focused on crafting visually appealing,
-                          responsive, and user-friendly digital experiences. I enjoy
-                          creating clean, modern interfaces that adapt seamlessly across devices.
-                        </p>
+  <p>
+    I'm a passionate <span className="font-semibold text-primary">Front-End Web
+      Designer</span> focused on crafting visually appealing,
+    responsive, and user-friendly digital experiences. I enjoy
+    creating clean, modern interfaces that adapt seamlessly across devices.
+    I am also actively working with <span className="font-semibold text-primary">startup MVPs</span>,
+    helping turn early-stage ideas into functional and engaging products.
+  </p>
 
-                        <p>
-                          I have worked on projects such as <span className="font-semibold text-primary">Buoyant Health</span>, <span className="font-semibold text-primary">Jokester</span>, and <span className="font-semibold text-primary">Devstitch</span>, where
-                          I applied modern design principles and attention to detail to deliver high-quality front-end solutions.
-                        </p>
+  <p>
+    I have worked on projects such as <span className="font-semibold text-primary">Buoyant Health</span>, <span className="font-semibold text-primary">Jokester</span>, and <span className="font-semibold text-primary">Devstitch</span>, where
+    I applied modern design principles and attention to detail to deliver high-quality front-end solutions.
+  </p>
 
-                        <p>
-                          Currently, I'm seeking opportunities to <span className="font-semibold text-primary">work with
-                            companies</span> to further grow my skills. I am also starting my <span className="font-semibold text-primary">freelancing
-                              journey</span>, collaborating with individuals to turn ideas into engaging web experiences.
-                        </p>
-                      </div>
+  <p>
+    Currently, I'm seeking opportunities to <span className="font-semibold text-primary">work with
+      companies</span> to further grow my skills. I am also starting my <span className="font-semibold text-primary">freelancing
+      journey</span>, collaborating with individuals to turn ideas into engaging web experiences.
+  </p>
+</div>
                     </div>
                   </div>
 
@@ -250,7 +252,7 @@ export function About() {
 
                   {/* What Makes Me Stand Out */}
                   <div className="w-full text-center sm:text-left">
-                    <h3 className="text-2xl sm:text-3xl font-bold mb-8 md:mb-10"
+                    <h3 className="text-xl sm:text-2xl font-bold mb-8 md:mb-10"
                       style={{ color: "var(--text-color)" }}>
                       What Makes Me Stand Out<span className="text-primary">.</span>
                     </h3>
@@ -261,7 +263,7 @@ export function About() {
                         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
                           <span className="text-primary font-bold text-3xl opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0">01</span>
                           <div>
-                            <p className="font-bold text-lg" style={{ color: "var(--text-color)" }}>Web Design Principles</p>
+                            <p className="font-semibold text-base" style={{ color: "var(--text-color)" }}>Web Design Principles</p>
                             <p className="text-sm mt-1 opacity-70" style={{ color: "var(--text-color)" }}>Modern UI layouts and design standards for excellence</p>
                           </div>
                         </div>
@@ -272,7 +274,7 @@ export function About() {
                         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
                           <span className="text-primary font-bold text-3xl opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0">02</span>
                           <div>
-                            <p className="font-bold text-lg" style={{ color: "var(--text-color)" }}>Responsive Design</p>
+                            <p className="font-semibold text-base" style={{ color: "var(--text-color)" }}>Responsive Design</p>
                             <p className="text-sm mt-1 opacity-70" style={{ color: "var(--text-color)" }}>Mobile-first approach optimized for all screen sizes</p>
                           </div>
                         </div>
@@ -283,7 +285,7 @@ export function About() {
                         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
                           <span className="text-primary font-bold text-3xl opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0">03</span>
                           <div>
-                            <p className="font-bold text-lg" style={{ color: "var(--text-color)" }}>CSS Frameworks</p>
+                            <p className="font-semibold text-base" style={{ color: "var(--text-color)" }}>CSS Frameworks</p>
                             <p className="text-sm mt-1 opacity-70" style={{ color: "var(--text-color)" }}>Expertise in Tailwind CSS and Bootstrap development</p>
                           </div>
                         </div>
@@ -294,7 +296,7 @@ export function About() {
                         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
                           <span className="text-primary font-bold text-3xl opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0">04</span>
                           <div>
-                            <p className="font-bold text-lg" style={{ color: "var(--text-color)" }}>Pixel Perfect</p>
+                            <p className="font-semibold text-base" style={{ color: "var(--text-color)" }}>Pixel Perfect</p>
                             <p className="text-sm mt-1 opacity-70" style={{ color: "var(--text-color)" }}>High attention to detail across multiple browsers</p>
                           </div>
                         </div>
@@ -305,7 +307,7 @@ export function About() {
                         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
                           <span className="text-primary font-bold text-3xl opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0">05</span>
                           <div>
-                            <p className="font-bold text-lg" style={{ color: "var(--text-color)" }}>Team Collaboration</p>
+                            <p className="font-semibold text-base" style={{ color: "var(--text-color)" }}>Team Collaboration</p>
                             <p className="text-sm mt-1 opacity-70" style={{ color: "var(--text-color)" }}>Effective coordination and clear communication habits</p>
                           </div>
                         </div>
@@ -316,7 +318,7 @@ export function About() {
                         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
                           <span className="text-primary font-bold text-3xl opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0">06</span>
                           <div>
-                            <p className="font-bold text-lg" style={{ color: "var(--text-color)" }}>Deadline Driven</p>
+                            <p className="font-semibold text-base" style={{ color: "var(--text-color)" }}>Deadline Driven</p>
                             <p className="text-sm mt-1 opacity-70" style={{ color: "var(--text-color)" }}>Consistently meeting project completion milestones</p>
                           </div>
                         </div>
@@ -329,7 +331,7 @@ export function About() {
               {/* Right Side - Skills Cards */}
               <div ref={rightColumnRef} className="right-column w-full lg:w-1/2 flex flex-col relative overflow-hidden lg:h-full mt-12 lg:mt-0">
                 <div className="sticky top-0 z-10 bg-[var(--card-dark)]/90 backdrop-blur-md py-4 mb-6 text-center sm:text-left">
-                  <h3 className="text-2xl sm:text-3xl font-bold"
+                  <h3 className="text-xl sm:text-2xl font-bold"
                     style={{ color: "var(--text-color)" }}>
                     Technical Expertise<span className="text-primary">.</span>
                   </h3>

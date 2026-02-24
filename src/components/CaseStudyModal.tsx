@@ -39,7 +39,7 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl max-h-[85vh] flex flex-col bg-background border-border p-0">
-        <div className="overflow-y-auto p-6 flex-1">
+        <div className="overflow-y-auto p-6 flex-1 modal-content-scroll">
           <DialogHeader>
             <div className="flex items-center gap-4 text-left">
               {logo && (

@@ -5,6 +5,7 @@ import { Moon, Sun, Menu, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { useState, useCallback, memo, useEffect } from "react";
 import Link from "next/link";
+import { handleSmoothScroll } from "@/lib/smooth-scroll";
 
 const navLinks = [
   { href: "/#about", label: "About" },
@@ -39,8 +40,16 @@ export const Header = memo(function Header() {
       transition={{ duration: 0.6, ease: "easeOut" }}
       className="fixed top-0 left-0 right-0 z-50 px-4 py-4"
     >
-      <nav className="glass rounded-full max-w-5xl mx-auto px-6 py-3 flex items-center justify-between">
-        <a href="#" className="text-xl font-bold text-gradient" aria-label="Go to homepage">
+      <nav className="glass rounded-full max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+        <a 
+          href="#" 
+          className="text-lg font-bold text-gradient" 
+          aria-label="Go to homepage"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        >
           {"<Dev />"}
         </a>
 
@@ -50,7 +59,12 @@ export const Header = memo(function Header() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="link link--metis relative text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm font-medium font-['bely-display'] lowercase tracking-wide"
+                onClick={(e) => {
+                  if (link.href.startsWith('/#')) {
+                    handleSmoothScroll(e, link.href);
+                  }
+                }}
+                className="link link--metis relative text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm font-medium lowercase tracking-wide"
               >
                 {link.label}
               </Link>
@@ -101,8 +115,13 @@ export const Header = memo(function Header() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  onClick={closeMobileMenu}
-                  className="link link--metis relative text-muted-foreground hover:text-foreground transition-colors duration-300 py-2 font-['bely-display'] lowercase tracking-wide"
+                  onClick={(e) => {
+                    if (link.href.startsWith('/#')) {
+                      handleSmoothScroll(e, link.href);
+                    }
+                    closeMobileMenu();
+                  }}
+                  className="link link--metis relative text-muted-foreground hover:text-foreground transition-colors duration-300 py-2 text-sm font-medium lowercase tracking-wide"
                 >
                   {link.label}
                 </Link>

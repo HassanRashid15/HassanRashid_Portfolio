@@ -66,7 +66,7 @@ const Contact = dynamic(() => import("@/components/Contact").then(mod => ({ defa
 });
 
 export function HomeContent() {
-    const [welcomeScreenDismissed, setWelcomeScreenDismissed] = useState(true);
+    const [welcomeScreenDismissed, setWelcomeScreenDismissed] = useState(false);
     const [showWelcomeScreen, setShowWelcomeScreen] = useState(false);
 
     useEffect(() => {
@@ -74,12 +74,16 @@ export function HomeContent() {
         const wasShown = localStorage.getItem('welcomeScreenShown') === 'true';
 
         if (!wasShown) {
-            // Batch DOM updates to prevent reflows
+            // Show welcome screen immediately for first-time visitors
             requestAnimationFrame(() => {
                 setWelcomeScreenDismissed(false);
                 setShowWelcomeScreen(true);
             });
         } else {
+            // For returning users, show main content immediately
+            setWelcomeScreenDismissed(true);
+            setShowWelcomeScreen(false);
+            
             // Ensure classes are clean for returning users
             if (typeof document !== 'undefined') {
                 document.documentElement.classList.remove('welcome-loading');

@@ -14,8 +14,8 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"], 
   variable: "--font-space-grotesk",
   display: 'swap',
-  preload: true, // Critical font, preload it
-  weight: ['300', '400', '500', '600', '700'], // Specify weights to reduce payload
+  preload: false, // Change to false to reduce blocking
+  weight: ['400', '600'], // Reduce weights for faster loading
 });
 
 const jetbrainsMono = JetBrains_Mono({ 
@@ -52,6 +52,7 @@ export const metadata: Metadata = {
 };
 
 import { AnimatedBackground } from "@/components/AnimatedBackground";
+import { BackToTop } from "@/components/BackToTop";
 
 export default function RootLayout({
   children,
@@ -73,12 +74,13 @@ export default function RootLayout({
               }
               
               body {
-                font-family: system-ui, -apple-system, sans-serif;
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
                 line-height: 1.5;
                 -webkit-font-smoothing: antialiased;
                 -moz-osx-font-smoothing: grayscale;
               }
               
+              /* Prevent layout shift */
               .min-h-screen {
                 min-height: 100vh;
               }
@@ -126,71 +128,14 @@ export default function RootLayout({
                 }
               }
               
-              .hero-gradient {
-                position: relative;
+              /* Hide scrollbar utility */
+              .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
               }
               
-              .hero-gradient::before {
-                content: '';
-                position: absolute;
-                inset: 0;
-                background: rgba(0, 0, 0, 0.1);
-                z-index: 1;
-              }
-              
-              .relative.z-10 {
-                position: relative;
-                z-index: 10;
-              }
-              
-              .grid {
-                display: grid;
-              }
-              
-              @media (min-width: 1024px) {
-                .lg\\:grid-cols-2 {
-                  grid-template-columns: repeat(2, minmax(0, 1fr));
-                }
-              }
-              
-              .gap-12 {
-                gap: 3rem;
-              }
-              
-              @media (min-width: 1024px) {
-                .lg\\:gap-16 {
-                  gap: 4rem;
-                }
-              }
-              
-              .max-w-7xl {
-                max-width: 80rem;
-              }
-              
-              .mx-auto {
-                margin-left: auto;
-                margin-right: auto;
-              }
-              
-              .animate-fade-in {
-                animation: fadeIn 0.6s ease-in;
-              }
-              
-              @keyframes fadeIn {
-                from { opacity: 0; }
-                to { opacity: 1; }
-              }
-              
-              /* Prevent layout shift */
-              .skeleton {
-                background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-                background-size: 200% 100%;
-                animation: loading 1.5s infinite;
-              }
-              
-              @keyframes loading {
-                0% { background-position: 200% 0; }
-                100% { background-position: -200% 0; }
+              .scrollbar-hide::-webkit-scrollbar {
+                display: none;
               }
             `,
           }}
@@ -202,6 +147,7 @@ export default function RootLayout({
         </div>
         <div id="root" className="relative z-10">
           {children}
+          <BackToTop />
         </div>
       </body>
     </html>

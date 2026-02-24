@@ -29,7 +29,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-6"
+              className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6"
             >
               <span className="text-gradient">Alex Chen</span>
             </motion.h1>
@@ -38,7 +38,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
-              className="text-xl md:text-3xl lg:text-4xl font-semibold text-muted-foreground mb-8"
+              className="text-lg md:text-xl lg:text-2xl font-semibold text-muted-foreground mb-8"
             >
               Frontend Developer
             </motion.h2>
@@ -47,7 +47,7 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="text-muted-foreground text-base md:text-lg lg:text-xl mb-12 max-w-2xl mx-auto lg:mx-0"
+              className="text-muted-foreground text-sm md:text-base lg:text-lg mb-12 max-w-2xl mx-auto lg:mx-0"
             >
               I craft beautiful, performant web experiences with modern technologies.
               Passionate about clean code, pixel-perfect designs, and seamless user interactions.
@@ -61,13 +61,13 @@ export function Hero() {
             >
               <a
                 href="#contact"
-                className="w-full sm:w-auto px-8 py-4 bg-primary text-primary-foreground rounded-full font-semibold hover:opacity-90 transition-opacity glow text-center"
+                className="w-full sm:w-auto px-6 py-3 bg-primary text-primary-foreground rounded-full font-semibold hover:opacity-90 transition-opacity glow text-center text-base"
               >
                 Get in Touch
               </a>
               <a
                 href="#projects"
-                className="w-full sm:w-auto px-8 py-4 glass rounded-full font-semibold hover:bg-primary/10 transition-colors text-center"
+                className="w-full sm:w-auto px-6 py-3 glass rounded-full font-semibold hover:bg-primary/10 transition-colors text-center text-base"
               >
                 View Work
               </a>

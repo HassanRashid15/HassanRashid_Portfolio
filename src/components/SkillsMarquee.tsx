@@ -12,10 +12,7 @@ const skills = [
     name: "JavaScript",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
   },
-  {
-    name: "TypeScript",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-  },
+
   {
     name: "HTML5",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
@@ -49,6 +46,16 @@ const skills = [
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
   },
 
+  // Backend & Database
+  {
+    name: "Supabase",
+    icon: "https://logo.svgcdn.com/logos/supabase-icon.svg",
+  },
+  {
+    name: "Firebase",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-original.svg",
+  },
+
   // Hosting
   {
     name: "Vercel",
@@ -66,7 +73,7 @@ const skills = [
   },
   {
     name: "GSAP",
-    icon: "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/greensock.svg",
+    icon: "https://static.cdnlogo.com/logos/g/31/gsap-greensock.svg",
   },
 
   // Tools
@@ -74,6 +81,12 @@ const skills = [
     name: "Cursor",
     icon: "https://cursor.sh/favicon.ico",
   },
+    {
+    name: "Shadcn UI",
+    icon: "https://ui.shadcn.com/favicon.ico",
+  },
+
+  // https://cdn.jsdelivr.net/npm/shadcdn/+esm
 ];
 
 const MemoizedMarqueeGroup = memo(function MarqueeGroup({ items }: { items: typeof skills }) {
@@ -123,10 +136,10 @@ export const SkillsMarquee = memo(function SkillsMarquee() {
             <h2 className="text-sm font-semibold text-primary tracking-wide uppercase mb-3">
               03. Skills
             </h2>
-            <h3 className="text-3xl md:text-4xl font-bold text-foreground mb-4 tracking-tight">
+            <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-4 tracking-tight">
               Technologies I Work With
             </h3>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-base md:text-lg text-muted-foreground">
               Constantly learning and adapting to new technologies to build better solutions.
             </p>
           </motion.div>

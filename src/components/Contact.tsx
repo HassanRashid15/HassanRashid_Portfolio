@@ -87,18 +87,18 @@ export function Contact() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6"
             >
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              <p className="text-primary font-mono text-sm md:text-base font-semibold">05. Contact</p>
+              <p className="text-primary font-mono text-sm font-semibold">05. Contact</p>
             </motion.div>
 
             <motion.h2
-              className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6"
+              className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold mb-6"
               variants={itemVariants}
             >
               Get In <span className="text-gradient glow-text">Touch</span>
             </motion.h2>
 
             <motion.p
-              className="text-muted-foreground max-w-2xl mx-auto text-lg"
+              className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg"
               variants={itemVariants}
             >
               Have a project in mind or want to collaborate? I'd love to hear from you.
@@ -129,7 +129,7 @@ export function Contact() {
 
                 <div className="relative z-10">
                   <motion.h3
-                    className="text-2xl font-bold mb-6 flex items-center gap-2"
+                    className="text-xl md:text-2xl font-bold mb-6 flex items-center gap-2"
                     initial={{ opacity: 0, x: -20 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
                     transition={{ delay: 0.4 }}
@@ -139,7 +139,7 @@ export function Contact() {
                   </motion.h3>
 
                   <motion.p
-                    className="text-muted-foreground mb-8"
+                    className="text-muted-foreground mb-8 text-base"
                     initial={{ opacity: 0 }}
                     animate={isInView ? { opacity: 1 } : {}}
                     transition={{ delay: 0.5 }}
@@ -174,17 +174,17 @@ export function Contact() {
                           <item.icon className="w-5 h-5 text-primary" />
                         </motion.div>
                         <div>
-                          <p className="text-sm text-muted-foreground">{item.label}</p>
+                          <p className="text-xs text-muted-foreground">{item.label}</p>
                           {item.href ? (
                             <motion.a
                               href={item.href}
-                              className="font-medium hover:text-primary transition-colors"
+                              className="font-medium text-sm hover:text-primary transition-colors"
                               whileHover={{ scale: 1.02 }}
                             >
                               {item.value}
                             </motion.a>
                           ) : (
-                            <p className="font-medium">{item.value}</p>
+                            <p className="font-medium text-sm">{item.value}</p>
                           )}
                         </div>
                       </motion.div>
@@ -213,7 +213,7 @@ export function Contact() {
                     { id: "email", label: "Email", type: "email", placeholder: "john@example.com" },
                   ].map((field) => (
                     <motion.div key={field.id} variants={itemVariants}>
-                      <label htmlFor={field.id} className="block text-sm font-medium mb-2">
+                      <label htmlFor={field.id} className="block text-xs font-medium mb-2">
                         {field.label}
                       </label>
                       <motion.input
@@ -233,7 +233,7 @@ export function Contact() {
                   ))}
 
                   <motion.div variants={itemVariants}>
-                    <label htmlFor="message" className="block text-sm font-medium mb-2">
+                    <label htmlFor="message" className="block text-xs font-medium mb-2">
                       Message
                     </label>
                     <motion.textarea
@@ -263,7 +263,7 @@ export function Contact() {
                       whileHover={{ opacity: 1 }}
                       transition={{ duration: 0.3 }}
                     />
-                    <span className="relative z-10">Send Message</span>
+                    <span className="relative z-10 text-sm">Send Message</span>
                     <motion.div
                       className="relative z-10"
                       animate={{ x: [0, 5, 0] }}

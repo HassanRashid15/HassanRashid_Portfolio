@@ -437,7 +437,7 @@ const Chatbot: React.FC = memo(() => {
       {/* Chatbot Window */}
       <div
         ref={chatbotWindowRef}
-        className={`fixed bottom-24 right-6 w-96 h-[600px] bg-white rounded-2xl shadow-2xl 
+        className={`fixed bottom-24 right-6 w-96 h-[550px] bg-white rounded-2xl shadow-2xl 
           transition-all duration-300 transform ${isOpen ? 'translate-x-0 opacity-100' : 'translate-x-32 opacity-0 pointer-events-none'} 
           flex flex-col z-50 border border-gray-200`}
         style={{ transform: "translate3d(0,0,0)", backfaceVisibility: "hidden" }}

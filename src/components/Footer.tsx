@@ -78,7 +78,7 @@ export const Footer = memo(function Footer() {
             variants={itemVariants}
           >
             <motion.p 
-              className="font-medium text-muted-foreground flex items-center gap-2"
+              className="font-medium text-muted-foreground text-sm flex items-center gap-2"
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ delay: 0.4 }}
@@ -90,14 +90,14 @@ export const Footer = memo(function Footer() {
               >
                 <Heart className="w-4 h-4 text-destructive fill-destructive" />
               </motion.span>
-              by <span className="text-primary font-bold">HRTECH.</span>
+              by <span className="text-primary font-bold text-lg">HRTECH.</span>
             </motion.p>
           </motion.div>
 
           {/* Back to top */}
           <motion.button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="px-4 py-2 rounded-full bg-primary/10 text-primary font-medium text-sm hover:bg-primary/20 transition-colors flex items-center gap-2"
+            className="px-4 py-2 rounded-full bg-primary/10 text-primary font-medium text-base hover:bg-primary/20 transition-colors flex items-center gap-2"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
             variants={itemVariants}

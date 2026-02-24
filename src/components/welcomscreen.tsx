@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { gsap } from 'gsap';
-import config from '../data/welcomescreen.json';
+import config from '@/data/welcomescreen.json';
 import './WelcomeScreen.css';
 
 interface WelcomeScreenProps {
@@ -22,7 +22,7 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
     if (!helloRef.current) return;
 
     let langIndex = 0;
-    
+
     const runAnimation = () => {
       if (!helloRef.current) return;
 
@@ -30,8 +30,11 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
         langIndex = 0;
       }
 
-      const isFirstWord = langIndex === 0;
-      const language = config.languages[langIndex];
+      const language = config.languages[langIndex] as { text: string; lang?: string; code?: string; direction?: string };
+
+      // Apply RTL from config when present (e.g. Arabic, Urdu)
+      const dir = language.direction ?? 'ltr';
+      helloRef.current.setAttribute('dir', dir);
 
       // Clear and split text into spans for staggered animation
       helloRef.current.innerHTML = language.text
@@ -48,48 +51,43 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
         }
       });
 
-      if (!isFirstWord) {
-        // Staggered enter animation for letters
-        tl.fromTo(chars,
-          {
-            opacity: 0,
-            y: 40,
-            rotateX: -90,
-            scale: 0.8,
-            filter: 'blur(10px)'
-          },
-          {
-            duration: 0.8,
-            opacity: 1,
-            y: 0,
-            rotateX: 0,
-            scale: 1,
-            filter: 'blur(0px)',
-            stagger: 0.05,
-            ease: "expo.out"
-          }
-        );
-      } else {
-        // For first word, ensure letters are visible
-        gsap.set(chars, { opacity: 1, y: 0, scale: 1, rotateX: 0, filter: 'blur(0px)' });
-      }
+      // Always use staggered enter so loop from last → first is smooth
+      tl.fromTo(chars,
+        {
+          opacity: 0,
+          y: 30,
+          rotateX: -80,
+          scale: 0.9,
+          filter: 'blur(10px)'
+        },
+        {
+          duration: 0.7,
+          opacity: 1,
+          y: 0,
+          rotateX: 0,
+          scale: 1,
+          filter: 'blur(0px)',
+          stagger: 0.04,
+          ease: "expo.out"
+        }
+      );
 
-      // Staggered exit animation
+      // Staggered exit animation, then next word starts via onComplete
       tl.to(chars, {
-        duration: 0.6,
+        duration: 0.5,
         opacity: 0,
-        y: -40,
+        y: -20,
         rotateX: 90,
-        scale: 1.2,
+        scale: 1.1,
         filter: 'blur(10px)',
-        stagger: 0.03,
-        delay: isFirstWord ? 1.5 : 0.8,
+        stagger: 0.01,
+        delay: 1.4,
         ease: "expo.in"
       });
     };
 
     runAnimation();
-  }, [helloRef, config.languages]);
+  }, []);
 
   // Set classes on mount
   useEffect(() => {

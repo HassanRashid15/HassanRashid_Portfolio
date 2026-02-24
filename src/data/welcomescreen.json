@@ -10,21 +10,23 @@
     "classes": {
       "active": "welcome-screen-active",
       "hidden": "welcome-screen-hidden"
-    }
+    },
+    "defaultLanguage": "ar"
   },
   "languages": [
+
     {
       "text": "Hello",
       "lang": "English",
       "code": "en"
     },
     {
-      "text": "Olá",
+      "text": "Bom dia",
       "lang": "Portuguese",
       "code": "pt"
     },
     {
-      "text": "Hola",
+      "text": "Buenos días",
       "lang": "Spanish",
       "code": "es"
     },
@@ -34,14 +36,9 @@
       "code": "fr"
     },
     {
-      "text": "Ciao",
+      "text": "Buongiorno",
       "lang": "Italian",
       "code": "it"
-    },
-    {
-      "text": "Aloha",
-      "lang": "Hawaiian",
-      "code": "haw"
     },
     {
       "text": "Namaste",
@@ -49,17 +46,19 @@
       "code": "hi"
     },
     {
-      "text": "Salaam",
+      "text": "Assalam o Alaikum",
+      "transliteration": "Assalam o Alaikum",
       "lang": "Arabic",
-      "code": "ar"
-    },
+      "code": "ar",
+      "default": true
+  },
     {
-      "text": "Hallo",
+      "text": "Guten Tag",
       "lang": "German",
       "code": "de"
     },
     {
-      "text": "Hej",
+      "text": "God dag",
       "lang": "Swedish",
       "code": "sv"
     },
@@ -69,9 +68,15 @@
       "code": "ru"
     },
     {
-      "text": "Ni Hao",
-      "lang": "Chinese",
+      "text": "您好",
+      "transliteration": "Nín hǎo",
+      "lang": "Chinese (Mandarin)",
       "code": "zh"
+    },
+    {
+      "text": "Goedendag",
+      "lang": "Dutch",
+      "code": "nl"
     }
   ],
   "texts": {
