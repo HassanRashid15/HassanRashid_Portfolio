@@ -18,7 +18,7 @@ export function FlipWords({
   className = "",
   typingSpeed = 30,
   deletingSpeed = 20,
-  pauseDuration = 100
+  pauseDuration = 200
 }: FlipWordsProps) {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
@@ -88,7 +88,11 @@ export function FlipWords({
             <motion.span
               key={`${char}-${index}`}
               initial={{ filter: "blur(4px)", opacity: 0 }}
-              animate={{ filter: "blur(0px)", opacity: 1 }}
+              animate={{ 
+                filter: isDeleting ? "blur(4px)" : "blur(0px)", 
+                opacity: isDeleting ? 0 : 1
+              }}
+              exit={{ filter: "blur(4px)", opacity: 0 }}
               transition={{ 
                 duration: 0.3, 
                 delay: isTyping && !isDeleting ? index * 0.05 : 0,
