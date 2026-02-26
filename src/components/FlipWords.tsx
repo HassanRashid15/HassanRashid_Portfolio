@@ -84,25 +84,29 @@ export function FlipWords({
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="inline-block tracking-tighter"
         >
-          {displayedText.split("").map((char, index) => (
-            <motion.span
-              key={`${char}-${index}`}
-              initial={{ filter: "blur(4px)", opacity: 0 }}
-              animate={{ 
-                filter: isDeleting ? "blur(4px)" : "blur(0px)", 
-                opacity: isDeleting ? 0 : 1
-              }}
-              exit={{ filter: "blur(4px)", opacity: 0 }}
-              transition={{ 
-                duration: 0.3, 
-                delay: isTyping && !isDeleting ? index * 0.05 : 0,
-                ease: "easeOut"
-              }}
-              className="inline-block"
-            >
-              {char === " " ? "\u00A0" : char}
-            </motion.span>
-          ))}
+          {currentWord.split("").map((char, index) => {
+            const charPosition = index + 1;
+            const isDisplayed = charPosition <= displayedText.length;
+            
+            return (
+              <motion.span
+                key={`${char}-${index}`}
+                initial={{ filter: "blur(4px)", opacity: 0 }}
+                animate={{ 
+                  filter: (isTyping && !isDeleting && isDisplayed) || (!isTyping && !isDeleting) ? "blur(0px)" : "blur(4px)",
+                  opacity: (isTyping && !isDeleting && isDisplayed) || (!isTyping && !isDeleting) ? 1 : 0
+                }}
+                transition={{ 
+                  duration: 0.3, 
+                  delay: isTyping && !isDeleting ? index * 0.05 : isDeleting ? (currentWord.length - index - 1) * 0.05 : 0,
+                  ease: "easeOut"
+                }}
+                className="inline-block"
+              >
+                {char === " " ? "\u00A0" : char}
+              </motion.span>
+            );
+          })}
         </motion.div>
       </AnimatePresence>
     </div>
