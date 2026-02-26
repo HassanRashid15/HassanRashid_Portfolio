@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { gsap } from 'gsap';
+import { AnimatedBackground } from '@/components/AnimatedBackground';
 import config from '@/data/welcomescreen.json';
 import './WelcomeScreen.css';
 
@@ -186,7 +187,12 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
       id="welcome-screen"
       className={`welcome-screen ${theme === 'dark' ? 'dark' : ''}`}
     >
-      <div className="welcome-content">
+      {/* Animated Background */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <AnimatedBackground />
+      </div>
+      
+      <div className="welcome-content relative z-10">
         <div className="welcome-hello-container">
           <div className="welcome-hello-wrapper">
             <div
