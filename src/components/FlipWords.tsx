@@ -18,12 +18,13 @@ export function FlipWords({
   className = "",
   typingSpeed = 30,
   deletingSpeed = 20,
-  pauseDuration = 30
+  pauseDuration = 100
 }: FlipWordsProps) {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
-  const [isTyping, setIsTyping] = useState(true);
+  const [isTyping, setIsTyping] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
   const scopeRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(scopeRef, { once: false, amount: 0.5 });
 
@@ -33,6 +34,15 @@ export function FlipWords({
     if (!isInView) return;
 
     let timeout: NodeJS.Timeout;
+
+    // Start typing after a delay when first coming into view
+    if (!hasStarted) {
+      timeout = setTimeout(() => {
+        setHasStarted(true);
+        setIsTyping(true);
+      }, 500);
+      return () => clearTimeout(timeout);
+    }
 
     if (isTyping && !isDeleting) {
       if (displayedText.length < currentWord.length) {
@@ -56,7 +66,7 @@ export function FlipWords({
     }
 
     return () => clearTimeout(timeout);
-  }, [displayedText, isTyping, isDeleting, currentWord, typingSpeed, deletingSpeed, pauseDuration, words.length, isInView]);
+  }, [displayedText, isTyping, isDeleting, currentWord, typingSpeed, deletingSpeed, pauseDuration, words.length, isInView, hasStarted]);
 
   return (
     <div ref={scopeRef} className={`inline-block ${className}`}>
