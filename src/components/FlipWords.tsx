@@ -16,9 +16,9 @@ export function FlipWords({
   words,
   duration = 1000,
   className = "",
-  typingSpeed = 30,
-  deletingSpeed = 20,
-  pauseDuration = 200
+  typingSpeed = 100,
+  deletingSpeed = 100,
+  pauseDuration = 1500
 }: FlipWordsProps) {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
@@ -84,29 +84,21 @@ export function FlipWords({
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="inline-block tracking-tighter"
         >
-          {currentWord.split("").map((char, index) => {
-            const charPosition = index + 1;
-            const isDisplayed = charPosition <= displayedText.length;
-            
-            return (
-              <motion.span
-                key={`${char}-${index}`}
-                initial={{ filter: "blur(4px)", opacity: 0 }}
-                animate={{ 
-                  filter: (isTyping && !isDeleting && isDisplayed) || (!isTyping && !isDeleting) ? "blur(0px)" : "blur(4px)",
-                  opacity: (isTyping && !isDeleting && isDisplayed) || (!isTyping && !isDeleting) ? 1 : 0
-                }}
-                transition={{ 
-                  duration: 0.3, 
-                  delay: isTyping && !isDeleting ? index * 0.05 : isDeleting ? (currentWord.length - index - 1) * 0.05 : 0,
-                  ease: "easeOut"
-                }}
-                className="inline-block"
-              >
-                {char === " " ? "\u00A0" : char}
-              </motion.span>
-            );
-          })}
+          {displayedText.split("").map((char, index) => (
+            <motion.span
+              key={`${char}-${index}`}
+              initial={{ filter: "blur(4px)", opacity: 0 }}
+              animate={{ filter: "blur(0px)", opacity: 1 }}
+              transition={{ 
+                duration: 0.3, 
+                delay: isTyping && !isDeleting ? index * 0.05 : 0,
+                ease: "easeOut"
+              }}
+              className="inline-block"
+            >
+              {char === " " ? "\u00A0" : char}
+            </motion.span>
+          ))}
         </motion.div>
       </AnimatePresence>
     </div>
