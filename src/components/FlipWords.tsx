@@ -18,7 +18,7 @@ export function FlipWords({
   className = "",
   typingSpeed = 100,
   deletingSpeed = 100,
-  pauseDuration = 1500
+  pauseDuration = 3000
 }: FlipWordsProps) {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");

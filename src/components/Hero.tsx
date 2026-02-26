@@ -53,7 +53,7 @@ export function Hero() {
                       words={["Creative Frontend Developer", "UI Focused Developer", "Interactive Web Specialist" ,"React Developer", "Digital Experience Builder", "Creative Coder"]} 
                       typingSpeed={150}
                       deletingSpeed={40}
-                      pauseDuration={1500}
+                      pauseDuration={2500}
                       className="inline-block"
                     />
                   </span>
