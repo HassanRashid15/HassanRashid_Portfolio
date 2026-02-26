@@ -176,8 +176,8 @@ export function About() {
   return (
     <section id="about" className="technical-skills-section py-8 sm:py-12 md:py-16 md:pt-0">
 
-      <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 sm:mb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 sm:mb-16">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -191,14 +191,13 @@ export function About() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-base sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed"
-            style={{ color: "var(--text-color)" }}
+            className="text-base sm:text-lg md:text-xl leading-relaxed text-gray-400"
           >
-            Passionate frontend developer crafting beautiful, responsive web experiences with modern technologies
+            Passionate Frontend Developer Crafting Beautiful, Responsive Web Experiences with Modern Technologies.
           </motion.p>
         </div>
-        <div className="max-w-full mx-auto relative">
-          <div className="p-4 sm:p-6 md:p-8 lg:p-12 pt-0 sm:pt-0 md:pt-0 lg:pt-0 px-0">
+        <div className="max-w-7xl mx-auto relative">
+          <div className="py-4 sm:py-6 md:py-8 lg:py-12 pt-0 sm:pt-0 md:pt-0 lg:pt-0">
             <div className="flex flex-col lg:flex-row lg:items-start gap-6 sm:gap-8 lg:gap-12 technical-skills-custom-box pb-10">
 
               {/* Left Side - About & What Sets Me Apart */}

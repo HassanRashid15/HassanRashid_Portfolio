@@ -191,7 +191,11 @@
   }
 
   .glow-text {
-    text-shadow: 0 0 30px hsl(var(--glow-color));
+    text-shadow: 0 0 20px hsl(var(--glow-color));
+    line-height: 1.6;
+    display: inline-block;
+    padding-bottom: 0em;
+    overflow: visible;
   }
 
   .marquee {

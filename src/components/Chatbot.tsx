@@ -70,7 +70,51 @@ const Chatbot: React.FC = memo(() => {
     greetings: [
       "Hello! 👋 How can I help you today?",
       "Hi there! What would you like to know?",
-      "Hey! I'm here to help. What can I do for you?"
+      "Hey! I'm here to help. What can I do for you?",
+      "Greetings! How may I assist you?",
+      "Hi! Feel free to ask about services, portfolio, or contact info!"
+    ],
+    thanks: [
+      "You're welcome! 😊 Is there anything else I can help you with?",
+      "My pleasure! Let me know if you have other questions.",
+      "Happy to help! What else would you like to know?",
+      "Glad I could assist! Feel free to ask more questions."
+    ],
+    goodbye: [
+      "Goodbye! 👋 Feel free to reach out anytime!",
+      "See you later! Don't hesitate to contact Hassan for your projects.",
+      "Take care! Hassan is always available for your web development needs.",
+      "Bye! Have a great day and remember Hassan for your next project!"
+    ],
+    how_are_you: [
+      "I'm doing great, thanks for asking! 😊 Ready to help you with information about Hassan's services.",
+      "I'm functioning perfectly! How can I assist you with Hassan's portfolio or services?",
+      "All systems working! What would you like to know about Hassan's web development expertise?"
+    ],
+    small_talk: [
+      "That's interesting! While I'm focused on helping with Hassan's services, portfolio, and contact information, I'd be happy to assist you with those topics. What would you like to know?",
+      "I appreciate the conversation! I'm here to help with information about Hassan's web development services, projects, and how to contact him. What can I help you with?",
+      "Great chat! I'm specifically designed to help with Hassan's professional information. Would you like to know about his services, see his portfolio, or get contact details?"
+    ],
+    who_is_hassan: [
+      "Hassan Rashid is a passionate Frontend Web Developer specializing in creating modern, responsive web applications. He transforms ideas into beautiful, functional digital experiences using cutting-edge technologies like React, Next.js, and modern JavaScript.\n\nHis focus is on delivering high-quality, user-centric solutions that help businesses succeed online. Would you like to see his portfolio or know more about his services?",
+      "Hassan Rashid is a skilled Frontend Developer with expertise in building modern web applications. He specializes in React, Next.js, and creating exceptional user experiences. His work combines technical excellence with creative design to deliver solutions that exceed client expectations.\n\nInterested in viewing his projects or learning about his services?",
+      "Hassan Rashid is a dedicated Frontend Web Developer who crafts innovative digital solutions. With expertise in modern web technologies and a keen eye for design, he helps businesses establish strong online presence through custom web applications.\n\nWould you like to explore his portfolio or discuss how he can help with your project?"
+    ],
+    what_does_hassan_do: [
+      "Hassan specializes in Frontend Web Development, creating modern and interactive web applications. His core services include:\n\n• Custom Web Application Development\n• React & Next.js Solutions\n• Responsive UI/UX Design\n• E-commerce Platforms\n• Progressive Web Apps\n• Website Optimization\n\nHe turns complex requirements into elegant, user-friendly solutions. Need help with a specific project?",
+      "Hassan is a Frontend Developer who builds modern web experiences. He works with clients to create:\n\n• Dynamic Web Applications\n• Interactive User Interfaces\n• Mobile-Responsive Designs\n• Performance-Optimized Solutions\n• Custom Component Libraries\n\nHis goal is to deliver exceptional digital experiences that drive business results. What type of project are you working on?",
+      "Hassan creates professional web applications as a Frontend Developer. His expertise covers:\n\n• Modern JavaScript Development\n• React & Next.js Applications\n• UI/UX Implementation\n• API Integration\n• Website Performance\n• Cross-Browser Compatibility\n\nHe helps businesses establish strong online presence through custom web solutions. How can he help with your project?"
+    ],
+    inappropriate: [
+      "I'm here to help with professional inquiries about Hassan's web development services, portfolio, and contact information. Let's keep our conversation respectful and focused on how Hassan can assist with your web development needs.\n\nWhat would you like to know about his services or projects?",
+      "I appreciate your interest in connecting! I'm designed to assist with professional questions about Hassan's web development work. Let's maintain a respectful conversation and focus on how I can help you with information about his services, portfolio, or contact details.\n\nWhat specific aspect of Hassan's work would you like to explore?",
+      "I'm here to provide professional assistance with Hassan's web development services. Let's keep our conversation constructive and respectful. I'd be happy to help you learn about his expertise, view his portfolio, or discuss how he can assist with your web development projects.\n\nWhat would you like to know?"
+    ],
+    abusive: [
+      "I understand you may have concerns, but I'm here to provide professional assistance. I'm designed to help with information about Hassan's web development services, portfolio, and contact information. Let's maintain a respectful conversation.\n\nIf you have specific questions about Hassan's work or services, I'm happy to help answer them professionally.",
+      "I'm committed to maintaining a professional and respectful conversation. I'm here to assist with legitimate inquiries about Hassan's web development services and portfolio. If you have genuine questions about his work or need help with a project, I'm ready to assist.\n\nHow can I help you with information about Hassan's services?",
+      "I'm here to provide professional assistance about Hassan's web development work. While I understand you may have questions, I'm designed to maintain respectful, professional conversations focused on his services, portfolio, and contact information.\n\nIf you have legitimate questions about Hassan's expertise or projects, I'm happy to help."
     ],
     services: {
       keywords: ["service", "skill", "technology", "tech", "what can you do", "expertise", "specialize"],
@@ -125,10 +169,48 @@ const Chatbot: React.FC = memo(() => {
     let responseType = 'default';
     let response = '';
 
+    // Check for abusive/inappropriate language first (highest priority)
+    const abusiveWords = ['fuck', 'shit', 'asshole', 'bitch', 'damn', 'hell', 'stupid', 'idiot', 'moron', 'dumb', 'retard', 'crap'];
+    const hasAbusive = abusiveWords.some(word => message.includes(word));
+    
+    if (hasAbusive) {
+      response = knowledgeBase.abusive[Math.floor(Math.random() * knowledgeBase.abusive.length)];
+      responseType = 'abusive';
+    }
+    // Check for inappropriate questions
+    else if (message.match(/^(what are you wearing|are you single|do you have boyfriend|sexy|hot|date me|marry me)/)) {
+      response = knowledgeBase.inappropriate[Math.floor(Math.random() * knowledgeBase.inappropriate.length)];
+      responseType = 'inappropriate';
+    }
+    // Check for "who is hassan" questions
+    else if (message.match(/^(who is hassan|who\'s hassan|tell me about hassan|what is hassan)/)) {
+      response = knowledgeBase.who_is_hassan[Math.floor(Math.random() * knowledgeBase.who_is_hassan.length)];
+      responseType = 'who_is_hassan';
+    }
+    // Check for "what does hassan do" questions
+    else if (message.match(/^(what does hassan do|what does he do|what is his job|what is his profession)/)) {
+      response = knowledgeBase.what_does_hassan_do[Math.floor(Math.random() * knowledgeBase.what_does_hassan_do.length)];
+      responseType = 'what_does_hassan_do';
+    }
     // Check for greetings
-    if (message.match(/^(hi|hello|hey|greetings|good morning|good afternoon|good evening)/)) {
+    else if (message.match(/^(hi|hello|hey|greetings|good morning|good afternoon|good evening)/)) {
       response = knowledgeBase.greetings[Math.floor(Math.random() * knowledgeBase.greetings.length)];
       responseType = 'greeting';
+    }
+    // Check for thanks
+    else if (message.match(/^(thanks|thank you|ty|thx|appreciate it)/)) {
+      response = knowledgeBase.thanks[Math.floor(Math.random() * knowledgeBase.thanks.length)];
+      responseType = 'thanks';
+    }
+    // Check for goodbye
+    else if (message.match(/^(bye|goodbye|see you|see ya|farewell|take care)/)) {
+      response = knowledgeBase.goodbye[Math.floor(Math.random() * knowledgeBase.goodbye.length)];
+      responseType = 'goodbye';
+    }
+    // Check for "how are you"
+    else if (message.match(/^(how are you|how are you doing|how\'s it going|what\'s up)/)) {
+      response = knowledgeBase.how_are_you[Math.floor(Math.random() * knowledgeBase.how_are_you.length)];
+      responseType = 'how_are_you';
     }
     // Check for services
     else if (knowledgeBase.services.keywords.some(keyword => message.includes(keyword))) {
@@ -149,6 +231,14 @@ const Chatbot: React.FC = memo(() => {
     else if (knowledgeBase.contact.keywords.some(keyword => message.includes(keyword))) {
       response = knowledgeBase.contact.response;
       responseType = 'contact';
+    }
+    // Handle small talk and other conversations
+    else if (message.length > 3 && !knowledgeBase.services.keywords.some(k => message.includes(k)) && 
+             !knowledgeBase.availability.keywords.some(k => message.includes(k)) &&
+             !knowledgeBase.portfolio.keywords.some(k => message.includes(k)) &&
+             !knowledgeBase.contact.keywords.some(k => message.includes(k))) {
+      response = knowledgeBase.small_talk[Math.floor(Math.random() * knowledgeBase.small_talk.length)];
+      responseType = 'small_talk';
     }
     // Default response
     else {
@@ -431,7 +521,6 @@ const Chatbot: React.FC = memo(() => {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
             d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
         </svg>
-        <span className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
       </button>
 
       {/* Chatbot Window */}
@@ -447,13 +536,15 @@ const Chatbot: React.FC = memo(() => {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
-                </svg>
+                {/* <img src="/Assets/Images/ai-avatar.png" alt="AI Bot" className="w-8 h-8 rounded-full object-cover" /> */}
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=200&h=200&fit=crop&crop=face" alt="AI Bot" className="w-8 h-8 rounded-full object-cover" />
               </div>
               <div>
                 <div className="font-semibold">Hassan's Assistant</div>
-                <p className="text-sm text-white/80">Online</p>
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                  <p className="text-sm text-white/80">Online</p>
+                </div>
               </div>
             </div>
             <button

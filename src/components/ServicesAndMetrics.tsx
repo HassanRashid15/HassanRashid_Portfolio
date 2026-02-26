@@ -115,10 +115,30 @@ const Metric: React.FC<MetricProps> = ({ value, label, color, icon }) => {
     const IconComponent = icon ? iconMap[icon] : null;
 
     return (
-        <div className="text-center" ref={ref}>
+        <div className="flex items-center justify-between p-6 rounded-xl shadow-lg overflow-hidden backdrop-filter backdrop-blur-sm bg-white/[0.05] group" ref={ref}>
+            <div>
+                <motion.p
+                    className="text-2xl font-bold mb-2"
+                    style={{ color }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ duration: 0.6 }}
+                >
+                    {value}
+                </motion.p>
+                
+                <motion.p
+                    className="text-gray-300 text-md mb-2"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                >
+                    {label}
+                </motion.p>
+            </div>
             {IconComponent && (
                 <motion.div
-                    className="mb-4 flex justify-center"
+                    className="ml-4 flex justify-center"
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={isInView ? { opacity: 1, scale: 1 } : {}}
                     transition={{ duration: 0.6 }}
@@ -129,25 +149,6 @@ const Metric: React.FC<MetricProps> = ({ value, label, color, icon }) => {
                     />
                 </motion.div>
             )}
-            <div>
-            <motion.p
-                className="text-5xl font-bold mb-2"
-                style={{ color }}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6 }}
-            >
-                {value}
-            </motion.p>
-            <motion.p
-                className="text-gray-400 text-sm uppercase tracking-wider"
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.2 }}
-            >
-                {label}
-            </motion.p>
-            </div>
         </div>
     );
 };
@@ -163,7 +164,7 @@ export const ServicesAndMetrics: React.FC = () => {
                 <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-transparent via-purple-500/10 to-transparent transform -rotate-12 scale-150"></div>
             </div>
 
-            <div className="container mx-auto px-4 relative z-10">
+            <div className="max-w-7xl mx-auto px-4 relative z-10">
                 {/* Services Section */}
                 <div className="mb-20">
                     <motion.div
@@ -176,7 +177,7 @@ export const ServicesAndMetrics: React.FC = () => {
                         <h2 className="text-3xl md:text-4xl font-bold mb-4">
                             My <span className="text-gradient">Services</span>
                         </h2>
-                        <p className="text-gray-400 max-w-2xl mx-auto">
+                        <p className="text-gray-400 text-xl max-w-2xl">
                             Comprehensive solutions tailored to transform your business challenges into opportunities
                         </p>
                     </motion.div>
@@ -207,7 +208,7 @@ export const ServicesAndMetrics: React.FC = () => {
                         <h2 className="text-3xl md:text-4xl font-bold mb-4">
                             Key <span className="text-gradient">Metrics</span>
                         </h2>
-                        <p className="text-gray-400 max-w-2xl mx-auto">
+                        <p className="text-gray-400 max-w-2xl text-xl">
                             Quantifiable results that demonstrate expertise and impact
                         </p>
                     </motion.div>

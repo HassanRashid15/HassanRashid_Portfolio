@@ -56,11 +56,10 @@ function ProjectDetailContent() {
             <div className="min-h-screen bg-transparent text-foreground font-sans selection:bg-primary/30">
                 <Header />
 
-            <main className="pt-24 pb-20">
-                <div className="container mx-auto px-6 max-w-7xl">
-
+            <main className="pt-24 pb-20 ">
+                <div className=" mx-auto px-6 max-w-7xl mt-16">
                     {/* Header Section - Matches top of image */}
-                    <div className="max-w-4xl mx-auto text-center mb-12">
+                    <div className="max-w-7xl mx-auto text-center mb-12">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -71,7 +70,7 @@ function ProjectDetailContent() {
                                     <img src={project.logo} alt="" className="w-full h-full object-contain" />
                                 </div>
                             )}
-                            <h1 className="text-3xl md:text-4xl font-bold flex items-center gap-3">
+                            <h1 className="text-3xl md:text-4xl font-bold flex items-center gap-3 w-full justify-between">
                                 {project.title}
                                 {project.link !== '#' && (
                                     <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-primary text-xs font-bold uppercase tracking-tighter hover:underline flex items-center">
@@ -80,7 +79,7 @@ function ProjectDetailContent() {
                                 )}
                             </h1>
                         </motion.div>
-                        <p className="text-[#888] text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+                        <p className="text-white text-mg md:text-lg max-w-7xl mx-auto leading-relaxed">
                             {project.description}
                         </p>
                     </div>
@@ -92,7 +91,7 @@ function ProjectDetailContent() {
                         transition={{ delay: 0.2 }}
                         className="mb-32 flex justify-center"
                     >
-                        <div className="relative w-full max-w-5xl group">
+                        <div className="relative w-full max-w-7xl group">
                             <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-accent/20 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
                             <div className="relative rounded-xl overflow-hidden shadow-2xl bg-[#111] border border-white/5 aspect-video flex items-center justify-center">
                                 <img
@@ -105,7 +104,7 @@ function ProjectDetailContent() {
                     </motion.div>
 
                     {/* Content Section - 2 columns for metadata and about */}
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24 max-w-6xl mx-auto">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24 max-w-7xl mx-auto">
                         {/* Sticky Left Sidebar for Metadata */}
                         <aside className="lg:col-span-3">
                             <div className="sticky top-32 p-6 rounded-2xl bg-card border border-border space-y-8">

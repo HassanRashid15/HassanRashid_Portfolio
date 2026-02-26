@@ -70,16 +70,16 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
             <TabsContent value="overview" className="mt-6 space-y-6">
               {/* Summary Card */}
               <div className="rounded-xl border border-primary/20 bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 p-6">
-                <div className="grid md:grid-cols-3 gap-6">
-                  <div>
+                <div className="grid md:grid-cols-3 gap-6 ">
+                  <div className="border border-1 p-3 rounded-xl ">
                     <h4 className="text-primary font-semibold mb-2">Challenge</h4>
                     <p className="text-sm text-muted-foreground">{caseStudy.overview.challenge}</p>
                   </div>
-                  <div>
+                  <div className="border border-1 p-3 rounded-xl">
                     <h4 className="text-primary font-semibold mb-2">Solution</h4>
                     <p className="text-sm text-muted-foreground">{caseStudy.overview.solution}</p>
                   </div>
-                  <div>
+                  <div className="border border-1 p-3 rounded-xl ">
                     <h4 className="text-primary font-semibold mb-2">Impact</h4>
                     <p className="text-sm text-muted-foreground">{caseStudy.overview.impact}</p>
                   </div>
@@ -148,17 +148,17 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
                 <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
             </Button>
-            {github && github !== "#" && (
+            {/* {github && github !== "#" && (
               <Button variant="outline" asChild className="flex-1">
                 <a href={github} target="_blank" rel="noopener noreferrer">
                   View on GitHub
                   <ExternalLink className="ml-2 w-4 h-4" />
                 </a>
               </Button>
-            )}
-            <Button variant="ghost" onClick={() => onOpenChange(false)} className="sm:w-auto">
+            )} */}
+            {/* <Button variant="ghost" onClick={() => onOpenChange(false)} className="sm:w-auto">
               Close
-            </Button>
+            </Button> */}
           </div>
         </DialogFooter>
       </DialogContent>
@@ -180,7 +180,7 @@ function ContentList({ items, numbered = false }: { items: string[]; numbered?: 
     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 gap-2">
       {items.map((item, index) => (
         <div key={index} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg">
-          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 text-primary text-sm flex items-center justify-center font-medium mt-0.5">
+          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 text-primary text-sm flex items-center justify-center font-medium">
             {numbered ? index + 1 : "•"}
           </span>
           <span className="text-muted-foreground">{item}</span>

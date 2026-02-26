@@ -69,7 +69,7 @@ export default function ProjectsPage() {
                 <Header />
             {/* Hero Section */}
             <section className="py-32 relative !pb-0">
-                <div className="container mx-auto px-4">
+                <div className="max-w-7xl mx-auto px-4">
                     <motion.div
                         ref={ref}
                         initial={{ opacity: 0, y: 30 }}
@@ -81,18 +81,18 @@ export default function ProjectsPage() {
                             <h1 className="text-5xl md:text-6xl font-bold mb-6">
                                 My <span className="text-gradient">Projects</span>
                             </h1>
-                            <p className="text-muted-foreground max-w-2xl mx-auto text-lg mb-12">
+                            <p className="text-muted-foreground max-w-7xl mx-auto text-lg mb-12">
                                 A comprehensive collection of my work, from concept to deployment.
                                 Each project represents unique challenges and innovative solutions.
                             </p>
 
                             {/* Tabs */}
-                            <div className="inline-flex items-center glass p-1.5 rounded-full mb-3 overflow-x-auto scrollbar-hide max-w-full gap-2">
+                            <div className="inline-flex items-center glass p-2 rounded-full mb-3 overflow-x-auto scrollbar-hide max-w-full gap-2 px-3">
                                 {tabs.map((tab) => (
                                     <button
                                         key={tab.id}
                                         onClick={() => setActiveTab(tab.id)}
-                                        className={`flex items-center gap-2 px-4 py-3 rounded-lg transition-all duration-300 whitespace-nowrap flex-shrink-0 ${activeTab === tab.id
+                                        className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 whitespace-nowrap flex-shrink-0 ${activeTab === tab.id
                                             ? 'bg-primary text-primary-foreground shadow-lg'
                                             : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
                                             }`}
@@ -115,7 +115,7 @@ export default function ProjectsPage() {
 
             {/* Projects Grid */}
             <section className="pb-32">
-                <div className="container mx-auto px-4">
+                <div className="max-w-7xl mx-auto px-4">
                     {currentProjects.length > 0 ? (
                         <>
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">

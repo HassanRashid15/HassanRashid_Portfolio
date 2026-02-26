@@ -195,23 +195,16 @@ export function Projects() {
                 stiffness: 80,
                 damping: 12
               }}
-              className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-8"
+              className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-6 flex items-center justify-center "
             >
               <motion.span 
                 className="inline-block"
-                whileHover={{ scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 400, damping: 10 }}
               >
                 Featured 
               </motion.span>
               {" "}
               <motion.span 
                 className="text-gradient glow-text inline-block"
-                whileHover={{ 
-                  scale: 1.05,
-                  textShadow: "0 0 30px rgba(59, 130, 246, 0.5)"
-                }}
-                transition={{ type: "spring", stiffness: 400, damping: 10 }}
               >
                 Projects
               </motion.span>
@@ -227,7 +220,7 @@ export function Projects() {
                 stiffness: 60,
                 damping: 15
               }}
-              className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg leading-relaxed"
+              className="text-muted-foreground max-w-2xl mx-auto text-center md:text-lg leading-relaxed"
             >
               A curated selection of projects showcasing my expertise in building
               modern web applications from concept to deployment.

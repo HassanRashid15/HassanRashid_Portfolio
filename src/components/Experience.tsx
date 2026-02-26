@@ -202,13 +202,13 @@ export function Experience() {
         {/* Continuous vertical line with dynamic height adjustment */}
         <div className="relative">
           <div
-            className="absolute left-8 top-0 w-1"
+            className="absolute left-12 top-0 w-1"
             style={{ height: '100%', backgroundColor: 'hsl(var(--border))' }}
           ></div>
           <div
             id="progress-line"
             ref={progressLineRef}
-            className="absolute left-8 top-0 w-1 h-0 transition-all duration-300 ease-out"
+            className="absolute left-12 top-0 w-1 h-0 transition-all duration-300 ease-out"
             style={{ backgroundColor: 'hsl(var(--primary))' }}
           ></div>
 
