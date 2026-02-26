@@ -2,129 +2,163 @@ import { motion } from "framer-motion";
 import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
+import { FlipWords } from "./FlipWords";
 
 export function Hero() {
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden hero-gradient">
       <div className="container mx-auto px-4 pt-20 pb-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center max-w-7xl mx-auto">
-          {/* Left Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            style={{ willChange: "transform, opacity" }}
-            className="text-center lg:text-left order-2 lg:order-1"
-          >
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="text-primary font-mono text-sm md:text-base mb-4"
-            >
-              Hello, I'm
-            </motion.p>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6"
-            >
-              <span className="text-gradient">Alex Chen</span>
-            </motion.h1>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="text-lg md:text-xl lg:text-2xl font-semibold text-muted-foreground mb-8"
-            >
-              Frontend Developer
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="text-muted-foreground text-sm md:text-base lg:text-lg mb-12 max-w-2xl mx-auto lg:mx-0"
-            >
-              I craft beautiful, performant web experiences with modern technologies.
-              Passionate about clean code, pixel-perfect designs, and seamless user interactions.
-            </motion.p>
-
+        <div className="max-w-7xl mx-auto">
+          {/* Main Content Grid */}
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            {/* Left Content */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-12"
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1, ease: [0.4, 0, 0.2, 1] }}
+              className="text-center lg:text-left order-2 lg:order-1"
             >
-              <a
-                href="#contact"
-                className="w-full sm:w-auto px-6 py-3 bg-primary text-primary-foreground rounded-full font-semibold hover:opacity-90 transition-opacity glow text-center text-base"
+              {/* Greeting Badge */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1, duration: 0.6 }}
+                className="inline-flex items-center gap-2 px-4 py-2 mb-6 glass rounded-full"
               >
-                Get in Touch
-              </a>
-              <a
-                href="#projects"
-                className="w-full sm:w-auto px-6 py-3 glass rounded-full font-semibold hover:bg-primary/10 transition-colors text-center text-base"
-              >
-                View Work
-              </a>
-            </motion.div>
+                <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+                <span className="text-primary font-mono text-sm">Available for work</span>
+              </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.7 }}
-              className="flex items-center justify-center lg:justify-start gap-6"
-            >
-              {[
-                { icon: Github, href: "https://github.com", label: "GitHub" },
-                { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-                { icon: Mail, href: "mailto:hello@example.com", label: "Email" },
-              ].map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 glass rounded-full hover:bg-primary/10 transition-colors group"
-                  aria-label={social.label}
+              {/* Name */}
+              <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2, duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+                className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
+              >
+                <span className="text-gradient">Alex Chen</span>
+              </motion.h1>
+
+              {/* Role with FlipWords */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.6 }}
+                className="mb-8"
+              >
+                <div className="text-xl md:text-2xl lg:text-3xl font-medium text-muted-foreground">
+                  I'm a{" "}
+                  <span className="text-primary font-semibold">
+                    <FlipWords 
+                      words={["Frontend Developer", "UI/UX Designer", "React Expert", "Creative Coder"]} 
+                      typingSpeed={80}
+                      deletingSpeed={40}
+                      pauseDuration={2000}
+                      className="inline-block"
+                    />
+                  </span>
+                </div>
+              </motion.div>
+
+              {/* Description */}
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4, duration: 0.8 }}
+                className="text-muted-foreground text-base md:text-lg lg:text-xl mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
+              >
+                based in Pakistan, specializing in building beautiful, user-centric websites. By integrating AI-powered tools into my development process, I enhance design quality, optimize performance, and deliver modern digital experiences users truly enjoy.
+              </motion.p>
+
+              {/* CTA Buttons */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5, duration: 0.6 }}
+                className="flex flex-col sm:flex-row items-center justify-start lg:justify-start gap-4 mb-10"
+              >
+                <motion.a
+                  href="#contact"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="w-full sm:w-auto px-8 py-3 bg-primary text-primary-foreground rounded-full font-semibold hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 glow text-center text-base"
                 >
-                  <social.icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                </a>
-              ))}
-            </motion.div>
-          </motion.div>
+                  Get in Touch
+                </motion.a>
+                <motion.a
+                  href="#projects"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="w-full sm:w-auto px-8 py-3 glass rounded-full font-semibold hover:bg-primary/10 transition-all duration-300 text-center text-base border border-primary/20"
+                >
+                  View My Work
+                </motion.a>
+              </motion.div>
 
-          {/* Right Image */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1.2, ease: [0.4, 0, 0.2, 1], delay: 0.2 }}
-            className="w-full order-1 lg:order-2"
-          >
-            <div className="flex justify-center lg:justify-end p-8">
-              <CircleImage />
-            </div>
-          </motion.div>
+              {/* Social Links */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.6, duration: 0.6 }}
+                className="flex items-center justify-center lg:justify-start gap-4"
+              >
+                <span className="text-muted-foreground text-sm mr-2">Connect:</span>
+                {[
+                  { icon: Github, href: "https://github.com", label: "GitHub" },
+                  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
+                  { icon: Mail, href: "mailto:hello@example.com", label: "Email" },
+                ].map((social) => (
+                  <motion.a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ y: -3, scale: 1.1 }}
+                    whileTap={{ scale: 0.9 }}
+                    className="p-3 glass rounded-full hover:bg-primary/10 transition-all duration-300 group border border-primary/10"
+                    aria-label={social.label}
+                  >
+                    <social.icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                  </motion.a>
+                ))}
+              </motion.div>
+            </motion.div>
+
+            {/* Right Image - Unchanged */}
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1.2, ease: [0.4, 0, 0.2, 1], delay: 0.3 }}
+              className="w-full order-1 lg:order-2"
+            >
+              <div className="flex justify-center lg:justify-end p-8">
+                <CircleImage />
+              </div>
+            </motion.div>
+          </div>
         </div>
 
+        {/* Scroll Indicator */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
           className="absolute bottom-8 left-1/2"
           style={{ transform: 'translateX(-50%)' }}
         >
-          <a
+          <motion.a
             href="#about"
-            className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+            className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors group"
+            whileHover={{ y: 2 }}
           >
-            <span className="text-sm">Scroll</span>
-            <ArrowDown className="w-5 h-5 animate-bounce" />
-          </a>
+            <span className="text-sm font-medium">Explore More</span>
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <ArrowDown className="w-5 h-5" />
+            </motion.div>
+          </motion.a>
         </motion.div>
       </div>
     </section>

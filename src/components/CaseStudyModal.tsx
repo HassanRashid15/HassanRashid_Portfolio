@@ -177,15 +177,15 @@ function MetaCard({ label, value }: { label: string; value: string }) {
 
 function ContentList({ items, numbered = false }: { items: string[]; numbered?: boolean }) {
   return (
-    <ul className="space-y-3">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 gap-2">
       {items.map((item, index) => (
-        <li key={index} className="flex gap-3">
-          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 text-primary text-sm flex items-center justify-center font-medium">
+        <div key={index} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg">
+          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 text-primary text-sm flex items-center justify-center font-medium mt-0.5">
             {numbered ? index + 1 : "•"}
           </span>
           <span className="text-muted-foreground">{item}</span>
-        </li>
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }

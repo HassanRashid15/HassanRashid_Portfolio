@@ -129,6 +129,7 @@ const Metric: React.FC<MetricProps> = ({ value, label, color, icon }) => {
                     />
                 </motion.div>
             )}
+            <div>
             <motion.p
                 className="text-5xl font-bold mb-2"
                 style={{ color }}
@@ -146,6 +147,7 @@ const Metric: React.FC<MetricProps> = ({ value, label, color, icon }) => {
             >
                 {label}
             </motion.p>
+            </div>
         </div>
     );
 };

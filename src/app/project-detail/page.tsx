@@ -113,6 +113,7 @@ function ProjectDetailContent() {
                                     label={project.clientType === 'individual' ? 'Client' : 'Organization'}
                                     value={project.client}
                                     icon={<User size={14} />}
+                                    logo={project.clientType === 'organization' ? project.logo : null}
                                 />
                                 <MetaItem
                                     label="Year"
@@ -152,12 +153,12 @@ function ProjectDetailContent() {
                             {/* Challenges */}
                             <section>
                                 <h2 className="text-2xl font-bold mb-6">Challenges</h2>
-                                <div className="space-y-4 text-[#aaa] leading-relaxed">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-[#aaa] leading-relaxed">
                                     {project.challenges?.map((item: string, i: number) => (
-                                        <p key={i} className="flex gap-4">
-                                            <span className="text-primary mt-1">•</span>
-                                            {item}
-                                        </p>
+                                        <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg">
+                                            <span className="text-primary mt-1 flex-shrink-0">•</span>
+                                            <span>{item}</span>
+                                        </div>
                                     ))}
                                 </div>
                             </section>
@@ -165,12 +166,12 @@ function ProjectDetailContent() {
                             {/* Results */}
                             <section>
                                 <h2 className="text-2xl font-bold mb-6">Results</h2>
-                                <div className="space-y-4 text-[#aaa] leading-relaxed">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-[#aaa] leading-relaxed">
                                     {project.results?.map((item: string, i: number) => (
-                                        <p key={i} className="flex gap-4">
-                                            <span className="text-primary mt-1">•</span>
-                                            {item}
-                                        </p>
+                                        <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg">
+                                            <span className="text-primary mt-1 flex-shrink-0">•</span>
+                                            <span>{item}</span>
+                                        </div>
                                     ))}
                                 </div>
                             </section>
@@ -179,12 +180,12 @@ function ProjectDetailContent() {
                             {project.painPoints && project.painPoints.length > 0 && (
                                 <section>
                                     <h2 className="text-2xl font-bold mb-6">Pain Points</h2>
-                                    <div className="space-y-4 text-[#aaa] leading-relaxed">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-[#aaa] leading-relaxed">
                                         {project.painPoints.map((item: string, i: number) => (
-                                            <p key={i} className="flex gap-4">
-                                                <span className="text-primary mt-1">•</span>
-                                                {item}
-                                            </p>
+                                            <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg">
+                                                <span className="text-primary mt-1 flex-shrink-0">•</span>
+                                                <span>{item}</span>
+                                            </div>
                                         ))}
                                     </div>
                                 </section>
@@ -287,14 +288,21 @@ function ProjectDetailContent() {
     );
 }
 
-function MetaItem({ label, value, icon }: { label: string, value: string, icon: React.ReactNode }) {
+function MetaItem({ label, value, icon, logo }: { label: string, value: string, icon: React.ReactNode, logo?: string | null }) {
     return (
         <div className="space-y-1">
             <div className="flex items-center gap-2 text-[10px] uppercase font-bold tracking-[0.2em] text-[#555]">
                 <span className="text-primary">{icon}</span>
                 {label}
             </div>
-            <div className="text-sm font-semibold text-white/90">{value}</div>
+            <div className="text-sm font-semibold text-white/90 flex items-center gap-2">
+                {logo && (
+                    <div className="w-5 h-5 overflow-hidden rounded">
+                        <img src={logo} alt="" className="w-full h-full object-contain" />
+                    </div>
+                )}
+                {value}
+            </div>
         </div>
     );
 }
