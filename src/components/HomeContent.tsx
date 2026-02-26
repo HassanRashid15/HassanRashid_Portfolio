@@ -10,7 +10,7 @@ const Header = dynamic(() => import("@/components/Header").then(mod => ({ defaul
 });
 
 const Hero = dynamic(() => import("@/components/Hero").then(mod => ({ default: mod.Hero })), {
-  loading: () => <div className="min-h-screen flex items-center justify-center"><div className="animate-pulse">Loading...</div></div>,
+  loading: () => null, // Remove loading state to prevent flash
   ssr: true // Above the fold
 });
 
@@ -68,17 +68,19 @@ const Contact = dynamic(() => import("@/components/Contact").then(mod => ({ defa
 export function HomeContent() {
     const [welcomeScreenDismissed, setWelcomeScreenDismissed] = useState(false);
     const [showWelcomeScreen, setShowWelcomeScreen] = useState(false);
+    const [isClient, setIsClient] = useState(false);
 
     useEffect(() => {
+        // Mark when we're on client side
+        setIsClient(true);
+        
         // Optimize DOM operations to prevent forced reflows
         const wasShown = localStorage.getItem('welcomeScreenShown') === 'true';
 
         if (!wasShown) {
             // Show welcome screen immediately for first-time visitors
-            requestAnimationFrame(() => {
-                setWelcomeScreenDismissed(false);
-                setShowWelcomeScreen(true);
-            });
+            setWelcomeScreenDismissed(false);
+            setShowWelcomeScreen(true);
         } else {
             // For returning users, show main content immediately
             setWelcomeScreenDismissed(true);
@@ -113,6 +115,9 @@ export function HomeContent() {
         setWelcomeScreenDismissed(true);
         setShowWelcomeScreen(false);
         
+        // Store dismissal immediately
+        localStorage.setItem('welcomeScreenShown', 'true');
+        
         // Use requestAnimationFrame for DOM operations
         requestAnimationFrame(() => {
             if (typeof document !== 'undefined') {
@@ -131,7 +136,10 @@ export function HomeContent() {
                 >
                     Skip to main content
                 </a>
-                {showWelcomeScreen && <WelcomeScreen onDismiss={handleWelcomeScreenDismiss} />}
+                
+                {/* Show welcome screen immediately for first-time visitors */}
+                {isClient && showWelcomeScreen && <WelcomeScreen onDismiss={handleWelcomeScreenDismiss} />}
+                
                 <div
                     className={`main-content-wrapper relative z-10 transition-opacity duration-1000 ${welcomeScreenDismissed ? 'opacity-100' : 'opacity-0 pointer-events-none'
                         }`}
