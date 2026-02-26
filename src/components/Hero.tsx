@@ -51,9 +51,9 @@ export function Hero() {
                   <span className="text-primary font-semibold">
                     <FlipWords 
                       words={["Creative Frontend Developer", "UI Focused Developer", "Interactive Web Specialist" ,"React Developer", "Digital Experience Builder", "Creative Coder"]} 
-                      typingSpeed={40}
+                      typingSpeed={100}
                       deletingSpeed={40}
-                      pauseDuration={500}
+                      pauseDuration={1500}
                       className="inline-block"
                     />
                   </span>
