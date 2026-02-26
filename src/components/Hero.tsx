@@ -50,10 +50,10 @@ export function Hero() {
                   I'm a{" "}
                   <span className="text-primary font-semibold">
                     <FlipWords 
-                      words={["Frontend Developer", "UI/UX Designer", "React Expert", "Creative Coder"]} 
-                      typingSpeed={80}
+                      words={["Creative Frontend Developer", "UI Focused Developer", "Interactive Web Specialist" ,"React Developer", "Digital Experience Builder", "Creative Coder"]} 
+                      typingSpeed={40}
                       deletingSpeed={40}
-                      pauseDuration={2000}
+                      pauseDuration={500}
                       className="inline-block"
                     />
                   </span>
