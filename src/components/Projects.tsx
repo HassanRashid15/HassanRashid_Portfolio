@@ -403,7 +403,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
               className="w-full h-full min-h-[320px] md:min-h-[450px] lg:min-h-full relative overflow-hidden"
             >
               {/* Image Container with enhanced styling */}
-              <div className="relative w-full h-full overflow-hidden rounded-2xl md:rounded-3xl shadow-2xl shadow-primary/10 group-hover:shadow-primary/20 transition-shadow duration-500">
+              <div className="relative w-full h-full overflow-hidden rounded-2xl md:rounded-3xl shadow-lg shadow-primary/8 group-hover:shadow-primary/15 transition-shadow duration-700">
                 {/* Loading placeholder with shimmer */}
                 {!imageLoaded && (
                   <div className="absolute inset-0 bg-gradient-to-br from-muted/30 via-muted/10 to-muted/30 animate-pulse">
@@ -415,14 +415,14 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 <img
                   src={project.image}
                   alt={project.title}
-                  className={`w-full h-full object-cover transition-all duration-700 ${imageLoaded ? 'opacity-100' : 'opacity-0'} group-hover:scale-105 group-hover:brightness-105 will-change-transform`}
+                  className={`w-full h-full object-cover transition-all duration-1000 ${imageLoaded ? 'opacity-100' : 'opacity-0'} group-hover:scale-102 group-hover:brightness-102 will-change-transform`}
                   onLoad={() => setImageLoaded(true)}
                   loading="lazy"
                 />
 
                 {/* Enhanced Image Overlays */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 opacity-0 group-hover:opacity-30 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent opacity-70 group-hover:opacity-50 transition-opacity duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/8 to-accent/8 opacity-0 group-hover:opacity-20 transition-opacity duration-700" />
 
                 {/* Tech Stack Badges on Image - Enhanced */}
                 <div className="absolute top-4 left-4 flex flex-wrap gap-2">
@@ -432,7 +432,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                       initial={{ opacity: 0, y: -10 }}
                       animate={isInView ? { opacity: 1, y: 0 } : {}}
                       transition={{ duration: 0.3, delay: 0.4 + i * 0.1 }}
-                      className="px-3 py-1.5 text-xs font-semibold bg-background/95 backdrop-blur-md text-foreground rounded-full border border-primary/20 shadow-lg"
+                      className="px-3 py-1.5 text-xs font-semibold bg-background/95 backdrop-blur-md text-foreground rounded-full border border-primary/30 shadow-md"
                     >
                       {tag}
                     </motion.span>
@@ -444,7 +444,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={isInView ? { opacity: 1, scale: 1 } : {}}
                   transition={{ duration: 0.4, delay: 0.5 }}
-                  className="absolute top-4 right-4 w-12 h-12 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center shadow-lg"
+                  className="absolute top-4 right-4 w-12 h-12 rounded-full bg-primary/80 backdrop-blur-sm flex items-center justify-center shadow-md"
                 >
                   <span className="text-primary-foreground font-bold text-lg">{String(index + 1).padStart(2, "0")}</span>
                 </motion.div>
@@ -458,9 +458,9 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 initial={{ opacity: 0, y: 15 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.3, delay: 0.6 }}
-                whileHover={{ scale: 1.1, rotate: 5 }}
-                whileTap={{ scale: 0.95 }}
-                className="absolute bottom-6 right-6 bg-gradient-to-r from-primary to-accent text-primary-foreground p-4 rounded-2xl shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/40 transition-all duration-300 group/link"
+                whileHover={{ scale: 1.05, rotate: 3 }}
+                whileTap={{ scale: 0.98 }}
+                className="absolute bottom-6 right-6 bg-gradient-to-r from-primary to-accent text-primary-foreground p-4 rounded-2xl shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-500 group/link"
               >
                 <ArrowRight className="w-6 h-6 group-hover/link:translate-x-1 transition-transform duration-300" />
               </motion.a>
@@ -537,7 +537,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                       initial={{ opacity: 0, scale: 0.9 }}
                       animate={isInView ? { opacity: 1, scale: 1 } : {}}
                       transition={{ duration: 0.2, delay: 0.5 + i * 0.05 }}
-                      whileHover={{ scale: 1.05, y: -2 }}
+                      whileHover={{ scale: 1.03, y: -1 }}
                       className="px-4 py-2 text-xs font-semibold bg-secondary/80 text-foreground rounded-xl border border-border/50 hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-all duration-300 cursor-default shadow-sm"
                     >
                       {tag}
@@ -547,7 +547,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
 
                 {/* Action Buttons - Enhanced */}
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-6">
-                  <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                  <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
                     <Button
                       className="relative overflow-hidden bg-gradient-to-r from-primary to-accent text-primary-foreground px-8 py-6 h-auto rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group/btn"
                       asChild
@@ -561,7 +561,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                   </motion.div>
 
                   <div className="flex gap-3">
-                    <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                    <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
                       <Button
                         variant="outline"
                         className="glass px-6 py-6 h-auto rounded-2xl hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 font-semibold"
@@ -573,7 +573,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                     </motion.div>
 
                     {project.github && (
-                      <motion.div whileHover={{ scale: 1.1, rotate: 5 }} whileTap={{ scale: 0.95 }}>
+                      <motion.div whileHover={{ scale: 1.05, rotate: 3 }} whileTap={{ scale: 0.98 }}>
                         <Button
                           variant="ghost"
                           size="icon"
@@ -609,7 +609,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
               <motion.a
                 href="/projects"
                 className="group inline-flex items-center gap-3 text-lg font-semibold text-primary hover:text-primary/80 transition-colors"
-                whileHover={{ scale: 1.02 }}
+                whileHover={{ scale: 1.01 }}
               >
                 <span>Explore All {cachedData?.length || 0} Projects</span>
                 <ExternalLink className="w-6 h-6 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />

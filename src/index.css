@@ -10,7 +10,7 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 261 95% 51%;
+    --primary: 261 70% 60%;
     --primary-foreground: 210 40% 98%;
     --secondary: 210 40% 96%;
     --secondary-foreground: 222.2 84% 4.9%;
@@ -20,8 +20,8 @@
     --accent-foreground: 222.2 84% 4.9%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --border: 214.3 31.8% 94%;
+    --input: 214.3 31.8% 94%;
     --ring: 221.2 83.2% 53.3%;
     --radius: 0.5rem;
     --chart-1: 12 76% 61%;
@@ -42,7 +42,7 @@
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-    --primary: 261 95% 61%;
+    --primary: 261 70% 65%;
     --primary-foreground: 222.2 84% 4.9%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
@@ -52,8 +52,8 @@
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
+    --border: 217.2 32.6% 22%;
+    --input: 217.2 32.6% 22%;
     --ring: 224.3 76.3% 94.1%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
@@ -171,12 +171,12 @@
 
   .glass-card {
     @apply glass rounded-2xl p-6 transition-all duration-300;
-    box-shadow: 0 8px 32px hsl(var(--glow-color));
+    box-shadow: 0 4px 16px hsl(var(--glow-color) / 0.15);
   }
 
   .glass-card:hover {
-    box-shadow: 0 16px 48px hsl(var(--glow-color));
-    transform: translateY(-4px);
+    box-shadow: 0 8px 24px hsl(var(--glow-color) / 0.25);
+    transform: translateY(-2px);
   }
 
   .text-gradient {
@@ -187,11 +187,11 @@
   }
 
   .glow {
-    box-shadow: 0 0 40px hsl(var(--glow-color));
+    box-shadow: 0 0 20px hsl(var(--glow-color) / 0.3);
   }
 
   .glow-text {
-    text-shadow: 0 0 20px hsl(var(--glow-color));
+    text-shadow: 0 0 10px hsl(var(--glow-color) / 0.4);
     line-height: 1.6;
     display: inline-block;
     padding-bottom: 0em;
@@ -382,7 +382,7 @@
   }
 
   .section-fade.visible {
-    @apply opacity-100 translate-y-0 transition-all duration-700 ease-out;
+    @apply opacity-100 translate-y-0 transition-all duration-1000 ease-out;
   }
 }
 
