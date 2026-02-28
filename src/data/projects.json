@@ -244,5 +244,316 @@
         "Agora SDK for live streaming"
       ]
     }
+  },
+  {
+    "id": "ecommerce-platform",
+    "title": "Modern E-Commerce Platform",
+    "subtitle": "Full-Stack Online Shopping Solution",
+    "description": "A comprehensive e-commerce platform with advanced product filtering, secure payment processing, real-time inventory management, and personalized user recommendations. Features include admin dashboard, analytics, and mobile-responsive design.",
+    "tags": [
+      "Next.js",
+      "Stripe",
+      "PostgreSQL",
+      "Redis",
+      "Tailwind CSS"
+    ],
+    "image": "/Assets/Images/project-live-1.webp",
+    "live": "https://ecommerce-demo.vercel.app",
+    "github": "https://github.com/username/ecommerce-platform",
+    "logo": "/Assets/Images/portfolioimg.webp",
+    "resultScreenshots": [
+      "/Assets/Images/project-live-1.webp",
+      "/Assets/Images/project-live-2.webp"
+    ],
+    "caseStudy": {
+      "painPoints": [
+        "Limited product discovery options",
+        "Slow checkout process causing cart abandonment",
+        "No personalized shopping experience"
+      ],
+      "overview": {
+        "challenge": "Build a modern e-commerce platform that converts visitors and retains customers",
+        "solution": "Developed a feature-rich platform with AI-powered recommendations and seamless checkout",
+        "impact": "Increased conversion rates by 45% and reduced cart abandonment by 60%",
+        "client": "RetailTech Solutions",
+        "industry": "E-Commerce",
+        "duration": "5 months",
+        "teamSize": "3 developers, 1 designer"
+      },
+      "challenge": [
+        "Complex product variant management",
+        "Real-time inventory synchronization",
+        "Secure payment processing implementation"
+      ],
+      "solution": [
+        "Built flexible product catalog system",
+        "Implemented WebSocket for real-time updates",
+        "Integrated Stripe with advanced security features"
+      ],
+      "process": [
+        "User research and competitor analysis",
+        "MVP development with core features",
+        "Performance optimization and testing"
+      ],
+      "results": [
+        "45% increase in conversion rates",
+        "60% reduction in cart abandonment",
+        "99.9% uptime during peak seasons"
+      ],
+      "technical": [
+        "Next.js 14 with App Router",
+        "Stripe API for payment processing",
+        "Redis for session and cache management"
+      ]
+    }
+  },
+  {
+    "id": "saas-dashboard",
+    "title": "SaaS Analytics Dashboard",
+    "subtitle": "Business Intelligence Platform",
+    "description": "A comprehensive analytics dashboard for SaaS businesses with real-time data visualization, custom reporting, user behavior tracking, and predictive analytics. Features include multi-tenant architecture and white-label capabilities.",
+    "tags": [
+      "React",
+      "D3.js",
+      "Node.js",
+      "MongoDB",
+      "WebSocket"
+    ],
+    "image": "/Assets/Images/project-live-2.webp",
+    "live": "https://saas-dashboard-demo.vercel.app",
+    "github": "https://github.com/username/saas-dashboard",
+    "logo": "/Assets/Images/portfolioimg.webp",
+    "resultScreenshots": [
+      "/Assets/Images/project-live-2.webp",
+      "/Assets/Images/project-live-1.webp"
+    ],
+    "caseStudy": {
+      "painPoints": [
+        "Data scattered across multiple tools",
+        "No real-time insights for decision making",
+        "Complex reporting requiring technical expertise"
+      ],
+      "overview": {
+        "challenge": "Create a unified analytics platform for SaaS businesses to track and optimize performance",
+        "solution": "Built a real-time dashboard with customizable widgets and predictive analytics",
+        "impact": "Improved decision-making speed by 70% and identified 3x more growth opportunities",
+        "client": "SaaS Analytics Co",
+        "industry": "Business Intelligence",
+        "duration": "6 months",
+        "teamSize": "4 developers, 2 data analysts"
+      },
+      "challenge": [
+        "Real-time data processing at scale",
+        "Complex visualization requirements",
+        "Multi-tenant data security"
+      ],
+      "solution": [
+        "Implemented streaming data architecture",
+        "Created reusable chart components with D3.js",
+        "Built role-based access control system"
+      ],
+      "process": [
+        "Requirements gathering with stakeholders",
+        "Data architecture design",
+        "Iterative development with user feedback"
+      ],
+      "results": [
+        "70% faster decision-making process",
+        "3x more growth opportunities identified",
+        "95% user adoption rate"
+      ],
+      "technical": [
+        "React with D3.js for visualizations",
+        "WebSocket for real-time data streaming",
+        "MongoDB with aggregation pipelines"
+      ]
+    }
+  },
+  {
+    "id": "mobile-banking-app",
+    "title": "Mobile Banking App Design",
+    "subtitle": "Figma UI/UX Design System",
+    "description": "A complete mobile banking application design system created in Figma, featuring intuitive user flows, modern interface components, accessibility compliance, and comprehensive design tokens for consistent implementation.",
+    "tags": [
+      "Figma",
+      "UI/UX Design",
+      "Design System",
+      "Mobile Design",
+      "Prototyping"
+    ],
+    "image": "/Assets/Images/figma-design-1.webp",
+    "live": "https://www.figma.com/proto/mobile-banking",
+    "github": "",
+    "logo": "/Assets/Images/portfolioimg.webp",
+    "resultScreenshots": [
+      "/Assets/Images/figma-design-1.webp",
+      "/Assets/Images/figma-design-2.webp"
+    ],
+    "caseStudy": {
+      "painPoints": [
+        "Complex banking app navigation confusing users",
+        "Inconsistent design across features",
+        "Poor accessibility for elderly users"
+      ],
+      "overview": {
+        "challenge": "Design a mobile banking app that simplifies financial management while maintaining security and accessibility",
+        "solution": "Created a comprehensive design system with user-centered flows and accessible components",
+        "impact": "Improved user satisfaction by 85% and reduced support calls by 40%",
+        "client": "FinTech Startup",
+        "industry": "Banking & Finance",
+        "duration": "3 months",
+        "teamSize": "2 UX designers, 1 researcher"
+      },
+      "challenge": [
+        "Balancing security with usability",
+        "Designing for diverse user age groups",
+        "Creating intuitive financial data visualization"
+      ],
+      "solution": [
+        "Developed clear visual hierarchy system",
+        "Created accessible color palette and typography",
+        "Designed progressive disclosure patterns"
+      ],
+      "process": [
+        "User research with 50+ banking customers",
+        "Journey mapping and user flow creation",
+        "Interactive prototyping and testing"
+      ],
+      "results": [
+        "85% improvement in user satisfaction",
+        "40% reduction in customer support calls",
+        "WCAG 2.1 AA accessibility compliance"
+      ],
+      "technical": [
+        "Figma for design and prototyping",
+        "Design system with 200+ components",
+        "Interactive prototypes for user testing"
+      ]
+    }
+  },
+  {
+    "id": "travel-booking-design",
+    "title": "Travel Booking Platform",
+    "subtitle": "Figma Design & Prototype",
+    "description": "A comprehensive travel booking platform design featuring seamless flight and hotel search, intuitive booking flows, personalized recommendations, and a delightful user experience optimized for both desktop and mobile devices.",
+    "tags": [
+      "Figma",
+      "UI Design",
+      "UX Research",
+      "Prototyping",
+      "Design System"
+    ],
+    "image": "/Assets/Images/figma-design-2.webp",
+    "live": "https://www.figma.com/proto/travel-booking",
+    "github": "",
+    "logo": "/Assets/Images/portfolioimg.webp",
+    "resultScreenshots": [
+      "/Assets/Images/figma-design-2.webp",
+      "/Assets/Images/figma-design-1.webp"
+    ],
+    "caseStudy": {
+      "painPoints": [
+        "Complex booking process causing user drop-off",
+        "Poor mobile experience for last-minute bookings",
+        "Lack of personalized travel recommendations"
+      ],
+      "overview": {
+        "challenge": "Design a travel booking platform that simplifies complex travel planning and enhances user engagement",
+        "solution": "Created an intuitive interface with smart filters, personalized recommendations, and seamless mobile experience",
+        "impact": "Increased booking completion by 65% and improved user engagement by 80%",
+        "client": "TravelTech Company",
+        "industry": "Travel & Hospitality",
+        "duration": "4 months",
+        "teamSize": "3 designers, 2 researchers"
+      },
+      "challenge": [
+        "Simplifying complex travel search filters",
+        "Designing for multiple device types",
+        "Creating trust in booking process"
+      ],
+      "solution": [
+        "Developed progressive disclosure pattern",
+        "Created responsive design system",
+        "Built trust indicators and social proof"
+      ],
+      "process": [
+        "Competitive analysis and user interviews",
+        "Wireframing and user flow optimization",
+        "High-fidelity design and prototyping"
+      ],
+      "results": [
+        "65% increase in booking completion",
+        "80% improvement in user engagement",
+        "50% reduction in booking time"
+      ],
+      "technical": [
+        "Figma for collaborative design",
+        "Interactive prototypes with user testing",
+        "Comprehensive design system documentation"
+      ]
+    }
+  },
+  {
+    "id": "figma-converter",
+    "title": "Figma to Code Converter",
+    "subtitle": "AI-Powered Design-to-Code Tool",
+    "description": "An intelligent tool that converts Figma designs into clean, production-ready React code. Features include component extraction, responsive code generation, and real-time preview functionality.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Figma API",
+      "AI/ML",
+      "Tailwind CSS"
+    ],
+    "image": "/Assets/Images/figma-converter.webp",
+    "live": "https://figma-converter-demo.vercel.app",
+    "github": "https://github.com/username/figma-converter",
+    "logo": "/Assets/Images/portfolioimg.webp",
+    "resultScreenshots": [
+      "/Assets/Images/figma-converter-1.webp",
+      "/Assets/Images/figma-converter-2.webp",
+      "/Assets/Images/figma-converter-3.webp"
+    ],
+    "caseStudy": {
+      "painPoints": [
+        "Manual conversion of Figma designs to code was time-consuming",
+        "Inconsistent code quality across different developers",
+        "Difficulty maintaining design system consistency"
+      ],
+      "overview": {
+        "challenge": "Automate the conversion of Figma designs into clean, production-ready React code while maintaining design system consistency.",
+        "solution": "Built an AI-powered tool that analyzes Figma designs and generates optimized React components with Tailwind CSS.",
+        "impact": "Reduced development time by 80% and ensured 100% design consistency across projects.",
+        "client": "Design System Team",
+        "industry": "Developer Tools",
+        "duration": "3 months",
+        "teamSize": "2 developers, 1 AI engineer"
+      },
+      "challenge": [
+        "Complex component hierarchy extraction from Figma",
+        "Maintaining responsive design principles",
+        "Handling design tokens and variables"
+      ],
+      "solution": [
+        "Implemented advanced Figma API parsing algorithms",
+        "Created intelligent component detection system",
+        "Built responsive code generation engine"
+      ],
+      "process": [
+        "Figma API integration and testing",
+        "AI model training for design pattern recognition",
+        "Code generation engine development"
+      ],
+      "results": [
+        "80% reduction in design-to-code time",
+        "100% design consistency maintained",
+        "Support for 50+ component patterns"
+      ],
+      "technical": [
+        "Figma API for design extraction",
+        "GPT-4 for intelligent code generation",
+        "React with TypeScript for the interface"
+      ]
+    }
   }
 ]
