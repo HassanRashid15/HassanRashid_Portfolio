@@ -36,25 +36,28 @@
   }
 
   .dark {
+    /* Background stays dark */
     --background: 222.2 84% 4.9%;
+    /* Foreground stays light so text is readable */
     --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
+    /* Cards and popovers use slightly lighter surfaces */
+    --card: 222 60% 10%;
     --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
+    --popover: 222 60% 10%;
     --popover-foreground: 210 40% 98%;
-    --primary: 261 70% 65%;
-    --primary-foreground: 222.2 84% 4.9%;
-    --secondary: 217.2 32.6% 17.5%;
+    --primary: 261 70% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 30% 14%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
+    --muted: 220 30% 14%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
+    --accent: 220 30% 14%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 22%;
-    --input: 217.2 32.6% 22%;
-    --ring: 224.3 76.3% 94.1%;
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 261 70% 60%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
@@ -62,8 +65,8 @@
     --chart-5: 340 75% 55%;
     --text-gradient: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.8));
     --glow-color: var(--primary);
-    --glass-bg: hsl(var(--background) / 0.1);
-    --glass-border: hsl(var(--border) / 0.2);
+    --glass-bg: hsl(0 0% 100% / 0.05);
+    --glass-border: hsl(0 0% 100% / 0.1);
   }
 
   * {
@@ -82,83 +85,338 @@
   }
 
   /* Typography scale utilities */
-  .text-xs { font-size: 0.75rem; line-height: 1rem; }
-  .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-  .text-base { font-size: 1rem; line-height: 1.5rem; }
-  .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-  .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-  .text-2xl { font-size: 1.5rem; line-height: 2rem; }
-  .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
-  .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
-  .text-5xl { font-size: 3rem; line-height: 1; }
-  .text-6xl { font-size: 3.75rem; line-height: 1; }
-  .text-7xl { font-size: 4.5rem; line-height: 1; }
-  .text-8xl { font-size: 6rem; line-height: 1; }
-  .text-9xl { font-size: 8rem; line-height: 1; }
+  .text-xs {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .text-base {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .text-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  .text-xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+
+  .text-2xl {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  .text-3xl {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+
+  .text-4xl {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+  }
+
+  .text-5xl {
+    font-size: 3rem;
+    line-height: 1;
+  }
+
+  .text-6xl {
+    font-size: 3.75rem;
+    line-height: 1;
+  }
+
+  .text-7xl {
+    font-size: 4.5rem;
+    line-height: 1;
+  }
+
+  .text-8xl {
+    font-size: 6rem;
+    line-height: 1;
+  }
+
+  .text-9xl {
+    font-size: 8rem;
+    line-height: 1;
+  }
 
   /* Responsive typography utilities */
   @media (min-width: 640px) {
-    .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
-    .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-    .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
-    .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-    .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-    .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
-    .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
-    .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
-    .sm\:text-5xl { font-size: 3rem; line-height: 1; }
-    .sm\:text-6xl { font-size: 3.75rem; line-height: 1; }
-    .sm\:text-7xl { font-size: 4.5rem; line-height: 1; }
-    .sm\:text-8xl { font-size: 6rem; line-height: 1; }
-    .sm\:text-9xl { font-size: 8rem; line-height: 1; }
+    .sm\:text-xs {
+      font-size: 0.75rem;
+      line-height: 1rem;
+    }
+
+    .sm\:text-sm {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    .sm\:text-base {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+
+    .sm\:text-lg {
+      font-size: 1.125rem;
+      line-height: 1.75rem;
+    }
+
+    .sm\:text-xl {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+    }
+
+    .sm\:text-2xl {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
+
+    .sm\:text-3xl {
+      font-size: 1.875rem;
+      line-height: 2.25rem;
+    }
+
+    .sm\:text-4xl {
+      font-size: 2.25rem;
+      line-height: 2.5rem;
+    }
+
+    .sm\:text-5xl {
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    .sm\:text-6xl {
+      font-size: 3.75rem;
+      line-height: 1;
+    }
+
+    .sm\:text-7xl {
+      font-size: 4.5rem;
+      line-height: 1;
+    }
+
+    .sm\:text-8xl {
+      font-size: 6rem;
+      line-height: 1;
+    }
+
+    .sm\:text-9xl {
+      font-size: 8rem;
+      line-height: 1;
+    }
   }
 
   @media (min-width: 768px) {
-    .md\:text-xs { font-size: 0.75rem; line-height: 1rem; }
-    .md\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-    .md\:text-base { font-size: 1rem; line-height: 1.5rem; }
-    .md\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-    .md\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-    .md\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
-    .md\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
-    .md\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
-    .md\:text-5xl { font-size: 3rem; line-height: 1; }
-    .md\:text-6xl { font-size: 3.75rem; line-height: 1; }
-    .md\:text-7xl { font-size: 4.5rem; line-height: 1; }
-    .md\:text-8xl { font-size: 6rem; line-height: 1; }
-    .md\:text-9xl { font-size: 8rem; line-height: 1; }
+    .md\:text-xs {
+      font-size: 0.75rem;
+      line-height: 1rem;
+    }
+
+    .md\:text-sm {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    .md\:text-base {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+
+    .md\:text-lg {
+      font-size: 1.125rem;
+      line-height: 1.75rem;
+    }
+
+    .md\:text-xl {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+    }
+
+    .md\:text-2xl {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
+
+    .md\:text-3xl {
+      font-size: 1.875rem;
+      line-height: 2.25rem;
+    }
+
+    .md\:text-4xl {
+      font-size: 2.25rem;
+      line-height: 2.5rem;
+    }
+
+    .md\:text-5xl {
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    .md\:text-6xl {
+      font-size: 3.75rem;
+      line-height: 1;
+    }
+
+    .md\:text-7xl {
+      font-size: 4.5rem;
+      line-height: 1;
+    }
+
+    .md\:text-8xl {
+      font-size: 6rem;
+      line-height: 1;
+    }
+
+    .md\:text-9xl {
+      font-size: 8rem;
+      line-height: 1;
+    }
   }
 
   @media (min-width: 1024px) {
-    .lg\:text-xs { font-size: 0.75rem; line-height: 1rem; }
-    .lg\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-    .lg\:text-base { font-size: 1rem; line-height: 1.5rem; }
-    .lg\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-    .lg\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-    .lg\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
-    .lg\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
-    .lg\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
-    .lg\:text-5xl { font-size: 3rem; line-height: 1; }
-    .lg\:text-6xl { font-size: 3.75rem; line-height: 1; }
-    .lg\:text-7xl { font-size: 4.5rem; line-height: 1; }
-    .lg\:text-8xl { font-size: 6rem; line-height: 1; }
-    .lg\:text-9xl { font-size: 8rem; line-height: 1; }
+    .lg\:text-xs {
+      font-size: 0.75rem;
+      line-height: 1rem;
+    }
+
+    .lg\:text-sm {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    .lg\:text-base {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+
+    .lg\:text-lg {
+      font-size: 1.125rem;
+      line-height: 1.75rem;
+    }
+
+    .lg\:text-xl {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+    }
+
+    .lg\:text-2xl {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
+
+    .lg\:text-3xl {
+      font-size: 1.875rem;
+      line-height: 2.25rem;
+    }
+
+    .lg\:text-4xl {
+      font-size: 2.25rem;
+      line-height: 2.5rem;
+    }
+
+    .lg\:text-5xl {
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    .lg\:text-6xl {
+      font-size: 3.75rem;
+      line-height: 1;
+    }
+
+    .lg\:text-7xl {
+      font-size: 4.5rem;
+      line-height: 1;
+    }
+
+    .lg\:text-8xl {
+      font-size: 6rem;
+      line-height: 1;
+    }
+
+    .lg\:text-9xl {
+      font-size: 8rem;
+      line-height: 1;
+    }
   }
 
   @media (min-width: 1280px) {
-    .xl\:text-xs { font-size: 0.75rem; line-height: 1rem; }
-    .xl\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-    .xl\:text-base { font-size: 1rem; line-height: 1.5rem; }
-    .xl\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-    .xl\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-    .xl\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
-    .xl\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
-    .xl\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
-    .xl\:text-5xl { font-size: 3rem; line-height: 1; }
-    .xl\:text-6xl { font-size: 3.75rem; line-height: 1; }
-    .xl\:text-7xl { font-size: 4.5rem; line-height: 1; }
-    .xl\:text-8xl { font-size: 6rem; line-height: 1; }
-    .xl\:text-9xl { font-size: 8rem; line-height: 1; }
+    .xl\:text-xs {
+      font-size: 0.75rem;
+      line-height: 1rem;
+    }
+
+    .xl\:text-sm {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    .xl\:text-base {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+
+    .xl\:text-lg {
+      font-size: 1.125rem;
+      line-height: 1.75rem;
+    }
+
+    .xl\:text-xl {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+    }
+
+    .xl\:text-2xl {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
+
+    .xl\:text-3xl {
+      font-size: 1.875rem;
+      line-height: 2.25rem;
+    }
+
+    .xl\:text-4xl {
+      font-size: 2.25rem;
+      line-height: 2.5rem;
+    }
+
+    .xl\:text-5xl {
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    .xl\:text-6xl {
+      font-size: 3.75rem;
+      line-height: 1;
+    }
+
+    .xl\:text-7xl {
+      font-size: 4.5rem;
+      line-height: 1;
+    }
+
+    .xl\:text-8xl {
+      font-size: 6rem;
+      line-height: 1;
+    }
+
+    .xl\:text-9xl {
+      font-size: 8rem;
+      line-height: 1;
+    }
   }
 }
 
@@ -710,7 +968,7 @@
 }
 
 .dark .card-content {
-  background: #1f2937;
+  background: hsl(222 60% 10%);
 }
 
 .project-title-with-icon {
@@ -749,7 +1007,7 @@
 }
 
 .dark .project-description {
-  color: #d1d5db;
+  color: #a1a1aa;
 }
 
 .project-meta {
@@ -776,8 +1034,8 @@
 }
 
 .dark .tech-tag {
-  background: #374151;
-  color: #d1d5db;
+  background: hsl(220 30% 14%);
+  color: #a1a1aa;
 }
 
 .animate-fade-in-up {
@@ -827,11 +1085,11 @@
 /* Dark mode support */
 @media (prefers-color-scheme: dark) {
   .project-card-simple {
-    background: #1f2937;
+    background: hsl(222, 60%, 10%);
   }
 
   .card-content {
-    background: #1f2937;
+    background: hsl(222, 60%, 10%);
   }
 }
 

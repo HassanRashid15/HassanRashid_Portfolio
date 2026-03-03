@@ -1,6 +1,8 @@
-import { createContext, useContext, useEffect, useState, useCallback } from "react";
+"use client";
 
-type Theme = "dark" | "light";
+import { createContext, useContext, useEffect, useState } from "react";
+
+type Theme = "light" | "dark";
 
 type ThemeProviderContextType = {
   theme: Theme;
@@ -10,40 +12,29 @@ type ThemeProviderContextType = {
 const ThemeProviderContext = createContext<ThemeProviderContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  // Optimized localStorage helpers
-  const getStorageTheme = useCallback((): Theme => {
-    if (typeof window !== "undefined") {
-      return (localStorage.getItem("theme") as Theme) || "dark";
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('theme');
+      return (stored === 'dark' ? 'dark' : 'light') as Theme;
     }
-    return "dark";
-  }, []);
+    return 'light';
+  });
 
-  const setStorageTheme = useCallback((theme: Theme) => {
-    if (typeof window !== "undefined") {
-      localStorage.setItem("theme", theme);
-    }
-  }, []);
-
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
+  const toggleTheme = () => {
+    setTheme(prev => {
+      const newTheme = prev === 'light' ? 'dark' : 'light';
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('theme', newTheme);
+      }
+      return newTheme;
+    });
+  };
 
   useEffect(() => {
-    setMounted(true);
-    const savedTheme = getStorageTheme();
-    setTheme(savedTheme);
-  }, [getStorageTheme]);
-
-  useEffect(() => {
-    if (!mounted) return;
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
     root.classList.add(theme);
-    setStorageTheme(theme);
-  }, [theme, setStorageTheme, mounted]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  };
+  }, [theme]);
 
   return (
     <ThemeProviderContext.Provider value={{ theme, toggleTheme }}>

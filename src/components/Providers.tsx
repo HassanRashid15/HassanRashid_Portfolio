@@ -14,19 +14,31 @@ const Chatbot = dynamic(() => import("@/components/Chatbot").then(mod => ({ defa
   ssr: false
 });
 
-export function Providers({ children, showChatbot = true }: { children: React.ReactNode; showChatbot?: boolean }) {
+export function Providers({ children, showChatbot = true, includeThemeProvider = true }: { children: React.ReactNode; showChatbot?: boolean; includeThemeProvider?: boolean }) {
     const [queryClient] = useState(() => new QueryClient());
+
+    const content = (
+        <TooltipProvider>
+            {children}
+            <Toaster />
+            <Sonner />
+            {showChatbot && <Chatbot />}
+        </TooltipProvider>
+    );
+
+    if (includeThemeProvider) {
+        return (
+            <QueryClientProvider client={queryClient}>
+                <ThemeProvider>
+                    {content}
+                </ThemeProvider>
+            </QueryClientProvider>
+        );
+    }
 
     return (
         <QueryClientProvider client={queryClient}>
-            <ThemeProvider>
-                <TooltipProvider>
-                    {children}
-                    <Toaster />
-                    <Sonner />
-                    {showChatbot && <Chatbot />}
-                </TooltipProvider>
-            </ThemeProvider>
+            {content}
         </QueryClientProvider>
     );
 }

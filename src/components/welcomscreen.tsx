@@ -2,17 +2,23 @@
 
 import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { gsap } from 'gsap';
-import { AnimatedBackground } from '@/components/AnimatedBackground';
+import dynamic from 'next/dynamic';
+import { useTheme } from '@/components/ThemeProvider';
 import config from '@/data/welcomescreen.json';
 import './WelcomeScreen.css';
+
+const FloatingLines = dynamic(() => import('@/components/FloatingLines').then(mod => ({ default: mod.default })), {
+  ssr: false,
+  loading: () => <div className="fixed inset-0 overflow-hidden pointer-events-none z-0" />
+}) as any;
 
 interface WelcomeScreenProps {
   onDismiss?: () => void;
 }
 
 const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
+  const { theme } = useTheme();
   const [isVisible, setIsVisible] = useState(true);
-  const [theme, setTheme] = useState('light');
   const [showButton, setShowButton] = useState(false);
   const [currentLanguageIndex, setCurrentLanguageIndex] = useState(0);
   const helloRef = useRef(null);
@@ -58,7 +64,7 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
           opacity: 0,
           y: 30,
           rotateX: -80,
-          scale: 0.9,
+          transform: "scale(0.9)",
           filter: 'blur(10px)'
         },
         {
@@ -66,7 +72,7 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
           opacity: 1,
           y: 0,
           rotateX: 0,
-          scale: 1,
+          transform: "scale(1)",
           filter: 'blur(0px)',
           stagger: 0.04,
           ease: "expo.out"
@@ -79,7 +85,7 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
         opacity: 0,
         y: -20,
         rotateX: 90,
-        scale: 1.1,
+        transform: "scale(1.1)",
         filter: 'blur(10px)',
         stagger: 0.01,
         delay: 1.4,
@@ -92,10 +98,7 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
 
   // Set classes on mount
   useEffect(() => {
-    // Determine theme immediately on mount
-    const savedTheme = localStorage.getItem('theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    setTheme(savedTheme);
+    // Theme is now forced to light
 
     document.documentElement.classList.add(config.settings.classes.active);
     document.body.classList.add(config.settings.classes.active);
@@ -113,7 +116,7 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
   // Language animation - GSAP version with enhanced smoothness
   useEffect(() => {
     if (!isVisible) return;
-    
+
     animateLanguages();
   }, [isVisible, animateLanguages]);
 
@@ -128,13 +131,13 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
           {
             opacity: 0,
             y: 30,
-            scale: 0.8
+            transform: "translateY(20px)"
           },
           {
             duration: 1,
             opacity: 1,
             y: 0,
-            scale: 1,
+            transform: "translateY(0px)",
             ease: "elastic.out(1, 0.75)"
           }
         );
@@ -164,7 +167,7 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
       tl.to(screenRef.current, {
         duration: 1.5,
         opacity: 0,
-        scale: 1.1,
+        transform: "scale(1.1)",
         filter: "blur(20px)",
         ease: "expo.inOut"
       });
@@ -172,7 +175,7 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
       // Also scale down the content slightly
       tl.to(".welcome-content", {
         duration: 1,
-        scale: 0.9,
+        transform: "scale(0.9)",
         opacity: 0,
         ease: "power2.inOut"
       }, 0);
@@ -189,9 +192,16 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
     >
       {/* Animated Background */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <AnimatedBackground />
+        <FloatingLines 
+          linesGradient={theme === 'dark' ? ['#6e06f2', '#e947f5', '#2f4ba2'] : ['#6e06f2', '#e947f5', '#2f4ba2']}
+          enabledWaves={['top', 'middle', 'bottom']}
+          lineCount={[8, 6, 4]}
+          animationSpeed={0.5}
+          interactive={true}
+          mixBlendMode="screen"
+        />
       </div>
-      
+
       <div className="welcome-content relative z-10">
         <div className="welcome-hello-container">
           <div className="welcome-hello-wrapper">

@@ -101,7 +101,7 @@ html.welcome-screen-active::-webkit-scrollbar {
 .welcome-hello {
   font-size: 6rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #fff;
   letter-spacing: -0.03em;
   font-family: inherit;
   position: absolute;

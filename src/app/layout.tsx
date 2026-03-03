@@ -51,8 +51,9 @@ export const metadata: Metadata = {
   },
 };
 
-import { AnimatedBackground } from "@/components/AnimatedBackground";
+import FloatingLines from "@/components/FloatingLines";
 import { BackToTop } from "@/components/BackToTop";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 export default function RootLayout({
   children,
@@ -142,13 +143,25 @@ export default function RootLayout({
         />
       </head>
       <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${baiJamjuree.variable} font-sans antialiased bg-background text-foreground`}>
-        <div className="global-bg-container">
-          <AnimatedBackground />
-        </div>
-        <div id="root" className="relative z-10">
-          {children}
-          <BackToTop />
-        </div>
+        <ThemeProvider>
+          <div className="global-bg-container">
+            <FloatingLines 
+              linesGradient={['#475bf5', '#556abe', '#4764f5']}
+              enabledWaves={['top', 'middle', 'bottom']}
+              lineCount={[8, 6, 4]}
+              lineDistance={[8, 6, 4]}
+              animationSpeed={0.5}
+              interactive={true}
+              parallax={true}
+              parallaxStrength={0.15}
+              mixBlendMode="screen"
+            />
+          </div>
+          <div id="root" className="relative z-10">
+            {children}
+            <BackToTop />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );

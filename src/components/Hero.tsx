@@ -3,6 +3,7 @@ import { Github, Linkedin, Mail } from "lucide-react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { FlipWords } from "./FlipWords";
+import { BlurText } from "./BlurText";
 
 export function Hero() {
   return (
@@ -67,15 +68,17 @@ export function Hero() {
               >
                 <div className="text-xl md:text-2xl lg:text-3xl font-medium text-muted-foreground">
                   I'm a{" "}
-                  <span className="text-primary font-semibold">
-                    <FlipWords 
-                      words={["Creative Frontend Developer", "UI Focused Developer", "Interactive Web Specialist" ,"React Js Developer", "Digital Experience Builder", "Creative Coder"]} 
-                      typingSpeed={150}
-                      deletingSpeed={40}
-                      pauseDuration={2500}
-                      className="inline-block"
-                    />
-                  </span>
+                  <BlurText delay={0.4} duration={0.8} blurAmount={10}>
+                    <span className="text-primary font-semibold">
+                      <FlipWords 
+                        words={["Creative Frontend Developer", "UI Focused Developer", "Interactive Web Specialist" ,"React Js Developer", "Digital Experience Builder", "Creative Coder"]} 
+                        typingSpeed={150}
+                        deletingSpeed={40}
+                        pauseDuration={2500}
+                        className="inline-block"
+                      />
+                    </span>
+                  </BlurText>
                 </div>
               </motion.div>
 

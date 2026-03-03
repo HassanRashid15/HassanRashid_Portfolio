@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
     // Optimize bundle splitting and reduce unused code
     experimental: {
         optimizePackageImports: ['framer-motion', 'lucide-react'],
-        optimizeCss: true,
+        // optimizeCss: true, // Disabled to prevent critters module error
         optimizeServerReact: true,
     },
     

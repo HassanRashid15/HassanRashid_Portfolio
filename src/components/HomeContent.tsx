@@ -66,98 +66,101 @@ const Contact = dynamic(() => import("@/components/Contact").then(mod => ({ defa
 });
 
 export function HomeContent() {
-    const [welcomeScreenDismissed, setWelcomeScreenDismissed] = useState(false);
-    const [showWelcomeScreen, setShowWelcomeScreen] = useState(false);
-    const [isClient, setIsClient] = useState(false);
+  const [welcomeScreenDismissed, setWelcomeScreenDismissed] = useState(false);
+  const [showWelcomeScreen, setShowWelcomeScreen] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
-    useEffect(() => {
-        // Mark when we're on client side
-        setIsClient(true);
-        
-        // Optimize DOM operations to prevent forced reflows
-        const wasShown = localStorage.getItem('welcomeScreenShown') === 'true';
+  const scrollToHash = useCallback(() => {
+    if (typeof window !== 'undefined' && window.location.hash) {
+      const id = window.location.hash.substring(1);
 
-        if (!wasShown) {
-            // Show welcome screen immediately for first-time visitors
-            setWelcomeScreenDismissed(false);
-            setShowWelcomeScreen(true);
-        } else {
-            // For returning users, show main content immediately
-            setWelcomeScreenDismissed(true);
-            setShowWelcomeScreen(false);
-            
-            // Ensure classes are clean for returning users
-            if (typeof document !== 'undefined') {
-                document.documentElement.classList.remove('welcome-loading');
-            }
-
-            // Optimize scroll handling to prevent layout thrashing
-            if (typeof window !== 'undefined' && window.location.hash) {
-                const id = window.location.hash.substring(1);
-                
-                // Use requestAnimationFrame to prevent forced reflows
-                requestAnimationFrame(() => {
-                    const element = document.getElementById(id);
-                    if (element) {
-                        // Use scrollIntoView with reduced options for better performance
-                        element.scrollIntoView({ 
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                });
-            }
+      // Function to attempt scrolling
+      const attemptScroll = (retries = 0) => {
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        } else if (retries < 10) {
+          // Retry after a short delay if element not found (e.g. still loading dynamically)
+          setTimeout(() => attemptScroll(retries + 1), 200);
         }
-    }, []);
+      };
 
-    const handleWelcomeScreenDismiss = useCallback(() => {
-        // Batch state updates to prevent multiple re-renders
-        setWelcomeScreenDismissed(true);
-        setShowWelcomeScreen(false);
-        
-        // Store dismissal immediately
-        localStorage.setItem('welcomeScreenShown', 'true');
-        
-        // Use requestAnimationFrame for DOM operations
-        requestAnimationFrame(() => {
-            if (typeof document !== 'undefined') {
-                document.documentElement.classList.remove('welcome-loading');
-            }
-        });
-    }, []);
+      // Start attempting scroll
+      requestAnimationFrame(() => attemptScroll());
+    }
+  }, []);
 
-    return (
-        <Providers showChatbot={welcomeScreenDismissed}>
-            <main className="bg-transparent relative">
-                {/* Skip to main content link for keyboard navigation */}
-                <a 
-                    href="#main-content" 
-                    className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary text-primary-foreground px-4 py-2 rounded-md z-50"
-                >
-                    Skip to main content
-                </a>
-                
-                {/* Show welcome screen immediately for first-time visitors */}
-                {isClient && showWelcomeScreen && <WelcomeScreen onDismiss={handleWelcomeScreenDismiss} />}
-                
-                <div
-                    className={`main-content-wrapper relative z-10 transition-opacity duration-1000 ${welcomeScreenDismissed ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                        }`}
-                    id="main-content"
-                >
-                    <Header />
-                    <Hero />
-                       <ServicesAndMetrics />
-                    <About />
-                 
-                    <Projects />
-                    <Experience />
-                    <SkillsMarquee />
-                    <Testimonials />
-                    <Contact />
-                    <Footer />
-                </div>
-            </main>
-        </Providers>
-    );
+  useEffect(() => {
+    // Mark when we're on client side
+    setIsClient(true);
+
+    const wasShown = localStorage.getItem('welcomeScreenShown') === 'true';
+
+    if (!wasShown) {
+      setWelcomeScreenDismissed(false);
+      setShowWelcomeScreen(true);
+    } else {
+      setWelcomeScreenDismissed(true);
+      setShowWelcomeScreen(false);
+
+      if (typeof document !== 'undefined') {
+        document.documentElement.classList.remove('welcome-loading');
+      }
+
+      // Scroll to hash if present
+      scrollToHash();
+    }
+  }, [scrollToHash]);
+
+  const handleWelcomeScreenDismiss = useCallback(() => {
+    setWelcomeScreenDismissed(true);
+    setShowWelcomeScreen(false);
+    localStorage.setItem('welcomeScreenShown', 'true');
+
+    requestAnimationFrame(() => {
+      if (typeof document !== 'undefined') {
+        document.documentElement.classList.remove('welcome-loading');
+      }
+      // After dismissal, scroll to hash if one was specified
+      scrollToHash();
+    });
+  }, [scrollToHash]);
+
+  return (
+    <Providers showChatbot={welcomeScreenDismissed} includeThemeProvider={false}>
+      <main className="bg-transparent relative">
+        {/* Skip to main content link for keyboard navigation */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary text-primary-foreground px-4 py-2 rounded-md z-50"
+        >
+          Skip to main content
+        </a>
+
+        {/* Show welcome screen immediately for first-time visitors */}
+        {isClient && showWelcomeScreen && <WelcomeScreen onDismiss={handleWelcomeScreenDismiss} />}
+
+        <div
+          className={`main-content-wrapper relative z-10 transition-opacity duration-1000 ${welcomeScreenDismissed ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
+          id="main-content"
+        >
+          <Header />
+          <Hero />
+          <ServicesAndMetrics />
+          <About />
+
+          <Projects />
+          <Experience />
+          <SkillsMarquee />
+          <Testimonials />
+          <Contact />
+          <Footer />
+        </div>
+      </main>
+    </Providers>
+  );
 }

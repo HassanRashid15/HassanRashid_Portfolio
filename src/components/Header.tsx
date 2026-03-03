@@ -1,9 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Moon, Sun, Menu, X } from "lucide-react";
-import { useTheme } from "./ThemeProvider";
-import { useState, useCallback, memo, useEffect } from "react";
+import { Mail, Menu, X } from "lucide-react";
+import { useState, useCallback, memo } from "react";
 import Link from "next/link";
 import { handleSmoothScroll } from "@/lib/smooth-scroll";
 
@@ -13,17 +12,10 @@ const navLinks = [
   { href: "/#experience", label: "Experience" },
   { href: "/#skills", label: "Skills" },
   { href: "/#testimonials", label: "Testimonials" },
-  { href: "/#contact", label: "Contact" },
 ];
 
 export const Header = memo(function Header() {
-  const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const toggleMobileMenu = useCallback(() => {
     setMobileMenuOpen(prev => !prev);
@@ -41,9 +33,9 @@ export const Header = memo(function Header() {
       className="fixed top-0 left-0 right-0 z-50 px-4 py-4"
     >
       <nav className="glass rounded-full max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-        <a 
-          href="#" 
-          className="text-lg font-bold text-gradient" 
+        <a
+          href="#"
+          className="text-lg font-bold text-gradient"
           aria-label="Go to homepage"
           onClick={(e) => {
             e.preventDefault();
@@ -72,20 +64,16 @@ export const Header = memo(function Header() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-4">
-          {mounted && (
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full glass hover:bg-primary/10 transition-colors duration-300"
-              aria-label="Toggle theme"
-            >
-              {theme === "dark" ? (
-                <Sun className="w-5 h-5 text-primary" />
-              ) : (
-                <Moon className="w-5 h-5 text-primary" />
-              )}
-            </button>
-          )}
+        <div className="flex items-center gap-3">
+          {/* Contact Icon */}
+          <Link
+            href="/#contact"
+            onClick={(e) => handleSmoothScroll(e, '/#contact')}
+            className="p-2 rounded-full glass hover:bg-primary/10 transition-colors duration-300"
+            aria-label="Contact"
+          >
+            <Mail className="w-5 h-5 text-primary" />
+          </Link>
 
           {/* Mobile Menu Button */}
           <button
