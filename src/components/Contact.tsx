@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Send, Mail, MapPin, Phone, Sparkles } from "lucide-react";
+import { Mail, MapPin, Phone, Sparkles } from "lucide-react";
+import { AiOutlineSend } from "react-icons/ai";
 
 export function Contact() {
   const ref = useRef(null);
@@ -15,6 +16,8 @@ export function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // Handle form submission here
+    console.log("Form submitted:", formData);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -60,7 +63,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-32 relative overflow-hidden">
+    <section id="contact" className="py-24 relative overflow-hidden">
       {/* Background decorations */}
       <motion.div
         className="absolute inset-0 -z-10"
@@ -72,15 +75,15 @@ export function Contact() {
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
       </motion.div>
 
-      <div className="container mx-auto px-4">
+      <div className="px-4">
         <motion.div
           ref={ref}
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
-          <motion.div className="text-center mb-16" variants={itemVariants}>
-            <motion.div
+          <motion.div className="text-center mb-8 mx-auto flex justify-center items-center flex-col" variants={itemVariants}>
+            {/* <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.5, delay: 0.1 }}
@@ -88,17 +91,17 @@ export function Contact() {
             >
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
               <p className="text-primary font-mono text-sm font-semibold">05. Contact</p>
-            </motion.div>
+            </motion.div> */}
 
             <motion.h2
-              className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold mb-6"
+              className="text-2xl md:text-3xl text-white lg:text-4xl xl:text-5xl font-bold mb-0"
               variants={itemVariants}
             >
-              Get In <span className="text-gradient glow-text">Touch</span>
+              Get in <span className="text-gradient glow-text">Touch</span><span>.</span>
             </motion.h2>
 
             <motion.p
-              className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg"
+              className="text-white/90 max-w-2xl mx-auto text-base md:text-lg"
               variants={itemVariants}
             >
               Have a project in mind or want to collaborate? I'd love to hear from you.
@@ -112,13 +115,11 @@ export function Contact() {
             />
           </motion.div>
 
-          <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 max-w-7xl mx-auto">
             {/* Contact Info */}
             <motion.div variants={cardVariants}>
               <motion.div
-                className="glass-card h-full relative overflow-hidden"
-                whileHover={{ scale: 1.02, boxShadow: "0 25px 80px hsl(var(--glow-color))" }}
-                transition={{ duration: 0.3 }}
+                className="h-full relative overflow-hidden"
               >
                 {/* Animated background gradient */}
                 <motion.div
@@ -127,19 +128,19 @@ export function Contact() {
                   transition={{ duration: 0.5 }}
                 />
 
-                <div className="relative z-10">
+                <div className="relative z-10 flex flex-col items-start p-12 px-2 md:px-12 justify-center h-full">
                   <motion.h3
-                    className="text-xl md:text-2xl font-bold mb-6 flex items-center gap-2"
+                    className="text-xl text-white md:text-3xl font-bold mb-6 flex items-center gap-1"
                     initial={{ opacity: 0, x: -20 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
                     transition={{ delay: 0.4 }}
                   >
-                    <Sparkles className="w-6 h-6 text-primary" />
-                    Let's Talk
+                    <Sparkles className="w-8 h-8 text-primary" />
+                     Let's <span className="text-primary" >Talk<span className="text-white" >.</span></span>
                   </motion.h3>
 
                   <motion.p
-                    className="text-muted-foreground mb-8 text-base"
+                    className="text-white/90 mb-8 text-lg"
                     initial={{ opacity: 0 }}
                     animate={isInView ? { opacity: 1 } : {}}
                     transition={{ delay: 0.5 }}
@@ -171,20 +172,20 @@ export function Contact() {
                           className="p-3 bg-primary/10 rounded-xl"
                           whileHover={{ scale: 1.1, backgroundColor: "hsl(var(--primary) / 0.2)" }}
                         >
-                          <item.icon className="w-5 h-5 text-primary" />
+                          <item.icon className="w-5 h-5 text-white" />
                         </motion.div>
                         <div>
-                          <p className="text-xs text-muted-foreground">{item.label}</p>
+                          <p className="text-sm text-muted-foreground">{item.label}</p>
                           {item.href ? (
                             <motion.a
                               href={item.href}
-                              className="font-medium text-sm hover:text-primary transition-colors"
-                              whileHover={{ scale: 1.02 }}
+                              className="font-medium text-md text-white hover:text-primary transition-colors"
+                              whileHover={{ scale: 1.00 }}
                             >
                               {item.value}
                             </motion.a>
                           ) : (
-                            <p className="font-medium text-sm">{item.value}</p>
+                            <p className="font-medium text-white text-sm">{item.value}</p>
                           )}
                         </div>
                       </motion.div>
@@ -198,10 +199,31 @@ export function Contact() {
             <motion.div variants={cardVariants}>
               <motion.form
                 onSubmit={handleSubmit}
-                className="glass-card relative overflow-hidden"
-                whileHover={{ scale: 1.02, boxShadow: "0 25px 80px hsl(var(--glow-color))" }}
-                transition={{ duration: 0.3 }}
+                className="relative overflow-hidden p-12 px-2 md:px-12"
               >
+                {/* Add style tag to handle autofill background */}
+                <style jsx>{`
+                  input:-webkit-autofill,
+                  input:-webkit-autofill:hover,
+                  input:-webkit-autofill:focus,
+                  input:-webkit-autofill:active,
+                  textarea:-webkit-autofill,
+                  textarea:-webkit-autofill:hover,
+                  textarea:-webkit-autofill:focus,
+                  textarea:-webkit-autofill:active {
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: inherit;
+                    transition: background-color 5000s ease-in-out 0s;
+                    box-shadow: inset 0 0 20px 20px hsl(var(--secondary) / 0.5);
+                    background-color: transparent !important;
+                    caret-color: currentColor;
+                  }
+                  
+                  input:-webkit-autofill {
+                    -webkit-text-fill-color: white !important;
+                  }
+                `}</style>
+
                 <motion.div
                   className="space-y-6 relative z-10"
                   variants={containerVariants}
@@ -213,47 +235,93 @@ export function Contact() {
                     { id: "email", label: "Email", type: "email", placeholder: "john@example.com" },
                   ].map((field) => (
                     <motion.div key={field.id} variants={itemVariants}>
-                      <label htmlFor={field.id} className="block text-xs font-medium mb-2">
+                      <label 
+                        htmlFor={field.id} 
+                        className={`block text-[13.5px] font-medium mb-2 transition-all duration-300 ${
+                          focusedField === field.id 
+                            ? 'text-white' 
+                            : 'text-white'
+                        }`}
+                      >
                         {field.label}
                       </label>
-                      <motion.input
-                        type={field.type}
-                        id={field.id}
-                        name={field.id}
-                        value={formData[field.id as keyof typeof formData]}
-                        onChange={handleChange}
-                        onFocus={() => setFocusedField(field.id)}
-                        onBlur={() => setFocusedField(null)}
-                        required
-                        className="w-full px-4 py-3 bg-secondary/50 border border-border rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/50 transition-all"
-                        placeholder={field.placeholder}
-                        whileFocus={{ scale: 1.02 }}
-                      />
+                      <div className="relative">
+                        <input
+                          type={field.type}
+                          id={field.id}
+                          name={field.id}
+                          value={formData[field.id as keyof typeof formData]}
+                          onChange={handleChange}
+                          onFocus={() => setFocusedField(field.id)}
+                          onBlur={() => setFocusedField(null)}
+                          required
+                          className="w-full px-4 py-3 bg-secondary/50 border-2 border-transparent rounded-xl focus:outline-none focus:border-primary/50 transition-all resize-none text-white placeholder-white/40 autofill:bg-transparent"
+                          placeholder={field.placeholder}
+                          style={{
+                            backgroundColor: 'hsl(var(--secondary) / 0.5)',
+                          }}
+                        />
+                        {/* Focus overlay effect */}
+                        {focusedField === field.id && (
+                          <motion.div
+                            className="absolute inset-0 rounded-xl pointer-events-none"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            style={{
+                              boxShadow: '0 0 0 2px hsl(var(--primary) / 0.5)',
+                            }}
+                          />
+                        )}
+                      </div>
                     </motion.div>
                   ))}
 
                   <motion.div variants={itemVariants}>
-                    <label htmlFor="message" className="block text-xs font-medium mb-2">
+                    <label 
+                      htmlFor="message" 
+                      className={`block text-[13.5px] font-medium mb-2 transition-all duration-300 ${
+                        focusedField === "message" 
+                          ? 'text-white' 
+                          : 'text-white'
+                      }`}
+                    >
                       Message
                     </label>
-                    <motion.textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      onFocus={() => setFocusedField("message")}
-                      onBlur={() => setFocusedField(null)}
-                      required
-                      rows={5}
-                      className="w-full px-4 py-3 bg-secondary/50 border border-border rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/50 transition-all resize-none"
-                      placeholder="Tell me about your project..."
-                      whileFocus={{ scale: 1.02 }}
-                    />
+                    <div className="relative">
+                      <textarea
+                        id="message"
+                        name="message"
+                        value={formData.message}
+                        onChange={handleChange}
+                        onFocus={() => setFocusedField("message")}
+                        onBlur={() => setFocusedField(null)}
+                        required
+                        rows={5}
+                        className="w-full px-4 py-3 bg-secondary/50 border-2 border-transparent rounded-xl focus:outline-none focus:border-primary/50 transition-all resize-none text-white placeholder-white/40 autofill:bg-transparent"
+                        placeholder="Tell me about your project..."
+                        style={{
+                          backgroundColor: 'hsl(var(--secondary) / 0.5)',
+                        }}
+                      />
+                      {/* Focus overlay effect */}
+                      {focusedField === "message" && (
+                        <motion.div
+                          className="absolute inset-0 rounded-xl pointer-events-none"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          style={{
+                            boxShadow: '0 0 0 2px hsl(var(--primary) / 0.5)',
+                          }}
+                        />
+                      )}
+                    </div>
                   </motion.div>
 
                   <motion.button
                     type="submit"
-                    className="w-full px-8 py-4 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-xl font-semibold transition-all flex items-center justify-center gap-2 relative overflow-hidden"
+                    className="w-full px-8 py-4 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-xl font-semibold transition-all flex items-center justify-center gap-2 relative overflow-hidden border-none"
                     variants={itemVariants}
                     whileHover={{ scale: 1.02, boxShadow: "0 10px 40px hsl(var(--primary) / 0.4)" }}
                     whileTap={{ scale: 0.98 }}
@@ -266,10 +334,10 @@ export function Contact() {
                     <span className="relative z-10 text-sm">Send Message</span>
                     <motion.div
                       className="relative z-10"
-                      animate={{ x: [0, 5, 0] }}
-                      transition={{ duration: 1.5, repeat: Infinity }}
+                      // animate={{ x: [0, 5, 0] }}
+                      // transition={{ duration: 1.5, repeat: Infinity }}
                     >
-                      <Send className="w-5 h-5" />
+                      <AiOutlineSend className="w-5 h-5" />
                     </motion.div>
                   </motion.button>
                 </motion.div>

@@ -38,24 +38,24 @@ interface CaseStudyModalProps {
 export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseStudy, live, github, logo, resultScreenshots }: CaseStudyModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[85vh] flex flex-col bg-background border-border p-0">
-        <div className="overflow-y-auto p-6 flex-1 modal-content-scroll">
+      <DialogContent className="max-w-3xl max-h-[85vh] flex flex-col border-border border-white/10 p-0 bg-white/5 backdrop-blur-xl">
+        <div className="overflow-y-auto p-6 flex-1 modal-content-scroll ">
           <DialogHeader>
-            <div className="flex items-center gap-4 text-left">
+            <div className="flex items-center gap-1 text-left">
               {logo && (
-                <div className="w-12 h-12 rounded-xl border border-border bg-muted/30 p-2 overflow-hidden flex items-center justify-center">
+                <div className="w-16 h-16 p-2 overflow-hidden flex items-center justify-center">
                   <img src={logo} alt="" className="w-full h-full object-contain" />
                 </div>
               )}
               <div>
-                <DialogTitle className="text-2xl font-bold">{title}</DialogTitle>
-                <p className="text-muted-foreground">{subtitle}</p>
+                <DialogTitle className="text-2xl font-bold text-white">{title}</DialogTitle>
+                <p className="text-white/80">{subtitle}</p>
               </div>
             </div>
           </DialogHeader>
 
           <Tabs defaultValue="overview" className="mt-4">
-            <TabsList className="w-full justify-start gap-1 bg-muted/50 p-1">
+            <TabsList className="w-full justify-start gap-1 bg-white/10 backdrop-blur-sm p-1 border border-white/20 text-white font-normal">
               <TabsTrigger value="overview" className="data-[state=active]:bg-background">Overview</TabsTrigger>
               <TabsTrigger value="challenge" className="data-[state=active]:bg-background">Challenge</TabsTrigger>
               <TabsTrigger value="solution" className="data-[state=active]:bg-background">Solution</TabsTrigger>
@@ -72,16 +72,16 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
               <div className="rounded-xl border border-primary/20 bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 p-6">
                 <div className="grid md:grid-cols-3 gap-6 ">
                   <div className="border border-1 p-3 rounded-xl ">
-                    <h4 className="text-primary font-semibold mb-2">Challenge</h4>
-                    <p className="text-sm text-muted-foreground">{caseStudy.overview.challenge}</p>
+                    <h4 className="text-primary font-semibold mb-2">Challenge<span className="text-white" >.</span></h4>
+                    <p className="text-sm text-white/90">{caseStudy.overview.challenge}</p>
                   </div>
                   <div className="border border-1 p-3 rounded-xl">
-                    <h4 className="text-primary font-semibold mb-2">Solution</h4>
-                    <p className="text-sm text-muted-foreground">{caseStudy.overview.solution}</p>
+                    <h4 className="text-primary font-semibold mb-2">Solution<span className="text-white" >.</span></h4>
+                    <p className="text-sm text-white/90">{caseStudy.overview.solution}</p>
                   </div>
                   <div className="border border-1 p-3 rounded-xl ">
-                    <h4 className="text-primary font-semibold mb-2">Impact</h4>
-                    <p className="text-sm text-muted-foreground">{caseStudy.overview.impact}</p>
+                    <h4 className="text-primary font-semibold mb-2">Impact<span className="text-white" >.</span></h4>
+                    <p className="text-sm text-white/90">{caseStudy.overview.impact}</p>
                   </div>
                 </div>
               </div>
@@ -168,9 +168,9 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
 
 function MetaCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg bg-muted/50 p-4">
-      <p className="text-xs text-muted-foreground mb-1">{label}</p>
-      <p className="font-medium text-foreground">{value}</p>
+    <div className="rounded-lg bg-transparent border border-primary p-4">
+      <p className="text-md font-semibold text-white mb-1">{label}</p>
+      <p className="font-normal text-white/80">{value}</p>
     </div>
   );
 }
@@ -183,7 +183,7 @@ function ContentList({ items, numbered = false }: { items: string[]; numbered?: 
           <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 text-primary text-sm flex items-center justify-center font-medium">
             {numbered ? index + 1 : "•"}
           </span>
-          <span className="text-muted-foreground">{item}</span>
+          <span className="text-white/80">{item}</span>
         </div>
       ))}
     </div>

@@ -157,7 +157,7 @@ export const ServicesAndMetrics: React.FC = () => {
     const { services, metrics } = servicesMetricsData;
 
     return (
-        <section className="py-20 relative overflow-hidden">
+        <section className="py-24 relative overflow-hidden">
             {/* Diagonal light streak effect */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-transparent via-blue-500/10 to-transparent transform rotate-12 scale-150"></div>
@@ -168,16 +168,16 @@ export const ServicesAndMetrics: React.FC = () => {
                 {/* Services Section */}
                 <div className="mb-20">
                     <motion.div
-                        className="text-center mb-12"
+                        className="text-start mb-12 flex flex-col justify-center items-start"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                     >
-                        <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                            My <span className="text-gradient">Services</span>
+                        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
+                            My <span className="text-gradient">Services</span>.
                         </h2>
-                        <p className="text-gray-400 text-xl max-w-2xl">
+                        <p className="text-white/90 text-xl max-w-2xl">
                             Comprehensive solutions tailored to transform your business challenges into opportunities
                         </p>
                     </motion.div>
@@ -205,10 +205,10 @@ export const ServicesAndMetrics: React.FC = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                     >
-                        <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                            Key <span className="text-gradient">Metrics</span>
+                        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
+                            Key <span className="text-gradient">Metrics</span>.
                         </h2>
-                        <p className="text-gray-400 max-w-2xl text-xl">
+                        <p className="text-white/90 max-w-2xl text-xl">
                             Quantifiable results that demonstrate expertise and impact
                         </p>
                     </motion.div>

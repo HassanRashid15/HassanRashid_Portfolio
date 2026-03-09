@@ -8,7 +8,7 @@ import { BlurText } from "./BlurText";
 export function Hero() {
   return (
     <section className="min-h-screen flex items-center mt-1 justify-center relative overflow-hidden hero-gradient">
-      <div className="max-w-7xl mx-auto px-4 pt-20 pb-20 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 py-20 pt-3 relative z-10">
         <div className="max-w-7xl mx-auto">
           {/* Main Content Grid */}
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-screen mt-0">
@@ -26,8 +26,8 @@ export function Hero() {
                 transition={{ delay: 0.1, duration: 0.6 }}
                 className="inline-flex items-center gap-2 px-4 py-2 mb-2 glass rounded-full"
               >
-                <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                <span className="text-primary font-mono text-sm">Available for work</span>
+                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse border-1 border-white/90" />
+                <span className="text-green-400 font-semibold font-mono text-sm">Available for work</span>
               </motion.div>
 
               {/* Name */}
@@ -55,7 +55,7 @@ export function Hero() {
                     transition={{ delay: 0.4, duration: 1.8, ease: "easeOut" }}
                     className="absolute inset-0 bg-gradient-to-r from-primary/15 to-transparent"
                   />
-                  <span>Hassan<span className="text-gradient">Rashid</span></span>
+                  <span className="text-white" >Hassan<span className="text-gradient">Rashid</span></span>
                 </motion.span>
               </motion.h1>
 
@@ -66,7 +66,7 @@ export function Hero() {
                 transition={{ delay: 0.3, duration: 0.6 }}
                 className="mb-6"
               >
-                <div className="text-xl md:text-2xl lg:text-3xl font-medium text-muted-foreground">
+                <div className="text-xl md:text-2xl lg:text-3xl font-medium text-white">
                   I'm a{" "}
                   <BlurText delay={0.4} duration={0.8} blurAmount={10}>
                     <span className="text-primary font-semibold">
@@ -87,7 +87,7 @@ export function Hero() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4, duration: 0.8 }}
-                className="text-muted-foreground text-base md:text-lg lg:text-xl mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
+                className="text-white/90 text-base md:text-lg lg:text-xl mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
               >
                 based in Pakistan, specializing in building beautiful, user-centric websites. By integrating AI-powered tools into my development process, I enhance design quality, optimize performance, and deliver modern digital experiences users truly enjoy.
               </motion.p>
@@ -111,7 +111,7 @@ export function Hero() {
                     className={`w-full sm:w-auto px-14 py-2.5 rounded-full font-semibold transition-all duration-300 text-center text-base ${
                       button.primary 
                         ? 'bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/25 glow' 
-                        : 'glass hover:bg-primary/10 border border-primary/20'
+                        : 'glass hover:bg-primary/10 border border-primary/20 text-white'
                     }`}
                   >
                     {button.text}
@@ -138,10 +138,10 @@ export function Hero() {
                     rel="noopener noreferrer"
                     whileHover={{ y: -3, scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
-                    className="p-3 glass rounded-full hover:bg-primary/10 transition-all duration-300 group border border-primary/10"
+                    className="p-3 rounded-full transition-all duration-300 group border border-primary/10"
                     aria-label={social.label}
                   >
-                    <social.icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                    <social.icon className="w-5 h-5 text-white group-hover:text-primary transition-colors" />
                   </motion.a>
                 ))}
               </motion.div>
@@ -222,3 +222,9 @@ function CircleImage() {
     </motion.div>
   );
 }
+
+
+
+
+
+

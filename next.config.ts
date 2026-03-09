@@ -75,7 +75,7 @@ const nextConfig: NextConfig = {
         return config;
     },
     
-    // Headers for efficient caching
+    // Headers for efficient caching with dynamic clearing
     async headers() {
         return [
             {
@@ -105,12 +105,39 @@ const nextConfig: NextConfig = {
                     },
                 ],
             },
+            {
+                source: '/api/(.*)',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'no-store, no-cache, must-revalidate, proxy-revalidate',
+                    },
+                    {
+                        key: 'Pragma',
+                        value: 'no-cache',
+                    },
+                    {
+                        key: 'Expires',
+                        value: '0',
+                    },
+                ],
+            },
         ];
     },
     
     // Redirects for better SEO and performance
     async redirects() {
         return [];
+    },
+    
+    // API routes for cache management
+    async rewrites() {
+        return [
+            {
+                source: '/api/cache/clear',
+                destination: '/api/cache-clear',
+            },
+        ];
     },
 };
 

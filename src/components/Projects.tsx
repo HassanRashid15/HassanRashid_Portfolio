@@ -84,7 +84,7 @@ export function Projects() {
   const featuredProjects = useMemo(() => getFeaturedProjects(allProjects, 4), [allProjects]);
 
   return (
-    <section id="projects" className="py-20 md:py-32 relative overflow-hidden">
+    <section id="projects" className="py-20 md:py-24 relative overflow-hidden">
       {/* Enhanced background with sophisticated gradients */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         {/* Animated gradient orbs */}
@@ -158,33 +158,6 @@ export function Projects() {
           style={{ transform: "translate3d(0,0,0)" }}
         >
           <div className="text-center mb-16 md:mb-24">
-            {/* Enhanced Section Badge with glow effect */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
-              animate={isInView ? { opacity: 1, scale: 1, rotate: 0 } : {}}
-              transition={{ 
-                duration: 0.6, 
-                delay: 0.1,
-                type: "spring",
-                stiffness: 100,
-                damping: 10
-              }}
-              whileHover={{ 
-                scale: 1.05,
-                boxShadow: "0 0 30px rgba(59, 130, 246, 0.3)"
-              }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 mb-6 backdrop-blur-sm"
-            >
-              <motion.span 
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="w-2 h-2 rounded-full bg-gradient-to-r from-primary to-accent"
-              />
-              <p className="text-primary font-mono text-sm md:text-base font-semibold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                02. My Work
-              </p>
-            </motion.div>
-
             <motion.h2
               initial={{ opacity: 0, y: 30, scale: 0.95 }}
               animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
@@ -195,18 +168,13 @@ export function Projects() {
                 stiffness: 80,
                 damping: 12
               }}
-              className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-6 flex items-center justify-center "
+              className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 text-white flex items-center justify-center "
             >
-              <motion.span 
-                className="inline-block"
+                Featured  
+               <motion.span 
+                className="text-primary glow-text inline-block"
               >
-                Featured 
-              </motion.span>
-              {" "}
-              <motion.span 
-                className="text-gradient glow-text inline-block"
-              >
-                Projects
+              Projects
               </motion.span>
             </motion.h2>
 
@@ -220,7 +188,7 @@ export function Projects() {
                 stiffness: 60,
                 damping: 15
               }}
-              className="text-muted-foreground max-w-2xl mx-auto text-center md:text-lg leading-relaxed"
+              className="text-white emax-w-2xl mx-auto text-center md:text-lg leading-relaxed"
             >
               A curated selection of projects showcasing my expertise in building
               modern web applications from concept to deployment.
@@ -395,21 +363,21 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
           className={`flex flex-col ${isReversed ? "lg:flex-row-reverse" : "lg:flex-row"} min-h-[500px] lg:min-h-[600px] relative p-4 md:p-6`}
         >
           {/* Image Section - Enhanced */}
-          <div className="lg:w-1/2 relative overflow-hidden">
+          <div className="w-full lg:w-1/2 relative flex justify-center items-center min-h-[350px]">
             <motion.div
               initial={{ scale: 1.05, opacity: 0 }}
               animate={isInView ? { scale: 1, opacity: 1 } : {}}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-              className="w-full h-full min-h-[320px] md:min-h-[450px] lg:min-h-full relative overflow-hidden"
+              className="w-full relative"
             >
               {/* Image Container with enhanced styling */}
-              <div className="relative w-full h-full overflow-hidden rounded-2xl md:rounded-3xl shadow-lg shadow-primary/8 group-hover:shadow-primary/15 transition-shadow duration-700">
+              <div className="relative w-full h-auto aspect-video overflow-hidden rounded-2xl md:rounded-3xl shadow-lg shadow-primary/8 group-hover:shadow-primary/15 transition-shadow duration-700">
                 {/* Loading placeholder with shimmer */}
-                {!imageLoaded && (
+                {/* {!imageLoaded && (
                   <div className="absolute inset-0 bg-gradient-to-br from-muted/30 via-muted/10 to-muted/30 animate-pulse">
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer" />
                   </div>
-                )}
+                )} */}
 
                 {/* Main Image */}
                 <img
@@ -425,7 +393,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/8 to-accent/8 opacity-0 group-hover:opacity-20 transition-opacity duration-700" />
 
                 {/* Tech Stack Badges on Image - Enhanced */}
-                <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                {/* <div className="absolute top-4 left-4 flex flex-wrap gap-2">
                   {project.tags.slice(0, 3).map((tag, i) => (
                     <motion.span
                       key={tag}
@@ -437,45 +405,28 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                       {tag}
                     </motion.span>
                   ))}
-                </div>
+                </div> */}
 
                 {/* Project number badge */}
-                <motion.div
+                {/* <motion.div
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={isInView ? { opacity: 1, scale: 1 } : {}}
                   transition={{ duration: 0.4, delay: 0.5 }}
                   className="absolute top-4 right-4 w-12 h-12 rounded-full bg-primary/80 backdrop-blur-sm flex items-center justify-center shadow-md"
                 >
                   <span className="text-primary-foreground font-bold text-lg">{String(index + 1).padStart(2, "0")}</span>
-                </motion.div>
+                </motion.div> */}
               </div>
-
-              {/* Floating Action Button on Image - Enhanced */}
-              <motion.a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 15 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.3, delay: 0.6 }}
-                whileHover={{ scale: 1.05, rotate: 3 }}
-                whileTap={{ scale: 0.98 }}
-                className="absolute bottom-6 right-6 bg-gradient-to-r from-primary to-accent text-primary-foreground p-4 rounded-2xl shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-500 group/link"
-              >
-                <ArrowRight className="w-6 h-6 group-hover/link:translate-x-1 transition-transform duration-300" />
-              </motion.a>
             </motion.div>
 
             {/* Enhanced Decorative Corner Accents */}
-            <div className="absolute top-2 left-2 w-20 h-20 border-t-2 border-l-2 border-primary/40 rounded-tl-2xl group-hover:border-primary/60 transition-colors duration-300" />
-            <div className="absolute bottom-2 right-2 w-20 h-20 border-b-2 border-r-2 border-accent/40 rounded-br-2xl group-hover:border-accent/60 transition-colors duration-300" />
           </div>
 
           {/* Content Section - Enhanced */}
           <div
             className={`lg:w-1/2 flex items-center ${isReversed ? "lg:pr-8 xl:pr-12 lg:pl-4" : "lg:pl-8 xl:pl-12 lg:pr-4"} py-8 lg:py-0`}
           >
-            <div className="p-4 md:p-8 lg:p-10 w-full">
+            <div className="p-4 md:p-8 lg:p-10 lg:px-2 md:px-2 w-full">
               <motion.div
                 initial={{ opacity: 0, x: isReversed ? -20 : 20 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -489,7 +440,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                   transition={{ duration: 0.3, delay: 0.4 }}
                   className="inline-flex items-center gap-2"
                 >
-                  <span className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-primary/20 to-accent/20 text-primary rounded-full border border-primary/30">
+                  <span className="px-4 py-1.5 text-xs font-normal uppercase tracking-wider bg-gradient-to-r from-primary/20 to-accent/20 text-white rounded-full border border-primary/30">
                     Featured Project
                   </span>
                 </motion.div>
@@ -497,7 +448,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 {/* Title - Enhanced */}
                 <div className="flex items-center gap-4">
                   {project.logo && !logoError && (
-                    <div className="w-12 h-12 rounded-xl overflow-hidden bg-secondary/50 p-2 border border-border group-hover:border-primary/30 transition-colors flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-xl overflow-hidden transition-colors flex items-center justify-center shrink-0">
                       <img 
                         src={project.logo} 
                         alt="" 
@@ -506,15 +457,15 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                       />
                     </div>
                   )}
-                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text group-hover:from-primary group-hover:to-accent transition-all duration-500">
-                    {project.title}
+                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-white transition-all duration-500">
+                    {project.title}<span className="text-primary" >.</span>
                   </h3>
                 </div>
 
                 {/* Subtitle with icon */}
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-[2px] bg-gradient-to-r from-primary to-accent rounded-full" />
-                  <p className="text-lg md:text-xl text-primary font-semibold">
+                  <p className="text-lg md:text-xl text-white font-semibold">
                     {project.subtitle}
                   </p>
                 </div>
@@ -523,7 +474,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 <div className="relative group/card">
                   <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-accent/10 rounded-2xl blur-xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-500" />
                   <div className="relative glass rounded-2xl p-6 border border-border/50 hover:border-primary/40 transition-all duration-300 backdrop-blur-xl">
-                    <p className="text-muted-foreground leading-relaxed md:leading-loose text-sm md:text-base">
+                    <p className="text-white/90 leading-relaxed md:leading-loose text-sm md:text-base">
                       {project.description}
                     </p>
                   </div>
@@ -549,13 +500,12 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-6">
                   <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
                     <Button
-                      className="relative overflow-hidden bg-gradient-to-r from-primary to-accent text-primary-foreground px-8 py-6 h-auto rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group/btn"
+                      className="relative overflow-hidden bg-primary hover:bg-transparent text-primary-foreground px-8 py-3 h-auto rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group/btn"
                       asChild
                     >
                       <a href={project.live} target="_blank" rel="noopener noreferrer">
-                        <span className="relative z-10 text-sm">Visit Live Site</span>
+                        <span className="relative z-10 text-sm">Visit Site</span>
                         <ArrowRight className="relative z-10 w-5 h-5 ml-2 transition-transform group-hover/btn:translate-x-1" />
-                        <div className="absolute inset-0 bg-gradient-to-r from-accent to-primary opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300" />
                       </a>
                     </Button>
                   </motion.div>
@@ -564,7 +514,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                     <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
                       <Button
                         variant="outline"
-                        className="glass px-6 py-6 h-auto rounded-2xl hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 font-semibold"
+                        className="glass px-6 py-3 h-auto rounded-2xl hover:border-primary/50 transition-all duration-300 font-semibold"
                         onClick={() => setModalOpen(true)}
                       >
                         <FileText className="w-5 h-5 mr-2" />
@@ -572,7 +522,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                       </Button>
                     </motion.div>
 
-                    {project.github && (
+                    {/* {project.github && (
                       <motion.div whileHover={{ scale: 1.05, rotate: 3 }} whileTap={{ scale: 0.98 }}>
                         <Button
                           variant="ghost"
@@ -585,7 +535,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                           </a>
                         </Button>
                       </motion.div>
-                    )}
+                    )} */}
                   </div>
                 </div>
               </motion.div>

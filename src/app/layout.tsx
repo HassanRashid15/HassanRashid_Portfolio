@@ -54,6 +54,7 @@ export const metadata: Metadata = {
 import FloatingLines from "@/components/FloatingLines";
 import { BackToTop } from "@/components/BackToTop";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { CacheClearButton } from "@/components/CacheClearButton";
 
 export default function RootLayout({
   children,
@@ -160,6 +161,7 @@ export default function RootLayout({
           <div id="root" className="relative z-10">
             {children}
             <BackToTop />
+            <CacheClearButton />
           </div>
         </ThemeProvider>
       </body>

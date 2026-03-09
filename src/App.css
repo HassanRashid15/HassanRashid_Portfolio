@@ -4,7 +4,7 @@
   padding: 2rem;
   text-align: center;
     --primary-custom-color: #6e06f2;
-  --primary-color: var(--primary-custom-color);
+  --primary-color: #6e06f2;
   --primary-color-hover: #6e06f2;
   --primary-bg-hover: #6e06f2;
   --primary-color-rgb: 110, 6, 242;

@@ -10,7 +10,7 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 261 70% 60%;
+    --primary: 261 95% 49%;
     --primary-foreground: 210 40% 98%;
     --secondary: 210 40% 96%;
     --secondary-foreground: 222.2 84% 4.9%;
@@ -29,8 +29,8 @@
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
-    --text-gradient: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.8));
-    --glow-color: var(--primary);
+    --text-gradient: #6e06f2;
+    --glow-color: #6e06f2;
     --glass-bg: hsl(var(--background) / 0.1);
     --glass-border: hsl(var(--border) / 0.2);
   }
@@ -45,7 +45,7 @@
     --card-foreground: 210 40% 98%;
     --popover: 222 60% 10%;
     --popover-foreground: 210 40% 98%;
-    --primary: 261 70% 60%;
+    --primary: 261 95% 49%;
     --primary-foreground: 210 40% 98%;
     --secondary: 220 30% 14%;
     --secondary-foreground: 210 40% 98%;
@@ -63,8 +63,8 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-    --text-gradient: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.8));
-    --glow-color: var(--primary);
+    --text-gradient: #6e06f2;
+    --glow-color: #6e06f2;
     --glass-bg: hsl(0 0% 100% / 0.05);
     --glass-border: hsl(0 0% 100% / 0.1);
   }
@@ -434,7 +434,7 @@
 
   .glass-card:hover {
     box-shadow: 0 8px 24px hsl(var(--glow-color) / 0.25);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
   }
 
   .text-gradient {

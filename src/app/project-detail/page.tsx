@@ -93,11 +93,11 @@ function ProjectDetailContent() {
                     >
                         <div className="relative w-full max-w-7xl group">
                             <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-accent/20 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
-                            <div className="relative rounded-xl overflow-hidden shadow-2xl bg-[#111] border border-white/5 aspect-video flex items-center justify-center">
+                            <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-[#111] border border-white/5 aspect-video flex items-center justify-center">
                                 <img
                                     src={project.image}
                                     alt={project.title}
-                                    className="w-full h-full object-cover"
+                                    className="w-full h-full"
                                 />
                             </div>
                         </div>

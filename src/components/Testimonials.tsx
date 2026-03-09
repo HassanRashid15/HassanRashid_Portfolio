@@ -20,7 +20,7 @@ function NextArrow(props: ArrowProps) {
       onClick={onClick}
       className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 bg-primary text-primary-foreground rounded-full p-3 shadow-lg hover:bg-primary/90 transition-all duration-300 hidden md:flex items-center justify-center"
       aria-label="Next testimonial"
-      whileHover={{ scale: 1.1, x: 3 }}
+      // whileHover={{ scale: 1.1, x: 3 }}
       whileTap={{ scale: 0.95 }}
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -35,9 +35,9 @@ function PrevArrow(props: ArrowProps) {
   return (
     <motion.button
       onClick={onClick}
-      className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 bg-primary text-primary-foreground rounded-full p-3 shadow-lg hover:bg-primary/90 transition-all duration-300 hidden md:flex items-center justify-center"
+      className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 bg-primary text-primary-foreground rounded-full p-3 shadow-lg hover:bg-primary/90 hidden md:flex items-center justify-center"
       aria-label="Previous testimonial"
-      whileHover={{ scale: 1.1, x: -3 }}
+      // whileHover={{ scale: 1.1, x: -3 }}
       whileTap={{ scale: 0.95 }}
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -65,12 +65,13 @@ export const Testimonials = memo(function Testimonials() {
     responsive: [
       { breakpoint: 1280, settings: { slidesToShow: 3, slidesToScroll: 1 } },
       { breakpoint: 1024, settings: { slidesToShow: 2, slidesToScroll: 1 } },
-      { breakpoint: 640, settings: { slidesToShow: 1, slidesToScroll: 1, arrows: false } },
+      { breakpoint: 768, settings: { slidesToShow: 1, slidesToScroll: 1, arrows: false, dots: true } },
+      { breakpoint: 640, settings: { slidesToShow: 1, slidesToScroll: 1, arrows: false, dots: true } },
     ],
     customPaging: () => (
-      <div className="w-3 h-3 rounded-full bg-muted-foreground/30 hover:bg-muted-foreground/50 transition-all duration-300"></div>
+      <div className="w-2 h-2 rounded-full bg-muted-foreground/40 hover:bg-muted-foreground/60 transition-all duration-300"></div>
     ),
-    dotsClass: "slick-dots !bottom-[-40px]",
+    dotsClass: "slick-dots !bottom-[-50px] md:!bottom-[-40px]",
   };
 
   const equalizeCardHeights = useCallback(() => {
@@ -116,7 +117,7 @@ export const Testimonials = memo(function Testimonials() {
   };
 
   return (
-    <section ref={ref} id="testimonials" className="py-20 px-4 md:px-8 lg:px-16 bg-transparent relative overflow-hidden">
+    <section ref={ref} id="testimonials" className="py-24 px-4 md:px-8 lg:px-16 bg-transparent relative overflow-hidden">
       {/* Background decorations */}
       <motion.div
         className="absolute inset-0 -z-10"
@@ -135,8 +136,8 @@ export const Testimonials = memo(function Testimonials() {
         className="max-w-7xl mx-auto"
       >
         {/* Header */}
-        <motion.div className="mb-12 text-center" variants={itemVariants}>
-          <motion.div
+        <motion.div className="mb-12 text-center flex justify-center flex-col" variants={itemVariants}>
+          {/* <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
@@ -144,16 +145,16 @@ export const Testimonials = memo(function Testimonials() {
           >
             <Star className="w-4 h-4 text-primary fill-primary" />
             <p className="text-primary font-mono text-sm font-semibold">04. Testimonials</p>
-          </motion.div>
+          </motion.div> */}
 
           <motion.h2
-            className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold mb-4"
+            className="text-2xl md:text-3xl lg:text-4xl text-white xl:text-5xl font-bold mb-0 mx-auto text-center"
             variants={itemVariants}
           >
-            What People <span className="text-gradient glow-text">Say</span>
+            What People <span className="text-gradient glow-text">Say</span><span>.</span>
           </motion.h2>
 
-          <motion.p className="text-muted-foreground max-w-2xl mx-auto text-base md:text-lg" variants={itemVariants}>
+          <motion.p className="text-white/90 max-w-2xl mx-auto text-base md:text-lg" variants={itemVariants}>
             Feedback from clients and colleagues I've had the pleasure to work with.
           </motion.p>
 
@@ -168,21 +169,21 @@ export const Testimonials = memo(function Testimonials() {
         {/* Testimonials Slider */}
         <motion.div
           variants={itemVariants}
-          className="relative px-8 md:px-12"
+          className="relative px-0 md:px-8 lg:px-12 mb-12 md:mb-8"
         >
           <Slider {...settings}>
             {recommendations.map((testimonial, index) => (
-              <div key={index} className="px-3 h-full">
+              <div key={index} className="px-2 md:px-3 h-full">
                 <motion.div
-                  className="testimonial-card bg-card border border-border rounded-2xl p-6 h-full flex flex-col shadow-sm hover:shadow-xl transition-all duration-300 relative overflow-hidden group"
-                  whileHover={{ y: -5, scale: 1.02 }}
+                  className="testimonial-card glass-card  border border-white/10 rounded-2xl p-6 h-full flex flex-col shadow-sm relative overflow-hidden"
+                  // whileHover={{ y: -5, scale: 1.02 }}
                   initial={{ opacity: 0, y: 30 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: 0.3 + index * 0.1 }}
                 >
                   {/* Hover gradient */}
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0"
                   />
 
                   <div className="relative z-10">
@@ -198,7 +199,7 @@ export const Testimonials = memo(function Testimonials() {
 
                     {/* Testimonial Text */}
                     <div className="flex-grow min-h-[120px] mb-6">
-                      <p className="text-muted-foreground line-clamp-6 leading-relaxed text-sm md:text-base">
+                      <p className="text-white/80 line-clamp-6 leading-relaxed text-sm md:text-base">
                         "{testimonial.text}"
                       </p>
                     </div>
@@ -216,9 +217,9 @@ export const Testimonials = memo(function Testimonials() {
                         </motion.div>
 
                         <div className="flex-1 min-w-0">
-                          <div className="font-semibold text-foreground mb-1 text-base">{testimonial.name}</div>
-                          <p className="text-sm text-muted-foreground line-clamp-2">{testimonial.title}</p>
-                          <p className="text-xs text-primary/70">{testimonial.company}</p>
+                          <div className="font-bold text-white/90 mb-0 text-base">{testimonial.name}</div>
+                          <p className="text-sm text-white/80 font-semibold line-clamp-2">{testimonial.title}</p>
+                          <p className="text-xs font-bold text-white mt-1">{testimonial.company}</p>
                         </div>
 
                         {testimonial.linkedInUrl && (
@@ -246,12 +247,38 @@ export const Testimonials = memo(function Testimonials() {
         {/* Custom Styles */}
         <style>{`
           .slick-dots li button:before { display: none; }
-          .slick-dots li.slick-active div { background-color: hsl(var(--primary)); width: 1.2rem; }
-          .slick-dots li { margin: 0 4px; }
+          .slick-dots li.slick-active div { 
+            background-color: hsl(var(--primary)); 
+            width: 1.5rem;
+            height: 6px;
+            border-radius: 3px;
+          }
+          .slick-dots li { margin: 0 3px; }
+          .slick-dots { 
+            display: flex !important;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+          }
           .slick-slide { height: auto; }
           .slick-slide > div { height: 100%; }
           .slick-track { display: flex !important; align-items: stretch; }
           .slick-track .slick-slide { display: flex !important; height: auto !important; }
+          
+          /* Mobile specific styles */
+          @media (max-width: 768px) {
+            .slick-dots {
+              bottom: -30px !important;
+            }
+            .slick-dots li div {
+              width: 8px !important;
+              height: 8px !important;
+            }
+            .slick-dots li.slick-active div {
+              width: 20px !important;
+              height: 6px !important;
+            }
+          }
         `}</style>
       </motion.div>
     </section>

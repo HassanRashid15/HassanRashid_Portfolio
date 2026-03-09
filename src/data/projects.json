@@ -1,67 +1,76 @@
 [
- {
-  "id": "docmed",
-  "title": "Docmed",
-  "subtitle": "Healthcare E-Commerce & Pharmacy Management Platform",
-  "description": "Docmed is a scalable healthcare e-commerce platform designed for pharmacies and medical suppliers. It enables real-time medicine inventory tracking, secure online prescription-based purchases, Stripe-powered payment processing, and a comprehensive admin dashboard for managing orders, stock, and users. The system ensures accuracy, compliance readiness, and high availability during peak healthcare demand periods.",
-  "tags": [
-    "React", "TypeScript",
-    "Tailwind CSS",
-    "Node.js"
-  ],
-  "image": "https://images.unsplash.com/photo-1557821552-17105176677c?w=1200",
-  "live": "https://docmed-2ydp02dba-hassanrashid15s-projects.vercel.app/",
-  "github": "https://github.com/username/ecommerce-platform",
-  "logo": "/Assets/Images/portfolioimg.webp",
-  "resultScreenshots": [
-    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
-    "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=800",
-    "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800",
-    "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800"
-  ],
-  "caseStudy": {
-    "painPoints": [
-      "Manual inventory tracking leading to stock discrepancies in pharmacies",
-      "Delayed updates on medicine availability",
-      "Complex checkout process for prescription-based orders",
-      "Scalability issues during high-demand healthcare seasons"
+  {
+    "id": "docmed",
+    "title": "Docmed",
+    "subtitle": "Healthcare E-Commerce & Pharmacy Management Platform",
+    "description": "Docmed is a comprehensive healthcare e-commerce frontend application that provides an intuitive interface for pharmacy management and medical supply ordering. The platform features a responsive design with real-time inventory visualization, secure prescription upload interface, multi-payment gateway integration UI, and an interactive admin dashboard with analytics. Built with modern React patterns and optimized for performance across all devices.",
+    "tags": [
+      "React", "TypeScript",
+      "Tailwind CSS",
+      "React Query",
+      "Framer Motion"
     ],
-    "overview": {
-      "challenge": "Develop a secure and scalable healthcare e-commerce system capable of handling prescription validation, real-time medicine inventory, and high concurrent users.",
-      "solution": "Built a React-based SPA integrated with serverless backend services, real-time stock synchronization, and secure Stripe payment processing.",
-      "impact": "Improved operational efficiency, reduced medicine stock errors, and enhanced patient purchasing experience.",
-      "client": "Docmed Healthcare Solutions",
-      "industry": "Healthcare & Pharmacy Technology",
-      "duration": "6 Months",
-      "teamSize": "3 Developers, 1 UI/UX Designer"
-    },
-    "challenge": [
-      "Inaccurate stock visibility causing overselling of medicines",
-      "Poor mobile experience affecting patient accessibility",
-      "Lack of automation in pharmacy order management",
-      "System downtime during peak seasonal demand"
+    "image": "/Assets/projectImage/dma.webp",
+    "live": "https://docmed-2ydp02dba-hassanrashid15s-projects.vercel.app/",
+    "github": "https://github.com/username/ecommerce-platform",
+    "logo": "/Assets/docmed.webp",
+    "resultScreenshots": [
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
+      "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=800",
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800",
+      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800"
     ],
-    "solution": [
-      "Implemented real-time inventory management with WebSocket integration",
-      "Designed a mobile-first responsive healthcare storefront"
-    ],
-    "process": [
-      "Requirement gathering with pharmacy workflow analysis",
-      "Designing HIPAA-aware architecture considerations",
-      "Creating accessible and user-friendly UI for patients"
-    ],
-    "results": [
-      "35% improvement in order processing efficiency",
-      "50% faster medicine search and filtering",
-      "99.9% system uptime during peak demand",
-      "Reduced inventory mismatch incidents by 40%"
-    ],
-    "technical": [
-      "Frontend: React 18, Tailwind CSS",
-      "Backend: Node.js serverless architecture"
-    ]
-  }
-},
+    "caseStudy": {
+      "painPoints": [
+        "Inaccurate stock visibility causing overselling of medicines",
+        "Poor mobile experience affecting patient accessibility",
+        "Lack of automation in pharmacy order management",
+        "System downtime during peak seasonal demand"
+      ],
+      "overview": {
+        "challenge": "Create a responsive and intuitive frontend application for pharmacy management and medical supply ordering",
+        "solution": "Built a modern React application with responsive design, real-time inventory visualization, and secure prescription upload interface",
+        "impact": "Improved order processing efficiency by 35%, reduced inventory mismatch incidents by 40%, and achieved 99.9% system uptime during peak demand",
+        "client": "Docmed Healthcare Solutions",
+        "industry": "Healthcare & Pharmacy Technology",
+        "duration": "6 Months",
+        "teamSize": "1 Developer"
+      },
+      "challenge": [
+        "Inaccurate stock visibility causing overselling of medicines",
+        "Poor mobile experience affecting patient accessibility",
+        "Lack of automation in pharmacy order management",
+        "System downtime during peak seasonal demand"
+      ],
+      "solution": [
+        "Created responsive medicine catalog with advanced filtering and search functionality",
+        "Implemented shopping cart with persistent state using Redux Toolkit",
+        "Built prescription upload interface with drag-and-drop and preview features",
+        "Integrated Stripe.js for secure payment processing with multiple payment methods",
+        "Designed interactive admin dashboard with charts and data visualization",
+        "Optimized performance with code splitting and lazy loading"
+      ],
+      "process": [
+        "Requirement gathering with pharmacy workflow analysis",
+        "Designing HIPAA-aware architecture considerations",
+        "Creating accessible and user-friendly UI for patients"
+      ],
+      "results": [
+        "35% improvement in order processing efficiency",
+        "50% faster medicine search and filtering",
+        "99.9% system uptime during peak demand",
+        "Reduced inventory mismatch incidents by 40%"
+      ],
+      "technical": [
+        "Frontend: React 18, TypeScript",
+        "Styling: Tailwind CSS with custom design system",
+        "UI/UX: Framer Motion animations,",
+        "Performance: Code splitting, lazy loading, image optimization",
+        "Architecture: Custom hooks, reusable components, optimized rendering",
+        "Testing: Jest, React Testing Library"
+      ]
+    }
+  },
   {
     "id": "task-management-app",
     "title": "Task Management App",
