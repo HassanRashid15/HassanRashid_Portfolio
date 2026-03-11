@@ -50,10 +50,6 @@ const Projects = dynamic(() => import("@/components/Projects").then(mod => ({ de
   ssr: false
 });
 
-const Experience = dynamic(() => import("@/components/Experience").then(mod => ({ default: mod.Experience })), {
-  loading: () => <div className="py-20 text-center">Loading experience...</div>,
-  ssr: false
-});
 
 const Testimonials = dynamic(() => import("@/components/Testimonials").then(mod => ({ default: mod.Testimonials })), {
   loading: () => <div className="py-20 text-center">Loading testimonials...</div>,
@@ -154,7 +150,7 @@ export function HomeContent() {
           <About />
 
           <Projects />
-          <Experience />
+          {/* Experience section removed */}
           <SkillsMarquee />
           <Testimonials />
           <Contact />

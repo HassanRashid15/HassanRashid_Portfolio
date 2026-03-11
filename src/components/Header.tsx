@@ -8,7 +8,7 @@ import { handleSmoothScroll } from "@/lib/smooth-scroll";
 
 const navLinks = [
   { href: "/#about", label: "About" },
-  { href: "/projects", label: "Projects" },
+  { href: "#projects", label: "Projects" },
   { href: "/#experience", label: "Experience" },
   { href: "/#skills", label: "Skills" },
   { href: "/#testimonials", label: "Testimonials" },
@@ -32,18 +32,23 @@ export const Header = memo(function Header() {
       transition={{ duration: 0.6, ease: "easeOut" }}
       className="fixed top-0 left-0 right-0 z-50 px-4 py-4"
     >
-      <nav className="glass rounded-full max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-        <a
-          href="#"
-          className="text-lg font-bold text-gradient"
+      <nav className="glass rounded-full max-w-7xl mx-auto px-6 py-3 md:py-0 flex items-center justify-between">
+        <Link
+          href="/"
+          className="flex items-center gap-2"
           aria-label="Go to homepage"
           onClick={(e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         >
-          {"<Dev />"}
-        </a>
+          <img 
+            src="/Assets/projectImage/weblogo.png" 
+            alt="Logo" 
+            className="w-20 h-12 rounded-lg"
+          />
+          {/* <span className="text-lg font-bold text-gradient">Dev</span> */}
+        </Link>
 
         {/* Desktop Nav */}
         <ul className="hidden md:flex items-center gap-8">
@@ -56,7 +61,7 @@ export const Header = memo(function Header() {
                     handleSmoothScroll(e, link.href);
                   }
                 }}
-                className="link link--metis relative text-muted-foreground hover:text-foreground transition-colors duration-300 text-sm font-medium lowercase tracking-wide"
+                className="link link--metis relative text-white/90 hover:text-primary transition-colors duration-300 text-sm font-medium capitalize tracking-wide"
               >
                 {link.label}
               </Link>
@@ -72,7 +77,7 @@ export const Header = memo(function Header() {
             className="p-2 rounded-full glass hover:bg-primary/10 transition-colors duration-300"
             aria-label="Contact"
           >
-            <Mail className="w-5 h-5 text-primary" />
+            <Mail className="w-5 h-5 text-white hover:text-primary" />
           </Link>
 
           {/* Mobile Menu Button */}
@@ -109,7 +114,7 @@ export const Header = memo(function Header() {
                     }
                     closeMobileMenu();
                   }}
-                  className="link link--metis relative text-muted-foreground hover:text-foreground transition-colors duration-300 py-2 text-sm font-medium lowercase tracking-wide"
+                  className="link link--metis relative text-muted-foreground hover:text-primary transition-colors duration-300 py-2 text-sm font-medium lowercase tracking-wide"
                 >
                   {link.label}
                 </Link>

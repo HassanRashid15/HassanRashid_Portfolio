@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ExternalLink, Globe, User, Clock, Briefcase, ChevronLeft, ChevronRight, X, Quote } from 'lucide-react';
+import { ArrowRight, User, Clock, Briefcase, X, Quote } from 'lucide-react';
 import gsap from 'gsap';
 import { CaseStudyModal } from "@/components/CaseStudyModal";
 import { Providers } from "@/components/Providers";
@@ -66,15 +66,17 @@ function ProjectDetailContent() {
                             className="flex items-center justify-center gap-4 mb-4"
                         >
                             {project.logo && (
-                                <div className="w-10 h-10 overflow-hidden">
+                                <div className="w-12 h-12 overflow-hidden">
                                     <img src={project.logo} alt="" className="w-full h-full object-contain" />
                                 </div>
                             )}
-                            <h1 className="text-3xl md:text-4xl font-bold flex items-center gap-3 w-full justify-between">
-                                {project.title}
+                            <h1 className="text-3xl md:text-4xl text-white font-bold flex items-center gap-3 w-full justify-between">
+                                <div>
+                                {project.title}<span className="text-primary">.</span>
+                                </div>
                                 {project.link !== '#' && (
-                                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-primary text-xs font-bold uppercase tracking-tighter hover:underline flex items-center">
-                                        Visit Website <ExternalLink size={10} className="ml-1" />
+                                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-white/90 text-[17px] font-medium capitalize custom-link">
+                                        Visit Website
                                     </a>
                                 )}
                             </h1>
@@ -92,8 +94,8 @@ function ProjectDetailContent() {
                         className="mb-32 flex justify-center"
                     >
                         <div className="relative w-full max-w-7xl group">
-                            <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-accent/20 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
-                            <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-[#111] border border-white/5 aspect-video flex items-center justify-center">
+                            {/* <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-accent/20 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000"></div> */}
+                            <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video flex items-center justify-center">
                                 <img
                                     src={project.image}
                                     alt={project.title}
@@ -107,7 +109,7 @@ function ProjectDetailContent() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24 max-w-7xl mx-auto">
                         {/* Sticky Left Sidebar for Metadata */}
                         <aside className="lg:col-span-3">
-                            <div className="sticky top-32 p-6 rounded-2xl bg-card border border-border space-y-8">
+                            <div className="sticky top-32 p-6 rounded-2xl border border-2 border-border/30 space-y-6 px-4">
                                 <MetaItem
                                     label={project.clientType === 'individual' ? 'Client' : 'Organization'}
                                     value={project.client}
@@ -131,8 +133,8 @@ function ProjectDetailContent() {
                         <div className="lg:col-span-9 space-y-20">
                             {/* About */}
                             <section>
-                                <h2 className="text-2xl font-bold mb-6">About</h2>
-                                <div className="space-y-4 text-[#aaa] leading-relaxed text-lg">
+                                <h2 className="text-2xl font-bold mb-6 text-white">About<span className='text-primary' >.</span></h2>
+                                <div className="space-y-1 text-white/90 leading-relaxed text-lg">
                                     {project.about?.map((para: string, i: number) => (
                                         <p key={i}>{para}</p>
                                     ))}
@@ -141,8 +143,8 @@ function ProjectDetailContent() {
 
                             {/* Our Organization / Client Detail */}
                             <section>
-                                <h2 className="text-2xl font-bold mb-6">Our {project.clientType === 'individual' ? 'Client' : 'Organization'}</h2>
-                                <div className="space-y-4 text-[#aaa] leading-relaxed">
+                                <h2 className="text-2xl font-bold mb-6 text-white">Our {project.clientType === 'individual' ? 'Client' : 'Organization'}<span className="text-primary" >.</span></h2>
+                                <div className="space-y-1 text-white/90 leading-relaxed">
                                     {project.clientInfo?.map((para: string, i: number) => (
                                         <p key={i}>{para}</p>
                                     ))}
@@ -151,8 +153,8 @@ function ProjectDetailContent() {
 
                             {/* Challenges */}
                             <section>
-                                <h2 className="text-2xl font-bold mb-6">Challenges</h2>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-[#aaa] leading-relaxed">
+                                <h2 className="text-2xl font-bold mb-6 text-white">Challenges<span className='text-primary' >.</span></h2>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-white/90 leading-relaxed">
                                     {project.challenges?.map((item: string, i: number) => (
                                         <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg">
                                             <span className="text-primary mt-1 flex-shrink-0">•</span>
@@ -164,8 +166,8 @@ function ProjectDetailContent() {
 
                             {/* Results */}
                             <section>
-                                <h2 className="text-2xl font-bold mb-6">Results</h2>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-[#aaa] leading-relaxed">
+                                <h2 className="text-2xl font-bold mb-6 text-white">Results<span className='text-primary' >.</span></h2>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-white/90 leading-relaxed">
                                     {project.results?.map((item: string, i: number) => (
                                         <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg">
                                             <span className="text-primary mt-1 flex-shrink-0">•</span>
@@ -178,8 +180,8 @@ function ProjectDetailContent() {
                             {/* Pain Points */}
                             {project.painPoints && project.painPoints.length > 0 && (
                                 <section>
-                                    <h2 className="text-2xl font-bold mb-6">Pain Points</h2>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-[#aaa] leading-relaxed">
+                                    <h2 className="text-2xl font-bold mb-6 text-white">Pain Points<span className='text-primary' >.</span></h2>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-white/90 leading-relaxed">
                                         {project.painPoints.map((item: string, i: number) => (
                                             <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg">
                                                 <span className="text-primary mt-1 flex-shrink-0">•</span>
@@ -194,20 +196,18 @@ function ProjectDetailContent() {
 
                     {/* Bottom Results Gallery */}
                     <section className="mb-32">
-                        <h2 className="text-2xl font-bold mb-12 text-center">Results</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                        <h2 className="text-2xl font-bold mb-12 text-center text-white/90">Results<span className="text-primary">.</span></h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-7xl mx-auto">
                             {project.resultScreenshots?.slice(0, 4).map((item: string, i: number) => {
-                                const srcMatch = item.match(/src="([^"]*)"/);
-                                const src = srcMatch ? srcMatch[1] : item;
                                 return (
                                     <motion.div
                                         key={i}
                                         whileHover={{ y: -5 }}
-                                        className="rounded-xl p-2 bg-card border border-border cursor-pointer"
-                                        onClick={() => openImagePreview(src, `Gallery ${i + 1}`)}
+                                        className="rounded-lg p-0 bg-card cursor-pointer"
+                                        onClick={() => openImagePreview(item, `Gallery ${i + 1}`)}
                                     >
-                                        <div className="rounded-lg overflow-hidden border border-white/5">
-                                            <img src={src} alt="" className="w-full h-auto" />
+                                        <div className="rounded-lg overflow-hidden">
+                                            <img src={item} alt="" className="w-full h-auto" />
                                         </div>
                                     </motion.div>
                                 );
@@ -216,7 +216,7 @@ function ProjectDetailContent() {
                     </section>
 
                     {/* Testimonial Section - As seen in image */}
-                    <section className="mb-40 py-20 border-y border-white/5">
+                    <section className="mb-40 py-0">
                         <div className="max-w-3xl mx-auto text-center px-6">
                             <Quote className="text-primary mx-auto mb-8 opacity-20" size={48} />
                             <p className="text-xl md:text-2xl italic text-white/90 leading-relaxed mb-10">
@@ -228,7 +228,7 @@ function ProjectDetailContent() {
                                 <div className="w-12 h-12 rounded-full overflow-hidden mb-4 border border-primary/30">
                                     <img src="https://ui-avatars.com/api/?name=John+Doe&background=random" alt="" />
                                 </div>
-                                <h4 className="font-bold">John Doe</h4>
+                                <h4 className="font-bold text-white">John Doe</h4>
                                 <p className="text-xs text-primary uppercase tracking-widest font-bold">CEO at {project.client}</p>
                             </div>
                         </div>
@@ -237,10 +237,10 @@ function ProjectDetailContent() {
                     {/* More Projects Section */}
                     <div className="max-w-6xl mx-auto">
                         <div className="flex items-center justify-between mb-12">
-                            <h2 className="text-3xl font-bold flex items-center gap-3">
-                                More Projects<span className="text-primary text-sm tracking-widest opacity-40 uppercase font-normal ml-4">See what else I've built</span>
+                            <h2 className="text-3xl font-bold text-white">
+                                More Projects<span className="text-primary">.</span>
                             </h2>
-                            <Link href="/projects" className="text-xs font-bold uppercase tracking-widest text-[#888] hover:text-white transition-all flex items-center gap-2">
+                            <Link href="/projects" className="text-xs font-bold capitilize text-white hover:text-white transition-all flex items-center gap-2">
                                 See All <ArrowRight size={14} />
                             </Link>
                         </div>
@@ -289,18 +289,18 @@ function ProjectDetailContent() {
 
 function MetaItem({ label, value, icon, logo }: { label: string, value: string, icon: React.ReactNode, logo?: string | null }) {
     return (
-        <div className="space-y-1">
-            <div className="flex items-center gap-2 text-[10px] uppercase font-bold tracking-[0.2em] text-[#555]">
-                <span className="text-primary">{icon}</span>
+        <div className="space-y-0">
+            <div className="text-[15px] capitalize font-semibold tracking-[0px] text-white/90 pb-3">
+                {/* <span className="text-primary">{icon}</span> */}
                 {label}
             </div>
             <div className="text-sm font-semibold text-white/90 flex items-center gap-2">
                 {logo && (
-                    <div className="w-5 h-5 overflow-hidden rounded">
+                    <div className="w-8 h-8 overflow-hidden rounded">
                         <img src={logo} alt="" className="w-full h-full object-contain" />
                     </div>
                 )}
-                {value}
+                {value}.
             </div>
         </div>
     );

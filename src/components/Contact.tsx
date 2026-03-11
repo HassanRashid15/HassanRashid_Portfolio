@@ -1,23 +1,158 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { Mail, MapPin, Phone, Sparkles } from "lucide-react";
+import { useRef, useState, useEffect } from "react";
+import { Mail, MapPin, Phone, Sparkles, CheckCircle } from "lucide-react";
 import { AiOutlineSend } from "react-icons/ai";
+import { SchedulingCalendar } from "./SchedulingCalendar";
+import { format } from "date-fns";
+import axios from 'axios';
+import { getUserConfirmationEmail, getOwnerNotificationEmail } from '../utils/emailTemplates';
 
 export function Contact() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  // Test environment variables
+  console.log("=== ENVIRONMENT VARIABLES TEST ===");
+  console.log("NEXT_PUBLIC_BREVO_API_KEY exists:", !!process.env.NEXT_PUBLIC_BREVO_API_KEY);
+  console.log("NEXT_PUBLIC_BREVO_API_KEY length:", process.env.NEXT_PUBLIC_BREVO_API_KEY?.length || 0);
+  console.log("NEXT_PUBLIC_BREVO_SENDER_EMAIL:", process.env.NEXT_PUBLIC_BREVO_SENDER_EMAIL);
+  console.log("NEXT_PUBLIC_BREVO_SENDER_NAME:", process.env.NEXT_PUBLIC_BREVO_SENDER_NAME);
+  console.log("=====================================");
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
   });
   const [focusedField, setFocusedField] = useState<string | null>(null);
+  const [showCalendar, setShowCalendar] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [scheduledDateTime, setScheduledDateTime] = useState<Date | null>(null);
+  const [countdown, setCountdown] = useState(5);
+
+  // Countdown timer effect
+  useEffect(() => {
+    if (showSuccess && countdown > 0) {
+      const timer = setTimeout(() => {
+        setCountdown(countdown - 1);
+      }, 1000);
+      return () => clearTimeout(timer);
+    } else if (showSuccess && countdown === 0) {
+      // Auto-redirect back to form when countdown reaches 0
+      setTimeout(() => {
+        setShowSuccess(false);
+        setFormData({ name: "", email: "", message: "" });
+        setCountdown(5); // Reset countdown for next time
+      }, 100);
+    }
+  }, [showSuccess, countdown]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log("Form submitted:", formData);
+    console.log("Form submitted!", formData);
+    
+    // Only show calendar if form is valid
+    if (formData.name && formData.email && formData.message) {
+      setShowCalendar(true);
+      console.log("Set showCalendar to true");
+    } else {
+      console.log("Form validation failed");
+    }
+  };
+
+  const handleBackToForm = () => {
+    setShowCalendar(false);
+  };
+
+  const handleMeetingComplete = async (dateTime: Date) => {
+    setScheduledDateTime(dateTime);
+    setShowCalendar(false);
+    setShowSuccess(true);
+    setCountdown(5); // Reset countdown to 5 when success screen shows
+    
+    // Send emails with Brevo API
+    try {
+      console.log("Starting email send process...");
+      
+      const apiKey = process.env.NEXT_PUBLIC_BREVO_API_KEY;
+      console.log("API Key exists:", !!apiKey);
+      console.log("API Key length:", apiKey?.length || 0);
+      
+      if (!apiKey || apiKey === 'your_brevo_api_key') {
+        throw new Error('Please configure your Brevo API key in .env.local');
+      }
+
+      // Prepare email data
+      const emailData = {
+        name: formData.name,
+        email: formData.email,
+        message: formData.message,
+        dateTime: dateTime,
+        senderName: process.env.NEXT_PUBLIC_BREVO_SENDER_NAME || "Your Name",
+        senderEmail: process.env.NEXT_PUBLIC_BREVO_SENDER_EMAIL || "your_email@example.com"
+      };
+
+      // Get professional email templates
+      const userEmailTemplate = getUserConfirmationEmail(emailData);
+      const ownerEmailTemplate = getOwnerNotificationEmail(emailData);
+
+      // 1. Send confirmation email to USER
+      const userEmailData = {
+        sender: {
+          name: emailData.senderName,
+          email: emailData.senderEmail
+        },
+        to: [{
+          email: emailData.email,
+          name: emailData.name
+        }],
+        subject: userEmailTemplate.subject,
+        htmlContent: userEmailTemplate.htmlContent
+      };
+
+      // 2. Send notification email to YOU (portfolio owner)
+      const ownerEmailData = {
+        sender: {
+          name: "Portfolio System",
+          email: emailData.senderEmail
+        },
+        to: [{
+          email: emailData.senderEmail,
+          name: emailData.senderName
+        }],
+        subject: ownerEmailTemplate.subject,
+        htmlContent: ownerEmailTemplate.htmlContent
+      };
+
+      console.log("Sending email to user:", emailData.email);
+      console.log("Sending notification to owner:", emailData.senderEmail);
+
+      // Send both emails
+      const [userResponse, ownerResponse] = await Promise.all([
+        axios.post('https://api.brevo.com/v3/smtp/email', userEmailData, {
+          headers: { 'api-key': apiKey, 'Content-Type': 'application/json' }
+        }),
+        axios.post('https://api.brevo.com/v3/smtp/email', ownerEmailData, {
+          headers: { 'api-key': apiKey, 'Content-Type': 'application/json' }
+        })
+      ]);
+      
+      console.log("User email sent:", userResponse.data);
+      console.log("Owner notification sent:", ownerResponse.data);
+      console.log("Both emails sent successfully via Brevo!");
+    } catch (error) {
+      console.error("Failed to send email via Brevo:", error);
+      if (error.response) {
+        console.error("API Error Response:", error.response.data);
+      }
+      // Still show success even if email fails
+    }
+    
+    console.log("Meeting scheduled:", {
+      ...formData,
+      scheduledTime: dateTime
+    });
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -128,7 +263,7 @@ export function Contact() {
                   transition={{ duration: 0.5 }}
                 />
 
-                <div className="relative z-10 flex flex-col items-start p-12 px-2 md:px-12 justify-center h-full">
+                <div className="relative z-10 flex flex-col items-start py-0 px-2 md:p-12 justify-center h-full">
                   <motion.h3
                     className="text-xl text-white md:text-3xl font-bold mb-6 flex items-center gap-1"
                     initial={{ opacity: 0, x: -20 }}
@@ -197,151 +332,224 @@ export function Contact() {
 
             {/* Contact Form */}
             <motion.div variants={cardVariants}>
-              <motion.form
-                onSubmit={handleSubmit}
-                className="relative overflow-hidden p-12 px-2 md:px-12"
-              >
-                {/* Add style tag to handle autofill background */}
-                <style jsx>{`
-                  input:-webkit-autofill,
-                  input:-webkit-autofill:hover,
-                  input:-webkit-autofill:focus,
-                  input:-webkit-autofill:active,
-                  textarea:-webkit-autofill,
-                  textarea:-webkit-autofill:hover,
-                  textarea:-webkit-autofill:focus,
-                  textarea:-webkit-autofill:active {
-                    -webkit-background-clip: text;
-                    -webkit-text-fill-color: inherit;
-                    transition: background-color 5000s ease-in-out 0s;
-                    box-shadow: inset 0 0 20px 20px hsl(var(--secondary) / 0.5);
-                    background-color: transparent !important;
-                    caret-color: currentColor;
-                  }
-                  
-                  input:-webkit-autofill {
-                    -webkit-text-fill-color: white !important;
-                  }
-                `}</style>
-
-                <motion.div
-                  className="space-y-6 relative z-10"
-                  variants={containerVariants}
-                  initial="hidden"
-                  animate={isInView ? "visible" : "hidden"}
-                >
-                  {[
-                    { id: "name", label: "Name", type: "text", placeholder: "John Doe" },
-                    { id: "email", label: "Email", type: "email", placeholder: "john@example.com" },
-                  ].map((field) => (
-                    <motion.div key={field.id} variants={itemVariants}>
-                      <label 
-                        htmlFor={field.id} 
-                        className={`block text-[13.5px] font-medium mb-2 transition-all duration-300 ${
-                          focusedField === field.id 
-                            ? 'text-white' 
-                            : 'text-white'
-                        }`}
+              <AnimatePresence mode="wait">
+                {showSuccess ? (
+                  <motion.div
+                    initial={{ rotateY: 90, opacity: 0 }}
+                    animate={{ rotateY: 0, opacity: 1 }}
+                    exit={{ rotateY: -90, opacity: 0 }}
+                    transition={{ duration: 0.6, ease: "easeInOut" }}
+                    className="relative overflow-hidden p-12 px-2 md:px-12 pt-0"
+                    style={{ transformStyle: "preserve-3d" }}
+                  >
+                    <div className="text-center py-8">
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ delay: 0.2, type: "spring" }}
+                        className="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6"
                       >
-                        {field.label}
-                      </label>
-                      <div className="relative">
-                        <input
-                          type={field.type}
-                          id={field.id}
-                          name={field.id}
-                          value={formData[field.id as keyof typeof formData]}
-                          onChange={handleChange}
-                          onFocus={() => setFocusedField(field.id)}
-                          onBlur={() => setFocusedField(null)}
-                          required
-                          className="w-full px-4 py-3 bg-secondary/50 border-2 border-transparent rounded-xl focus:outline-none focus:border-primary/50 transition-all resize-none text-white placeholder-white/40 autofill:bg-transparent"
-                          placeholder={field.placeholder}
-                          style={{
-                            backgroundColor: 'hsl(var(--secondary) / 0.5)',
-                          }}
-                        />
-                        {/* Focus overlay effect */}
-                        {focusedField === field.id && (
-                          <motion.div
-                            className="absolute inset-0 rounded-xl pointer-events-none"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            style={{
-                              boxShadow: '0 0 0 2px hsl(var(--primary) / 0.5)',
-                            }}
-                          />
-                        )}
-                      </div>
-                    </motion.div>
-                  ))}
-
-                  <motion.div variants={itemVariants}>
-                    <label 
-                      htmlFor="message" 
-                      className={`block text-[13.5px] font-medium mb-2 transition-all duration-300 ${
-                        focusedField === "message" 
-                          ? 'text-white' 
-                          : 'text-white'
-                      }`}
-                    >
-                      Message
-                    </label>
-                    <div className="relative">
-                      <textarea
-                        id="message"
-                        name="message"
-                        value={formData.message}
-                        onChange={handleChange}
-                        onFocus={() => setFocusedField("message")}
-                        onBlur={() => setFocusedField(null)}
-                        required
-                        rows={5}
-                        className="w-full px-4 py-3 bg-secondary/50 border-2 border-transparent rounded-xl focus:outline-none focus:border-primary/50 transition-all resize-none text-white placeholder-white/40 autofill:bg-transparent"
-                        placeholder="Tell me about your project..."
-                        style={{
-                          backgroundColor: 'hsl(var(--secondary) / 0.5)',
-                        }}
-                      />
-                      {/* Focus overlay effect */}
-                      {focusedField === "message" && (
-                        <motion.div
-                          className="absolute inset-0 rounded-xl pointer-events-none"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          style={{
-                            boxShadow: '0 0 0 2px hsl(var(--primary) / 0.5)',
-                          }}
-                        />
+                        <CheckCircle className="w-10 h-10 text-primary" />
+                      </motion.div>
+                      <h3 className="text-2xl font-bold text-white mb-4">
+                        Meeting Scheduled!
+                      </h3>
+                      <p className="text-white/80 mb-6">
+                        Your meeting has been scheduled for:
+                      </p>
+                      <p className="text-white/60 mb-4 text-sm">
+                        Returning to form in <span className="text-primary font-semibold">{countdown}</span> seconds...
+                      </p>
+                      {scheduledDateTime && (
+                        <div className="bg-secondary/30 rounded-xl p-4 border border-primary/20 mb-6">
+                          <p className="text-white font-semibold">
+                            {format(scheduledDateTime, "EEEE, MMMM d, yyyy")}
+                          </p>
+                          <p className="text-primary">
+                            {format(scheduledDateTime, "h:mm a")}
+                          </p>
+                        </div>
                       )}
+                      <motion.button
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => {
+                          setShowSuccess(false);
+                          setFormData({ name: "", email: "", message: "" });
+                        }}
+                        className="px-6 py-3 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-xl font-medium"
+                      >
+                        Book Another Meeting
+                      </motion.button>
                     </div>
                   </motion.div>
-
-                  <motion.button
-                    type="submit"
-                    className="w-full px-8 py-4 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-xl font-semibold transition-all flex items-center justify-center gap-2 relative overflow-hidden border-none"
-                    variants={itemVariants}
-                    whileHover={{ scale: 1.02, boxShadow: "0 10px 40px hsl(var(--primary) / 0.4)" }}
-                    whileTap={{ scale: 0.98 }}
+                ) : showCalendar ? (
+                  <SchedulingCalendar
+                    formData={formData}
+                    onBack={handleBackToForm}
+                    onComplete={handleMeetingComplete}
+                  />
+                ) : (
+                  <motion.form
+                    onSubmit={handleSubmit}
+                    className="relative overflow-hidden p-12 px-2 md:px-12 pt-0"
+                    exit={{ rotateY: -90, opacity: 0 }}
+                    transition={{ duration: 0.6, ease: "easeInOut" }}
+                    style={{ transformStyle: "preserve-3d" }}
                   >
-                    <motion.span
-                      className="absolute inset-0 bg-gradient-to-r from-accent to-primary opacity-0"
-                      whileHover={{ opacity: 1 }}
-                      transition={{ duration: 0.3 }}
-                    />
-                    <span className="relative z-10 text-sm">Send Message</span>
+                    {/* Add style tag to handle autofill background */}
+                    <style jsx>{`
+                      input:-webkit-autofill,
+                      input:-webkit-autofill:hover,
+                      input:-webkit-autofill:focus,
+                      input:-webkit-autofill:active,
+                      textarea:-webkit-autofill,
+                      textarea:-webkit-autofill:hover,
+                      textarea:-webkit-autofill:focus,
+                      textarea:-webkit-autofill:active {
+                        -webkit-background-clip: text;
+                        -webkit-text-fill-color: inherit;
+                        transition: background-color 5000s ease-in-out 0s;
+                        box-shadow: inset 0 0 20px 20px hsl(var(--secondary) / 0.5);
+                        background-color: transparent !important;
+                        caret-color: currentColor;
+                      }
+                      
+                      input:-webkit-autofill {
+                        -webkit-text-fill-color: white !important;
+                      }
+                    `}</style>
+
                     <motion.div
-                      className="relative z-10"
-                      // animate={{ x: [0, 5, 0] }}
-                      // transition={{ duration: 1.5, repeat: Infinity }}
+                      className="space-y-6 relative z-10"
+                      variants={containerVariants}
+                      initial="hidden"
+                      animate={isInView ? "visible" : "hidden"}
                     >
-                      <AiOutlineSend className="w-5 h-5" />
+                      {[
+                        { id: "name", label: "Name", type: "text", placeholder: "John Doe" },
+                        { id: "email", label: "Email", type: "email", placeholder: "john@example.com" },
+                      ].map((field) => (
+                        <motion.div key={field.id} variants={itemVariants}>
+                          <label 
+                            htmlFor={field.id} 
+                            className={`block text-[13.5px] font-medium mb-2 transition-all duration-300 ${
+                              focusedField === field.id 
+                                ? 'text-white' 
+                                : 'text-white'
+                            }`}
+                          >
+                            {field.label}
+                          </label>
+                          <div className="relative">
+                            <input
+                              type={field.type}
+                              id={field.id}
+                              name={field.id}
+                              value={formData[field.id as keyof typeof formData]}
+                              onChange={handleChange}
+                              onFocus={() => setFocusedField(field.id)}
+                              onBlur={() => setFocusedField(null)}
+                              required
+                              className="w-full px-4 py-3 bg-secondary/50 border-2 border-transparent rounded-xl focus:outline-none focus:border-primary/50 transition-all resize-none text-white placeholder-white/40 autofill:bg-transparent"
+                              placeholder={field.placeholder}
+                              style={{
+                                backgroundColor: 'hsl(var(--secondary) / 0.5)',
+                              }}
+                            />
+                            {/* Focus overlay effect */}
+                            {focusedField === field.id && (
+                              <motion.div
+                                className="absolute inset-0 rounded-xl pointer-events-none"
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                exit={{ opacity: 0 }}
+                                style={{
+                                  boxShadow: '0 0 0 2px hsl(var(--primary) / 0.5)',
+                                }}
+                              />
+                            )}
+                          </div>
+                        </motion.div>
+                      ))}
+
+                      <motion.div variants={itemVariants}>
+                        <label 
+                          htmlFor="message" 
+                          className={`block text-[13.5px] font-medium mb-2 transition-all duration-300 ${
+                            focusedField === "message" 
+                              ? 'text-white' 
+                              : 'text-white'
+                          }`}
+                        >
+                          Message
+                        </label>
+                        <div className="relative">
+                          <textarea
+                            id="message"
+                            name="message"
+                            value={formData.message}
+                            onChange={handleChange}
+                            onFocus={() => setFocusedField("message")}
+                            onBlur={() => setFocusedField(null)}
+                            required
+                            rows={5}
+                            className="w-full px-4 py-3 bg-secondary/50 border-2 border-transparent rounded-xl focus:outline-none focus:border-primary/50 transition-all resize-none text-white placeholder-white/40 autofill:bg-transparent"
+                            placeholder="Tell me about your project..."
+                            style={{
+                              backgroundColor: 'hsl(var(--secondary) / 0.5)',
+                            }}
+                          />
+                          {/* Focus overlay effect */}
+                          {focusedField === "message" && (
+                            <motion.div
+                              className="absolute inset-0 rounded-xl pointer-events-none"
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              exit={{ opacity: 0 }}
+                              style={{
+                                boxShadow: '0 0 0 2px hsl(var(--primary) / 0.5)',
+                              }}
+                            />
+                          )}
+                        </div>
+                      </motion.div>
+
+                      <motion.button
+                        type="submit"
+                        className="w-full px-8 py-4 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-xl font-semibold transition-all flex items-center justify-center gap-2 relative overflow-hidden border-none"
+                        variants={itemVariants}
+                        whileHover={{ scale: 1.02, boxShadow: "0 10px 40px hsl(var(--primary) / 0.4)" }}
+                        whileTap={{ scale: 0.98 }}
+                      >
+                        <motion.span
+                          className="absolute inset-0 bg-gradient-to-r from-accent to-primary opacity-0"
+                          whileHover={{ opacity: 1 }}
+                          transition={{ duration: 0.3 }}
+                        />
+                        <span className="relative z-10 text-sm">Send Message</span>
+                        <motion.div
+                          className="relative z-10"
+                          // animate={{ x: [0, 5, 0] }}
+                          // transition={{ duration: 1.5, repeat: Infinity }}
+                        >
+                          <AiOutlineSend className="w-5 h-5" />
+                        </motion.div>
+                      </motion.button>
+
+                      {/* Test button for debugging */}
+                      <motion.button
+                        type="button"
+                        onClick={() => setShowCalendar(true)}
+                        className="w-full px-8 py-2 bg-secondary/30 text-white rounded-xl font-medium text-sm"
+                        variants={itemVariants}
+                      >
+                        Test Calendar (Debug)
+                      </motion.button>
                     </motion.div>
-                  </motion.button>
-                </motion.div>
-              </motion.form>
+                  </motion.form>
+                )}
+              </AnimatePresence>
             </motion.div>
           </div>
         </motion.div>

@@ -1,5 +1,8 @@
-import { useRef, useState } from "react";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+"use client";
+
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { Briefcase, MapPin, Calendar } from "lucide-react";
 
 const experiences = [
   {
@@ -13,7 +16,6 @@ const experiences = [
     description:
       "Began as a Frontend Intern and rapidly promoted to Junior Developer through dedication and continuous growth. Built responsive, visually polished web applications using modern UI frameworks, applied best coding practices, and integrated AI-powered tools to boost efficiency. Developed deep expertise in design accuracy, cross-browser compatibility, and performance optimization under senior mentorship.",
     skills: ["React", "Next.js", "Tailwind CSS", "JavaScript", "AI Tools"],
-    color: "#c8f542",
   },
   {
     id: "02",
@@ -26,509 +28,211 @@ const experiences = [
     description:
       "Specializing in converting complex Figma designs into pixel-perfect, fully responsive web interfaces. Focused on cross-browser and cross-device compatibility, UI component debugging, and maintaining high-quality visual standards. Collaborate closely with design and development teams while leveraging modern frontend tools and AI-powered technologies to accelerate delivery.",
     skills: ["Figma to Code", "UI/UX", "JavaScript", "Responsive Design", "Optimization"],
-    color: "#42c8f5",
   },
 ];
 
-function MarqueeStrip() {
-  const items = ["FRONTEND DEV", "UI/UX", "REACT", "NEXT.JS", "FIGMA TO CODE", "RESPONSIVE"];
-  return (
-    <div
-      style={{
-        overflow: "hidden",
-        borderTop: "1px solid rgba(255,255,255,0.07)",
-        borderBottom: "1px solid rgba(255,255,255,0.07)",
-        padding: "14px 0",
-        marginBottom: "80px",
-      }}
-    >
-      <motion.div
-        animate={{ x: ["0%", "-50%"] }}
-        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-        style={{ display: "flex", gap: "0", whiteSpace: "nowrap", width: "200%" }}
-      >
-        {[...items, ...items, ...items, ...items].map((item, i) => (
-          <span
-            key={i}
-            style={{
-              fontFamily: "'Space Mono', monospace",
-              fontSize: "10px",
-              letterSpacing: "0.3em",
-              color: i % 2 === 0 ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.04)",
-              padding: "0 32px",
-              textTransform: "uppercase",
-            }}
-          >
-            {item} ◆
-          </span>
-        ))}
-      </motion.div>
-    </div>
-  );
-}
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.2,
+    },
+  },
+};
 
-function ExpCard({ exp, index }: { exp: typeof experiences[0]; index: number }) {
-  const [hovered, setHovered] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const xLeft = useTransform(scrollYProgress, [0, 1], [-20, 20]);
-  const opacity = useTransform(scrollYProgress, [0, 0.15, 0.85, 1], [0, 1, 1, 0.4]);
-
-  return (
-    <motion.div
-      ref={ref}
-      style={{ opacity }}
-      initial={{ y: 60 }}
-      whileInView={{ y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.9, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800;900&family=Bebas+Neue&display=swap');
-
-        .exp-row {
-          position: relative;
-          cursor: default;
-        }
-        .exp-row::after {
-          content: '';
-          position: absolute;
-          bottom: 0; left: 0; right: 0;
-          height: 1px;
-          background: rgba(255,255,255,0.06);
-          transition: background 0.3s;
-        }
-        .exp-row:hover::after {
-          background: rgba(255,255,255,0.14);
-        }
-      `}</style>
-
-      <div
-        className="exp-row"
-        style={{
-          padding: "52px 0",
-          display: "grid",
-          gridTemplateColumns: "64px 1fr",
-          gap: "48px",
-        }}
-      >
-        {/* Index column */}
-        <div style={{ paddingTop: "6px" }}>
-          <motion.div
-            style={{ x: xLeft }}
-            animate={{ color: hovered ? exp.color : "rgba(255,255,255,0.08)" }}
-            transition={{ duration: 0.3 }}
-          >
-            <div
-              style={{
-                fontFamily: "'Bebas Neue', sans-serif",
-                fontSize: "72px",
-                lineHeight: 1,
-                letterSpacing: "-0.02em",
-              }}
-            >
-              {exp.id}
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Main content */}
-        <div>
-          {/* Header row */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-start",
-              marginBottom: "28px",
-              flexWrap: "wrap",
-              gap: "16px",
-            }}
-          >
-            {/* Left: Title + Company */}
-            <div>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "12px",
-                  marginBottom: "10px",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "'Space Mono', monospace",
-                    fontSize: "9px",
-                    letterSpacing: "0.25em",
-                    textTransform: "uppercase",
-                    color: "rgba(255,255,255,0.3)",
-                    border: "1px solid rgba(255,255,255,0.1)",
-                    padding: "3px 10px",
-                  }}
-                >
-                  {exp.title}
-                </span>
-                <AnimatePresence>
-                  {exp.duration === "Current" && (
-                    <motion.span
-                      initial={{ scale: 0.8, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      style={{
-                        fontFamily: "'Space Mono', monospace",
-                        fontSize: "8px",
-                        letterSpacing: "0.2em",
-                        textTransform: "uppercase",
-                        color: exp.color,
-                        border: `1px solid ${exp.color}`,
-                        padding: "3px 10px",
-                      }}
-                    >
-                      ● Live
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              <motion.h3
-                animate={{ x: hovered ? 6 : 0 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                style={{
-                  fontFamily: "'Syne', sans-serif",
-                  fontSize: "clamp(32px, 5vw, 56px)",
-                  fontWeight: 900,
-                  lineHeight: 1,
-                  letterSpacing: "-0.03em",
-                  color: "#f0f0f0",
-                }}
-              >
-                {exp.company}
-                <motion.span
-                  animate={{ color: hovered ? exp.color : "rgba(255,255,255,0.15)" }}
-                  transition={{ duration: 0.3 }}
-                >
-                  _
-                </motion.span>
-              </motion.h3>
-            </div>
-
-            {/* Right: Meta */}
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-end",
-                gap: "8px",
-                flexShrink: 0,
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: "'Space Mono', monospace",
-                  fontSize: "11px",
-                  color: "rgba(255,255,255,0.35)",
-                  letterSpacing: "0.05em",
-                }}
-              >
-                {exp.period}
-              </span>
-              <span
-                style={{
-                  fontFamily: "'Space Mono', monospace",
-                  fontSize: "10px",
-                  color: "rgba(255,255,255,0.2)",
-                  letterSpacing: "0.05em",
-                }}
-              >
-                📍 {exp.location}
-              </span>
-              <span
-                style={{
-                  fontFamily: "'Space Mono', monospace",
-                  fontSize: "10px",
-                  color: "rgba(255,255,255,0.18)",
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                }}
-              >
-                {exp.type}
-              </span>
-            </div>
-          </div>
-
-          {/* Description + skills row */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 200px",
-              gap: "40px",
-              alignItems: "start",
-            }}
-          >
-            <p
-              style={{
-                fontFamily: "'Syne', sans-serif",
-                fontSize: "14px",
-                fontWeight: 400,
-                lineHeight: 1.85,
-                color: "rgba(255,255,255,0.38)",
-                maxWidth: "640px",
-              }}
-            >
-              {exp.description}
-            </p>
-
-            {/* Skills vertical stack */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-              {exp.skills.map((skill, si) => (
-                <motion.div
-                  key={skill}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 + si * 0.06, duration: 0.5, ease: "easeOut" }}
-                  whileHover={{ x: -4 }}
-                  style={{
-                    fontFamily: "'Space Mono', monospace",
-                    fontSize: "9px",
-                    letterSpacing: "0.18em",
-                    textTransform: "uppercase",
-                    color: "rgba(255,255,255,0.28)",
-                    padding: "8px 14px",
-                    borderLeft: `2px solid rgba(255,255,255,0.06)`,
-                    cursor: "default",
-                    transition: "border-color 0.2s, color 0.2s",
-                  }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLDivElement).style.borderLeftColor = exp.color;
-                    (e.currentTarget as HTMLDivElement).style.color = exp.color;
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLDivElement).style.borderLeftColor = "rgba(255,255,255,0.06)";
-                    (e.currentTarget as HTMLDivElement).style.color = "rgba(255,255,255,0.28)";
-                  }}
-                >
-                  {skill}
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          {/* Bottom accent bar */}
-          <motion.div
-            animate={{ scaleX: hovered ? 1 : 0, originX: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            style={{
-              marginTop: "36px",
-              height: "1px",
-              background: `linear-gradient(90deg, ${exp.color}, transparent)`,
-              transformOrigin: "left",
-            }}
-          />
-        </div>
-      </div>
-    </motion.div>
-  );
-}
+const itemVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  },
+};
 
 export function Experience() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: 0.15 });
+
   return (
     <section
       id="experience"
-      style={{
-        background: "#080808",
-        fontFamily: "'Syne', sans-serif",
-        position: "relative",
-        overflow: "hidden",
-        paddingBottom: "120px",
-      }}
+      className="py-20 md:py-24 relative overflow-hidden"
     >
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800;900&family=Bebas+Neue&display=swap');
-      `}</style>
-
-      {/* Subtle grid background */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px)
-          `,
-          backgroundSize: "80px 80px",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* Large bg text */}
-      <div
-        style={{
-          position: "absolute",
-          top: "60px",
-          right: "-40px",
-          fontFamily: "'Bebas Neue', sans-serif",
-          fontSize: "clamp(120px, 22vw, 280px)",
-          color: "rgba(255,255,255,0.018)",
-          lineHeight: 1,
-          letterSpacing: "-0.04em",
-          pointerEvents: "none",
-          userSelect: "none",
-          zIndex: 0,
-        }}
-      >
-        EXP
+      {/* Background — aligned with Projects / Contact */}
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <motion.div
+          animate={{ x: [0, 60, 0], y: [0, -40, 0] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+          className="absolute -top-32 -right-32 w-80 h-80 bg-gradient-to-br from-primary/12 via-purple-500/8 to-transparent rounded-full blur-3xl"
+        />
+        <motion.div
+          animate={{ x: [0, -50, 0], y: [0, 50, 0] }}
+          transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+          className="absolute -bottom-32 -left-32 w-80 h-80 bg-gradient-to-tr from-accent/10 via-primary/8 to-transparent rounded-full blur-3xl"
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(110,6,242,0.06),transparent)]" />
       </div>
 
-      <div style={{ position: "relative", zIndex: 1, maxWidth: "1100px", margin: "0 auto", padding: "0 40px" }}>
-
-        {/* Header */}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          style={{ paddingTop: "120px", paddingBottom: "60px" }}
+          ref={ref}
+          initial={{ opacity: 0, y: 24 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* Label row */}
-          <div style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "32px" }}>
-            <motion.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              style={{
-                width: "40px",
-                height: "1px",
-                background: "rgba(255,255,255,0.3)",
-                transformOrigin: "left",
-              }}
-            />
-            <span
-              style={{
-                fontFamily: "'Space Mono', monospace",
-                fontSize: "9px",
-                letterSpacing: "0.35em",
-                textTransform: "uppercase",
-                color: "rgba(255,255,255,0.35)",
-              }}
+          {/* Section header — same pattern as About / Projects */}
+          <div className="text-center mb-14 md:mb-20">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.05 }}
+              className="text-primary font-mono text-sm font-semibold tracking-wider uppercase mb-3"
             >
-              Professional Journey
-            </span>
-          </div>
-
-          {/* Main title */}
-          <div style={{ overflow: "hidden" }}>
+              Professional journey
+            </motion.p>
             <motion.h2
-              initial={{ y: 100 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              style={{
-                fontFamily: "'Bebas Neue', sans-serif",
-                fontSize: "clamp(72px, 13vw, 160px)",
-                fontWeight: 400,
-                lineHeight: 0.88,
-                letterSpacing: "-0.02em",
-                color: "#f0f0f0",
-                marginBottom: "0",
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
+              transition={{
+                duration: 0.65,
+                delay: 0.1,
+                type: "spring",
+                stiffness: 80,
+                damping: 14,
               }}
+              className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 text-white"
             >
-              Work
+              Work <span className="text-primary glow-text">History</span>
+              <span className="text-white">.</span>
             </motion.h2>
-          </div>
-          <div style={{ overflow: "hidden" }}>
-            <motion.div
-              initial={{ y: 100 }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              style={{ display: "flex", alignItems: "flex-end", gap: "20px", flexWrap: "wrap" }}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-white/80 max-w-2xl mx-auto text-center text-base md:text-lg leading-relaxed"
             >
-              <span
-                style={{
-                  fontFamily: "'Bebas Neue', sans-serif",
-                  fontSize: "clamp(72px, 13vw, 160px)",
-                  fontWeight: 400,
-                  lineHeight: 0.88,
-                  letterSpacing: "-0.02em",
-                  color: "transparent",
-                  WebkitTextStroke: "1.5px rgba(255,255,255,0.3)",
-                }}
-              >
-                History
-              </span>
-              <p
-                style={{
-                  fontFamily: "'Syne', sans-serif",
-                  fontSize: "13px",
-                  fontWeight: 400,
-                  color: "rgba(255,255,255,0.28)",
-                  lineHeight: 1.8,
-                  maxWidth: "280px",
-                  paddingBottom: "12px",
-                }}
-              >
-                Growing through real-world challenges, building production-grade interfaces, and constantly pushing the craft forward.
-              </p>
+              Growing through real-world challenges, building production-grade
+              interfaces, and pushing the craft forward.
+            </motion.p>
+            <motion.div
+              initial={{ scaleX: 0, opacity: 0 }}
+              animate={isInView ? { scaleX: 1, opacity: 1 } : {}}
+              transition={{ duration: 0.7, delay: 0.3, type: "spring", stiffness: 50, damping: 18 }}
+              className="mt-8 mx-auto h-1 w-24 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full relative overflow-hidden"
+            >
+              <motion.div
+                animate={{ x: [-80, 80] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent"
+              />
             </motion.div>
           </div>
         </motion.div>
 
-        {/* Marquee */}
-        <MarqueeStrip />
-
-        {/* Experience Cards */}
-        <div>
-          {experiences.map((exp, index) => (
-            <ExpCard key={exp.id} exp={exp} index={index} />
-          ))}
-        </div>
-
-        {/* Footer */}
+        {/* Timeline + cards */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          style={{
-            marginTop: "100px",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderTop: "1px solid rgba(255,255,255,0.06)",
-            paddingTop: "32px",
-          }}
+          className="max-w-4xl mx-auto relative"
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          variants={containerVariants}
         >
-          <span
-            style={{
-              fontFamily: "'Space Mono', monospace",
-              fontSize: "9px",
-              letterSpacing: "0.3em",
-              textTransform: "uppercase",
-              color: "rgba(255,255,255,0.15)",
-            }}
-          >
-            {new Date().getFullYear()} — Ongoing
-          </span>
-          <motion.span
-            whileHover={{ x: 6 }}
-            transition={{ duration: 0.3 }}
-            style={{
-              fontFamily: "'Syne', sans-serif",
-              fontSize: "12px",
-              fontWeight: 700,
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
-              color: "rgba(255,255,255,0.2)",
-              cursor: "default",
-            }}
-          >
-            The story continues →
-          </motion.span>
-        </motion.div>
+          {/* Vertical line */}
+          <div
+            className="absolute left-0 md:left-6 top-0 bottom-0 w-px bg-gradient-to-b from-primary/50 via-primary/20 to-transparent hidden sm:block"
+            aria-hidden
+          />
 
+          <div className="space-y-8 md:space-y-10">
+            {experiences.map((exp, index) => (
+              <motion.article
+                key={exp.id}
+                variants={itemVariants}
+                className="relative sm:pl-14 md:pl-20"
+              >
+                {/* Timeline dot */}
+                <div className="absolute left-0 md:left-6 top-8 -translate-x-1/2 hidden sm:flex items-center justify-center">
+                  <span className="w-3 h-3 rounded-full bg-primary shadow-[0_0_12px_rgba(110,6,242,0.6)] ring-4 ring-background" />
+                </div>
+
+                <div
+                  className="rounded-xl sm:rounded-2xl border border-gray-700/80 bg-card/40 backdrop-blur-sm
+                  hover:border-primary/40 hover:shadow-[0_10px_40px_rgba(110,6,242,0.12)]
+                  transition-all duration-300 overflow-hidden"
+                >
+                  {/* Top accent — matches skill cards in About */}
+                  <div className="h-1 w-full bg-gradient-to-r from-primary via-primary/60 to-transparent" />
+
+                  <div className="p-5 sm:p-6 md:p-8">
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2 mb-2">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-xs font-medium text-primary">
+                            <Briefcase className="w-3.5 h-3.5" />
+                            {exp.title}
+                          </span>
+                          {exp.duration === "Current" && (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                              Current
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white">
+                          {exp.company}
+                          <span className="text-primary">.</span>
+                        </h3>
+                      </div>
+                      <div className="flex flex-col gap-1.5 text-sm text-white/55 shrink-0">
+                        <span className="inline-flex items-center gap-2">
+                          <Calendar className="w-4 h-4 text-primary/80" />
+                          {exp.period}
+                        </span>
+                        <span className="inline-flex items-center gap-2">
+                          <MapPin className="w-4 h-4 text-primary/80" />
+                          {exp.location}
+                        </span>
+                        <span className="text-xs uppercase tracking-wider text-white/40">
+                          {exp.type}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="text-white/75 text-sm sm:text-base leading-relaxed mb-6">
+                      {exp.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2">
+                      {exp.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="inline-block px-3 py-1 rounded-full text-xs font-medium
+                          bg-primary/10 border border-primary/25 text-white/90
+                          hover:bg-primary/20 hover:border-primary/40 transition-colors duration-200"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+
+          {/* Footer line — subtle, matches site tone */}
+          <motion.div
+            variants={itemVariants}
+            className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-white/40 text-xs font-mono uppercase tracking-widest"
+          >
+            <span>{new Date().getFullYear()} — Ongoing</span>
+            <span className="text-white/30">The story continues</span>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

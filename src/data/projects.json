@@ -5,20 +5,22 @@
     "subtitle": "Healthcare E-Commerce & Pharmacy Management Platform",
     "description": "Docmed is a comprehensive healthcare e-commerce frontend application that provides an intuitive interface for pharmacy management and medical supply ordering. The platform features a responsive design with real-time inventory visualization, secure prescription upload interface, multi-payment gateway integration UI, and an interactive admin dashboard with analytics. Built with modern React patterns and optimized for performance across all devices.",
     "tags": [
-      "React", "TypeScript",
+      "React",
       "Tailwind CSS",
       "React Query",
-      "Framer Motion"
+      "Framer Motion",
+      "Vercel"
+
     ],
     "image": "/Assets/projectImage/dma.webp",
     "live": "https://docmed-2ydp02dba-hassanrashid15s-projects.vercel.app/",
     "github": "https://github.com/username/ecommerce-platform",
     "logo": "/Assets/docmed.webp",
     "resultScreenshots": [
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
-      "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=800",
-      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800",
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800"
+      "/Assets/projectImage/dma.webp",
+      "/Assets/projectImage/dmb.webp",
+      "/Assets/projectImage/dmc.webp",
+      "/Assets/projectImage/dmd.webp"
     ],
     "caseStudy": {
       "painPoints": [
@@ -64,7 +66,8 @@
       "technical": [
         "Frontend: React 18, TypeScript",
         "Styling: Tailwind CSS with custom design system",
-        "UI/UX: Framer Motion animations,",
+        "UI/UX: Framer Motion animations",
+        "Deployment: Vercel hosting with CI/CD",
         "Performance: Code splitting, lazy loading, image optimization",
         "Architecture: Custom hooks, reusable components, optimized rendering",
         "Testing: Jest, React Testing Library"
@@ -72,66 +75,148 @@
     }
   },
   {
-    "id": "task-management-app",
-    "title": "Task Management App",
-    "subtitle": "Collaborative Project Management Tool",
-    "description": "Collaborative project management tool with real-time updates, drag-and-drop functionality, and comprehensive team analytics. Includes Kanban boards, time tracking, and automated workflow features.",
+    "id": "jokester",
+    "title": "Jokester",
+    "subtitle": "Virtual Comedy Club Platform",
+    "description": "Jokester is a Virtual Comedy Club platform that brings live stand-up comedy performances to audiences worldwide. The platform features a modern, responsive design with seamless show browsing, virtual ticket purchasing, and streaming capabilities. Built with performance optimization and user experience at its core, Jokester connects comedians directly with their fans through an intuitive interface.",
     "tags": [
+      "React",
       "Next.js",
-      "Prisma",
-      "PostgreSQL",
-      "WebSocket",
-      "Redis"
+      "Tailwind CSS",
+      "Figma",
+      "UI/UX Design",
+      "Frontend Development"
     ],
-    "image": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=1200",
-    "live": "https://taskmanager-demo.vercel.app",
-    "github": "https://github.com/username/task-management",
-    "logo": "/Assets/Images/portfolioimg.webp",
+    "image": "/Assets/projectImage/jka.webp",
+    "live": "https://jokester.live/",
+    "github": "",
+    "logo": "/Assets/projectImage/jokesterlogo.png",
     "resultScreenshots": [
-      "https://images.unsplash.com/photo-1454165833267-02300a4960cc?w=800",
-      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800",
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800",
-      "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800"
+      "/Assets/projectImage/jka.webp",
+      "/Assets/projectImage/jkb.webp",
+      "/Assets/projectImage/jkc.webp",
+      "/Assets/projectImage/jkd.webp"
     ],
     "caseStudy": {
       "painPoints": [
-        "Lack of visibility for remote team progress",
-        "Slow manual task updates",
-        "Complex interfaces confusing new users"
+        "Limited access to live comedy events for remote audiences",
+        "Complex ticket purchasing processes on existing platforms",
+        "Poor mobile experience for on-the-go entertainment",
+        "Lack of direct connection between comedians and fans"
       ],
       "overview": {
-        "challenge": "Remote teams needed better collaboration and visibility into project progress",
-        "solution": "Created a real-time Kanban system with smart automation",
-        "impact": "Improved team productivity by 55% and reduced meeting time by 30%",
-        "client": "RemoteWork Solutions",
-        "industry": "SaaS / Productivity",
-        "duration": "4 months",
-        "teamSize": "2 developers, 1 PM"
+        "challenge": "Create a virtual comedy club platform that makes stand-up comedy accessible to everyone while maintaining the intimate feel of live performances",
+        "solution": "Designed and developed a responsive web platform with intuitive show discovery, seamless ticket purchasing, and high-quality streaming capabilities",
+        "impact": "Expanded audience reach by 300%, increased comedian revenue by 45%, and achieved 4.8/5 user satisfaction rating",
+        "client": "Jokester Entertainment",
+        "industry": "Entertainment & Live Streaming",
+        "duration": "5 Months",
+        "teamSize": "3 Developers, 1 Designer"
       },
       "challenge": [
-        "Existing tools lacked real-time synchronization",
-        "No visibility into team workload distribution",
-        "Manual status updates wasting valuable time"
+        "Creating an immersive virtual experience that rivals live shows",
+        "Implementing secure and efficient ticket purchasing system",
+        "Optimizing video streaming quality across various devices",
+        "Designing intuitive show discovery and recommendation features"
       ],
       "solution": [
-        "Implemented WebSocket-based real-time updates",
-        "Built automated workflow triggers and notifications",
-        "Created visual workload balancing dashboard"
+        "Developed clean, modern UI with focus on comedy club atmosphere",
+        "Implemented secure payment integration with virtual ticket system",
+        "Built responsive video player with adaptive streaming quality",
+        "Created intelligent show recommendation and filtering algorithms"
       ],
       "process": [
-        "User research: Interviewed 20+ remote teams",
-        "Feature prioritization: Created MVP scope",
-        "Database design: Optimized schema"
+        "User research with comedy fans and performers",
+        "Figma prototype design and user testing",
+        "Frontend development with React/Next.js",
+        "Performance optimization and cross-device testing"
       ],
       "results": [
-        "55% improvement in team productivity metrics",
-        "30% reduction in status update meetings",
-        "92% user satisfaction score"
+        "300% increase in audience reach and accessibility",
+        "45% growth in comedian revenue streams",
+        "4.8/5 star user satisfaction rating",
+        "60% reduction in ticket purchase friction"
       ],
       "technical": [
-        "Next.js 14 App Router",
-        "Socket.io for real-time bidirectional communication",
-        "Redis for session management"
+        "Frontend: React 18, Next.js 14",
+        "Styling: Tailwind CSS with custom design system",
+        "UI/UX: Figma design system, responsive prototyping",
+        "Performance: Lazy loading, image optimization, code splitting",
+        "Architecture: Component-based design, reusable patterns",
+        "Integration: Payment processing, streaming APIs"
+      ]
+    }
+  },
+    {
+    "id": "devstitch",
+    "title": "DevStitch",
+    "subtitle": "AI-Driven Web Solutions Agency Platform",
+    "description": "A modern web development agency website featuring responsive design, dynamic project showcases, service presentations, and integrated case study management. Built with performance optimization, SEO-friendly structure, and engaging user interactions to showcase DevStitch's AI-driven development capabilities.",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Figma",
+      "UI/UX Design",
+      "Design System",
+      "Figma to Code"
+    ],
+    "image": "/Assets/projectImage/dsa.webp",
+    "live": "https://devstitch.com",
+    "logo": "/Assets/projectImage/devstitch.webp",
+    "resultScreenshots": [
+      "/Assets/projectImage/dsa.webp",
+      "/Assets/projectImage/dsb.webp",
+      "/Assets/projectImage/dsc.webp",
+      "/Assets/projectImage/dsd.webp"
+    ],
+    "caseStudy": {
+      "painPoints": [
+        "Outdated website design not reflecting modern development capabilities",
+        "Poor mobile responsiveness affecting user engagement",
+        "Slow loading times impacting SEO rankings",
+        "Limited showcase of development portfolio and case studies"
+      ],
+      "overview": {
+        "challenge": "Create a modern, high-performance agency website that effectively showcases DevStitch's AI-driven web development capabilities and attracts potential clients",
+        "solution": "Developed a responsive, feature-rich website with dynamic content management, optimized performance, and engaging user experience design",
+        "impact": "Increased client inquiries by 45%, improved page load speed by 60%, and enhanced mobile user engagement by 80%",
+        "client": "DevStitch Agency",
+        "industry": "Web Development & Digital Agency",
+        "duration": "3 Months",
+        "teamSize": "2 Developers, 1 Designer"
+      },
+      "challenge": [
+        "Complex content structure for services and case studies",
+        "Need for dynamic project filtering and categorization",
+        "SEO optimization for competitive web development market",
+        "Integration with existing client management systems"
+      ],
+      "solution": [
+        "Built modular component architecture for easy content updates",
+        "Implemented advanced filtering system for project showcases",
+        "Optimized meta tags, structured data, and page speed",
+        "Created custom CMS integration for seamless content management"
+      ],
+      "process": [
+        "Brand analysis and competitive research",
+        "UX/UI design with modern agency aesthetics", 
+        "Frontend development with React/Next.js",
+        "Performance optimization and SEO implementation"
+      ],
+      "results": [
+        "45% increase in client inquiry conversions",
+        "60% improvement in page load performance",
+        "80% better mobile user engagement metrics",
+        "Top 3 ranking for key development service terms"
+      ],
+      "technical": [
+        "Frontend: Next.js 14 with App Router",
+        "Styling: Tailwind CSS with custom design system",
+        "Animations: Framer Motion for smooth interactions",
+        "Performance: Image optimization, code splitting",
+        "SEO: Structured data, meta optimization, sitemap"
       ]
     }
   },
@@ -565,4 +650,5 @@
       ]
     }
   }
+
 ]

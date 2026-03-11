@@ -3,7 +3,7 @@
 import { motion, Variants } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useMemo, memo } from "react";
-import { ArrowRight, FileText, ExternalLink, Github } from "lucide-react";
+import { ArrowRight, FileText, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyModal } from "./CaseStudyModal";
 import projectsData from "@/data/projects.json";
@@ -247,6 +247,25 @@ export function Projects() {
         </motion.div>
       </div>
 
+      {/* View All Projects Button */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+        className="max-w-7xl mx-auto px-4 my-16 md:my-24 text-center flex justify-center"
+      >
+        <motion.a
+          href="/projects"
+          className="group inline-flex items-center gap-3 text-md font-semibold text-white hover:text-primary transition-colors bg-[var(--card-dark)]/90 backdrop-blur-sm border border-primary/20 rounded-2xl p-5 shadow-lg hover:shadow-xl hover:shadow-primary/20"
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          <span>Explore All {allProjects.length} Projects</span>
+          <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+        </motion.a>
+      </motion.div>
+
       {/* Enhanced Stats Bar */}
       <motion.div
         initial={{ opacity: 0, y: 40 }}
@@ -304,19 +323,15 @@ export function Projects() {
                   stiffness: 100,
                   damping: 10
                 }}
-                whileHover={{ 
-                  scale: 1.1,
-                  y: -5
-                }}
+
                 className="text-center"
               >
                 <motion.p 
-                  className="text-3xl md:text-4xl font-bold text-gradient mb-2"
+                  className="text-3xl md:text-4xl font-bold text-primary mb-2"
                   whileHover={{ 
-                    scale: 1.1,
                     textShadow: "0 0 20px rgba(59, 130, 246, 0.5)"
                   }}
-                  transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                 
                 >
                   {stat.value}
                 </motion.p>
@@ -360,10 +375,10 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
         <div className="absolute inset-0 border border-primary/0 group-hover:border-primary/20 rounded-3xl transition-all duration-500" />
 
         <div
-          className={`flex flex-col ${isReversed ? "lg:flex-row-reverse" : "lg:flex-row"} min-h-[500px] lg:min-h-[600px] relative p-4 md:p-6`}
+          className={`flex flex-col ${isReversed ? "lg:flex-row-reverse" : "lg:flex-row"} min-h-[500px] lg:min-h-[600px] relative p-2 md:p-6`}
         >
           {/* Image Section - Enhanced */}
-          <div className="w-full lg:w-1/2 relative flex justify-center items-center min-h-[350px]">
+          <div className="w-full lg:w-1/2 relative flex justify-center items-center md:min-h-[350px]">
             <motion.div
               initial={{ scale: 1.05, opacity: 0 }}
               animate={isInView ? { scale: 1, opacity: 1 } : {}}
@@ -426,7 +441,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
           <div
             className={`lg:w-1/2 flex items-center ${isReversed ? "lg:pr-8 xl:pr-12 lg:pl-4" : "lg:pl-8 xl:pl-12 lg:pr-4"} py-8 lg:py-0`}
           >
-            <div className="p-4 md:p-8 lg:p-10 lg:px-2 md:px-2 w-full">
+            <div className="p-2 md:p-8 lg:p-10 lg:px-2 md:px-2 w-full">
               <motion.div
                 initial={{ opacity: 0, x: isReversed ? -20 : 20 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -497,79 +512,36 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 </div>
 
                 {/* Action Buttons - Enhanced */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-6">
-                  <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
-                    <Button
-                      className="relative overflow-hidden bg-primary hover:bg-transparent text-primary-foreground px-8 py-3 h-auto rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group/btn"
-                      asChild
-                    >
-                      <a href={project.live} target="_blank" rel="noopener noreferrer">
-                        <span className="relative z-10 text-sm">Visit Site</span>
-                        <ArrowRight className="relative z-10 w-5 h-5 ml-2 transition-transform group-hover/btn:translate-x-1" />
-                      </a>
-                    </Button>
-                  </motion.div>
+           <div className="flex flex-row sm:flex-row items-start sm:items-center gap-4 pt-6">
+  <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
+    <Button
+      className="relative overflow-hidden bg-primary hover:bg-transparent text-primary-foreground px-5 sm:px-8 py-3 h-auto rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group/btn"
+      asChild
+    >
+      <a href={project.live} target="_blank" rel="noopener noreferrer">
+        <span className="relative z-10 text-sm hidden sm:inline">Visit Site</span>
+        <ArrowRight className="relative z-10 w-5 h-5 sm:ml-2 transition-transform group-hover/btn:translate-x-1" />
+      </a>
+    </Button>
+  </motion.div>
 
-                  <div className="flex gap-3">
-                    <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
-                      <Button
-                        variant="outline"
-                        className="glass px-6 py-3 h-auto rounded-2xl hover:border-primary/50 transition-all duration-300 font-semibold"
-                        onClick={() => setModalOpen(true)}
-                      >
-                        <FileText className="w-5 h-5 mr-2" />
-                        <span>Case Study</span>
-                      </Button>
-                    </motion.div>
-
-                    {/* {project.github && (
-                      <motion.div whileHover={{ scale: 1.05, rotate: 3 }} whileTap={{ scale: 0.98 }}>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="rounded-2xl h-14 w-14 border border-border/50 hover:border-primary/50 hover:bg-primary/10 transition-all duration-300"
-                          asChild
-                        >
-                          <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`}>
-                            <Github className="w-6 h-6" />
-                          </a>
-                        </Button>
-                      </motion.div>
-                    )} */}
-                  </div>
-                </div>
+  <div className="flex gap-3">
+    <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
+      <Button
+        variant="outline"
+        className="glass px-4 sm:px-6 py-3 h-auto rounded-2xl hover:border-primary/50 transition-all duration-300 font-semibold"
+        onClick={() => setModalOpen(true)}
+      >
+        <FileText className="w-5 h-5 sm:mr-2" />
+        <span className="hidden sm:inline">Case Study</span>
+      </Button>
+    </motion.div>
+  </div>
+</div>
               </motion.div>
             </div>
           </div>
         </div>
-
-        {/* View All Projects Link - Enhanced */}
-        {isLast && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-16 md:mt-24 pt-8 md:pt-12 border-t border-border/50"
-          >
-            <div className="text-center space-y-4">
-              <p className="text-base md:text-lg text-muted-foreground">
-                Interested in seeing all my work?
-              </p>
-              <motion.a
-                href="/projects"
-                className="group inline-flex items-center gap-3 text-lg font-semibold text-primary hover:text-primary/80 transition-colors"
-                whileHover={{ scale: 1.01 }}
-              >
-                <span>Explore All {cachedData?.length || 0} Projects</span>
-                <ExternalLink className="w-6 h-6 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </motion.a>
-              <p className="text-sm text-muted-foreground">
-                Detailed case studies, code samples, and project breakdowns
-              </p>
-            </div>
-          </motion.div>
-        )}
       </motion.div>
 
       {/* Case Study Modal */}

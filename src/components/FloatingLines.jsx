@@ -294,11 +294,67 @@ export default function FloatingLines({
     const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
     camera.position.z = 1;
 
-    const renderer = new WebGLRenderer({ antialias: true, alpha: false });
+    // Try to create WebGL renderer with fallback
+    let renderer;
+    try {
+      // Check for WebGL support first
+      const canvas = document.createElement('canvas');
+      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      
+      if (!gl) {
+        console.warn('WebGL not supported, skipping FloatingLines animation');
+        return;
+      }
+      
+      // Check for context loss
+      gl.getExtension('WEBGL_lose_context');
+      
+      renderer = new WebGLRenderer({ 
+        antialias: true, 
+        alpha: false,
+        powerPreference: 'high-performance',
+        failIfMajorPerformanceCaveat: false
+      });
+      
+      // Test if renderer was created successfully
+      if (!renderer || !renderer.getContext()) {
+        throw new Error('Failed to create WebGL context');
+      }
+      
+    } catch (error) {
+      console.warn('WebGL not supported or context creation failed, skipping FloatingLines animation:', error.message);
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     containerRef.current.appendChild(renderer.domElement);
+
+    // Handle WebGL context loss
+    const handleContextLoss = (event) => {
+      event.preventDefault();
+      console.warn('WebGL context lost, cleaning up FloatingLines animation');
+      cancelAnimationFrame(raf);
+      if (ro && containerRef.current) {
+        ro.disconnect();
+      }
+      if (geometry) geometry.dispose();
+      if (material) material.dispose();
+      if (renderer) {
+        renderer.dispose();
+        if (renderer.domElement.parentElement) {
+          renderer.domElement.parentElement.removeChild(renderer.domElement);
+        }
+      }
+    };
+
+    const handleContextRestore = () => {
+      console.log('WebGL context restored, you may need to refresh the page');
+    };
+
+    const canvas = renderer.domElement;
+    canvas.addEventListener('webglcontextlost', handleContextLoss);
+    canvas.addEventListener('webglcontextrestored', handleContextRestore);
 
     const uniforms = {
       iTime: { value: 0 },
@@ -379,6 +435,11 @@ export default function FloatingLines({
 
     const setSize = () => {
       const el = containerRef.current;
+      if (!el) {
+        // element has gone away, nothing to do
+        return;
+      }
+
       const width = el.clientWidth || 1;
       const height = el.clientHeight || 1;
 
@@ -389,9 +450,17 @@ export default function FloatingLines({
       uniforms.iResolution.value.set(canvasWidth, canvasHeight, 1);
     };
 
-    setSize();
+    // don't call immediately if ref isn't ready; use rAF as a fallback
+    if (containerRef.current) {
+      setSize();
+    } else {
+      requestAnimationFrame(setSize);
+    }
 
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(setSize) : null;
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => {
+      // guard again inside observer
+      if (containerRef.current) setSize();
+    }) : null;
 
     if (ro && containerRef.current) {
       ro.observe(containerRef.current);
@@ -448,21 +517,30 @@ export default function FloatingLines({
 
     return () => {
       cancelAnimationFrame(raf);
+      
+      // Remove context event listeners
+      if (canvas) {
+        canvas.removeEventListener('webglcontextlost', handleContextLoss);
+        canvas.removeEventListener('webglcontextrestored', handleContextRestore);
+      }
+      
       // eslint-disable-next-line react-hooks/exhaustive-deps
       if (ro && containerRef.current) {
         ro.disconnect();
       }
 
-      if (interactive) {
+      if (interactive && renderer) {
         renderer.domElement.removeEventListener('pointermove', handlePointerMove);
         renderer.domElement.removeEventListener('pointerleave', handlePointerLeave);
       }
 
-      geometry.dispose();
-      material.dispose();
-      renderer.dispose();
-      if (renderer.domElement.parentElement) {
-        renderer.domElement.parentElement.removeChild(renderer.domElement);
+      if (geometry) geometry.dispose();
+      if (material) material.dispose();
+      if (renderer) {
+        renderer.dispose();
+        if (renderer.domElement.parentElement) {
+          renderer.domElement.parentElement.removeChild(renderer.domElement);
+        }
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

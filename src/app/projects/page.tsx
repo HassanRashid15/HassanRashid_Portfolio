@@ -57,7 +57,7 @@ export default function ProjectsPage() {
     const tabs = [
         { id: 'all' as ProjectType, label: 'All Projects', icon: <Globe className="w-4 h-4" />, count: projectsData.length },
         { id: 'live' as ProjectType, label: 'Live Projects', icon: <div className="relative flex items-center"><div className="w-4 h-4" /><span className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></span></div>, count: projectsData.filter(p => p.live !== "#").length },
-        { id: 'figma' as ProjectType, label: 'Figma Convertor', icon: <FaFigma className="w-4 h-4" />, count: projectsData.filter(p => p.tags.includes("Figma") || p.tags.includes("Design")).length },
+        { id: 'figma' as ProjectType, label: 'Figma Convertor', icon: <img src="/Assets/figma.svg" alt="Figma" className="w-4 h-4" />, count: projectsData.filter(p => p.tags.includes("Figma") || p.tags.includes("Design")).length },
         { id: 'ai' as ProjectType, label: 'AI Featured', icon: <Cpu className="w-4 h-4" />, count: projectsData.filter(p => p.tags.includes("AI") || p.tags.includes("Machine Learning") || p.tags.includes("ML")).length }
     ];
 
@@ -77,11 +77,10 @@ export default function ProjectsPage() {
                         transition={{ duration: 0.6 }}
                     >
                         <div className="text-center mb-16">
-                            <p className="text-primary font-mono text-sm mb-4">All Projects</p>
-                            <h1 className="text-5xl md:text-6xl font-bold mb-6">
-                                My <span className="text-gradient">Projects</span>
+                            <h1 className="text-3xl md:text-5xl font-bold mb-6 text-white">
+                                My <span className="text-primary">Projects</span>.
                             </h1>
-                            <p className="text-muted-foreground max-w-7xl mx-auto text-lg mb-12">
+                            <p className="text-white max-w-7xl mx-auto text-lg mb-12">
                                 A comprehensive collection of my work, from concept to deployment.
                                 Each project represents unique challenges and innovative solutions.
                             </p>
@@ -118,7 +117,7 @@ export default function ProjectsPage() {
                 <div className="max-w-7xl mx-auto px-4">
                     {currentProjects.length > 0 ? (
                         <>
-                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                                 {currentProjects.map((project, index) => (
                                     <ProjectCard
                                         key={project.title}
@@ -230,21 +229,38 @@ function ProjectCard({ project, index }: any) {
                             <span className="text-primary font-mono text-sm">
                                 Project {String(index + 1).padStart(2, "0")}
                             </span>
-                            <div className="flex items-center text-xs px-2 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
-                                {getProjectIcon()}
-                                {project.tags.includes("Figma") ? "Design to Code" :
-                                    project.tags.includes("AI") ? "AI Project" :
-                                        project.live !== "#" ? "Live Project" : "Project"}
+                            <div className="flex items-center gap-1.5">
+                                {project.tags.includes("Figma") && (
+                                    <div className="flex items-center text-xs px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                                        <img src="/Assets/figma.svg" alt="Figma" className="w-3 h-3 mr-1" />
+                                        Design to Code
+                                    </div>
+                                )}
+                                {project.tags.includes("AI") && (
+                                    <div className="flex items-center text-xs px-2 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
+                                        <Cpu className="w-3 h-3 mr-1" />
+                                        AI Project
+                                    </div>
+                                )}
+                                {project.live !== "#" && (
+                                    <div className="flex items-center text-xs px-2 py-1 rounded-full text-white/90 font-semibold border border-green-500/20 relative">
+                                        <div className="absolute inset-0 bg-green-500/20 rounded-full animate-pulse"></div>
+                                        <div className="relative flex items-center gap-1 px-4 py-0.5">
+                                            <div className="w-2 h-2 bg-green-500 rounded-full mr-1.5 animate-pulse"></div>
+                                            Live Project
+                                        </div>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>
 
                     {/* Image */}
-                    <div className="relative overflow-hidden rounded-xl mb-6 h-48">
+                    <div className="relative overflow-hidden rounded-xl mb-6 h-72">
                         <img
                             src={project.image}
                             alt={project.title}
-                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            className="w-full h-full transition-transform duration-700 group-hover:scale-110"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-60" />
                         <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -263,20 +279,20 @@ function ProjectCard({ project, index }: any) {
                         <div className="mb-4">
                             <div className="flex items-center gap-3 mb-2">
                                 {project.logo && (
-                                    <div className="w-8 h-8 rounded-lg overflow-hidden bg-primary/5 p-1.5 border border-primary/10 group-hover:border-primary/30 transition-colors flex items-center justify-center shrink-0">
+                                    <div className="w-12 h-12 rounded-lg overflow-hidden group-hover:border-primary/30 transition-colors flex items-center justify-center shrink-0">
                                         <img src={project.logo} alt="" className="w-full h-full object-contain" />
                                     </div>
                                 )}
-                                <h3 className="text-2xl font-bold group-hover:text-primary transition-colors">
-                                    {project.title}
+                                <h3 className="text-2xl font-bold text-white transition-colors">
+                                    {project.title}<span className="text-primary">.</span>
                                 </h3>
                             </div>
-                            <p className="text-muted-foreground text-sm">
+                            {/* <p className="text-muted-foreground text-sm">
                                 {project.subtitle}
-                            </p>
+                            </p> */}
                         </div>
 
-                        <p className="text-muted-foreground mb-6 flex-1">
+                        <p className="text-white/90 text-[18px] mb-6 flex-1">
                             {project.description}
                         </p>
 
@@ -307,7 +323,7 @@ function ProjectCard({ project, index }: any) {
                                 return (
                                     <span
                                         key={tag}
-                                        className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono bg-primary/10 text-primary rounded-full border border-primary/20 hover:bg-primary/20 transition-colors"
+                                        className="flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-mono bg-primary/10 text-white/80 rounded-full border border-primary/20 hover:bg-primary/20 transition-colors"
                                     >
                                         {icon}
                                         {tag}

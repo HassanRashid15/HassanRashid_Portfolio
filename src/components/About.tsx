@@ -162,7 +162,7 @@ export function About() {
                   initial={{ opacity: 0 }}
                   animate={isVisible ? { opacity: 1 } : {}}
                   transition={{ duration: 0.5, delay: index * 0.1 + 0.5 }}
-                  className="text-xs sm:text-sm font-bold text-primary"
+                  className="text-xs sm:text-sm font-bold text-white"
                 >
                   {skill.percentage}%
                 </motion.span>
@@ -226,7 +226,7 @@ export function About() {
         </div>
 
         <div className="max-w-7xl mx-auto relative">
-          <div className="py-4 sm:py-6 md:py-8 lg:py-12 pt-0 sm:pt-0 md:pt-0 lg:pt-0">
+          <div className="py-4 sm:py-6 md:py-8 lg:py-0 pt-0 sm:pt-0 md:pt-0 lg:pt-0">
             <div className="flex flex-col lg:flex-row lg:items-start gap-6 sm:gap-8 lg:gap-12 technical-skills-custom-box pb-10">
               
               {/* Left Side - About & What Sets Me Apart */}
@@ -243,35 +243,27 @@ export function About() {
                         </h2>
                       </div>
 
-                      <div className="space-y-6 text-white/80">
-                        <p>
-                          I began my professional journey as a <span
-                            className="font-semibold text-primary">Front-End
-                            Intern</span> in <span className="font-semibold text-primary">2024</span> at <span className="font-semibold text-primary">Cybernest</span>,
-                          where I gained hands-on experience working on real-world projects.
-                          I strengthened my foundation in development and learned to collaborate effectively within professional teams.
-                        </p>
+                    <div className="space-y-6 text-white/90">
+  <p>
+    I began my professional journey as a <span className="font-semibold text-primary">Front-End Intern</span> in 
+    <span className="font-semibold text-primary"> 2024</span> at 
+    <span className="font-semibold text-primary"> Cybernest</span>, where I gained hands-on experience building real-world projects and collaborating within professional development teams.
+  </p>
 
-                        <p>
-                          I'm a passionate <span className="font-semibold text-primary">Front-End Web
-                            Designer</span> focused on crafting visually appealing,
-                          responsive, and user-friendly digital experiences. I enjoy
-                          creating clean, modern interfaces that adapt seamlessly across devices.
-                          I am also actively working with <span className="font-semibold text-primary">startup MVPs</span>,
-                          helping turn early-stage ideas into functional and engaging products.
-                        </p>
+  <p>
+    I'm a <span className="font-semibold text-primary">Front-End Web Designer</span> passionate about creating clean, responsive, and user-focused interfaces that deliver seamless experiences across devices. I also work with <span className="font-semibold text-primary">startup MVPs</span>, helping turn early-stage ideas into functional digital products.
+  </p>
 
-                        <p>
-                          I have worked on projects such as <span className="font-semibold text-primary">Buoyant Health</span>, <span className="font-semibold text-primary">Jokester</span>, and <span className="font-semibold text-primary">Devstitch</span>, where
-                          I applied modern design principles and attention to detail to deliver high-quality front-end solutions.
-                        </p>
+  <p>
+    My work includes projects such as <span className="font-semibold text-primary">Buoyant Health</span>, 
+    <span className="font-semibold text-primary"> Jokester</span>, and 
+    <span className="font-semibold text-primary"> Devstitch</span>, where I applied modern design principles to build high-quality front-end solutions.
+  </p>
 
-                        <p>
-                          Currently, I'm seeking opportunities to <span className="font-semibold text-primary">work with
-                            companies</span> to further grow my skills. I am also starting my <span className="font-semibold text-primary">freelancing
-                            journey</span>, collaborating with individuals to turn ideas into engaging web experiences.
-                        </p>
-                      </div>
+  <p>
+    Currently, I’m seeking opportunities to <span className="font-semibold text-primary">work with companies</span> and expand my skills, while also starting my <span className="font-semibold text-primary">freelancing journey</span> to help individuals bring their ideas to life.
+  </p>
+</div>
                     </div>
                   </div>
 
