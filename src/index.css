@@ -1184,6 +1184,10 @@
   width: 100%;
 }
 .rdp-table{
-  width: 100%;
+  width: 100% !important;
   max-width: 100% !important;
+}
+
+.rdp-month:first-child{
+  width: 100% !important;
 }

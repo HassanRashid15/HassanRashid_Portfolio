@@ -65,8 +65,8 @@ export const Testimonials = memo(function Testimonials() {
     responsive: [
       { breakpoint: 1280, settings: { slidesToShow: 3, slidesToScroll: 1 } },
       { breakpoint: 1024, settings: { slidesToShow: 2, slidesToScroll: 1 } },
-      { breakpoint: 768, settings: { slidesToShow: 1, slidesToScroll: 1, arrows: false, dots: true } },
-      { breakpoint: 640, settings: { slidesToShow: 1, slidesToScroll: 1, arrows: false, dots: true } },
+      { breakpoint: 768, settings: { slidesToShow: 2, slidesToScroll: 1, arrows: true, dots: true } },
+      { breakpoint: 640, settings: { slidesToShow: 1, slidesToScroll: 1, arrows: false, dots: true, centerMode: true, centerPadding: '20px' } },
     ],
     customPaging: () => (
       <div className="w-2 h-2 rounded-full bg-muted-foreground/40 hover:bg-muted-foreground/60 transition-all duration-300"></div>
@@ -78,12 +78,24 @@ export const Testimonials = memo(function Testimonials() {
     if (typeof window !== "undefined") {
       const cards = document.querySelectorAll(".testimonial-card");
       let maxCardHeight = 0;
-      cards.forEach(card => { (card as HTMLElement).style.height = "auto"; });
+      
+      // Reset heights first
       cards.forEach(card => {
-        const cardHeight = (card as HTMLElement).offsetHeight;
+        (card as HTMLElement).style.height = "auto";
+      });
+      
+      // Find max height
+      cards.forEach(card => {
+        const cardHeight = (card as HTMLElement).scrollHeight;
         if (cardHeight > maxCardHeight) maxCardHeight = cardHeight;
       });
-      cards.forEach(card => { (card as HTMLElement).style.height = `${maxCardHeight}px`; });
+      
+      // Apply max height
+      if (maxCardHeight > 0) {
+        cards.forEach(card => {
+          (card as HTMLElement).style.height = `${maxCardHeight}px`;
+        });
+      }
     }
   }, []);
 
@@ -173,9 +185,9 @@ export const Testimonials = memo(function Testimonials() {
         >
           <Slider {...settings}>
             {recommendations.map((testimonial, index) => (
-              <div key={index} className="px-2 md:px-3 h-full">
+              <div key={index} className="px-1 md:px-3 h-full">
                 <motion.div
-                  className="testimonial-card glass-card  border border-white/10 rounded-2xl p-6 h-full flex flex-col shadow-sm relative overflow-hidden"
+                  className="testimonial-card glass-card border border-white/10 rounded-2xl p-4 md:p-6 h-full flex flex-col shadow-sm relative overflow-hidden"
                   // whileHover={{ y: -5, scale: 1.02 }}
                   initial={{ opacity: 0, y: 30 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -251,7 +263,7 @@ export const Testimonials = memo(function Testimonials() {
             background-color: hsl(var(--primary)); 
             width: 1.5rem;
             height: 6px;
-            border-radius: 3px;
+            border-radius:3px;
           }
           .slick-dots li { margin: 0 3px; }
           .slick-dots { 
@@ -277,6 +289,41 @@ export const Testimonials = memo(function Testimonials() {
             .slick-dots li.slick-active div {
               width: 20px !important;
               height: 6px !important;
+            }
+            .slick-slide {
+              padding: 0 4px !important;
+            }
+            .testimonial-card {
+              min-height: 300px !important;
+              padding: 1rem !important;
+              margin: 0 4px !important;
+            }
+            .testimonial-card .flex-grow {
+              min-height: 100px !important;
+            }
+          }
+          
+          /* Small mobile */
+          @media (max-width: 640px) {
+            .slick-dots {
+              bottom: -20px !important;
+            }
+            .slick-slide {
+              padding: 0 8px !important;
+            }
+            .testimonial-card {
+              min-height: 350px !important;
+              padding: 1.25rem !important;
+              margin: 0 8px !important;
+            }
+            .testimonial-card .text-white\\/80 {
+              font-size: 0.875rem !important;
+              line-height: 1.4 !important;
+              margin-bottom: 0.75rem !important;
+            }
+            .testimonial-card .border-t {
+              margin-top: 0.5rem !important;
+              padding-top: 0.75rem !important;
             }
           }
         `}</style>
