@@ -225,42 +225,52 @@ export function SchedulingCalendar({ formData, onBack, onComplete }: SchedulingC
         </motion.div>
       </div>
 
-      {/* Plain <style> avoids styled-jsx parsing `{...}` in CSS and stale bundle issues */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
+      <style jsx>{`
         .rdp-custom {
           --rdp-background-color: transparent;
           --rdp-selected-color: hsl(var(--primary));
           --rdp-accent-color: hsl(var(--primary));
           --rdp-outline: 2px solid hsl(var(--primary));
           --rdp-outline-selected: 2px solid hsl(var(--primary));
+          height: auto;
+          min-height: 280px;
         }
+
         .rdp-custom .rdp-head_cell {
           color: hsl(var(--muted-foreground));
           font-weight: 500;
+          padding: 8px;
         }
+
         .rdp-custom .rdp-cell {
           color: hsl(var(--foreground));
+          height: 40px;
+          width: 40px;
+          padding: 0;
+          margin: 2px;
         }
+
         .rdp-custom .rdp-nav_button {
           color: hsl(var(--foreground));
+          padding: 8px;
         }
+
         .rdp-custom .rdp-caption {
           color: hsl(var(--foreground));
+          padding: 8px;
         }
+
         .rdp-custom .rdp-day_selected {
           background-color: hsl(var(--primary)) !important;
           color: white !important;
           font-weight: bold;
+          border-radius: 8px;
         }
-        /* Disabled days must stay visible — default opacity can look invisible on dark bg */
-        .rdp-custom .rdp-button[disabled],
-        .rdp-custom .rdp-day_disabled,
-        .rdp-custom button[disabled]:not(.rdp-day_selected) {
-          opacity: 1 !important;
-          color: hsl(var(--muted-foreground)) !important;
-          background: hsl(var(--secondary) / 0.35) !important;
+
+        .rdp-custom .rdp-day_disabled {
+          color: hsl(var(--muted-foreground) / 0.4) !important;
+          opacity: 0.5;
+          cursor: not-allowed;
           cursor: not-allowed !important;
           text-decoration: line-through;
           border-color: transparent !important;
@@ -269,9 +279,7 @@ export function SchedulingCalendar({ formData, onBack, onComplete }: SchedulingC
         .rdp-custom button[disabled]:hover {
           background: hsl(var(--secondary) / 0.35) !important;
         }
-      `,
-        }}
-      />
+      `}</style>
     </motion.div>
   );
 }

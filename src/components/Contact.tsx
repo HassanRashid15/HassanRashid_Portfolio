@@ -357,9 +357,6 @@ export function Contact() {
                       <p className="text-white/80 mb-6">
                         Your meeting has been scheduled for:
                       </p>
-                      <p className="text-white/60 mb-4 text-sm">
-                        Returning to form in <span className="text-primary font-semibold">{countdown}</span> seconds...
-                      </p>
                       {scheduledDateTime && (
                         <div className="bg-secondary/30 rounded-xl p-4 border border-primary/20 mb-6">
                           <p className="text-white font-semibold">
@@ -370,6 +367,33 @@ export function Contact() {
                           </p>
                         </div>
                       )}
+                      <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.3 }}
+                        className="bg-primary/10 rounded-xl p-4 border border-primary/30 mb-6"
+                      >
+                        <div className="flex items-start gap-3">
+                          <Mail className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                          <div>
+                            <p className="text-white font-semibold mb-2">
+                              Check Your Email
+                            </p>
+                            <p className="text-white/70 text-sm leading-relaxed">
+                              We've sent a professional confirmation email with all the meeting details. 
+                              Please check your inbox (and spam folder) to verify you received the email confirmation.
+                            </p>
+                            <div className="mt-3 text-xs text-primary/60">
+                              ✓ Professional email template<br/>
+                              ✓ Meeting details included<br/>
+                              ✓ Calendar invite information
+                            </div>
+                          </div>
+                        </div>
+                      </motion.div>
+                      <p className="text-white/60 mb-4 text-sm">
+                        Returning to form in <span className="text-primary font-semibold">{countdown}</span> seconds...
+                      </p>
                       <motion.button
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
