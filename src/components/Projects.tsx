@@ -254,12 +254,12 @@ export function Projects() {
       </div>
 
       {/* Refresh Button */}
-      <motion.div
+      {/* <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.5, delay: 0.3 }}
-        className="max-w-7xl mx-auto px-4 my-8 text-center flex justify-center"
+        className="max-w-7xl mx-auto px-4 my-8 text-center flex justify-center hidden"
       >
         <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
           <Button
@@ -270,7 +270,7 @@ export function Projects() {
             <span>Shuffle Projects</span>
           </Button>
         </motion.div>
-      </motion.div>
+      </motion.div> */}
 
       {/* View All Projects Button */}
       <motion.div
