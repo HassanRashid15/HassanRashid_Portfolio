@@ -336,20 +336,20 @@ function ProjectCardSimple({ project }: { project: any }) {
                 <img src={project.image} alt={project.title} className="absolute inset-0 w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
-                <div ref={defaultRef} className="absolute bottom-6 left-6 right-6 flex items-center gap-3">
+                <div ref={defaultRef} className="absolute bottom-6 left-6 right-6 flex items-center gap-0">
                     {project.logo && (
-                        <div className="w-8 h-8 rounded-lg overflow-hidden bg-white/10 p-1.5 border border-white/20">
+                        <div className="w-12 h-12 rounded-lg overflow-hidden p-1.5">
                             <img src={project.logo} alt="" className="w-full h-full object-contain" />
                         </div>
                     )}
-                    <div className="text-lg font-bold text-white uppercase tracking-tight">{project.title}</div>
+                    <div className="text-lg font-bold text-white uppercase tracking-tight">{project.title}<span className="text-primary" >.</span></div>
                 </div>
 
-                <div ref={contentRef} className="absolute inset-0 bg-primary/95 flex flex-col justify-between p-8 translate-y-full opacity-0">
+                <div ref={contentRef} className="absolute inset-0 bg-primary/80 flex flex-col justify-between p-8 translate-y-full opacity-0">
                     <div>
                         <div className="flex items-center gap-3 mb-4">
                             {project.logo && (
-                                <div className="w-10 h-10 rounded-xl overflow-hidden bg-white/20 p-2 border border-white/30">
+                                <div className="w-12 h-12 rounded-xl overflow-hidden glass  p-2">
                                     <img src={project.logo} alt="" className="w-full h-full object-contain" />
                                 </div>
                             )}

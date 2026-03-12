@@ -1,5 +1,5 @@
 import { HomeContent } from "@/components/HomeContent";
-import { EnvTest } from "@/components/EnvTest";
+// import { EnvTest } from "@/components/EnvTest";
 import { Metadata } from "next";
 import { Suspense } from 'react';
 
@@ -29,7 +29,7 @@ export default async function Index() {
     // Client-side logic for the welcome screen is handled within HomeContent.
     return (
         <Suspense fallback={<LoadingFallback />}>
-            <EnvTest />
+            {/* <EnvTest /> */}
             <HomeContent />
         </Suspense>
     );

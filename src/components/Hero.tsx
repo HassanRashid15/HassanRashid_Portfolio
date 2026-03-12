@@ -8,7 +8,7 @@ import { BlurText } from "./BlurText";
 export function Hero() {
   return (
     <section className="min-h-screen flex items-center mt-1 justify-center relative overflow-hidden hero-gradient">
-      <div className="max-w-7xl mx-auto px-4 py-20 pt-3 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 pb-20 pt-40 md:pt-3 relative z-10">
         <div className="max-w-7xl mx-auto">
           {/* Main Content Grid */}
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-screen mt-0">
@@ -20,6 +20,7 @@ export function Hero() {
               className="text-center lg:text-left order-2 lg:order-1"
             >
               {/* Greeting Badge */}
+               <div className="w-full text-start">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -27,15 +28,17 @@ export function Hero() {
                 className="inline-flex items-center gap-2 px-4 py-2 mb-2 glass rounded-full"
               >
                 <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse border-1 border-white/90" />
+               
                 <span className="text-green-400 font-semibold font-mono text-sm">Available for work</span>
+               
               </motion.div>
-
+ </div>
               {/* Name */}
               <motion.h1
                 initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ delay: 0.2, duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-                className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
+                className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-start"
               >
                 <motion.span
                   initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0 }}
@@ -66,7 +69,7 @@ export function Hero() {
                 transition={{ delay: 0.3, duration: 0.6 }}
                 className="mb-6"
               >
-                <div className="text-xl md:text-2xl lg:text-3xl font-medium text-white">
+                <div className="text-xl md:text-2xl lg:text-3xl font-medium text-white text-start ">
                   I'm a{" "}
                   <BlurText delay={0.4} duration={0.8} blurAmount={10}>
                     <span className="text-primary font-semibold">
@@ -87,7 +90,7 @@ export function Hero() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4, duration: 0.8 }}
-                className="text-white/90 text-base md:text-lg lg:text-xl mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
+                className="text-white/90 md:text-base text-start md:text-lg lg:text-xl mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
               >
                 based in Pakistan, specializing in building beautiful, user-centric websites. By integrating AI-powered tools into my development process, I enhance design quality, optimize performance, and deliver modern digital experiences users truly enjoy.
               </motion.p>
@@ -154,7 +157,7 @@ export function Hero() {
               transition={{ duration: 1.2, ease: [0.4, 0, 0.2, 1], delay: 0.3 }}
               className="w-full order-1 lg:order-2"
             >
-              <div className="flex justify-center lg:justify-end p-8 pr-8 lg:pr-0">
+              <div className="flex justify-center lg:justify-end p-8 pr-8 lg:pr-0 mt-30">
                 <CircleImage />
               </div>
             </motion.div>

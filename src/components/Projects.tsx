@@ -3,7 +3,7 @@
 import { motion, Variants } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useMemo, memo } from "react";
-import { ArrowRight, FileText, Github } from "lucide-react";
+import { ArrowRight, FileText, Github, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyModal } from "./CaseStudyModal";
 import projectsData from "@/data/projects.json";
@@ -38,9 +38,10 @@ interface Project {
   resultScreenshots?: string[];
 }
 
-// Memoized function to get featured projects (deterministic to avoid hydration mismatch)
+// Function to get random featured projects
 const getFeaturedProjects = (projects: Project[], count: number): Project[] => {
-  return projects.slice(0, count);
+  const shuffled = [...projects].sort(() => 0.5 - Math.random());
+  return shuffled.slice(0, count);
 };
 
 // Optimized animation variants
@@ -78,10 +79,15 @@ const itemVariants: Variants = {
 export function Projects() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const [refreshKey, setRefreshKey] = useState(0);
   
   // Memoized data to prevent unnecessary recalculations
   const allProjects = useMemo(() => projectsData as Project[], []);
-  const featuredProjects = useMemo(() => getFeaturedProjects(allProjects, 4), [allProjects]);
+  const featuredProjects = useMemo(() => getFeaturedProjects(allProjects, 4), [allProjects, refreshKey]);
+
+  const handleRefresh = () => {
+    setRefreshKey(prev => prev + 1);
+  };
 
   return (
     <section id="projects" className="py-20 md:py-24 relative overflow-hidden">
@@ -157,7 +163,7 @@ export function Projects() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           style={{ transform: "translate3d(0,0,0)" }}
         >
-          <div className="text-center mb-16 md:mb-24">
+          <div className="text-center mb-16 md:mb-14">
             <motion.h2
               initial={{ opacity: 0, y: 30, scale: 0.95 }}
               animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
@@ -231,7 +237,7 @@ export function Projects() {
         >
           {featuredProjects.map((project, index) => (
             <motion.div
-              key={project.id}
+              key={`${project.id}-${refreshKey}`}
               variants={itemVariants}
               custom={index}
             >
@@ -246,6 +252,25 @@ export function Projects() {
           ))}
         </motion.div>
       </div>
+
+      {/* Refresh Button */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.5, delay: 0.3 }}
+        className="max-w-7xl mx-auto px-4 my-8 text-center flex justify-center"
+      >
+        <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+          <Button
+            onClick={handleRefresh}
+            className="group inline-flex items-center gap-3 text-md font-semibold text-white hover:text-primary transition-colors bg-[var(--card-dark)]/90 backdrop-blur-sm border border-primary/20 rounded-2xl p-5 shadow-lg hover:shadow-xl hover:shadow-primary/20"
+          >
+            <RefreshCw className="w-5 h-5 transition-transform group-hover:rotate-180 duration-500" />
+            <span>Shuffle Projects</span>
+          </Button>
+        </motion.div>
+      </motion.div>
 
       {/* View All Projects Button */}
       <motion.div

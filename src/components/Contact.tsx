@@ -541,7 +541,7 @@ export function Contact() {
 
                       <motion.button
                         type="submit"
-                        className="w-full px-8 py-4 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-xl font-semibold transition-all flex items-center justify-center gap-2 relative overflow-hidden border-none"
+                        className="w-full px-8 py-4 bg-primary text-primary-foreground rounded-xl font-semibold transition-all flex items-center justify-center gap-2 relative overflow-hidden border-none"
                         variants={itemVariants}
                         whileHover={{ scale: 1.02, boxShadow: "0 10px 40px hsl(var(--primary) / 0.4)" }}
                         whileTap={{ scale: 0.98 }}

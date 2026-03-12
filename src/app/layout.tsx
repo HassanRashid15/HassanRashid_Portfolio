@@ -55,6 +55,7 @@ import FloatingLines from "@/components/FloatingLines";
 import { BackToTop } from "@/components/BackToTop";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { CacheClearButton } from "@/components/CacheClearButton";
+import SplashCursorWrapper from "@/components/SplashCursorWrapper";
 
 export default function RootLayout({
   children,
@@ -145,6 +146,8 @@ export default function RootLayout({
       </head>
       <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${baiJamjuree.variable} font-sans antialiased bg-background text-foreground`}>
         <ThemeProvider>
+          {/* Higher DENSITY_DISSIPATION = dye fades faster so it doesn't paint the whole screen */}
+          <SplashCursorWrapper />
           <div className="global-bg-container">
             <FloatingLines 
               linesGradient={['#475bf5', '#556abe', '#4764f5']}
