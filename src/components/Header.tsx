@@ -74,7 +74,7 @@ export const Header = memo(function Header() {
           <Link
             href="/#contact"
             onClick={(e) => handleSmoothScroll(e, '/#contact')}
-            className="p-2 rounded-full glass hover:bg-primary/10 transition-colors duration-300"
+            className="p-2 rounded-full transition-colors duration-300"
             aria-label="Contact"
           >
             <Mail className="w-5 h-5 text-white hover:text-primary" />
@@ -83,7 +83,7 @@ export const Header = memo(function Header() {
           {/* Mobile Menu Button */}
           <button
             onClick={toggleMobileMenu}
-            className="md:hidden p-2 rounded-full glass"
+            className="md:hidden p-2 rounded-full text-white"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? (
@@ -114,7 +114,7 @@ export const Header = memo(function Header() {
                     }
                     closeMobileMenu();
                   }}
-                  className="link link--metis relative text-muted-foreground hover:text-primary transition-colors duration-300 py-2 text-sm font-medium lowercase tracking-wide"
+                  className="link link--metis relative text-white capitalize hover:text-primary transition-colors duration-300 py-2 text-sm font-medium lowercase tracking-wide"
                 >
                   {link.label}
                 </Link>

@@ -565,7 +565,7 @@ export function Contact() {
                       <motion.button
                         type="button"
                         onClick={() => setShowCalendar(true)}
-                        className="w-full px-8 py-2 bg-secondary/30 text-white rounded-xl font-medium text-sm"
+                        className="w-full px-8 py-2 bg-secondary/30 text-white rounded-xl font-medium text-sm hidden"
                         variants={itemVariants}
                       >
                         Test Calendar (Debug)
