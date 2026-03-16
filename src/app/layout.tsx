@@ -56,6 +56,7 @@ import { BackToTop } from "@/components/BackToTop";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { CacheClearButton } from "@/components/CacheClearButton";
 import SplashCursorWrapper from "@/components/SplashCursorWrapper";
+import PWARegistration from "./pwa-registration";
 
 export default function RootLayout({
   children,
@@ -65,6 +66,27 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* PWA Meta Tags */}
+        <meta name="application-name" content="Aura Portfolio" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="Aura" />
+        <meta name="description" content="A modern portfolio website showcasing creative work and skills" />
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="msapplication-config" content="/icons/browserconfig.xml" />
+        <meta name="msapplication-TileColor" content="#000000" />
+        <meta name="msapplication-tap-highlight" content="no" />
+        <meta name="theme-color" content="#000000" />
+        
+        {/* PWA Icons */}
+        <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png" />
+        <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="manifest" href="/manifest.json" />
+        <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#000000" />
+        
         {/* Critical CSS inlined to prevent render blocking */}
         <style
           dangerouslySetInnerHTML={{
@@ -145,12 +167,13 @@ export default function RootLayout({
         />
       </head>
       <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${baiJamjuree.variable} font-sans antialiased bg-background text-foreground`}>
+        <PWARegistration />
         <ThemeProvider>
           {/* Higher DENSITY_DISSIPATION = dye fades faster so it doesn't paint the whole screen */}
           <SplashCursorWrapper />
           <div className="global-bg-container">
             <FloatingLines 
-              linesGradient={['#475bf5', '#556abe', '#4764f5']}
+              linesGradient={['#1a237e', '#283593', '#1a237e']}
               enabledWaves={['top', 'middle', 'bottom']}
               lineCount={[8, 6, 4]}
               lineDistance={[8, 6, 4]}
@@ -158,7 +181,7 @@ export default function RootLayout({
               interactive={true}
               parallax={true}
               parallaxStrength={0.15}
-              mixBlendMode="screen"
+              mixBlendMode="normal"
             />
           </div>
           <div id="root" className="relative z-10">

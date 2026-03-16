@@ -334,13 +334,23 @@ function ProjectCard({ project, index }: any) {
 
                         {/* Action Buttons */}
                         <div className="flex items-center gap-3">
-                            <Button variant="default" size="sm" className="glow group/btn flex-1" asChild>
-                                <a href={project.live} target="_blank" rel="noopener noreferrer">
-                                    <span className="hidden sm:inline">View Live</span>
-                                    <span className="sm:hidden">Live</span>
-                                    <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
-                                </a>
-                            </Button>
+                            {project.id === "ai-dashboard" ? (
+                                <Button variant="default" size="sm" className="glow group/btn flex-1" asChild>
+                                    <a href="#contact">
+                                        <span className="hidden sm:inline">Request Live Preview</span>
+                                        <span className="sm:hidden">Request</span>
+                                        <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
+                                    </a>
+                                </Button>
+                            ) : (
+                                <Button variant="default" size="sm" className="glow group/btn flex-1" asChild>
+                                    <a href={project.live} target="_blank" rel="noopener noreferrer">
+                                        <span className="hidden sm:inline">View Live</span>
+                                        <span className="sm:hidden">Live</span>
+                                        <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
+                                    </a>
+                                </Button>
+                            )}
                             <Button variant="outline" size="sm" className="glass flex-1" onClick={() => setModalOpen(true)}>
                                 <FileText className="w-4 h-4 mr-2" />
                                 <span className="hidden sm:inline">Case Study</span>

@@ -1,8 +1,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ExternalLink } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 interface CaseStudy {
   overview: {
@@ -142,23 +141,42 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
 
         <DialogFooter className="p-6 border-t bg-muted/20">
           <div className="flex flex-col sm:flex-row gap-3 w-full">
-            <Button asChild className="flex-1">
-              <Link href={`/project-detail?id=${id}`}>
-                View Detail
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Link>
-            </Button>
-            {/* {github && github !== "#" && (
-              <Button variant="outline" asChild className="flex-1">
-                <a href={github} target="_blank" rel="noopener noreferrer">
-                  View on GitHub
-                  <ExternalLink className="ml-2 w-4 h-4" />
-                </a>
-              </Button>
-            )} */}
-            {/* <Button variant="ghost" onClick={() => onOpenChange(false)} className="sm:w-auto">
-              Close
-            </Button> */}
+            {/* Conditional buttons for AI Dashboard vs other projects */}
+            {id === "ai-dashboard" ? (
+              <>
+                <Button className="flex-1" asChild>
+                  <a href="#contact">
+                    Request Live Preview
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </a>
+                </Button>
+                {live && live !== "#" && (
+                  <Button variant="outline" className="flex-1" asChild>
+                    <a href={live} target="_blank" rel="noopener noreferrer">
+                      Visit Website
+                      <ArrowRight className="ml-2 w-4 h-4" />
+                    </a>
+                  </Button>
+                )}
+              </>
+            ) : (
+              <>
+                <Button className="flex-1" asChild>
+                  <a href={`/project-detail?id=${id}`}>
+                    View Detail
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </a>
+                </Button>
+                {live && live !== "#" && (
+                  <Button variant="outline" className="flex-1" asChild>
+                    <a href={live} target="_blank" rel="noopener noreferrer">
+                      Visit Website
+                      <ArrowRight className="ml-2 w-4 h-4" />
+                    </a>
+                  </Button>
+                )}
+              </>
+            )}
           </div>
         </DialogFooter>
       </DialogContent>

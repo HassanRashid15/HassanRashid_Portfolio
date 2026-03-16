@@ -74,7 +74,11 @@ function ProjectDetailContent() {
                                 <div>
                                 {project.title}<span className="text-primary">.</span>
                                 </div>
-                                {project.link !== '#' && (
+                                {project.id === "ai-dashboard" ? (
+                                    <a href="#contact" className="text-white/90 text-[17px] font-medium capitalize custom-link">
+                                        Show on Request
+                                    </a>
+                                ) : project.link !== '#' && (
                                     <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-white/90 text-[17px] font-medium capitalize custom-link">
                                         Visit Website
                                     </a>

@@ -57,13 +57,13 @@ const containerVariants = {
 };
 
 const itemVariants: Variants = {
-  hidden: { 
-    opacity: 0, 
+  hidden: {
+    opacity: 0,
     y: 50,
     scale: 0.95
   },
-  visible: (index: number) => ({ 
-    opacity: 1, 
+  visible: (index: number) => ({
+    opacity: 1,
     y: 0,
     scale: 1,
     transition: {
@@ -80,7 +80,7 @@ export function Projects() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
   const [refreshKey, setRefreshKey] = useState(0);
-  
+
   // Memoized data to prevent unnecessary recalculations
   const allProjects = useMemo(() => projectsData as Project[], []);
   const featuredProjects = useMemo(() => getFeaturedProjects(allProjects, 4), [allProjects, refreshKey]);
@@ -94,7 +94,7 @@ export function Projects() {
       {/* Enhanced background with sophisticated gradients */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         {/* Animated gradient orbs */}
-        <motion.div 
+        <motion.div
           animate={{
             x: [0, 100, 0],
             y: [0, -50, 0],
@@ -106,7 +106,7 @@ export function Projects() {
           }}
           className="absolute -top-40 -right-40 w-96 h-96 bg-gradient-to-br from-primary/15 via-purple-500/10 to-accent/15 rounded-full blur-3xl"
         />
-        <motion.div 
+        <motion.div
           animate={{
             x: [0, -80, 0],
             y: [0, 60, 0],
@@ -119,7 +119,7 @@ export function Projects() {
           className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-accent/15 via-blue-500/10 to-primary/15 rounded-full blur-3xl"
         />
         {/* Central glow effect */}
-        <motion.div 
+        <motion.div
           animate={{
             scale: [1, 1.2, 1],
             opacity: [0.3, 0.5, 0.3],
@@ -167,8 +167,8 @@ export function Projects() {
             <motion.h2
               initial={{ opacity: 0, y: 30, scale: 0.95 }}
               animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-              transition={{ 
-                duration: 0.7, 
+              transition={{
+                duration: 0.7,
                 delay: 0.2,
                 type: "spring",
                 stiffness: 80,
@@ -176,19 +176,19 @@ export function Projects() {
               }}
               className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 text-white flex items-center justify-center "
             >
-                Featured  
-               <motion.span 
+              Featured
+              <motion.span
                 className="text-primary glow-text inline-block"
               >
-              Projects
+                Projects
               </motion.span>
             </motion.h2>
 
             <motion.p
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ 
-                duration: 0.8, 
+              transition={{
+                duration: 0.8,
                 delay: 0.3,
                 type: "spring",
                 stiffness: 60,
@@ -204,8 +204,8 @@ export function Projects() {
             <motion.div
               initial={{ scaleX: 0, opacity: 0 }}
               animate={isInView ? { scaleX: 1, opacity: 1 } : {}}
-              transition={{ 
-                duration: 0.8, 
+              transition={{
+                duration: 0.8,
                 delay: 0.4,
                 type: "spring",
                 stiffness: 50,
@@ -229,7 +229,7 @@ export function Projects() {
 
       {/* Full Width Project Cards */}
       <div className="container mx-auto px-0">
-        <motion.div 
+        <motion.div
           className="space-y-16 md:space-y-24 lg:space-y-32"
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
@@ -296,7 +296,7 @@ export function Projects() {
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
-        transition={{ 
+        transition={{
           duration: 0.8,
           type: "spring",
           stiffness: 50,
@@ -304,9 +304,9 @@ export function Projects() {
         }}
         className="container mx-auto px-4 mt-24 md:mt-32"
       >
-        <motion.div 
+        <motion.div
           className="glass-card rounded-2xl p-6 md:p-8 relative overflow-hidden group"
-          whileHover={{ 
+          whileHover={{
             scale: 1.02,
             boxShadow: "0 20px 40px rgba(59, 130, 246, 0.1)"
           }}
@@ -328,7 +328,7 @@ export function Projects() {
             }}
             className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
           />
-          
+
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 relative z-10">
             {useMemo(() => [
               { value: `${allProjects.length}+`, label: "Total Projects", delay: 0.1 },
@@ -341,7 +341,7 @@ export function Projects() {
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ 
+                transition={{
                   delay: stat.delay,
                   duration: 0.6,
                   type: "spring",
@@ -351,12 +351,12 @@ export function Projects() {
 
                 className="text-center"
               >
-                <motion.p 
+                <motion.p
                   className="text-3xl md:text-4xl font-bold text-primary mb-2"
-                  whileHover={{ 
+                  whileHover={{
                     textShadow: "0 0 20px rgba(59, 130, 246, 0.5)"
                   }}
-                 
+
                 >
                   {stat.value}
                 </motion.p>
@@ -489,10 +489,10 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 <div className="flex items-center gap-4">
                   {project.logo && !logoError && (
                     <div className="w-12 h-12 rounded-xl overflow-hidden transition-colors flex items-center justify-center shrink-0">
-                      <img 
-                        src={project.logo} 
-                        alt="" 
-                        className="w-full h-full object-contain" 
+                      <img
+                        src={project.logo}
+                        alt=""
+                        className="w-full h-full object-contain"
                         onError={() => setLogoError(true)}
                       />
                     </div>
@@ -537,32 +537,45 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 </div>
 
                 {/* Action Buttons - Enhanced */}
-           <div className="flex flex-row sm:flex-row items-start sm:items-center gap-4 pt-6">
-  <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
-    <Button
-      className="relative overflow-hidden bg-primary hover:bg-transparent text-primary-foreground px-5 sm:px-8 py-3 h-auto rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group/btn"
-      asChild
-    >
-      <a href={project.live} target="_blank" rel="noopener noreferrer">
-        <span className="relative z-10 text-sm hidden sm:inline">Visit Site</span>
-        <ArrowRight className="relative z-10 w-5 h-5 sm:ml-2 transition-transform group-hover/btn:translate-x-1" />
-      </a>
-    </Button>
-  </motion.div>
+                <div className="flex flex-row sm:flex-row items-start sm:items-center gap-4 pt-6">
+                  {/* Request Live Preview button for AI Dashboard, Visit Site for others */}
+                  <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
+                    {project.id === "ai-dashboard" ? (
+                      <Button
+                        className="relative overflow-hidden bg-primary hover:bg-transparent text-primary-foreground px-5 sm:px-8 py-3 h-auto rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group/btn"
+                        asChild
+                      >
+                        <a href={project.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                          <span className="relative z-10 text-sm hidden sm:inline">Preview</span>
+                          <ArrowRight className="relative z-10 w-5 h-5 sm:ml-2 transition-transform group-hover/btn:translate-x-1" />
+                        </a>
+                      </Button>
+                    ) : (
+                      <Button
+                        className="relative overflow-hidden bg-primary hover:bg-transparent text-primary-foreground px-5 sm:px-8 py-3 h-auto rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group/btn"
+                        asChild
+                      >
+                        <a href={project.live} target="_blank" rel="noopener noreferrer">
+                          <span className="relative z-10 text-sm hidden sm:inline">Visit Site</span>
+                          <ArrowRight className="relative z-10 w-5 h-5 sm:ml-2 transition-transform group-hover/btn:translate-x-1" />
+                        </a>
+                      </Button>
+                    )}
+                  </motion.div>
 
-  <div className="flex gap-3">
-    <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
-      <Button
-        variant="outline"
-        className="glass px-4 sm:px-6 py-3 h-auto rounded-2xl hover:border-primary/50 transition-all duration-300 font-semibold"
-        onClick={() => setModalOpen(true)}
-      >
-        <FileText className="w-5 h-5 sm:mr-2" />
-        <span className="hidden sm:inline">Case Study</span>
-      </Button>
-    </motion.div>
-  </div>
-</div>
+                  <div className="flex gap-3">
+                    <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
+                      <Button
+                        variant="outline"
+                        className="glass px-4 sm:px-6 py-3 h-auto rounded-2xl hover:border-primary/50 transition-all duration-300 font-semibold"
+                        onClick={() => setModalOpen(true)}
+                      >
+                        <FileText className="w-5 h-5 sm:mr-2" />
+                        <span className="hidden sm:inline">Case Study</span>
+                      </Button>
+                    </motion.div>
+                  </div>
+                </div>
               </motion.div>
             </div>
           </div>
