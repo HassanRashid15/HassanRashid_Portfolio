@@ -63,10 +63,18 @@ projectsData.forEach((project: any) => {
     painPoints: project.caseStudy?.painPoints || [],
     businessImpact: project.caseStudy?.results || [],
     logo: project.logo || null,
-    resultScreenshots: project.resultScreenshots || [
-      `<img src="${project.image}" alt="${project.title} Screenshot" class="w-full h-full object-cover rounded-lg" />`
-    ]
+    resultScreenshots:
+      Array.isArray(project.resultScreenshots) && project.resultScreenshots.length > 0
+        ? project.resultScreenshots
+        : [
+            `<img src="${project.image}" alt="${project.title} Screenshot" class="w-full h-full object-cover rounded-lg" />`
+          ]
   };
 });
+
+/** Same project shape as detail-page modals — use for Case Study modal everywhere */
+export function getProjectForModal(projectId: string) {
+  return projectData[projectId];
+}
 
 export default projectData;

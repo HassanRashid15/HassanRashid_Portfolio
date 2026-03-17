@@ -7,6 +7,7 @@ import { ArrowRight, FileText, Github, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyModal } from "./CaseStudyModal";
 import projectsData from "@/data/projects.json";
+import { getProjectForModal } from "@/lib/project-data";
 
 // TypeScript interfaces for better type safety
 interface Project {
@@ -384,6 +385,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
   const [modalOpen, setModalOpen] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [logoError, setLogoError] = useState(false);
+  const modalProject = getProjectForModal(project.id) ?? (project as Project & { logo?: string | null; resultScreenshots?: string[] });
 
   return (
     <>
@@ -536,31 +538,19 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                   ))}
                 </div>
 
-                {/* Action Buttons - Enhanced */}
+                {/* Action Buttons — View Detail + Case Study (matches /projects) */}
                 <div className="flex flex-row sm:flex-row items-start sm:items-center gap-4 pt-6">
-                  {/* Request Live Preview button for AI Dashboard, Visit Site for others */}
                   <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
-                    {project.id === "ai-dashboard" ? (
-                      <Button
-                        className="relative overflow-hidden bg-primary hover:bg-transparent text-primary-foreground px-5 sm:px-8 py-3 h-auto rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group/btn"
-                        asChild
-                      >
-                        <a href={project.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
-                          <span className="relative z-10 text-sm hidden sm:inline">Preview</span>
-                          <ArrowRight className="relative z-10 w-5 h-5 sm:ml-2 transition-transform group-hover/btn:translate-x-1" />
-                        </a>
-                      </Button>
-                    ) : (
-                      <Button
-                        className="relative overflow-hidden bg-primary hover:bg-transparent text-primary-foreground px-5 sm:px-8 py-3 h-auto rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group/btn"
-                        asChild
-                      >
-                        <a href={project.live} target="_blank" rel="noopener noreferrer">
-                          <span className="relative z-10 text-sm hidden sm:inline">Visit Site</span>
-                          <ArrowRight className="relative z-10 w-5 h-5 sm:ml-2 transition-transform group-hover/btn:translate-x-1" />
-                        </a>
-                      </Button>
-                    )}
+                    <Button
+                      className="relative overflow-hidden bg-primary hover:bg-transparent text-primary-foreground px-5 sm:px-8 py-3 h-auto rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group/btn"
+                      asChild
+                    >
+                      <a href={`/project-detail?id=${project.id}`} className="flex items-center gap-2">
+                        <span className="relative z-10 text-sm hidden sm:inline">View Detail</span>
+                        <span className="relative z-10 text-sm sm:hidden">Detail</span>
+                        <ArrowRight className="relative z-10 w-5 h-5 sm:ml-2 transition-transform group-hover/btn:translate-x-1" />
+                      </a>
+                    </Button>
                   </motion.div>
 
                   <div className="flex gap-3">
@@ -586,14 +576,12 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
       <CaseStudyModal
         open={modalOpen}
         onOpenChange={setModalOpen}
-        id={project.id}
-        title={project.title}
-        subtitle={project.subtitle}
-        caseStudy={project.caseStudy}
-        live={project.live}
-        github={project.github}
-        logo={project.logo}
-        resultScreenshots={project.resultScreenshots}
+        id={modalProject.id}
+        title={modalProject.title}
+        subtitle={modalProject.subtitle}
+        caseStudy={modalProject.caseStudy}
+        logo={modalProject.logo ?? undefined}
+        resultScreenshots={modalProject.resultScreenshots}
       />
     </>
   );

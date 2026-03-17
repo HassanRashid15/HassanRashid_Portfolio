@@ -11,12 +11,24 @@ import { ArrowRight, User, Clock, Briefcase, X, Quote } from 'lucide-react';
 import gsap from 'gsap';
 import { CaseStudyModal } from "@/components/CaseStudyModal";
 import { Providers } from "@/components/Providers";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 function ProjectDetailContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
     const [project, setProject] = useState<any>(null);
     const [moreProjects, setMoreProjects] = useState<any[]>([]);
+    const [requestModalOpen, setRequestModalOpen] = useState(false);
+    const [requestName, setRequestName] = useState("");
+    const [requestEmail, setRequestEmail] = useState("");
+    const [requestPhone, setRequestPhone] = useState("");
+    const [requestMessage, setRequestMessage] = useState("");
+    const [requestSubmitting, setRequestSubmitting] = useState(false);
+    const [requestSubmitted, setRequestSubmitted] = useState(false);
     const [previewImage, setPreviewImage] = useState<{ src: string, alt: string } | null>(null);
     const projectId = searchParams.get('id');
     const moreProjectsRef = useRef<HTMLDivElement>(null);
@@ -75,9 +87,13 @@ function ProjectDetailContent() {
                                 {project.title}<span className="text-primary">.</span>
                                 </div>
                                 {project.id === "ai-dashboard" ? (
-                                    <a href="#contact" className="text-white/90 text-[17px] font-medium capitalize custom-link">
+                                    <button
+                                        type="button"
+                                        onClick={() => setRequestModalOpen(true)}
+                                        className="text-white/90 text-[17px] font-medium capitalize custom-link"
+                                    >
                                         Show on Request
-                                    </a>
+                                    </button>
                                 ) : project.link !== '#' && (
                                     <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-white/90 text-[17px] font-medium capitalize custom-link">
                                         Visit Website
@@ -286,6 +302,153 @@ function ProjectDetailContent() {
                     </motion.div>
                 )}
             </AnimatePresence>
+
+            {/* Request Live Preview modal (for AI Dashboard) */}
+            {project && (
+                <Dialog open={requestModalOpen} onOpenChange={setRequestModalOpen}>
+                    <DialogContent className="max-w-lg w-full bg-background/95 border border-border/60">
+                        <DialogHeader>
+                            <DialogTitle className="text-xl md:text-2xl font-semibold text-white flex items-center justify-between gap-3">
+                                <span>Request Live Preview</span>
+                                <span className="text-xs md:text-sm font-normal text-white/60">
+                                    {project.title}
+                                </span>
+                            </DialogTitle>
+                        </DialogHeader>
+
+                        <div className="space-y-5">
+                            <div className="rounded-xl overflow-hidden border border-border/60 bg-muted/20 aspect-video flex items-center justify-center">
+                                <img
+                                    src={project.image}
+                                    alt={project.title}
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
+
+                            <form
+                                className="space-y-4"
+                                onSubmit={async (e) => {
+                                    e.preventDefault();
+                                    if (requestSubmitting) return;
+                                    setRequestSubmitting(true);
+                                    setRequestSubmitted(false);
+                                    try {
+                                        await fetch("/api/request-preview", {
+                                            method: "POST",
+                                            headers: { "Content-Type": "application/json" },
+                                            body: JSON.stringify({
+                                                projectId: project.id,
+                                                projectTitle: project.title,
+                                                name: requestName,
+                                                email: requestEmail,
+                                                phone: requestPhone,
+                                                message: requestMessage,
+                                            }),
+                                        });
+                                        setRequestSubmitted(true);
+                                        setRequestName("");
+                                        setRequestEmail("");
+                                        setRequestPhone("");
+                                        setRequestMessage("");
+                                    } catch (error) {
+                                        console.error("Failed to submit preview request", error);
+                                    } finally {
+                                        setRequestSubmitting(false);
+                                    }
+                                }}
+                            >
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <Label htmlFor="preview-name" className="text-white/80 text-sm">
+                                            Name
+                                        </Label>
+                                        <Input
+                                            id="preview-name"
+                                            required
+                                            placeholder="Your full name"
+                                            value={requestName}
+                                            onChange={(e) => setRequestName(e.target.value)}
+                                            className="mt-1 bg-background/60 border-border/60 text-white placeholder:text-white/40"
+                                        />
+                                    </div>
+                                    <div>
+                                        <Label htmlFor="preview-email" className="text-white/80 text-sm">
+                                            Email
+                                        </Label>
+                                        <Input
+                                            id="preview-email"
+                                            type="email"
+                                            required
+                                            placeholder="you@example.com"
+                                            value={requestEmail}
+                                            onChange={(e) => setRequestEmail(e.target.value)}
+                                            className="mt-1 bg-background/60 border-border/60 text-white placeholder:text-white/40"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <Label htmlFor="preview-phone" className="text-white/80 text-sm">
+                                            Phone (optional)
+                                        </Label>
+                                        <Input
+                                            id="preview-phone"
+                                            placeholder="With country code"
+                                            value={requestPhone}
+                                            onChange={(e) => setRequestPhone(e.target.value)}
+                                            className="mt-1 bg-background/60 border-border/60 text-white placeholder:text-white/40"
+                                        />
+                                    </div>
+                                    <div>
+                                        <Label htmlFor="preview-company" className="text-white/80 text-sm">
+                                            Organization (optional)
+                                        </Label>
+                                        <Input
+                                            id="preview-company"
+                                            placeholder="Company or team name"
+                                            className="mt-1 bg-background/60 border-border/60 text-white placeholder:text-white/40"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <Label htmlFor="preview-message" className="text-white/80 text-sm">
+                                        Project context (optional)
+                                    </Label>
+                                    <Textarea
+                                        id="preview-message"
+                                        rows={3}
+                                        placeholder="Share how you plan to use the dashboard or any specific scenarios you'd like to see."
+                                        value={requestMessage}
+                                        onChange={(e) => setRequestMessage(e.target.value)}
+                                        className="mt-1 bg-background/60 border-border/60 text-white placeholder:text-white/40"
+                                    />
+                                </div>
+
+                                {requestSubmitted && (
+                                    <p className="text-xs text-emerald-400">
+                                        Request sent. I&apos;ll get back to you with a private preview link.
+                                    </p>
+                                )}
+
+                                <DialogFooter className="mt-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+                                    <p className="text-xs text-white/50 sm:text-left text-center">
+                                        Your details are used only to respond to this request.
+                                    </p>
+                                    <Button
+                                        type="submit"
+                                        className="min-w-[160px]"
+                                        disabled={requestSubmitting}
+                                    >
+                                        {requestSubmitting ? "Sending..." : "Send Request"}
+                                    </Button>
+                                </DialogFooter>
+                            </form>
+                        </div>
+                    </DialogContent>
+                </Dialog>
+            )}
             </div>
         </Providers>
     );
@@ -383,8 +546,6 @@ function ProjectCardSimple({ project }: { project: any }) {
                 title={project.title}
                 subtitle={project.subtitle}
                 caseStudy={project.caseStudy}
-                live={project.live}
-                github={project.github}
                 logo={project.logo}
                 resultScreenshots={project.resultScreenshots}
             />

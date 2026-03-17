@@ -9,6 +9,7 @@ import { CaseStudyModal } from "@/components/CaseStudyModal";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import projectsData from "@/data/projects.json";
+import { getProjectForModal } from "@/lib/project-data";
 import { FaFigma, FaReact, FaNodeJs, FaPython, FaAws, FaDocker, FaGitAlt, FaSass } from "react-icons/fa";
 import { SiTypescript, SiNextdotjs, SiTailwindcss, SiMongodb, SiPostgresql, SiGraphql, SiJest, SiCypress } from "react-icons/si";
 import { Providers } from "@/components/Providers";
@@ -198,6 +199,7 @@ function ProjectCard({ project, index }: any) {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-100px" });
     const [modalOpen, setModalOpen] = useState(false);
+    const modalProject = getProjectForModal(project.id) ?? project;
 
     // Get appropriate icon for project type
     const getProjectIcon = () => {
@@ -332,25 +334,15 @@ function ProjectCard({ project, index }: any) {
                             })}
                         </div>
 
-                        {/* Action Buttons */}
+                        {/* Action Buttons — View Detail + Case Study modal (same pattern as CaseStudyModal footer) */}
                         <div className="flex items-center gap-3">
-                            {project.id === "ai-dashboard" ? (
-                                <Button variant="default" size="sm" className="glow group/btn flex-1" asChild>
-                                    <a href="#contact">
-                                        <span className="hidden sm:inline">Request Live Preview</span>
-                                        <span className="sm:hidden">Request</span>
-                                        <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
-                                    </a>
-                                </Button>
-                            ) : (
-                                <Button variant="default" size="sm" className="glow group/btn flex-1" asChild>
-                                    <a href={project.live} target="_blank" rel="noopener noreferrer">
-                                        <span className="hidden sm:inline">View Live</span>
-                                        <span className="sm:hidden">Live</span>
-                                        <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
-                                    </a>
-                                </Button>
-                            )}
+                            <Button variant="default" size="sm" className="glow group/btn flex-1" asChild>
+                                <a href={`/project-detail?id=${project.id}`}>
+                                    <span className="hidden sm:inline">View Detail</span>
+                                    <span className="sm:hidden">Detail</span>
+                                    <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:translate-x-1" />
+                                </a>
+                            </Button>
                             <Button variant="outline" size="sm" className="glass flex-1" onClick={() => setModalOpen(true)}>
                                 <FileText className="w-4 h-4 mr-2" />
                                 <span className="hidden sm:inline">Case Study</span>
@@ -363,14 +355,12 @@ function ProjectCard({ project, index }: any) {
             <CaseStudyModal
                 open={modalOpen}
                 onOpenChange={setModalOpen}
-                id={project.id}
-                title={project.title}
-                subtitle={project.subtitle}
-                caseStudy={project.caseStudy}
-                live={project.live}
-                github={project.github}
-                logo={project.logo}
-                resultScreenshots={project.resultScreenshots}
+                id={modalProject.id}
+                title={modalProject.title}
+                subtitle={modalProject.subtitle}
+                caseStudy={modalProject.caseStudy}
+                logo={modalProject.logo ?? undefined}
+                resultScreenshots={modalProject.resultScreenshots}
             />
         </>
     );
