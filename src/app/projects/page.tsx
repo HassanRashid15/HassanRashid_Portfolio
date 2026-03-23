@@ -124,6 +124,8 @@ export default function ProjectsPage() {
                                         key={project.title}
                                         project={project}
                                         index={index}
+                                        currentPage={currentPage}
+                                        projectsPerPage={projectsPerPage}
                                     />
                                 ))}
                             </div>
@@ -195,7 +197,7 @@ export default function ProjectsPage() {
     );
 }
 
-function ProjectCard({ project, index }: any) {
+function ProjectCard({ project, index, currentPage, projectsPerPage }: any) {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-100px" });
     const [modalOpen, setModalOpen] = useState(false);
@@ -229,7 +231,7 @@ function ProjectCard({ project, index }: any) {
                     <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-2">
                             <span className="text-primary font-mono text-sm">
-                                Project {String(index + 1).padStart(2, "0")}
+                                Project {String((currentPage - 1) * projectsPerPage + index + 1).padStart(2, "0")}
                             </span>
                             <div className="flex items-center gap-1.5">
                                 {project.tags.includes("Figma") && (

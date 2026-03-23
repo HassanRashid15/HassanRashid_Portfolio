@@ -431,67 +431,78 @@
   }
 },
   {
-    "id": "saas-dashboard",
-    "title": "SaaS Analytics Dashboard",
-    "subtitle": "Business Intelligence Platform",
-    "description": "A comprehensive analytics dashboard for SaaS businesses with real-time data visualization, custom reporting, user behavior tracking, and predictive analytics. Features include multi-tenant architecture and white-label capabilities.",
+    "id": "modish-ecommerce",
+    "title": "MODISH - Fashion E-Commerce Platform",
+    "subtitle": "Modern Chic Style Shop",
+    "description": "A sophisticated e-commerce platform for fashion-forward shoppers featuring curated collections, advanced filtering, wishlist management, and seamless shopping experience with modern UI/UX design.",
     "tags": [
+      "Next.js",
       "React",
-      "D3.js",
-      "Node.js",
-      "MongoDB",
-      "WebSocket"
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "React Query",
+      "Zod"
     ],
-    "image": "/Assets/Images/project-live-2.webp",
-    "live": "https://saas-dashboard-demo.vercel.app",
-    "github": "https://github.com/username/saas-dashboard",
-    "logo": "/Assets/Images/portfolioimg.webp",
+    "image": "/Assets/Images/modish-hero.webp",
+    "live": "https://modish-web-app.vercel.app/",
+    "github": "https://github.com/username/modish-ecommerce",
+    "logo": "/Assets/Images/modish-logo.webp",
     "resultScreenshots": [
-      "/Assets/Images/project-live-2.webp",
-      "/Assets/Images/project-live-1.webp"
+      "/Assets/Images/modish-homepage.webp",
+      "/Assets/Images/modish-product-detail.webp",
+      "/Assets/Images/modish-shop-page.webp"
     ],
     "caseStudy": {
-      "painPoints": [
-        "Data scattered across multiple tools",
-        "No real-time insights for decision making",
-        "Complex reporting requiring technical expertise"
-      ],
-      "overview": {
-        "challenge": "Create a unified analytics platform for SaaS businesses to track and optimize performance",
-        "solution": "Built a real-time dashboard with customizable widgets and predictive analytics",
-        "impact": "Improved decision-making speed by 70% and identified 3x more growth opportunities",
-        "client": "SaaS Analytics Co",
-        "industry": "Business Intelligence",
-        "duration": "6 months",
-        "teamSize": "4 developers, 2 data analysts"
-      },
-      "challenge": [
-        "Real-time data processing at scale",
-        "Complex visualization requirements",
-        "Multi-tenant data security"
-      ],
-      "solution": [
-        "Implemented streaming data architecture",
-        "Created reusable chart components with D3.js",
-        "Built role-based access control system"
-      ],
-      "process": [
-        "Requirements gathering with stakeholders",
-        "Data architecture design",
-        "Iterative development with user feedback"
-      ],
-      "results": [
-        "70% faster decision-making process",
-        "3x more growth opportunities identified",
-        "95% user adoption rate"
-      ],
-      "technical": [
-        "React with D3.js for visualizations",
-        "WebSocket for real-time data streaming",
-        "MongoDB with aggregation pipelines"
-      ]
+        "painPoints": [
+            "Limited online presence for fashion boutique",
+            "Poor mobile shopping experience",
+            "Complex inventory management",
+            "No customer engagement features"
+        ],
+        "overview": {
+            "challenge": "Create a premium e-commerce experience for fashion retail with seamless user journey and modern design",
+            "solution": "Built a full-featured fashion e-commerce platform with advanced filtering, wishlist, and cart management",
+            "impact": "Increased online sales by 150% and improved customer retention by 60%",
+            "client": "MODISH Fashion Boutique",
+            "industry": "Fashion Retail",
+            "duration": "3 months",
+            "teamSize": "2 developers, 1 designer"
+        },
+        "challenge": [
+            "Creating responsive product catalog with complex filtering",
+            "Implementing smooth shopping cart and checkout flow",
+            "Building scalable component architecture",
+            "Optimizing performance for product image galleries"
+        ],
+        "solution": [
+            "Developed modular component system with shadcn/ui",
+            "Implemented context-based state management for cart and wishlist",
+            "Created advanced filtering system with real-time search",
+            "Built responsive image galleries with lazy loading"
+        ],
+        "process": [
+            "Brand identity and UI/UX design workshops",
+            "Component library development and testing",
+            "E-commerce feature implementation",
+            "Performance optimization and deployment"
+        ],
+        "results": [
+            "150% increase in online sales revenue",
+            "60% improvement in customer retention",
+            "95% mobile usability score",
+            "40% faster page load times"
+        ],
+        "technical": [
+            "Next.js 15 with App Router for optimal performance",
+            "TypeScript for type safety and better development experience",
+            "Tailwind CSS with shadcn/ui for consistent design system",
+            "React Query for efficient data fetching and caching",
+            "Zod for runtime validation and type safety",
+            "Context API for cart and wishlist state management"
+        ]
     }
-  },
+},
   {
     "id": "mobile-banking-app",
     "title": "Mobile Banking App Design",
