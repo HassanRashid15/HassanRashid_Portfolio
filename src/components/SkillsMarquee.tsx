@@ -155,7 +155,7 @@ export const SkillsMarquee = memo(function SkillsMarquee() {
            the second set (which started at 0) is now at -100%.
            The animation loops back to 0 instantly, creating a seamless effect.
         */}
-        <div className="flex w-max min-w-full ">
+        <div className="flex w-max min-w-full py-10 ">
           {marqueeContent}
         </div>
       </div>

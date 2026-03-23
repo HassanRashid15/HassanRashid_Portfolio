@@ -86,7 +86,7 @@ function ProjectDetailContent() {
                                 <div>
                                 {project.title}<span className="text-primary">.</span>
                                 </div>
-                                {project.id === "ai-dashboard" ? (
+                                {project.id === "secure-access-hub" ? (
                                     <button
                                         type="button"
                                         onClick={() => setRequestModalOpen(true)}
@@ -129,7 +129,7 @@ function ProjectDetailContent() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24 max-w-7xl mx-auto">
                         {/* Sticky Left Sidebar for Metadata */}
                         <aside className="lg:col-span-3">
-                            <div className="sticky top-32 p-6 rounded-2xl border border-2 border-border/30 space-y-6 px-4">
+                            <div className="sticky top-32 p-6 rounded-2xl border border-2 border-border/30 space-y-6 px-4 glass">
                                 <MetaItem
                                     label={project.clientType === 'individual' ? 'Client' : 'Organization'}
                                     value={project.client}
@@ -176,7 +176,7 @@ function ProjectDetailContent() {
                                 <h2 className="text-2xl font-bold mb-6 text-white">Challenges<span className='text-primary' >.</span></h2>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-white/90 leading-relaxed">
                                     {project.challenges?.map((item: string, i: number) => (
-                                        <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg">
+                                        <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg glass">
                                             <span className="text-primary mt-1 flex-shrink-0">•</span>
                                             <span>{item}</span>
                                         </div>
@@ -189,7 +189,7 @@ function ProjectDetailContent() {
                                 <h2 className="text-2xl font-bold mb-6 text-white">Results<span className='text-primary' >.</span></h2>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-white/90 leading-relaxed">
                                     {project.results?.map((item: string, i: number) => (
-                                        <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg">
+                                        <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg glass">
                                             <span className="text-primary mt-1 flex-shrink-0">•</span>
                                             <span>{item}</span>
                                         </div>
@@ -203,7 +203,7 @@ function ProjectDetailContent() {
                                     <h2 className="text-2xl font-bold mb-6 text-white">Pain Points<span className='text-primary' >.</span></h2>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-white/90 leading-relaxed">
                                         {project.painPoints.map((item: string, i: number) => (
-                                            <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg">
+                                            <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg glass">
                                                 <span className="text-primary mt-1 flex-shrink-0">•</span>
                                                 <span>{item}</span>
                                             </div>
@@ -223,11 +223,11 @@ function ProjectDetailContent() {
                                     <motion.div
                                         key={i}
                                         whileHover={{ y: -5 }}
-                                        className="rounded-lg p-0 bg-card cursor-pointer"
+                                        className="rounded-lg p-0 cursor-pointer"
                                         onClick={() => openImagePreview(item, `Gallery ${i + 1}`)}
                                     >
-                                        <div className="rounded-lg overflow-hidden">
-                                            <img src={item} alt="" className="w-full h-auto" />
+                                        <div className="rounded-lg overflow-hidden h-full">
+                                            <img src={item} alt="" className="w-full h-full" />
                                         </div>
                                     </motion.div>
                                 );
@@ -255,12 +255,12 @@ function ProjectDetailContent() {
                     </section>
 
                     {/* More Projects Section */}
-                    <div className="max-w-6xl mx-auto">
+                    <div className="max-w-7xl mx-auto">
                         <div className="flex items-center justify-between mb-12">
                             <h2 className="text-3xl font-bold text-white">
                                 More Projects<span className="text-primary">.</span>
                             </h2>
-                            <Link href="/projects" className="text-xs font-bold capitilize text-white hover:text-white transition-all flex items-center gap-2">
+                            <Link href="/projects" className="text-xs font-bold capitilize text-white hover:text-white transition-all flex items-center gap-2 link link--metis">
                                 See All <ArrowRight size={14} />
                             </Link>
                         </div>
@@ -285,7 +285,7 @@ function ProjectDetailContent() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-6 md:p-12 cursor-zoom-out"
+                        className="fixed inset-0 z-[20000] bg-black/50 backdrop-blur-md flex items-center justify-center p-6 md:p-12 cursor-zoom-out"
                         onClick={() => setPreviewImage(null)}
                     >
                         <button className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors">
@@ -306,7 +306,7 @@ function ProjectDetailContent() {
             {/* Request Live Preview modal (for AI Dashboard) */}
             {project && (
                 <Dialog open={requestModalOpen} onOpenChange={setRequestModalOpen}>
-                    <DialogContent className="max-w-lg w-full bg-background/95 border border-border/60">
+                    <DialogContent className="max-w-lg w-full glass">
                         <DialogHeader>
                             <DialogTitle className="text-xl md:text-2xl font-semibold text-white flex items-center justify-between gap-3">
                                 <span>Request Live Preview</span>
@@ -498,7 +498,7 @@ function ProjectCardSimple({ project }: { project: any }) {
             <div
                 ref={cardRef} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}
                 onClick={() => setModalOpen(true)}
-                className="relative h-[400px] rounded-2xl overflow-hidden bg-card border border-border group cursor-pointer"
+                className="relative h-[400px] rounded-2xl overflow-hidden group cursor-pointer"
             >
                 <img src={project.image} alt={project.title} className="absolute inset-0 w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />

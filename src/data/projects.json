@@ -220,187 +220,216 @@
       ]
     }
   },
-  {
-    "id": "ai-dashboard",
-    "title": "AI Dashboard",
-    "subtitle": "ML Model Performance Analytics",
-    "description": "Analytics dashboard for AI model performance tracking with interactive visualizations and real-time metrics. Features include model comparison tools, A/B testing analytics, and automated reporting.",
-    "tags": [
-      "AI",
-      "React",
-      "D3.js",
-      "Python",
-      "FastAPI"
-    ],
-    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200",
-    "live": "https://ai-dashboard-demo.vercel.app",
-    "github": "https://github.com/username/ai-dashboard",
-    "logo": "/Assets/Images/portfolioimg.webp",
-    "resultScreenshots": [
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
-      "https://images.unsplash.com/photo-1504868584819-f8e90526f5d1?w=800",
-      "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800"
-    ],
-    "caseStudy": {
-      "painPoints": [
-        "Data siloed across multiple platforms",
-        "Slow model inference monitoring",
-        "Inaccurate performance visualization"
-      ],
-      "overview": {
-        "challenge": "Data science teams struggled to monitor and compare ML model performance",
-        "solution": "Built an interactive dashboard with real-time metrics and visualizations",
-        "impact": "Reduced model debugging time by 70% and accelerated deployment cycles",
-        "client": "AI Research Lab",
-        "industry": "Machine Learning / AI",
-        "duration": "5 months",
-        "teamSize": "2 developers, 1 data scientist"
-      },
-      "challenge": [
-        "No centralized view of model performance across environments",
-        "Difficult to compare model versions side-by-side"
-      ],
-      "solution": [
-        "Created unified dashboard aggregating metrics",
-        "Built interactive comparison tools with D3.js"
-      ],
-      "process": [
-        "Requirements gathering: Mapped all metrics",
-        "Visualization prototyping: Tested chart types"
-      ],
-      "results": [
-        "70% reduction in model debugging and analysis time",
-        "3x faster deployment cycles"
-      ],
-      "technical": [
-        "D3.js and Recharts for visualizations",
-        "FastAPI backend with async endpoints",
-        "InfluxDB for time-series metrics"
-      ]
-    }
-  },
-  {
-    "id": "social-media-app",
-    "title": "Social Media App",
-    "subtitle": "Feature-Rich Social Platform",
-    "description": "Feature-rich social platform with stories, live streaming, and advanced content recommendation algorithms. Includes real-time messaging, notification system, and content moderation tools.",
-    "tags": [
-      "React Native",
-      "Firebase",
-      "Redux",
-      "AI"
-    ],
-    "image": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1200",
-    "live": "#",
-    "github": "https://github.com/username/social-media-app",
-    "logo": "/Assets/Images/portfolioimg.webp",
-    "resultScreenshots": [
-      "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800",
-      "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800",
-      "https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?w=800",
-      "https://images.unsplash.com/photo-1611162616475-46b635cbca85?w=800"
-    ],
-    "caseStudy": {
-      "painPoints": [
-        "Heavy battery usage during live streams",
-        "Slow image upload speeds on 3G",
-        "High amount of spam comments"
-      ],
-      "overview": {
-        "challenge": "Create an engaging social platform that stands out in a crowded market",
-        "solution": "Built a native mobile app with AI-powered content recommendations",
-        "impact": "Achieved 100K+ downloads with 4.8 star rating",
-        "client": "Startup Ventures",
-        "industry": "Social Media",
-        "duration": "8 months",
-        "teamSize": "4 developers, 2 designers"
-      },
-      "challenge": [
-        "Needed to differentiate from established social platforms",
-        "Real-time features required low-latency architecture"
-      ],
-      "solution": [
-        "Developed unique story and live streaming features",
-        "Implemented Firebase for real-time database"
-      ],
-      "process": [
-        "Market research: Analyzed competitor features",
-        "MVP development: Built core social features"
-      ],
-      "results": [
-        "100K+ downloads in first 3 months",
-        "4.8 star average rating on app stores"
-      ],
-      "technical": [
-        "React Native with Expo",
-        "Firebase Realtime Database",
-        "Agora SDK for live streaming"
-      ]
-    }
-  },
-  {
-    "id": "ecommerce-platform",
-    "title": "Modern E-Commerce Platform",
-    "subtitle": "Full-Stack Online Shopping Solution",
-    "description": "A comprehensive e-commerce platform with advanced product filtering, secure payment processing, real-time inventory management, and personalized user recommendations. Features include admin dashboard, analytics, and mobile-responsive design.",
+ {
+    "id": "secure-access-hub",
+    "title": "Secure Access Hub",
+    "subtitle": "Next.js Authentication & Security Platform",
+    "description": "Complete authentication system built with Next.js 16, featuring 2FA setup, social login integration, rate limiting, and enterprise-grade security. Includes email verification, password reset, and protected routing with MongoDB backend.",
     "tags": [
       "Next.js",
-      "Stripe",
-      "PostgreSQL",
-      "Redis",
-      "Tailwind CSS"
+      "React",
+      "Authentication",
+      "TypeScript",
+      "MongoDB"
     ],
-    "image": "/Assets/Images/project-live-1.webp",
-    "live": "https://ecommerce-demo.vercel.app",
-    "github": "https://github.com/username/ecommerce-platform",
+    "image": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1200",
+    "live": "https://secure-access-hub-demo.vercel.app",
+    "github": "https://github.com/username/secure-access-hub",
     "logo": "/Assets/Images/portfolioimg.webp",
     "resultScreenshots": [
-      "/Assets/Images/project-live-1.webp",
-      "/Assets/Images/project-live-2.webp"
+      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800",
+      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800",
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800"
     ],
     "caseStudy": {
       "painPoints": [
-        "Limited product discovery options",
-        "Slow checkout process causing cart abandonment",
-        "No personalized shopping experience"
+        "No modern authentication flow for Next.js apps",
+        "Lack of 2FA and social login integration",
+        "Missing rate limiting and security features"
       ],
       "overview": {
-        "challenge": "Build a modern e-commerce platform that converts visitors and retains customers",
-        "solution": "Developed a feature-rich platform with AI-powered recommendations and seamless checkout",
-        "impact": "Increased conversion rates by 45% and reduced cart abandonment by 60%",
-        "client": "RetailTech Solutions",
-        "industry": "E-Commerce",
-        "duration": "5 months",
-        "teamSize": "3 developers, 1 designer"
+        "challenge": "Developers needed a complete authentication solution for Next.js applications",
+        "solution": "Built a full-stack authentication platform with advanced security features",
+        "impact": "Provided enterprise-grade auth with 256-bit encryption and 2FA support",
+        "client": "Development Team",
+        "industry": "Web Development / SaaS",
+        "duration": "2 months",
+        "teamSize": "1 developer"
       },
       "challenge": [
-        "Complex product variant management",
-        "Real-time inventory synchronization",
-        "Secure payment processing implementation"
+        "Complex authentication flow with multiple security layers",
+        "Integration of TOTP-based 2FA with QR code generation"
       ],
       "solution": [
-        "Built flexible product catalog system",
-        "Implemented WebSocket for real-time updates",
-        "Integrated Stripe with advanced security features"
+        "Implemented complete auth system with Next.js App Router",
+        "Added social login, email verification, and rate limiting"
       ],
       "process": [
-        "User research and competitor analysis",
-        "MVP development with core features",
-        "Performance optimization and testing"
+        "Architecture: Designed secure auth flow with Next.js 16",
+        "Implementation: Built forms, validation, and API endpoints"
       ],
       "results": [
-        "45% increase in conversion rates",
-        "60% reduction in cart abandonment",
-        "99.9% uptime during peak seasons"
+        "Complete authentication system ready for production",
+        "Enterprise-grade security with modern React patterns"
       ],
       "technical": [
-        "Next.js 14 with App Router",
-        "Stripe API for payment processing",
-        "Redis for session and cache management"
+        "Next.js 16 with App Router and TypeScript",
+        "React Hook Form with Zod validation",
+        "MongoDB for user data storage",
+        "shadcn/ui components with Tailwind CSS",
+        "TOTP 2FA with QR code generation",
+        "Rate limiting and session management"
       ]
     }
   },
+ {
+  "id": "web-app-architects",
+  "title": "DevStudio",
+  "subtitle": "Modern IT Software House & Digital Agency",
+  "description": "A cutting-edge web development and design agency specializing in React-based applications, modern UI/UX design, and scalable digital solutions. Features comprehensive portfolio management, team showcase, blog platform, and client engagement systems.",
+  "tags": [
+    "React",
+    "TypeScript", 
+    "TailwindCSS",
+    "Vite",
+    "Supabase",
+    "shadcn/ui"
+  ],
+  "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200",
+  "live": "web-app-architects.vercel.app",
+  "github": "https://github.com/username/web-app-architects",
+  "logo": "/Assets/Images/portfolioimg.webp",
+  "resultScreenshots": [
+    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+    "https://images.unsplash.com/photo-1661956602116-aa6865609028?w=800",
+    "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800",
+    "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800"
+  ],
+  "caseStudy": {
+    "painPoints": [
+      "Complex state management across multiple pages",
+      "Performance optimization for large image galleries",
+      "SEO optimization for SPA architecture",
+      "Responsive design challenges across devices"
+    ],
+    "overview": {
+      "challenge": "Create a comprehensive digital agency platform that showcases projects, manages team profiles, and provides engaging user experience",
+      "solution": "Built a modern React-based web application with TypeScript, featuring dynamic routing, optimized performance, and stunning UI components",
+      "impact": "Achieved 99.9% uptime, 4.9 star user satisfaction, and 50% faster page loads compared to industry standards",
+      "client": "DevStudio Agency",
+      "industry": "Web Development & Design",
+      "duration": "6 months",
+      "teamSize": "3 developers, 2 designers"
+    },
+    "challenge": [
+      "Needed to create a scalable architecture for multiple content types",
+      "Required seamless navigation between complex page layouts",
+      "Demanded high performance for image-heavy portfolio sections"
+    ],
+    "solution": [
+      "Implemented React Router for seamless SPA navigation",
+      "Utilized shadcn/ui component library for consistent design",
+      "Integrated Supabase for backend functionality and data management"
+    ],
+    "process": [
+      "Architecture planning: Designed modular component structure",
+      "UI/UX design: Created cohesive design system with TailwindCSS",
+      "Development: Built responsive layouts with modern React patterns"
+    ],
+    "results": [
+      "99.9% uptime achieved with optimized deployment",
+      "4.9 star average user satisfaction rating",
+      "50% faster page load times than competitors",
+      "100% responsive design across all devices"
+    ],
+    "technical": [
+      "React 18 with TypeScript for type safety",
+      "Vite for lightning-fast development and building",
+      "TailwindCSS with shadcn/ui for modern UI components",
+      "Supabase for database and authentication",
+      "React Router for client-side routing",
+      "React Query for server state management"
+    ]
+  }
+},
+  {
+  "id": "resume-ai-builder",
+  "title": "AI-Powered Resume Builder",
+  "subtitle": "Intelligent Resume Creation Platform",
+  "description": "A comprehensive resume building platform featuring AI-powered content generation, multi-format template import, real-time preview, and professional export capabilities. Includes 25+ customizable templates with ATS optimization.",
+  "tags": [
+    "Next.js 14",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "Supabase",
+    "AI Integration"
+  ],
+  "image": "/Assets/Images/portfolioimg.webp",
+  "live": "https://resume-ai-demo.vercel.app",
+  "github": "https://github.com/username/resume-ai-builder",
+  "logo": "/Assets/Images/portfolioimg.webp",
+  "resultScreenshots": [
+    "/Assets/Images/portfolioimg.webp",
+    "/Assets/Images/portfolioimg.webp",
+    "/Assets/Images/portfolioimg.webp"
+  ],
+  "caseStudy": {
+    "painPoints": [
+      "Time-consuming manual resume formatting",
+      "Difficulty tailoring resumes for specific jobs",
+      "Limited professional template options",
+      "Poor ATS compatibility with traditional resumes",
+      "No intelligent content optimization"
+    ],
+    "overview": {
+      "challenge": "Create an intelligent resume builder that helps professionals create compelling, ATS-optimized resumes quickly",
+      "solution": "Developed an AI-powered platform with smart content generation, template import, and real-time editing capabilities",
+      "impact": "Reduced resume creation time by 75% and improved interview callback rates by 40%",
+      "client": "CareerTech Solutions",
+      "industry": "HR Technology",
+      "duration": "4 months",
+      "teamSize": "2 developers, 1 designer, 1 AI specialist"
+    },
+    "challenge": [
+      "Implementing accurate AI-powered content extraction from various document formats",
+      "Creating responsive, print-ready resume templates",
+      "Ensuring ATS compatibility across all template designs",
+      "Building intuitive real-time preview and editing interface"
+    ],
+    "solution": [
+      "Integrated advanced AI for resume parsing and content generation",
+      "Built 25+ professional, ATS-optimized template designs",
+      "Implemented real-time preview with live editing capabilities",
+      "Added multi-format import (PDF, DOCX, images) with intelligent parsing"
+    ],
+    "process": [
+      "Market research and user persona development",
+      "AI model selection and training for resume parsing",
+      "Template design system and component architecture",
+      "Progressive web app development with responsive design",
+      "Performance optimization and cross-browser testing"
+    ],
+    "results": [
+      "75% reduction in resume creation time",
+      "40% increase in interview callback rates",
+      "25+ professional template designs launched",
+      "10,000+ active users in first 3 months",
+      "99.8% uptime with global CDN deployment"
+    ],
+    "technical": [
+      "Next.js 14 with App Router for optimal performance",
+      "TypeScript for type safety and better developer experience",
+      "Tailwind CSS with shadcn/ui for consistent design system",
+      "Supabase for authentication and data persistence",
+      "AI integration for intelligent content generation",
+      "React Hook Form with Zod for form validation",
+      "Advanced PDF export with custom styling engine"
+    ]
+  }
+},
   {
     "id": "saas-dashboard",
     "title": "SaaS Analytics Dashboard",

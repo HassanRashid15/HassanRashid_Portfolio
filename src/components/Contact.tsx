@@ -1,8 +1,9 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import { Mail, MapPin, Phone, Sparkles, CheckCircle } from "lucide-react";
+import { Mail, MapPin, Phone, Sparkles, CheckCircle, MessageCircle } from "lucide-react";
 import { AiOutlineSend } from "react-icons/ai";
+import { FaWhatsapp } from "react-icons/fa";
 import { SchedulingCalendar } from "./SchedulingCalendar";
 import { format } from "date-fns";
 import axios from 'axios';
@@ -30,6 +31,20 @@ export function Contact() {
   const [showSuccess, setShowSuccess] = useState(false);
   const [scheduledDateTime, setScheduledDateTime] = useState<Date | null>(null);
   const [countdown, setCountdown] = useState(5);
+  const [showWhatsAppModal, setShowWhatsAppModal] = useState(false);
+  const [copiedValue, setCopiedValue] = useState<string>("");
+
+  // Prevent body scroll when modal is open
+  useEffect(() => {
+    if (showWhatsAppModal) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [showWhatsAppModal]);
 
   // Countdown timer effect
   useEffect(() => {
@@ -162,6 +177,36 @@ export function Contact() {
     }));
   };
 
+  const copyToClipboard = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedValue(text);
+      setTimeout(() => setCopiedValue(""), 2000);
+    } catch (err) {
+      console.error('Failed to copy text: ', err);
+    }
+  };
+
+  const handleEmailClick = (email: string) => {
+    copyToClipboard(email);
+    window.location.href = `mailto:${email}`;
+  };
+
+  const handlePhoneClick = (phone: string) => {
+    copyToClipboard(phone);
+    setShowWhatsAppModal(true);
+  };
+
+  const handleWhatsAppConfirm = () => {
+    const cleanPhone = "+923349978525".replace(/[^0-9+]/g, '');
+    window.open(`https://wa.me/${cleanPhone}`, '_blank');
+    setShowWhatsAppModal(false);
+  };
+
+  const handleWhatsAppCancel = () => {
+    setShowWhatsAppModal(false);
+  };
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -292,9 +337,9 @@ export function Contact() {
                     animate={isInView ? "visible" : "hidden"}
                   >
                     {[
-                      { icon: Mail, label: "Email", value: "hello@alexchen.dev", href: "mailto:hello@alexchen.dev" },
-                      { icon: MapPin, label: "Location", value: "San Francisco, CA", href: null },
-                      { icon: Phone, label: "Phone", value: "+1 (234) 567-890", href: "tel:+1234567890" },
+                      { icon: Mail, label: "Email", value: "hassanrashid0018@gmail.com", href: "mailto:hassanrashid0018@gmail.com" },
+                      { icon: MapPin, label: "Location", value: "Lahore , Pakistan", href: null },
+                      { icon: Phone, label: "Phone", value: "+92-3349-978525", href: "tel:+923349978525" },
                     ].map((item) => (
                       <motion.div
                         key={item.label}
@@ -310,15 +355,32 @@ export function Contact() {
                           <item.icon className="w-5 h-5 text-white" />
                         </motion.div>
                         <div>
-                          <p className="text-sm text-muted-foreground">{item.label}</p>
+                          <p className="text-md font-semibold text-white">{item.label}</p>
                           {item.href ? (
-                            <motion.a
-                              href={item.href}
-                              className="font-medium text-md text-white hover:text-primary transition-colors"
+                            <motion.button
+                              onClick={() => {
+                                if (item.label === "Email") {
+                                  handleEmailClick(item.value);
+                                } else if (item.label === "Phone") {
+                                  handlePhoneClick(item.value);
+                                } else {
+                                  window.location.href = item.href;
+                                }
+                              }}
+                              className="font-medium text-md text-white/90 hover:text-primary transition-colors text-left"
                               whileHover={{ scale: 1.00 }}
                             >
                               {item.value}
-                            </motion.a>
+                              {copiedValue === item.value && (
+                                <motion.span
+                                  initial={{ opacity: 0, x: -10 }}
+                                  animate={{ opacity: 1, x: 0 }}
+                                  className="ml-2 text-xs text-primary"
+                                >
+                                  Copied!
+                                </motion.span>
+                              )}
+                            </motion.button>
                           ) : (
                             <p className="font-medium text-white text-sm">{item.value}</p>
                           )}
@@ -578,6 +640,63 @@ export function Contact() {
           </div>
         </motion.div>
       </div>
+
+      {/* WhatsApp Modal */}
+      <AnimatePresence>
+        {showWhatsAppModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: "spring", duration: 0.3 }}
+              className="glass border border-primary/20 rounded-2xl p-6 max-w-sm w-full mx-4 relative"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Cancel button in top right */}
+              <motion.button
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                onClick={handleWhatsAppCancel}
+                className="absolute top-4 right-4 p-2 text-white/60 hover:text-white transition-colors"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </motion.button>
+
+              <div className="text-center">
+                <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <FaWhatsapp className="w-8 h-8 text-green-700" />
+                </div>
+                <div className="flex flex-col" >
+                  <h3 className="text-xl font-semibold text-white mb-2 mx-auto !text-center">
+                    Open WhatsApp?
+                  </h3>
+                  <p className="text-white/70 mb-6 text-sm">
+                    Phone number copied to clipboard! Would you like to open WhatsApp to start a conversation?
+                  </p>
+                </div>
+                <div className="flex gap-3">
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={handleWhatsAppConfirm}
+                    className="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-xl font-medium hover:bg-primary/90 transition-colors"
+                  >
+                    Open WhatsApp
+                  </motion.button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

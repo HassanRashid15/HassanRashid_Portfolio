@@ -279,7 +279,7 @@ export function Projects() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className="max-w-7xl mx-auto px-4 my-16 md:my-24 text-center flex justify-center"
+        className="max-w-7xl mx-auto px-4 my-16 md:my-16 text-center flex justify-center"
       >
         <motion.a
           href="/projects"
@@ -480,7 +480,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                   initial={{ opacity: 0, x: -10 }}
                   animate={isInView ? { opacity: 1, x: 0 } : {}}
                   transition={{ duration: 0.3, delay: 0.4 }}
-                  className="inline-flex items-center gap-2"
+                  className="inline-flex items-center gap-2 w-full"
                 >
                   <span className="px-4 py-1.5 text-xs font-normal uppercase tracking-wider bg-gradient-to-r from-primary/20 to-accent/20 text-white rounded-full border border-primary/30">
                     Featured Project
@@ -531,7 +531,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                       animate={isInView ? { opacity: 1, scale: 1 } : {}}
                       transition={{ duration: 0.2, delay: 0.5 + i * 0.05 }}
                       whileHover={{ scale: 1.03, y: -1 }}
-                      className="px-4 py-2 text-xs font-semibold bg-secondary/80 text-foreground rounded-xl border border-border/50 hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-all duration-300 cursor-default shadow-sm"
+                      className="px-4 py-2 text-xs font-semibold bg-white/90 text-foreground rounded-xl border border-border/50 hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-all duration-300 cursor-pointer shadow-sm"
                     >
                       {tag}
                     </motion.span>
@@ -539,7 +539,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 </div>
 
                 {/* Action Buttons — View Detail + Case Study (matches /projects) */}
-                <div className="flex flex-row sm:flex-row items-start sm:items-center gap-4 pt-6">
+                <div className="flex flex-row sm:flex-row items-start sm:items-center gap-4 pt-3">
                   <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
                     <Button
                       className="relative overflow-hidden bg-primary hover:bg-transparent text-primary-foreground px-5 sm:px-8 py-3 h-auto rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group/btn"

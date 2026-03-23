@@ -87,18 +87,18 @@ export default function ProjectsPage() {
                             </p>
 
                             {/* Tabs */}
-                            <div className="inline-flex items-center glass p-2 rounded-full mb-3 overflow-x-auto scrollbar-hide max-w-full gap-2 px-3">
+                            <div className="inline-flex items-center glass p-2 rounded-full mb-3 overflow-x-auto scrollbar-hide max-w-full gap-2 px-3 w-full">
                                 {tabs.map((tab) => (
                                     <button
                                         key={tab.id}
                                         onClick={() => setActiveTab(tab.id)}
                                         className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 whitespace-nowrap flex-shrink-0 ${activeTab === tab.id
                                             ? 'bg-primary text-primary-foreground shadow-lg'
-                                            : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                                            : 'text-white/80 hover:text-foreground hover:bg-muted/50'
                                             }`}
                                     >
                                         {tab.icon}
-                                        <span className="font-medium">{tab.label}</span>
+                                        <span className="font-medium text-sm">{tab.label}</span>
                                         <span className={`px-2 py-0.5 text-xs rounded-full ${activeTab === tab.id
                                             ? 'bg-primary-foreground/20 text-primary-foreground'
                                             : 'bg-muted text-muted-foreground'

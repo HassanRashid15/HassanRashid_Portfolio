@@ -7,10 +7,31 @@ import { ArrowUp } from "lucide-react";
 export function BackToTop() {
   const [isVisible, setIsVisible] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const [hasModalOpen, setHasModalOpen] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  // Detect modal open state
+  useEffect(() => {
+    if (!isMounted) return;
+    
+    const checkForModal = () => {
+      const modalElements = document.querySelectorAll('[class*="z-["]');
+      const hasHighZIndex = Array.from(modalElements).some(el => {
+        const classes = el.className;
+        return classes.includes('z-[10000]') || classes.includes('z-[9999]') || classes.includes('z-[1000]');
+      });
+      setHasModalOpen(hasHighZIndex);
+    };
+
+    // Check immediately and then periodically
+    checkForModal();
+    const interval = setInterval(checkForModal, 100);
+    
+    return () => clearInterval(interval);
+  }, [isMounted]);
 
   useEffect(() => {
     if (!isMounted) return;
@@ -53,7 +74,7 @@ export function BackToTop() {
             duration: 0.3
           }}
           onClick={scrollToTop}
-          className="fixed left-8 bottom-8 z-50 p-4 bg-primary text-primary-foreground rounded-full shadow-lg hover:bg-primary/90 hover:shadow-xl transition-all duration-300 group"
+          className={`fixed left-8 bottom-8 p-4 bg-primary text-primary-foreground rounded-full shadow-lg hover:bg-primary/90 hover:shadow-xl transition-all duration-300 group ${hasModalOpen ? '' : 'z-50'}`}
           aria-label="Back to top"
         >
           <motion.div

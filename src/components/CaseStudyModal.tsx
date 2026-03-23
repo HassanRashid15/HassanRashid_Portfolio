@@ -35,8 +35,8 @@ interface CaseStudyModalProps {
 export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseStudy, logo, resultScreenshots }: CaseStudyModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[85vh] flex flex-col border-border border-white/10 p-0 bg-white/5 backdrop-blur-xl">
-        <div className="overflow-y-auto p-6 flex-1 modal-content-scroll ">
+      <DialogContent className="max-w-3xl max-h-[85vh] gap-0 flex flex-col border-border border-white/10 p-0 bg-white/5 backdrop-blur-xl" onPointerDownOutside={(e) => e.preventDefault()}>
+        <div className="overflow-y-auto pr-6 py-6 flex-1 modal-content-scroll pt-24 pl-0">
           <DialogHeader>
             <div className="flex items-center gap-1 text-left">
               {logo && (
@@ -45,13 +45,13 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
                 </div>
               )}
               <div>
-                <DialogTitle className="text-2xl font-bold text-white">{title}</DialogTitle>
-                <p className="text-white/80">{subtitle}</p>
+                <DialogTitle className="text-xl font-semibold text-white">{title}<span className="text-primary">.</span></DialogTitle>
+                <p className="text-white/80 text-md font-medium">{subtitle}<span className="text-primary">.</span></p>
               </div>
             </div>
           </DialogHeader>
 
-          <Tabs defaultValue="overview" className="mt-4">
+          <Tabs defaultValue="overview" className="mt-0 pl-6">
             <TabsList className="w-full justify-start gap-1 bg-white/10 backdrop-blur-sm p-1 border border-white/20 text-white font-normal">
               <TabsTrigger value="overview" className="data-[state=active]:bg-background">Overview</TabsTrigger>
               <TabsTrigger value="challenge" className="data-[state=active]:bg-background">Challenge</TabsTrigger>
@@ -138,7 +138,7 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
         </div>
 
         <DialogFooter className="p-6 border-t bg-muted/20">
-          <Button className="w-full sm:w-auto sm:min-w-[200px]" asChild>
+          <Button className="w-full" asChild>
             <a href={`/project-detail?id=${id}`}>
               View Detail
               <ArrowRight className="ml-2 w-4 h-4" />
@@ -163,7 +163,7 @@ function ContentList({ items, numbered = false }: { items: string[]; numbered?: 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 gap-2">
       {items.map((item, index) => (
-        <div key={index} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg">
+        <div key={index} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg glass">
           <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 text-primary text-sm flex items-center justify-center font-medium">
             {numbered ? index + 1 : "•"}
           </span>
