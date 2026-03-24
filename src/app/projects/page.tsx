@@ -15,33 +15,69 @@ import { SiTypescript, SiNextdotjs, SiTailwindcss, SiMongodb, SiPostgresql, SiGr
 import { Providers } from "@/components/Providers";
 
 // Define project type
-type ProjectType = 'all' | 'live' | 'figma' | 'ai';
+type ProjectType = 'all' | 'live' | 'figma' | 'ai' | 'request';
 
 export default function ProjectsPage() {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-100px" });
     const [activeTab, setActiveTab] = useState<ProjectType>('all');
-    const [currentPage, setCurrentPage] = useState(1);
+    const [currentPage, setCurrentPage] = useState(() => {
+        // Load saved page from sessionStorage on initial load
+        if (typeof window !== 'undefined') {
+            const savedPage = sessionStorage.getItem('projectsCurrentPage');
+            return savedPage ? parseInt(savedPage) : 1;
+        }
+        return 1;
+    });
     const [isMounted, setIsMounted] = useState(false);
     const projectsPerPage = 4;
 
     // Configuration for projects that need "On Request" handling
     const onRequestProjects = ['secure-access-hub', 'la-maison-restaurant', 'ai-chat-platform'];
 
+    // Load saved tab from sessionStorage on mount
     useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const savedTab = sessionStorage.getItem('projectsActiveTab');
+            if (savedTab) {
+                setActiveTab(savedTab as ProjectType);
+            }
+        }
         setIsMounted(true);
     }, []);
+
+    // Generate pagination range (current page + adjacent pages only)
+    const getPaginationRange = () => {
+        const range = [];
+        const start = Math.max(1, currentPage - 1);
+        const end = Math.min(totalPages, currentPage + 1);
+        
+        for (let i = start; i <= end; i++) {
+            range.push(i);
+        }
+        return range;
+    };
+
+    // Save page and tab to sessionStorage when they change
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            sessionStorage.setItem('projectsCurrentPage', currentPage.toString());
+            sessionStorage.setItem('projectsActiveTab', activeTab);
+        }
+    }, [currentPage, activeTab]);
 
     // Filter projects based on active tab
     const filteredProjects = projectsData.filter(project => {
         switch (activeTab) {
             case 'live':
-                return project.live !== "#";
+                return project.live !== "#" && !onRequestProjects.includes(project.id);
             case 'figma':
                 return project.tags.includes("Figma") || project.tags.includes("Design");
             case 'ai':
-                return project.id === "ai-chat-platform" || project.tags.includes("AI") || project.tags.includes("Machine Learning") ||
+                return project.tags.includes("AI") || project.tags.includes("Machine Learning") ||
                     project.tags.includes("ML") || project.tags.includes("Artificial Intelligence");
+            case 'request':
+                return onRequestProjects.includes(project.id);
             default:
                 return true;
         }
@@ -53,16 +89,17 @@ export default function ProjectsPage() {
     const endIndex = startIndex + projectsPerPage;
     const currentProjects = filteredProjects.slice(startIndex, endIndex);
 
-    // Reset page when tab changes
+    // Reset page when tab changes, but preserve current page if same tab
     useEffect(() => {
         setCurrentPage(1);
     }, [activeTab]);
 
     const tabs = [
         { id: 'all' as ProjectType, label: 'All Projects', icon: <Globe className="w-4 h-4" />, count: projectsData.length },
-        { id: 'live' as ProjectType, label: 'Live Projects', icon: <div className="relative flex items-center"><div className="w-4 h-4" /><span className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></span></div>, count: projectsData.filter(p => p.live !== "#").length },
+        { id: 'live' as ProjectType, label: 'Live Projects', icon: <div className="relative flex items-center"><div className="w-4 h-4" /><span className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></span></div>, count: projectsData.filter(p => p.live !== "#" && !onRequestProjects.includes(p.id)).length },
         { id: 'figma' as ProjectType, label: 'Figma Convertor', icon: <img src="/Assets/figma.svg" alt="Figma" className="w-4 h-4" />, count: projectsData.filter(p => p.tags.includes("Figma") || p.tags.includes("Design")).length },
-        { id: 'ai' as ProjectType, label: 'AI Featured', icon: <Cpu className="w-4 h-4" />, count: projectsData.filter(p => p.tags.includes("AI") || p.tags.includes("Machine Learning") || p.tags.includes("ML")).length }
+        { id: 'ai' as ProjectType, label: 'AI Featured', icon: <Cpu className="w-4 h-4" />, count: projectsData.filter(p => p.tags.includes("AI") || p.tags.includes("Machine Learning") || p.tags.includes("ML")).length },
+        { id: 'request' as ProjectType, label: 'On Request', icon: <div className="relative flex items-center"><div className="w-4 h-4" /><span className="w-2.5 h-2.5 bg-orange-500 rounded-full animate-pulse"></span></div>, count: onRequestProjects.length }
     ];
 
     if (!isMounted) return null;
@@ -134,27 +171,35 @@ export default function ProjectsPage() {
                                 ))}
                             </div>
 
-                            {/* Pagination */}
+            {/* Pagination with limited page numbers */}
                             {totalPages > 1 && (
-                                <div className="flex justify-center items-center gap-4 mt-16">
-                                    <Button
-                                        variant="outline"
-                                        size="sm"
-                                        onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                                        disabled={currentPage === 1}
-                                        className="glass"
-                                    >
-                                        <ChevronLeft className="w-4 h-4 mr-2" />
-                                        Previous
-                                    </Button>
+                                <div className="flex justify-end items-center gap-4 mt-16">
+                                    {/* Only show Previous/Next if more than 3 pages */}
+                                    {totalPages > 3 && (
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                                            disabled={currentPage === 1}
+                                            className="glass"
+                                        >
+                                            <ChevronLeft className="w-4 h-4 mr-2" />
+                                            Previous
+                                        </Button>
+                                    )}
 
                                     <div className="flex items-center gap-2">
-                                        {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                                        {getPaginationRange().map((page) => (
                                             <Button
                                                 key={page}
                                                 variant={currentPage === page ? "default" : "outline"}
                                                 size="sm"
-                                                onClick={() => setCurrentPage(page)}
+                                                onClick={() => {
+                                                    setCurrentPage(page);
+                                                    // Scroll to top when page changes
+                                                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                                                }}
+                                                disabled={currentPage === page}
                                                 className={`w-10 h-10 ${currentPage === page ? "glow" : "glass"
                                                     }`}
                                             >
@@ -163,16 +208,23 @@ export default function ProjectsPage() {
                                         ))}
                                     </div>
 
-                                    <Button
-                                        variant="outline"
-                                        size="sm"
-                                        onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                                        disabled={currentPage === totalPages}
-                                        className="glass"
-                                    >
-                                        Next
-                                        <ChevronRight className="w-4 h-4 ml-2" />
-                                    </Button>
+                                    {/* Only show Previous/Next if more than 3 pages */}
+                                    {totalPages > 3 && (
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={() => {
+                                                setCurrentPage(prev => Math.min(prev + 1, totalPages));
+                                                // Scroll to top when page changes
+                                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                                            }}
+                                            disabled={currentPage === totalPages}
+                                            className="glass"
+                                        >
+                                            Next
+                                            <ChevronRight className="w-4 h-4 ml-2" />
+                                        </Button>
+                                    )}
                                 </div>
                             )}
                         </>
@@ -244,19 +296,13 @@ function ProjectCard({ project, index, currentPage, projectsPerPage, onRequestPr
                                         Design to Code
                                     </div>
                                 )}
-                                {project.tags.includes("AI") && (
-                                    <div className="flex items-center text-xs px-2 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
-                                        <Cpu className="w-3 h-3 mr-1" />
-                                        AI Project
-                                    </div>
-                                )}
-                                {(project.id === "ai-chat-platform" || project.id === "resume-ai-builder" || project.id === "visa-dream-ai") && (
+                                {(project.tags.includes("AI") || project.tags.includes("Machine Learning") || project.tags.includes("ML")) && (
                                     <div className="flex items-center text-xs px-2 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">
                                         <Cpu className="w-3 h-3 mr-1" />
                                         AI Featured
                                     </div>
                                 )}
-                                {project.live !== "#" && (
+                                {project.live !== "#" && !onRequestProjects.includes(project.id) && (
                                     <div className="flex items-center text-xs px-2 py-1 rounded-full text-white/90 font-semibold border border-green-500/20 relative">
                                         {onRequestProjects.includes(project.id) ? (
                                             <>

@@ -354,24 +354,26 @@
   }
 },
   {
-  "id": "resume-ai-builder",
-  "title": "AI-Powered Resume Builder",
-  "subtitle": "Intelligent Resume Creation Platform",
-  "description": "A comprehensive resume building platform featuring AI-powered content generation, multi-format template import, real-time preview, and professional export capabilities. Includes 25+ customizable templates with ATS optimization.",
-  "tags": [
-    "Next.js 14",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "shadcn/ui",
-    "Supabase",
-    "AI Integration"
-  ],
-  "image":  "/Assets/projectImage/resumea.webp",
-  "live": "https://template-resume-ai.vercel.app/",
-  "github": "",
+    "id": "resume-ai-builder",
+    "title": "AI-Powered Resume Builder",
+    "subtitle": "Intelligent Resume Creation Platform",
+    "description": "A comprehensive resume building platform featuring AI-powered content generation, multi-format template import, real-time preview, and professional export capabilities. Includes 25+ customizable templates with ATS optimization.",
+    "tags": [
+      "Next.js 14",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Supabase",
+      "AI Integration",
+      "AI"
+    ],
+    "image":  "/Assets/projectImage/resumea.webp",
+    "live": "https://template-resume-ai.vercel.app/",
+    "github": "",
     "logo": "/Assets/Images/ResumeBuilderLogo.png",
-  "resultScreenshots": [
+    "resultScreenshots": [
+      "/Assets/projectImage/resumea.webp",
     "/Assets/projectImage/resumea.webp",
       "/Assets/projectImage/resumeb.webp",
       "/Assets/projectImage/resumec.webp",
@@ -511,13 +513,14 @@
     "description": "A full-featured immigration platform that provides AI-powered eligibility assessments, IELTS preparation, application tracking, and consultation booking for Canada, UK, and Australia visa processes.",
     "tags": [
       "React",
-      "TypeScript", 
+      "TypeScript",
       "Vite",
       "Tailwind CSS",
       "Framer Motion",
       "shadcn/ui",
       "Immigration Tech",
-      "EdTech"
+      "EdTech",
+      "AI"
     ],
     "image": "/Assets/projectImage/VisaCa.webp",
     "live": "https://visa-dream-ai.vercel.app",
@@ -527,60 +530,60 @@
       "/Assets/projectImage/VisaCa.webp",
       "/Assets/projectImage/VisaCb.webp",
       "/Assets/projectImage/VisaCc.webp",
-      "/Assets/projectImage/VisaCd.webp" 
+      "/Assets/projectImage/VisaCd.webp"
     ],
     "caseStudy": {
-        "painPoints": [
-            "Complex visa eligibility processes confusing applicants",
-            "Scattered IELTS preparation resources",
-            "Lack of application progress tracking",
-            "No centralized immigration consultation platform"
-        ],
-        "overview": {
-            "challenge": "Create a comprehensive platform that simplifies the entire immigration journey from eligibility assessment to visa application",
-            "solution": "Built an integrated platform with AI-powered eligibility scoring, interactive IELTS preparation, application tracking, and consultation booking",
-            "impact": "Streamlined immigration process for 3 countries with 60-second eligibility assessments and comprehensive preparation tools",
-            "client": "Immigration Consultancy Service",
-            "industry": "Immigration & Education Technology",
-            "duration": "2 months",
-            "teamSize": "1 Frontend Developer , AI Assistant"
-        },
-        "challenge": [
-            "Implementing complex eligibility scoring algorithms for different countries",
-            "Creating engaging IELTS preparation modules with progress tracking",
-            "Building responsive UI that works across all device types",
-            "Integrating multiple visa types and application workflows"
-        ],
-        "solution": [
-            "Developed modular eligibility calculation system with country-specific rules",
-            "Created interactive IELTS practice modules with gamification elements",
-            "Implemented modern UI with shadcn/ui components and smooth animations",
-            "Built scalable architecture supporting multiple visa categories"
-        ],
-        "process": [
-            "Requirements analysis and feature prioritization",
-            "UI/UX design with modern component library selection",
-            "Agile development with iterative testing and refinement",
-            "Performance optimization and responsive design implementation"
-        ],
-        "results": [
-            "60-second eligibility assessment process",
-            "Comprehensive IELTS preparation with 4 modules",
-            "Complete application tracking system",
-            "Integrated consultation booking workflow"
-        ],
-        "technical": [
-            "React 18 with TypeScript for type safety",
-            "Vite for fast development and building",
-            "Tailwind CSS + shadcn/ui for modern UI",
-            "Framer Motion for smooth animations",
-            "React Router for navigation",
-            "React Hook Form for form management",
-            "React Query for state management"
-        ]
+      "painPoints": [
+        "Complex visa eligibility processes confusing applicants",
+        "Scattered IELTS preparation resources",
+        "Lack of application progress tracking",
+        "No centralized immigration consultation platform"
+      ],
+      "overview": {
+        "challenge": "Create a comprehensive platform that simplifies the entire immigration journey from eligibility assessment to visa application",
+        "solution": "Built an integrated platform with AI-powered eligibility scoring, interactive IELTS preparation, application tracking, and consultation booking",
+        "impact": "Streamlined immigration process for 3 countries with 60-second eligibility assessments and comprehensive preparation tools",
+        "client": "Immigration Consultancy Service",
+        "industry": "Immigration & Education Technology",
+        "duration": "2 months",
+        "teamSize": "1 Frontend Developer , AI Assistant"
+      },
+      "challenge": [
+        "Implementing complex eligibility scoring algorithms for different countries",
+        "Creating engaging IELTS preparation modules with progress tracking",
+        "Building responsive UI that works across all device types",
+        "Integrating multiple visa types and application workflows"
+      ],
+      "solution": [
+        "Developed modular eligibility calculation system with country-specific rules",
+        "Created interactive IELTS practice modules with gamification elements",
+        "Implemented modern UI with shadcn/ui components and smooth animations",
+        "Built scalable architecture supporting multiple visa categories"
+      ],
+      "process": [
+        "Requirements analysis and feature prioritization",
+        "UI/UX design with modern component library selection",
+        "Agile development with iterative testing and refinement",
+        "Performance optimization and responsive design implementation"
+      ],
+      "results": [
+        "60-second eligibility assessment process",
+        "Comprehensive IELTS preparation with 4 modules",
+        "Complete application tracking system",
+        "Integrated consultation booking workflow"
+      ],
+      "technical": [
+        "React 18 with TypeScript for type safety",
+        "Vite for fast development and building",
+        "Tailwind CSS + shadcn/ui for modern UI",
+        "Framer Motion for smooth animations",
+        "React Router for navigation",
+        "React Hook Form for form management",
+        "React Query for state management"
+      ]
     }
-},
-{
+  },
+  {
     "id": "ai-chat-platform",
     "title": "AI Chat Platform",
     "subtitle": "ChatGPT-Style Conversational AI",
@@ -592,7 +595,8 @@
       "MongoDB",
       "TailwindCSS",
       "Express.js",
-      "Drizzle ORM"
+      "Drizzle ORM",
+      "AI"
     ],
     "image": "/Assets/projectImage/ChatAia.webp",
     "live": "https://ai-chat-platform-demo.com",
