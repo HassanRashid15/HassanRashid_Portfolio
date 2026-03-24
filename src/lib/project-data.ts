@@ -50,7 +50,7 @@ projectsData.forEach((project: any) => {
     link: project.live || '#',
     client: project.caseStudy?.overview?.client || 'Client',
     year: '2024', // Default year
-    role: 'Full Stack Developer', // Default role
+    role: 'Frontend Developer', // Default role
     category: project.id.includes('figma') ? 'figma-converters' : 'live-projects',
     clientType: (project.caseStudy?.overview?.industry?.toLowerCase() === 'individual' || !project.caseStudy?.overview?.industry) ? 'individual' : 'organization',
     about: project.description ? [project.description] : [],

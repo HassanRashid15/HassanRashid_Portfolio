@@ -363,7 +363,7 @@ function ProjectDetailContent() {
             {project && (
                 <Dialog open={requestModalOpen} onOpenChange={setRequestModalOpen} modal>
                     <DialogContent 
-                        className="max-w-lg w-full glass py-6 h-5/6 flex flex-col border-white/80"
+                        className="max-w-lg w-full glass py-6 h-5/6 flex flex-col border-white/80 bg-transparent rounded-none"
                         onPointerDownOutside={(e) => e.preventDefault()}
                     >
                         <DialogHeader className="flex-shrink-0 left-0">
@@ -372,7 +372,7 @@ function ProjectDetailContent() {
                             </DialogTitle>
                         </DialogHeader>
 
-                        <div className="flex-grow overflow-y-auto scrollbar-hide space-y-5">
+                        <div className="flex-grow overflow-y-auto scrollbar-hide space-y-5 py-8">
 <span className="text-xs md:text-lg font-semibold text-white">
                                     {project.title}
                                 </span>
