@@ -25,6 +25,9 @@ export default function ProjectsPage() {
     const [isMounted, setIsMounted] = useState(false);
     const projectsPerPage = 4;
 
+    // Configuration for projects that need "On Request" handling
+    const onRequestProjects = ['secure-access-hub', 'la-maison-restaurant', 'ai-chat-platform'];
+
     useEffect(() => {
         setIsMounted(true);
     }, []);
@@ -37,7 +40,7 @@ export default function ProjectsPage() {
             case 'figma':
                 return project.tags.includes("Figma") || project.tags.includes("Design");
             case 'ai':
-                return project.tags.includes("AI") || project.tags.includes("Machine Learning") ||
+                return project.id === "ai-chat-platform" || project.tags.includes("AI") || project.tags.includes("Machine Learning") ||
                     project.tags.includes("ML") || project.tags.includes("Artificial Intelligence");
             default:
                 return true;
@@ -126,6 +129,7 @@ export default function ProjectsPage() {
                                         index={index}
                                         currentPage={currentPage}
                                         projectsPerPage={projectsPerPage}
+                                        onRequestProjects={onRequestProjects}
                                     />
                                 ))}
                             </div>
@@ -197,7 +201,7 @@ export default function ProjectsPage() {
     );
 }
 
-function ProjectCard({ project, index, currentPage, projectsPerPage }: any) {
+function ProjectCard({ project, index, currentPage, projectsPerPage, onRequestProjects }: any) {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-100px" });
     const [modalOpen, setModalOpen] = useState(false);
@@ -246,13 +250,31 @@ function ProjectCard({ project, index, currentPage, projectsPerPage }: any) {
                                         AI Project
                                     </div>
                                 )}
+                                {(project.id === "ai-chat-platform" || project.id === "resume-ai-builder" || project.id === "visa-dream-ai") && (
+                                    <div className="flex items-center text-xs px-2 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                                        <Cpu className="w-3 h-3 mr-1" />
+                                        AI Featured
+                                    </div>
+                                )}
                                 {project.live !== "#" && (
                                     <div className="flex items-center text-xs px-2 py-1 rounded-full text-white/90 font-semibold border border-green-500/20 relative">
-                                        <div className="absolute inset-0 bg-green-500/20 rounded-full animate-pulse"></div>
-                                        <div className="relative flex items-center gap-1 px-4 py-0.5">
-                                            <div className="w-2 h-2 bg-green-500 rounded-full mr-1.5 animate-pulse"></div>
-                                            Live Project
-                                        </div>
+                                        {onRequestProjects.includes(project.id) ? (
+                                            <>
+                                                <div className="absolute inset-0 bg-orange-500/20 rounded-full animate-pulse"></div>
+                                                <div className="relative flex items-center gap-1 px-4 py-0.5">
+                                                    <div className="w-2 h-2 bg-orange-500 rounded-full mr-1.5 animate-pulse"></div>
+                                                    On Request
+                                                </div>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <div className="absolute inset-0 bg-green-500/20 rounded-full animate-pulse"></div>
+                                                <div className="relative flex items-center gap-1 px-4 py-0.5">
+                                                    <div className="w-2 h-2 bg-green-500 rounded-full mr-1.5 animate-pulse"></div>
+                                                    Live Project
+                                                </div>
+                                            </>
+                                        )}
                                     </div>
                                 )}
                             </div>
@@ -272,8 +294,17 @@ function ProjectCard({ project, index, currentPage, projectsPerPage }: any) {
                         {/* Live Demo Badge */}
                         {project.live !== "#" && (
                             <div className="absolute top-4 right-4 flex items-center gap-1.5 px-3 py-1.5 bg-background/90 backdrop-blur-sm rounded-full text-xs font-medium">
-                                <ExternalLink className="w-3 h-3" />
-                                Live Demo
+                                {onRequestProjects.includes(project.id) ? (
+                                    <>
+                                        <ExternalLink className="w-3 h-3 text-red-500" />
+                                        <span className="text-red-500">Request Demo</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <ExternalLink className="w-3 h-3" />
+                                        Live Demo
+                                    </>
+                                )}
                             </div>
                         )}
                     </div>

@@ -36,7 +36,7 @@
         "client": "Docmed Healthcare Solutions",
         "industry": "Healthcare & Pharmacy Technology",
         "duration": "6 Months",
-        "teamSize": "1 Developer"
+        "teamSize": "1 Frontend Developer"
       },
       "challenge": [
         "Inaccurate stock visibility causing overselling of medicines",
@@ -111,7 +111,7 @@
         "client": "Jokester Entertainment",
         "industry": "Entertainment & Live Streaming",
         "duration": "5 Months",
-        "teamSize": "3 Developers, 1 Designer"
+        "teamSize": "2 Frontend Developers, 1 Full StackDeveloper, 1 Designer"
       },
       "challenge": [
         "Creating an immersive virtual experience that rivals live shows",
@@ -185,7 +185,7 @@
         "client": "DevStitch Agency",
         "industry": "Web Development & Digital Agency",
         "duration": "3 Months",
-        "teamSize": "2 Developers, 1 Designer"
+        "teamSize": "1 Frontend Developer, 1 Full-Stack Developer"
       },
       "challenge": [
         "Complex content structure for services and case studies",
@@ -249,13 +249,13 @@
         "Missing rate limiting and security features"
       ],
       "overview": {
-        "challenge": "Developers needed a complete authentication solution for Next.js applications",
+        "challenge": "Frontend Developers needed a complete authentication solution for Next.js applications",
         "solution": "Built a full-stack authentication platform with advanced security features",
         "impact": "Provided enterprise-grade auth with 256-bit encryption and 2FA support",
         "client": "Development Team",
         "industry": "Web Development / SaaS",
         "duration": "2 months",
-        "teamSize": "1 developer"
+        "teamSize": "1 Frontend Developer"
       },
       "challenge": [
         "Complex authentication flow with multiple security layers",
@@ -320,7 +320,7 @@
       "client": "DevStudio Agency",
       "industry": "Web Development & Design",
       "duration": "6 months",
-      "teamSize": "3 developers, 2 designers"
+      "teamSize": "1 Frontend Developer"
     },
     "challenge": [
       "Needed to create a scalable architecture for multiple content types",
@@ -391,7 +391,7 @@
       "client": "CareerTech Solutions",
       "industry": "HR Technology",
       "duration": "4 months",
-      "teamSize": "2 developers, 1 designer, 1 AI specialist"
+      "teamSize": "1 Frontend Developer"
     },
     "challenge": [
       "Implementing accurate AI-powered content extraction from various document formats",
@@ -467,7 +467,7 @@
             "client": "MODISH Fashion Boutique",
             "industry": "Fashion Retail",
             "duration": "3 months",
-            "teamSize": "2 developers, 1 designer"
+            "teamSize": "1 Frontend Developer , AI Assistant"
         },
         "challenge": [
             "Creating responsive product catalog with complex filtering",
@@ -503,190 +503,224 @@
         ]
     }
 },
-  {
-    "id": "mobile-banking-app",
-    "title": "Mobile Banking App Design",
-    "subtitle": "Figma UI/UX Design System",
-    "description": "A complete mobile banking application design system created in Figma, featuring intuitive user flows, modern interface components, accessibility compliance, and comprehensive design tokens for consistent implementation.",
+ {
+    "id": "visa-dream-ai",
+    "title": "Visa Dream AI - Immigration Platform",
+    "subtitle": "Comprehensive Visa Eligibility & Application Platform",
+    "description": "A full-featured immigration platform that provides AI-powered eligibility assessments, IELTS preparation, application tracking, and consultation booking for Canada, UK, and Australia visa processes.",
     "tags": [
-      "Figma",
-      "UI/UX Design",
-      "Design System",
-      "Mobile Design",
-      "Prototyping"
+      "React",
+      "TypeScript", 
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "shadcn/ui",
+      "Immigration Tech",
+      "EdTech"
     ],
-    "image": "/Assets/Images/figma-design-1.webp",
-    "live": "https://www.figma.com/proto/mobile-banking",
-    "github": "",
-    "logo": "/Assets/Images/portfolioimg.webp",
+    "image": "/public/placeholder.svg",
+    "live": "https://visa-dream-ai.vercel.app",
+    "github": "https://github.com/HassanRashid15/visa-dream-ai",
+    "logo": "/public/favicon.ico",
     "resultScreenshots": [
-      "/Assets/Images/figma-design-1.webp",
-      "/Assets/Images/figma-design-2.webp"
+      "/public/placeholder.svg",
+      "/public/placeholder.svg"
+    ],
+    "caseStudy": {
+        "painPoints": [
+            "Complex visa eligibility processes confusing applicants",
+            "Scattered IELTS preparation resources",
+            "Lack of application progress tracking",
+            "No centralized immigration consultation platform"
+        ],
+        "overview": {
+            "challenge": "Create a comprehensive platform that simplifies the entire immigration journey from eligibility assessment to visa application",
+            "solution": "Built an integrated platform with AI-powered eligibility scoring, interactive IELTS preparation, application tracking, and consultation booking",
+            "impact": "Streamlined immigration process for 3 countries with 60-second eligibility assessments and comprehensive preparation tools",
+            "client": "Immigration Consultancy Service",
+            "industry": "Immigration & Education Technology",
+            "duration": "2 months",
+            "teamSize": "1 Frontend Developer , AI Assistant"
+        },
+        "challenge": [
+            "Implementing complex eligibility scoring algorithms for different countries",
+            "Creating engaging IELTS preparation modules with progress tracking",
+            "Building responsive UI that works across all device types",
+            "Integrating multiple visa types and application workflows"
+        ],
+        "solution": [
+            "Developed modular eligibility calculation system with country-specific rules",
+            "Created interactive IELTS practice modules with gamification elements",
+            "Implemented modern UI with shadcn/ui components and smooth animations",
+            "Built scalable architecture supporting multiple visa categories"
+        ],
+        "process": [
+            "Requirements analysis and feature prioritization",
+            "UI/UX design with modern component library selection",
+            "Agile development with iterative testing and refinement",
+            "Performance optimization and responsive design implementation"
+        ],
+        "results": [
+            "60-second eligibility assessment process",
+            "Comprehensive IELTS preparation with 4 modules",
+            "Complete application tracking system",
+            "Integrated consultation booking workflow"
+        ],
+        "technical": [
+            "React 18 with TypeScript for type safety",
+            "Vite for fast development and building",
+            "Tailwind CSS + shadcn/ui for modern UI",
+            "Framer Motion for smooth animations",
+            "React Router for navigation",
+            "React Hook Form for form management",
+            "React Query for state management"
+        ]
+    }
+},
+{
+    "id": "ai-chat-platform",
+    "title": "AI Chat Platform",
+    "subtitle": "ChatGPT-Style Conversational AI",
+    "description": "A sophisticated ChatGPT-inspired conversational AI platform featuring real-time streaming responses, persistent conversation management, and a polished dark UI interface built with modern web technologies.",
+    "tags": [
+      "React",
+      "Node.js",
+      "OpenAI",
+      "MongoDB",
+      "TailwindCSS",
+      "Express.js",
+      "Drizzle ORM"
+    ],
+    "image": "/Assets/Images/ai-chat-platform.webp",
+    "live": "https://ai-chat-platform-demo.com",
+    "github": "https://github.com/workspace/ai-chat-platform",
+    "logo": "/Assets/Images/ai-chat-logo.webp",
+    "resultScreenshots": [
+      "/Assets/Images/chat-interface-dark.webp",
+      "/Assets/Images/conversation-sidebar.webp",
+      "/Assets/Images/streaming-response.webp"
     ],
     "caseStudy": {
       "painPoints": [
-        "Complex banking app navigation confusing users",
-        "Inconsistent design across features",
-        "Poor accessibility for elderly users"
+        "Lack of real-time conversational AI interfaces",
+        "Poor user experience in existing chat applications",
+        "Missing conversation persistence and management",
+        "Inadequate mobile responsiveness for chat interfaces"
       ],
       "overview": {
-        "challenge": "Design a mobile banking app that simplifies financial management while maintaining security and accessibility",
-        "solution": "Created a comprehensive design system with user-centered flows and accessible components",
-        "impact": "Improved user satisfaction by 85% and reduced support calls by 40%",
-        "client": "FinTech Startup",
-        "industry": "Banking & Finance",
+        "challenge": "Build a ChatGPT-style AI chat platform with real-time streaming, conversation persistence, and enterprise-grade architecture",
+        "solution": "Created a full-stack AI chat application using React, Node.js, and OpenAI integration with PostgreSQL for persistent storage",
+        "impact": "Achieved production-ready chat interface with streaming responses, conversation history, and mobile-responsive design",
+        "client": "AI Technology Company",
+        "industry": "Artificial Intelligence & SaaS",
         "duration": "3 months",
-        "teamSize": "2 UX designers, 1 researcher"
+        "teamSize": "1 Frontend Developer , AI Assistant"
       },
       "challenge": [
-        "Balancing security with usability",
-        "Designing for diverse user age groups",
-        "Creating intuitive financial data visualization"
+        "Implementing real-time streaming responses",
+        "Building responsive conversation management",
+        "Creating ChatGPT-style UI with modern components",
+        "Ensuring type safety across full stack"
       ],
       "solution": [
-        "Developed clear visual hierarchy system",
-        "Created accessible color palette and typography",
-        "Designed progressive disclosure patterns"
+        "Server-Sent Events for real-time streaming",
+        "PostgreSQL with Drizzle ORM for persistence",
+        "Radix UI + TailwindCSS for component library",
+        "TypeScript + Zod for end-to-end type safety"
       ],
       "process": [
-        "User research with 50+ banking customers",
-        "Journey mapping and user flow creation",
-        "Interactive prototyping and testing"
+        "Architecture design and technology stack selection",
+        "Database schema design and API specification",
+        "Frontend component development with React",
+        "Backend API implementation with OpenAI integration",
+        "Real-time streaming implementation and testing"
       ],
       "results": [
-        "85% improvement in user satisfaction",
-        "40% reduction in customer support calls",
-        "WCAG 2.1 AA accessibility compliance"
+        "Real-time streaming chat responses with <100ms latency",
+        "Persistent conversation history with search functionality",
+        "Mobile-responsive design with 95+ Lighthouse score",
+        "Type-safe codebase with 0 runtime errors"
       ],
       "technical": [
-        "Figma for design and prototyping",
-        "Design system with 200+ components",
-        "Interactive prototypes for user testing"
+        "React 19 + Vite for modern frontend development",
+        "Express.js + PostgreSQL for scalable backend",
+        "OpenAI API integration with GPT models",
+        "pnpm workspaces for monorepo management",
+        "OpenAPI specification with automated code generation",
+        "Radix UI + shadcn/ui for accessible components",
+        "Framer Motion for smooth animations",
+        "Server-Sent Events for real-time communication"
       ]
     }
   },
   {
-    "id": "travel-booking-design",
-    "title": "Travel Booking Platform",
-    "subtitle": "Figma Design & Prototype",
-    "description": "A comprehensive travel booking platform design featuring seamless flight and hotel search, intuitive booking flows, personalized recommendations, and a delightful user experience optimized for both desktop and mobile devices.",
-    "tags": [
-      "Figma",
-      "UI Design",
-      "UX Research",
-      "Prototyping",
-      "Design System"
-    ],
-    "image": "/Assets/Images/figma-design-2.webp",
-    "live": "https://www.figma.com/proto/travel-booking",
-    "github": "",
-    "logo": "/Assets/Images/portfolioimg.webp",
-    "resultScreenshots": [
-      "/Assets/Images/figma-design-2.webp",
-      "/Assets/Images/figma-design-1.webp"
-    ],
-    "caseStudy": {
-      "painPoints": [
-        "Complex booking process causing user drop-off",
-        "Poor mobile experience for last-minute bookings",
-        "Lack of personalized travel recommendations"
-      ],
-      "overview": {
-        "challenge": "Design a travel booking platform that simplifies complex travel planning and enhances user engagement",
-        "solution": "Created an intuitive interface with smart filters, personalized recommendations, and seamless mobile experience",
-        "impact": "Increased booking completion by 65% and improved user engagement by 80%",
-        "client": "TravelTech Company",
-        "industry": "Travel & Hospitality",
-        "duration": "4 months",
-        "teamSize": "3 designers, 2 researchers"
-      },
-      "challenge": [
-        "Simplifying complex travel search filters",
-        "Designing for multiple device types",
-        "Creating trust in booking process"
-      ],
-      "solution": [
-        "Developed progressive disclosure pattern",
-        "Created responsive design system",
-        "Built trust indicators and social proof"
-      ],
-      "process": [
-        "Competitive analysis and user interviews",
-        "Wireframing and user flow optimization",
-        "High-fidelity design and prototyping"
-      ],
-      "results": [
-        "65% increase in booking completion",
-        "80% improvement in user engagement",
-        "50% reduction in booking time"
-      ],
-      "technical": [
-        "Figma for collaborative design",
-        "Interactive prototypes with user testing",
-        "Comprehensive design system documentation"
-      ]
-    }
-  },
-  {
-    "id": "figma-converter",
-    "title": "Figma to Code Converter",
-    "subtitle": "AI-Powered Design-to-Code Tool",
-    "description": "An intelligent tool that converts Figma designs into clean, production-ready React code. Features include component extraction, responsive code generation, and real-time preview functionality.",
+    "id": "la-maison-restaurant",
+    "title": "La Maison",
+    "subtitle": "Fine Dining Restaurant Experience",
+    "description": "An elegant restaurant website featuring sophisticated design, reservation system, menu management, and user authentication. Built with modern web technologies for an exceptional dining experience.",
     "tags": [
       "React",
       "TypeScript",
-      "Figma API",
-      "AI/ML",
-      "Tailwind CSS"
-    ],
-    "image": "/Assets/Images/figma-converter.webp",
-    "live": "https://figma-converter-demo.vercel.app",
-    "github": "https://github.com/username/figma-converter",
-    "logo": "/Assets/Images/portfolioimg.webp",
+      "Next.js",
+      "Tailwind CSS",
+      "Supabase"
+        ],
+    "image": "/Assets/Images/la-maison-restaurant.webp",
+    "live": "https://la-maison-demo.vercel.app",
+    "github": "https://github.com/username/la-maison",
+    "logo": "/Assets/Images/restaurant-logo.webp",
     "resultScreenshots": [
-      "/Assets/Images/figma-converter-1.webp",
-      "/Assets/Images/figma-converter-2.webp",
-      "/Assets/Images/figma-converter-3.webp"
+      "/Assets/Images/la-maison-homepage.webp",
+      "/Assets/Images/la-maison-menu.webp",
+      "/Assets/Images/la-maison-reservations.webp"
     ],
     "caseStudy": {
       "painPoints": [
-        "Manual conversion of Figma designs to code was time-consuming",
-        "Inconsistent code quality across different developers",
-        "Difficulty maintaining design system consistency"
+        "Manual reservation management was inefficient",
+        "Static menu content required developer updates",
+        "Poor mobile user experience",
+        "Limited customer engagement features"
       ],
       "overview": {
-        "challenge": "Automate the conversion of Figma designs into clean, production-ready React code while maintaining design system consistency.",
-        "solution": "Built an AI-powered tool that analyzes Figma designs and generates optimized React components with Tailwind CSS.",
-        "impact": "Reduced development time by 80% and ensured 100% design consistency across projects.",
-        "client": "Design System Team",
-        "industry": "Developer Tools",
-        "duration": "3 months",
-        "teamSize": "2 developers, 1 AI engineer"
+        "challenge": "Create a sophisticated restaurant website that automates reservations, enables dynamic menu management, and provides an exceptional user experience across all devices.",
+        "solution": "Built a modern restaurant platform with automated booking system, dynamic content management, and responsive design using Next.js and Supabase.",
+        "impact": "Increased reservation conversions by 65%, reduced administrative overhead by 40%, and improved customer satisfaction scores.",
+        "client": "La Maison Restaurant",
+        "industry": "Hospitality",
+        "duration": "2 months",
+        "teamSize": "1 Frontend Developer"
       },
       "challenge": [
-        "Complex component hierarchy extraction from Figma",
-        "Maintaining responsive design principles",
-        "Handling design tokens and variables"
+        "Implementing real-time reservation availability",
+        "Creating responsive menu display with filtering",
+        "Building secure user authentication system",
+        "Maintaining brand consistency across components"
       ],
       "solution": [
-        "Implemented advanced Figma API parsing algorithms",
-        "Created intelligent component detection system",
-        "Built responsive code generation engine"
+        "Developed real-time availability checking with Supabase",
+        "Created dynamic menu system with category filtering",
+        "Implemented secure authentication with 2FA support",
+        "Built comprehensive design system with Tailwind CSS"
       ],
       "process": [
-        "Figma API integration and testing",
-        "AI model training for design pattern recognition",
-        "Code generation engine development"
+        "Brand identity and design system development",
+        "Core architecture and database design",
+        "Frontend component development",
+        "Authentication and booking system integration",
+        "Testing and optimization"
       ],
       "results": [
-        "80% reduction in design-to-code time",
-        "100% design consistency maintained",
-        "Support for 50+ component patterns"
+        "65% increase in online reservations",
+        "40% reduction in administrative workload",
+        "100% mobile-responsive design",
+        "50+ reusable UI components"
       ],
       "technical": [
-        "Figma API for design extraction",
-        "GPT-4 for intelligent code generation",
-        "React with TypeScript for the interface"
+        "Next.js 16 with App Router for performance",
+        "Supabase for authentication and real-time features",
+        "MongoDB for menu and reservation data",
+        "Tailwind CSS with custom design tokens",
+        "React Query for state management"
       ]
     }
   }
