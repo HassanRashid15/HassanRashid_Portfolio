@@ -648,7 +648,7 @@ const Chatbot: React.FC = memo(() => {
         </div>
 
         {/* Input Area */}
-        <div className="p-4 border-t border-gray-200 bg-white">
+        <div className="p-4">
           {/* Quick Suggestions */}
           <div className="mb-3">
             <div className="flex gap-2 overflow-x-auto scrollbar-hide">

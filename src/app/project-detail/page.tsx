@@ -566,11 +566,11 @@ function ProjectCardSimple({ project }: { project: any }) {
                     <div className="text-lg font-bold text-white uppercase tracking-tight">{project.title}<span className="text-primary" >.</span></div>
                 </div>
 
-                <div ref={contentRef} className="absolute inset-0 bg-primary/80 flex flex-col justify-between p-8 translate-y-full opacity-0">
+                <div ref={contentRef} className="absolute inset-0 bg-primary/80 flex flex-col justify-between p-8 translate-y-full">
                     <div>
                         <div className="flex items-center gap-3 mb-4">
                             {project.logo && (
-                                <div className="w-12 h-12 rounded-xl overflow-hidden glass  p-2">
+                                <div className="w-12 h-12 rounded-xl overflow-hidden p-2 bg-white/90">
                                     <img src={project.logo} alt="" className="w-full h-full object-contain" />
                                 </div>
                             )}

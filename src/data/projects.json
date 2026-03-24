@@ -232,15 +232,15 @@
       "TypeScript",
       "MongoDB"
     ],
-    "image": "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=1200",
+    "image": "/Assets/projectImage/securea.webp",
     "live": "https://secure-access-hub-demo.vercel.app",
-    "github": "https://github.com/username/secure-access-hub",
-    "logo": "/Assets/Images/portfolioimg.webp",
+    "github": "",
+    "logo": "/Assets/Images/SecureWebLogo.png",
     "resultScreenshots": [
-      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800",
-      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800",
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800"
+     "/Assets/projectImage/securea.webp",
+      "/Assets/projectImage/secureb.webp",
+      "/Assets/projectImage/securec.webp",
+      "/Assets/projectImage/securd.webp"
     ],
     "caseStudy": {
       "painPoints": [
@@ -296,15 +296,15 @@
     "Supabase",
     "shadcn/ui"
   ],
-  "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200",
+  "image": "/Assets/projectImage/DevSa.webp",
   "live": "web-app-architects.vercel.app",
   "github": "https://github.com/username/web-app-architects",
-  "logo": "/Assets/Images/portfolioimg.webp",
+  "logo": "/Assets/Images/DevStudioWebLogo.png",
   "resultScreenshots": [
-    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
-    "https://images.unsplash.com/photo-1661956602116-aa6865609028?w=800",
-    "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800",
-    "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800"
+  "/Assets/projectImage/DevSa.webp",
+      "/Assets/projectImage/DevSb.webp",
+      "/Assets/projectImage/DevSc.webp",
+      "/Assets/projectImage/DevSd.webp" 
   ],
   "caseStudy": {
     "painPoints": [
@@ -367,14 +367,15 @@
     "Supabase",
     "AI Integration"
   ],
-  "image": "/Assets/Images/portfolioimg.webp",
-  "live": "https://resume-ai-demo.vercel.app",
-  "github": "https://github.com/username/resume-ai-builder",
-  "logo": "/Assets/Images/portfolioimg.webp",
+  "image":  "/Assets/projectImage/resumea.webp",
+  "live": "https://template-resume-ai.vercel.app/",
+  "github": "",
+    "logo": "/Assets/Images/ResumeBuilderLogo.png",
   "resultScreenshots": [
-    "/Assets/Images/portfolioimg.webp",
-    "/Assets/Images/portfolioimg.webp",
-    "/Assets/Images/portfolioimg.webp"
+    "/Assets/projectImage/resumea.webp",
+      "/Assets/projectImage/resumeb.webp",
+      "/Assets/projectImage/resumec.webp",
+      "/Assets/projectImage/resumed.webp" 
   ],
   "caseStudy": {
     "painPoints": [
@@ -436,7 +437,6 @@
     "subtitle": "Modern Chic Style Shop",
     "description": "A sophisticated e-commerce platform for fashion-forward shoppers featuring curated collections, advanced filtering, wishlist management, and seamless shopping experience with modern UI/UX design.",
     "tags": [
-      "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
@@ -444,66 +444,67 @@
       "React Query",
       "Zod"
     ],
-    "image": "/Assets/Images/modish-hero.webp",
+    "image": "/Assets/projectImage/modisha.webp",
     "live": "https://modish-web-app.vercel.app/",
     "github": "https://github.com/username/modish-ecommerce",
-    "logo": "/Assets/Images/modish-logo.webp",
+    "logo": "/Assets/Images/ModishWebLogo.png",
     "resultScreenshots": [
-      "/Assets/Images/modish-homepage.webp",
-      "/Assets/Images/modish-product-detail.webp",
-      "/Assets/Images/modish-shop-page.webp"
+      "/Assets/projectImage/modisha.webp",
+      "/Assets/projectImage/modishb.webp",
+      "/Assets/projectImage/modishc.webp",
+      "/Assets/projectImage/modishd.webp"
     ],
     "caseStudy": {
-        "painPoints": [
-            "Limited online presence for fashion boutique",
-            "Poor mobile shopping experience",
-            "Complex inventory management",
-            "No customer engagement features"
-        ],
-        "overview": {
-            "challenge": "Create a premium e-commerce experience for fashion retail with seamless user journey and modern design",
-            "solution": "Built a full-featured fashion e-commerce platform with advanced filtering, wishlist, and cart management",
-            "impact": "Increased online sales by 150% and improved customer retention by 60%",
-            "client": "MODISH Fashion Boutique",
-            "industry": "Fashion Retail",
-            "duration": "3 months",
-            "teamSize": "1 Frontend Developer , AI Assistant"
-        },
-        "challenge": [
-            "Creating responsive product catalog with complex filtering",
-            "Implementing smooth shopping cart and checkout flow",
-            "Building scalable component architecture",
-            "Optimizing performance for product image galleries"
-        ],
-        "solution": [
-            "Developed modular component system with shadcn/ui",
-            "Implemented context-based state management for cart and wishlist",
-            "Created advanced filtering system with real-time search",
-            "Built responsive image galleries with lazy loading"
-        ],
-        "process": [
-            "Brand identity and UI/UX design workshops",
-            "Component library development and testing",
-            "E-commerce feature implementation",
-            "Performance optimization and deployment"
-        ],
-        "results": [
-            "150% increase in online sales revenue",
-            "60% improvement in customer retention",
-            "95% mobile usability score",
-            "40% faster page load times"
-        ],
-        "technical": [
-            "Next.js 15 with App Router for optimal performance",
-            "TypeScript for type safety and better development experience",
-            "Tailwind CSS with shadcn/ui for consistent design system",
-            "React Query for efficient data fetching and caching",
-            "Zod for runtime validation and type safety",
-            "Context API for cart and wishlist state management"
-        ]
+      "painPoints": [
+        "Limited online presence for fashion boutique",
+        "Poor mobile shopping experience",
+        "Complex inventory management",
+        "No customer engagement features"
+      ],
+      "overview": {
+        "challenge": "Create a premium e-commerce experience for fashion retail with seamless user journey and modern design",
+        "solution": "Built a full-featured fashion e-commerce platform with advanced filtering, wishlist, and cart management",
+        "impact": "Increased online sales by 150% and improved customer retention by 60%",
+        "client": "MODISH Fashion Boutique",
+        "industry": "Fashion Retail",
+        "duration": "3 months",
+        "teamSize": "1 Frontend Developer , AI Assistant"
+      },
+      "challenge": [
+        "Creating responsive product catalog with complex filtering",
+        "Implementing smooth shopping cart and checkout flow",
+        "Building scalable component architecture",
+        "Optimizing performance for product image galleries"
+      ],
+      "solution": [
+        "Developed modular component system with shadcn/ui",
+        "Implemented context-based state management for cart and wishlist",
+        "Created advanced filtering system with real-time search",
+        "Built responsive image galleries with lazy loading"
+      ],
+      "process": [
+        "Brand identity and UI/UX design workshops",
+        "Component library development and testing",
+        "E-commerce feature implementation",
+        "Performance optimization and deployment"
+      ],
+      "results": [
+        "150% increase in online sales revenue",
+        "60% improvement in customer retention",
+        "95% mobile usability score",
+        "40% faster page load times"
+      ],
+      "technical": [
+        "Next.js 15 with App Router for optimal performance",
+        "TypeScript for type safety and better development experience",
+        "Tailwind CSS with shadcn/ui for consistent design system",
+        "React Query for efficient data fetching and caching",
+        "Zod for runtime validation and type safety",
+        "Context API for cart and wishlist state management"
+      ]
     }
-},
- {
+  },
+  {
     "id": "visa-dream-ai",
     "title": "Visa Dream AI - Immigration Platform",
     "subtitle": "Comprehensive Visa Eligibility & Application Platform",
@@ -518,13 +519,15 @@
       "Immigration Tech",
       "EdTech"
     ],
-    "image": "/public/placeholder.svg",
+    "image": "/Assets/projectImage/VisaCa.webp",
     "live": "https://visa-dream-ai.vercel.app",
     "github": "https://github.com/HassanRashid15/visa-dream-ai",
-    "logo": "/public/favicon.ico",
+    "logo": "/Assets/Images/VisaWebLogo.png",
     "resultScreenshots": [
-      "/public/placeholder.svg",
-      "/public/placeholder.svg"
+      "/Assets/projectImage/VisaCa.webp",
+      "/Assets/projectImage/VisaCb.webp",
+      "/Assets/projectImage/VisaCc.webp",
+      "/Assets/projectImage/VisaCd.webp" 
     ],
     "caseStudy": {
         "painPoints": [
@@ -591,14 +594,15 @@
       "Express.js",
       "Drizzle ORM"
     ],
-    "image": "/Assets/Images/ai-chat-platform.webp",
+    "image": "/Assets/projectImage/ChatAia.webp",
     "live": "https://ai-chat-platform-demo.com",
     "github": "https://github.com/workspace/ai-chat-platform",
-    "logo": "/Assets/Images/ai-chat-logo.webp",
+    "logo": "/Assets/Images/AiWebLogo.png",
     "resultScreenshots": [
-      "/Assets/Images/chat-interface-dark.webp",
-      "/Assets/Images/conversation-sidebar.webp",
-      "/Assets/Images/streaming-response.webp"
+      "/Assets/projectImage/ChatAia.webp",
+      "/Assets/projectImage/ChatAib.webp",
+      "/Assets/projectImage/ChatAic.webp",
+      "/Assets/projectImage/ChatAid.webp"
     ],
     "caseStudy": {
       "painPoints": [
@@ -655,7 +659,7 @@
   },
   {
     "id": "la-maison-restaurant",
-    "title": "La Maison",
+    "title": "La Mansión",
     "subtitle": "Fine Dining Restaurant Experience",
     "description": "An elegant restaurant website featuring sophisticated design, reservation system, menu management, and user authentication. Built with modern web technologies for an exceptional dining experience.",
     "tags": [
@@ -665,14 +669,15 @@
       "Tailwind CSS",
       "Supabase"
         ],
-    "image": "/Assets/Images/la-maison-restaurant.webp",
+    "image": "/Assets/projectImage/cuisinea.webp",
     "live": "https://la-maison-demo.vercel.app",
-    "github": "https://github.com/username/la-maison",
-    "logo": "/Assets/Images/restaurant-logo.webp",
+    "github": "",
+    "logo": "/Assets/Images/CuisneWeblogo.png",
     "resultScreenshots": [
-      "/Assets/Images/la-maison-homepage.webp",
-      "/Assets/Images/la-maison-menu.webp",
-      "/Assets/Images/la-maison-reservations.webp"
+      "/Assets/projectImage/cuisinea.webp",
+      "/Assets/projectImage/cuisineb.webp",
+      "/Assets/projectImage/cuisinec.webp",
+      "/Assets/projectImage/cuisined.webp"
     ],
     "caseStudy": {
       "painPoints": [
