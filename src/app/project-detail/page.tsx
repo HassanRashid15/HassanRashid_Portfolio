@@ -372,7 +372,7 @@ function ProjectDetailContent() {
                             </DialogTitle>
                         </DialogHeader>
 
-                        <div className="flex-grow overflow-y-auto scrollbar-hide space-y-5 py-8">
+                        <div className="flex-grow overflow-y-auto scrollbar-hide space-y-5" style={{ paddingTop: '3rem', paddingBottom: '1rem' }}>
 <span className="text-xs md:text-lg font-semibold text-white">
                                     {project.title}
                                 </span>
@@ -423,7 +423,7 @@ function ProjectDetailContent() {
                                                     setFormErrors({...formErrors, email: undefined});
                                                 }
                                             }}
-                                            className="mt-1 bg-background/60 border-border/60 text-white placeholder:text-white/40 focus:border-transparent focus:outline-none p-1"
+                                            className="mt-1 bg-background/60 border-border/60 text-white placeholder:text-white/40 focus:border-transparent focus:outline-none "
                                         />
                                         {formErrors.email && (
                                             <p className="text-red-500 text-xs mt-1">{formErrors.email}</p>
@@ -456,8 +456,8 @@ function ProjectDetailContent() {
                                     </div>
                                 </div>
 
-                                <div>
-                                    <Label htmlFor="preview-message" className="text-white/80 text-sm">
+                                <div className="p-2" >
+                                    <Label htmlFor="preview-message" className="text-white/80 text-sm p-2">
                                         Project context (optional)
                                     </Label>
                                     <Textarea
