@@ -376,6 +376,15 @@ function ProjectDetailContent() {
 <span className="text-xs md:text-lg font-semibold text-white">
                                     {project.title}
                                 </span>
+                                {project.logo && (
+                                    <div className="flex justify-center mb-4">
+                                        <img
+                                            src={project.logo}
+                                            alt={`${project.title} logo`}
+                                            className="h-24 w-auto object-contain"
+                                        />
+                                    </div>
+                                )}
                             <div className="rounded-xl overflow-hidden border border-border/60 bg-muted/20 aspect-video flex items-center justify-center">
                                 <img
                                     src={project.image}
