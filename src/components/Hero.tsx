@@ -58,7 +58,7 @@ export function Hero() {
                     transition={{ delay: 0.4, duration: 1.8, ease: "easeOut" }}
                     className="absolute inset-0 bg-gradient-to-r from-primary/15 to-transparent"
                   />
-                  <span className="text-white" >Hassan<span className="text-gradient">Rashid</span></span>
+                  <span className="text-white" >Hassan<span className="text-gradient glow-text">Rashid</span>.</span>
                 </motion.span>
               </motion.h1>
 
@@ -72,9 +72,9 @@ export function Hero() {
                 <div className="text-xl md:text-2xl lg:text-3xl font-medium text-white text-start ">
                   I'm a{" "}
                   <BlurText delay={0.4} duration={0.8} blurAmount={10}>
-                    <span className="text-primary font-semibold">
+                    <span className="text-white font-semibold">
                       <FlipWords 
-                        words={["Creative Frontend Developer", "UI Focused Developer", "Interactive Web Specialist" ,"React Js Developer", "Digital Experience Builder", "Creative Coder"]} 
+                        words={["Ai Based Frontend Developer", "UI Focused Developer", "Interactive Web Specialist" ,"React Js Developer", "Digital Experience Builder", "Creative Coder"]} 
                         typingSpeed={150}
                         deletingSpeed={40}
                         pauseDuration={2500}
