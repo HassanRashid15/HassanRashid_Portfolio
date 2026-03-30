@@ -41,8 +41,8 @@ export const Footer = memo(function Footer() {
     href: string;
     label: string;
   }[] = [
-    { icon: FaGithub, href: "https://github.com", label: "GitHub" },
-    { icon: FaLinkedinIn, href: "https://linkedin.com", label: "LinkedIn" },
+    { icon: FaGithub, href: "https://github.com/HassanRashid15?tab=repositories", label: "GitHub" },
+    { icon: FaLinkedinIn, href: "https://www.linkedin.com/in/hassan-rashid-61136823b/", label: "LinkedIn" },
     { icon: FaXTwitter, href: "https://x.com", label: "X" },
   ];
 
@@ -61,7 +61,7 @@ export const Footer = memo(function Footer() {
         >
           {/* Social Links */}
           <motion.div
-            className="flex items-center gap-4"
+            className="flex items-center gap-2"
             variants={itemVariants}
           >
             {socialLinks.map((social, index) => {

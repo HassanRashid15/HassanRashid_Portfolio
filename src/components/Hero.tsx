@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, Download } from "lucide-react";
 import Image from "next/image";
-import dynamic from "next/dynamic";
 import { FlipWords } from "./FlipWords";
 import { BlurText } from "./BlurText";
+import * as Tooltip from "@radix-ui/react-tooltip";
 
 export function Hero() {
   return (
+    <Tooltip.Provider delayDuration={0}>
     <section className="min-h-screen flex items-center mt-1 justify-center relative overflow-hidden hero-gradient">
       <div className="max-w-7xl mx-auto px-4 pb-20 pt-40 md:pt-3 relative z-10">
         <div className="max-w-7xl mx-auto">
@@ -99,8 +100,8 @@ export function Hero() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5, duration: 0.6 }}
-                className="flex flex-col sm:flex-row items-center justify-start lg:justify-start gap-4 mb-10"
+                transition={{ delay: 0.2, duration: 0.4 }}
+                className="flex flex-col sm:flex-row items-center justify-start lg:justify-start gap-3 sm:gap-4 mb-10 w-full flex-wrap"
               >
                 {[
                   { href: "#contact", text: "Get in Touch", primary: true },
@@ -109,30 +110,55 @@ export function Hero() {
                   <motion.a
                     key={button.text}
                     href={button.href}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className={`w-full sm:w-auto px-14 py-2.5 rounded-full font-semibold transition-all duration-300 text-center text-base ${
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className={`w-full sm:w-auto px-14 py-2.5 rounded-full font-semibold transition-all duration-200 text-center text-base ${
                       button.primary 
-                        ? 'bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/25 glow' 
-                        : 'glass hover:bg-primary/10 border border-primary/20 text-white'
+                        ? 'bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/25 hover:scale-105' 
+                        : 'glass hover:bg-primary/5 border border-primary/20 text-white hover:scale-105'
                     }`}
                   >
                     {button.text}
                   </motion.a>
+                  
                 ))}
+                  <Tooltip.Root>
+                    <Tooltip.Trigger asChild>
+                    <motion.a
+              href="/api/resume"
+              download="Hassan-Rashid-Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center gap-3 px-6 py-3 bg-primary text-primary-foreground rounded-full font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-primary/25 hover:scale-105"
+            >
+              <Download className="w-5 h-5" />
+            </motion.a>
+                    </Tooltip.Trigger>
+                    <Tooltip.Portal>
+                      <Tooltip.Content 
+                        className="bg-gray-900 text-white px-2 py-1 rounded text-sm z-50"
+                        sideOffset={5}
+                      >
+                        Download Resume
+                        <Tooltip.Arrow className="fill-gray-900" />
+                      </Tooltip.Content>
+                    </Tooltip.Portal>
+                  </Tooltip.Root>
               </motion.div>
 
               {/* Social Links */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 0.6, duration: 0.6 }}
+                transition={{ delay: 0.3, duration: 0.4 }}
                 className="flex items-center justify-start lg:justify-start gap-4"
               >
                 {[
-                  { icon: Github, href: "https://github.com", label: "GitHub" },
-                  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-                  { icon: Mail, href: "mailto:hello@example.com", label: "Email" },
+                  { icon: Github, href: "https://github.com/HassanRashid15?tab=repositories", label: "GitHub" },
+                  { icon: Linkedin, href: "https://www.linkedin.com/in/hassan-rashid-61136823b/", label: "LinkedIn" },
+                  { icon: Mail, href: "mailto:hassanrashid0018@gmail.com", label: "Email" },
                 ].map((social) => (
                   <motion.a
                     key={social.label}
@@ -163,7 +189,6 @@ export function Hero() {
             </motion.div>
           </div>
         </div>
-
         {/* Scroll Indicator */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -182,12 +207,13 @@ export function Hero() {
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             >
-              <ArrowDown className="w-5 h-5" />
+              <div className="w-5 h-5" />
             </motion.div>
           </motion.a> */}
         </motion.div>
       </div>
     </section>
+    </Tooltip.Provider>
   );
 }
 

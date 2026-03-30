@@ -545,7 +545,7 @@ const Chatbot: React.FC = memo(() => {
       {/* Chatbot Window */}
       <div
         ref={chatbotWindowRef}
-        className={`fixed bottom-24 right-6 w-96 h-[550px] bg-white rounded-2xl shadow-2xl 
+        className={`fixed bottom-24 right-4 md:right-6 w-80 md:w-96 h-[500px] md:h-[550px] bg-background rounded-2xl shadow-2xl 
           transition-all duration-300 transform ${isOpen ? 'translate-x-0 opacity-100' : 'translate-x-32 opacity-0 pointer-events-none'} 
           flex flex-col ${hasModalOpen ? '' : 'z-50'} border border-gray-200`}
         style={{ transform: "translate3d(0,0,0)", backfaceVisibility: "hidden" }}
@@ -635,7 +635,7 @@ const Chatbot: React.FC = memo(() => {
           {/* Typing Indicator */}
           {false && (
             <div className="flex justify-start mb-4">
-              <div className="bg-white rounded-2xl rounded-bl-none px-4 py-3 shadow-sm border border-gray-200">
+              <div className="bg-background rounded-2xl rounded-bl-none px-4 py-3 shadow-sm border border-gray-200">
                 <div className="flex space-x-2">
                   <div className="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
                   <div className="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
