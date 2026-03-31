@@ -74,18 +74,21 @@ export function HomeContent() {
       const attemptScroll = (retries = 0) => {
         const element = document.getElementById(id);
         if (element) {
-          element.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        } else if (retries < 10) {
+          // Add a small delay to ensure smooth scrolling works properly
+          setTimeout(() => {
+            element.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }, 200);
+        } else if (retries < 15) {
           // Retry after a short delay if element not found (e.g. still loading dynamically)
-          setTimeout(() => attemptScroll(retries + 1), 200);
+          setTimeout(() => attemptScroll(retries + 1), 300);
         }
       };
 
-      // Start attempting scroll
-      requestAnimationFrame(() => attemptScroll());
+      // Start attempting scroll after a short delay to ensure DOM is ready
+      setTimeout(() => attemptScroll(), 100);
     }
   }, []);
 

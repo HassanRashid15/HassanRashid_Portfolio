@@ -4,18 +4,19 @@ import { motion } from "framer-motion";
 import { Mail, Menu, X } from "lucide-react";
 import { useState, useCallback, memo } from "react";
 import Link from "next/link";
-import { handleSmoothScroll } from "@/lib/smooth-scroll";
+import { useRouter } from "next/navigation";
+import { handleSmoothScrollWithRouter } from "@/lib/smooth-scroll";
 
 const navLinks = [
   { href: "/#about", label: "About" },
   { href: "#projects", label: "Projects" },
-  { href: "/#experience", label: "Experience" },
   { href: "/#skills", label: "Skills" },
   { href: "/#testimonials", label: "Testimonials" },
 ];
 
 export const Header = memo(function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const router = useRouter();
 
   const toggleMobileMenu = useCallback(() => {
     setMobileMenuOpen(prev => !prev);
@@ -37,10 +38,6 @@ export const Header = memo(function Header() {
           href="/"
           className="flex items-center gap-2"
           aria-label="Go to homepage"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
         >
           <img 
             src="/Assets/projectImage/weblogo.png" 
@@ -57,8 +54,8 @@ export const Header = memo(function Header() {
               <Link
                 href={link.href}
                 onClick={(e) => {
-                  if (link.href.startsWith('/#')) {
-                    handleSmoothScroll(e, link.href);
+                  if (link.href.startsWith('/#') || link.href.startsWith('#')) {
+                    handleSmoothScrollWithRouter(e, link.href, router);
                   }
                 }}
                 className="link link--metis relative text-white/90 hover:text-primary transition-colors duration-300 text-sm font-medium capitalize tracking-wide"
@@ -73,7 +70,7 @@ export const Header = memo(function Header() {
           {/* Contact Icon */}
           <Link
             href="/#contact"
-            onClick={(e) => handleSmoothScroll(e, '/#contact')}
+            onClick={(e) => handleSmoothScrollWithRouter(e, '/#contact', router)}
             className="p-2 rounded-full transition-colors duration-300"
             aria-label="Contact"
           >
@@ -109,8 +106,8 @@ export const Header = memo(function Header() {
                 <Link
                   href={link.href}
                   onClick={(e) => {
-                    if (link.href.startsWith('/#')) {
-                      handleSmoothScroll(e, link.href);
+                    if (link.href.startsWith('/#') || link.href.startsWith('#')) {
+                      handleSmoothScrollWithRouter(e, link.href, router);
                     }
                     closeMobileMenu();
                   }}

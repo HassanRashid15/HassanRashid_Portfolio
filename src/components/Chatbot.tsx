@@ -44,6 +44,9 @@ const Chatbot: React.FC = memo(() => {
     },
   ]);
   const [inputValue, setInputValue] = useState<string>('');
+  const [isTyping, setIsTyping] = useState<boolean>(false);
+  const [typingText, setTypingText] = useState<string>('');
+  const [isUserTyping, setIsUserTyping] = useState<boolean>(false);
   const [emailForm, setEmailForm] = useState({
     clientEmail: '',
     subject: 'Portfolio Inquiry',
@@ -361,8 +364,12 @@ const Chatbot: React.FC = memo(() => {
     addMessage(message, true);
     setInputValue('');
 
+    // Show typing indicator
+    setIsTyping(true);
+
     // Simulate bot thinking
     setTimeout(() => {
+      setIsTyping(false);
       const botResponse = getBotResponse(message);
       addMessage(botResponse.text, false, botResponse.type);
     }, 800 + Math.random() * 700);
@@ -633,13 +640,42 @@ const Chatbot: React.FC = memo(() => {
             </div>
           ))}
           {/* Typing Indicator */}
-          {false && (
+          {isTyping && (
             <div className="flex justify-start mb-4">
               <div className="bg-background rounded-2xl rounded-bl-none px-4 py-3 shadow-sm border border-gray-200">
-                <div className="flex space-x-2">
-                  <div className="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
-                  <div className="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
-                  <div className="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                <div className="flex items-center space-x-2">
+                  <div className="flex space-x-1">
+                    <div className="w-2 h-2 bg-primary rounded-full typing-dot"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full typing-dot"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full typing-dot"></div>
+                  </div>
+                  <div className="text-sm text-foreground">
+                    <Typewriter
+                      onInit={(typewriter) => {
+                        typewriterRef.current = typewriter;
+                        typewriter
+                          .typeString('AI is thinking')
+                          .pauseFor(1000)
+                          .deleteAll()
+                          .typeString('Generating response')
+                          .pauseFor(1000)
+                          .deleteAll()
+                          .typeString('Processing your request')
+                          .pauseFor(1000)
+                          .deleteAll()
+                          .typeString('Almost there')
+                          .pauseFor(1000)
+                          .deleteAll()
+                          .typeString('AI is thinking')
+                          .start();
+                      }}
+                      options={{
+                        loop: true,
+                        delay: 50,
+                        deleteSpeed: 30,
+                      }}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -672,10 +708,17 @@ const Chatbot: React.FC = memo(() => {
               <input
                 type="text"
                 value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
+                onChange={(e) => {
+                  setInputValue(e.target.value);
+                  if (e.target.value.length > 0) {
+                    setIsUserTyping(true);
+                  } else {
+                    setIsUserTyping(false);
+                  }
+                }}
                 onKeyPress={(e) => e.key === 'Enter' && !e.shiftKey && handleUserMessage(inputValue)}
-                placeholder="Type your message..."
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+                placeholder={isUserTyping ? "You're typing..." : "Type your message..."}
+                className={`w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 ${isUserTyping ? 'border-blue-500 bg-blue-100 shadow-sm shadow-blue-200' : 'border-gray-300'}`}
                 aria-label="Send message"
               />
             </div>
