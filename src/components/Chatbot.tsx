@@ -1,6 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import emailjs from '@emailjs/browser';
 import Typewriter from 'typewriter-effect';
+import { User, ArrowRight } from 'lucide-react';
+
+/** Same asset as the main site header logo */
+const NAV_LOGO_SRC = '/Assets/projectImage/weblogo.png';
 
 // Types
 interface Message {
@@ -561,9 +565,14 @@ const Chatbot: React.FC = memo(() => {
         <div className="p-4 border-b border-gray-200 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-t-2xl">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                {/* <img src="/Assets/Images/ai-avatar.png" alt="AI Bot" className="w-8 h-8 rounded-full object-cover" /> */}
-                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=200&h=200&fit=crop&crop=face" alt="AI Bot" className="w-8 h-8 rounded-full object-cover" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/95 p-1.5 ring-2 ring-white/40">
+                <img
+                  src={NAV_LOGO_SRC}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-full w-full object-contain"
+                />
               </div>
               <div>
                 <div className="font-semibold">Hassan's Assistant</div>
@@ -590,10 +599,21 @@ const Chatbot: React.FC = memo(() => {
           {messages.map((message) => (
             <div
               key={message.id}
-              className={`mb-4 ${message.isUser ? 'flex justify-end' : 'flex justify-start'}`}
+              className={`mb-4 flex gap-2 ${message.isUser ? 'justify-end' : 'justify-start'}`}
             >
+              {!message.isUser && (
+                <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-sm ring-2 ring-violet-200">
+                  <img
+                    src={NAV_LOGO_SRC}
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+              )}
               <div
-                className={`max-w-[80%] rounded-2xl px-4 py-3 ${message.isUser
+                className={`min-w-0 max-w-[calc(100%-2.5rem)] rounded-2xl px-4 py-3 sm:max-w-[75%] ${message.isUser
                     ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-br-none'
                     : 'bg-white text-gray-800 shadow-sm rounded-bl-none border border-gray-200'
                   }`}
@@ -637,11 +657,28 @@ const Chatbot: React.FC = memo(() => {
                   </div>
                 )}
               </div>
+              {message.isUser && (
+                <div
+                  className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-sm ring-2 ring-blue-400/40"
+                  aria-hidden
+                >
+                  <User className="h-4 w-4" strokeWidth={2.25} />
+                </div>
+              )}
             </div>
           ))}
           {/* Typing Indicator */}
           {isTyping && (
-            <div className="flex justify-start mb-4">
+            <div className="mb-4 flex justify-start gap-2">
+              <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-sm ring-2 ring-violet-200">
+                <img
+                  src={NAV_LOGO_SRC}
+                  alt=""
+                  width={28}
+                  height={28}
+                  className="h-full w-full object-contain"
+                />
+              </div>
               <div className="bg-background rounded-2xl rounded-bl-none px-4 py-3 shadow-sm border border-gray-200">
                 <div className="flex items-center space-x-2">
                   <div className="flex space-x-1">
@@ -723,14 +760,13 @@ const Chatbot: React.FC = memo(() => {
               />
             </div>
             <button
+              type="button"
               onClick={() => handleUserMessage(inputValue)}
               disabled={!inputValue.trim()}
-              className="px-4 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+              className="flex items-center justify-center px-4 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
               aria-label="Send message"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-              </svg>
+              <ArrowRight className="h-5 w-5" strokeWidth={2.25} aria-hidden />
             </button>
           </div>
         </div>

@@ -6,17 +6,28 @@ import { useState, useCallback, memo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { handleSmoothScrollWithRouter } from "@/lib/smooth-scroll";
+import { useScrollSpy } from "@/hooks/use-scroll-spy";
+import { cn } from "@/lib/utils";
+
+const SCROLL_SECTION_IDS = ["about", "projects", "skills", "testimonials", "contact"] as const;
 
 const navLinks = [
-  { href: "/#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "/#skills", label: "Skills" },
-  { href: "/#testimonials", label: "Testimonials" },
-];
+  { href: "/#about", label: "About", sectionId: "about" },
+  { href: "/#projects", label: "Projects", sectionId: "projects" },
+  { href: "/#skills", label: "Skills", sectionId: "skills" },
+  { href: "/#testimonials", label: "Testimonials", sectionId: "testimonials" },
+] as const;
+
+const navLinkClass = (active: boolean) =>
+  cn(
+    "link link--metis relative text-sm font-medium capitalize tracking-wide transition-colors duration-300",
+    active ? "text-primary" : "text-white/90 hover:text-primary"
+  );
 
 export const Header = memo(function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const router = useRouter();
+  const activeSectionId = useScrollSpy(SCROLL_SECTION_IDS);
 
   const toggleMobileMenu = useCallback(() => {
     setMobileMenuOpen(prev => !prev);
@@ -49,32 +60,45 @@ export const Header = memo(function Header() {
 
         {/* Desktop Nav */}
         <ul className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                onClick={(e) => {
-                  if (link.href.startsWith('/#') || link.href.startsWith('#')) {
-                    handleSmoothScrollWithRouter(e, link.href, router);
-                  }
-                }}
-                className="link link--metis relative text-white/90 hover:text-primary transition-colors duration-300 text-sm font-medium capitalize tracking-wide"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = activeSectionId === link.sectionId;
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  onClick={(e) => {
+                    if (link.href.startsWith("/#") || link.href.startsWith("#")) {
+                      handleSmoothScrollWithRouter(e, link.href, router);
+                    }
+                  }}
+                  className={navLinkClass(isActive)}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex items-center gap-3">
           {/* Contact Icon */}
           <Link
             href="/#contact"
-            onClick={(e) => handleSmoothScrollWithRouter(e, '/#contact', router)}
-            className="p-2 rounded-full transition-colors duration-300"
+            aria-current={activeSectionId === "contact" ? "location" : undefined}
+            onClick={(e) => handleSmoothScrollWithRouter(e, "/#contact", router)}
+            className={cn(
+              "p-2 rounded-full transition-colors duration-300",
+              activeSectionId === "contact" && "bg-primary/15 text-primary"
+            )}
             aria-label="Contact"
           >
-            <Mail className="w-5 h-5 text-white hover:text-primary" />
+            <Mail
+              className={cn(
+                "w-5 h-5 transition-colors",
+                activeSectionId === "contact" ? "text-primary" : "text-white hover:text-primary"
+              )}
+            />
           </Link>
 
           {/* Mobile Menu Button */}
@@ -101,22 +125,29 @@ export const Header = memo(function Header() {
           className="md:hidden glass mt-2 rounded-2xl p-4 max-w-5xl mx-auto"
         >
           <ul className="flex flex-col gap-4">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={(e) => {
-                    if (link.href.startsWith('/#') || link.href.startsWith('#')) {
-                      handleSmoothScrollWithRouter(e, link.href, router);
-                    }
-                    closeMobileMenu();
-                  }}
-                  className="link link--metis relative text-white capitalize hover:text-primary transition-colors duration-300 py-2 text-sm font-medium lowercase tracking-wide"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = activeSectionId === link.sectionId;
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={isActive ? "location" : undefined}
+                    onClick={(e) => {
+                      if (link.href.startsWith("/#") || link.href.startsWith("#")) {
+                        handleSmoothScrollWithRouter(e, link.href, router);
+                      }
+                      closeMobileMenu();
+                    }}
+                    className={cn(
+                      "link link--metis relative py-2 text-sm font-medium tracking-wide transition-colors duration-300",
+                      isActive ? "text-primary" : "text-white hover:text-primary"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </motion.div>
       )}

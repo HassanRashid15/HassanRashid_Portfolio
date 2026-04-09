@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aura-portfolio-v1';
+const CACHE_NAME = 'aura-portfolio-v2';
 const urlsToCache = [
   '/',
   '/manifest.json',
