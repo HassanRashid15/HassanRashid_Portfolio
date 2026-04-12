@@ -817,6 +817,24 @@
   animation-delay: 0.4s;
 }
 
+/* Typing cursor animation for placeholder */
+@keyframes typing-cursor {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+.typing-cursor::after {
+  content: '|';
+  animation: typing-cursor 1s infinite;
+  color: hsl(var(--primary));
+  font-weight: bold;
+  margin-left: 2px;
+}
+
 /* Hide scrollbar utility */
 .scrollbar-hide {
   -ms-overflow-style: none;

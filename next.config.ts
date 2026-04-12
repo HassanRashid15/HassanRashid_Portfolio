@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
         qualities: [75, 85],
         minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
     },
-    allowedDevOrigins: ["*.replit.dev", "*.repl.co"],
+    // allowedDevOrigins: ["*.replit.dev", "*.repl.co"], // Removed - no longer using Replit
     // Enable compression and optimization
     compress: true,
     poweredByHeader: false,
@@ -21,13 +21,21 @@ const nextConfig: NextConfig = {
     
     // Optimize bundle splitting and reduce unused code
     experimental: {
-        optimizePackageImports: ['framer-motion', 'lucide-react'],
+        optimizePackageImports: ['framer-motion', 'lucide-react', 'three'],
         // optimizeCss: true, // Disabled to prevent critters module error
         optimizeServerReact: true,
     },
     
     // Configure webpack for better optimization
     webpack: (config, { dev, isServer }) => {
+        // Handle Three.js properly
+        if (!isServer) {
+            config.resolve.fallback = {
+                ...config.resolve.fallback,
+                fs: false,
+            };
+        }
+
         // Reduce bundle size by optimizing imports
         if (!dev && !isServer) {
             config.optimization.splitChunks = {
