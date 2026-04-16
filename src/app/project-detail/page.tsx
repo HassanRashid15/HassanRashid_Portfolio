@@ -3,6 +3,47 @@
 import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import projectData from '@/lib/project-data';
+
+interface Project {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  tags: string[];
+  image: string;
+  live: string;
+  github: string;
+  caseStudy: {
+    overview: {
+      challenge: string;
+      solution: string;
+      impact: string;
+      client: string;
+      industry: string;
+      duration: string;
+      teamSize: string;
+    };
+    challenge: string[];
+    solution: string[];
+    process: string[];
+    results: string[];
+    technical: string[];
+    painPoints?: string[];
+  };
+  link: string;
+  client: string;
+  year: string;
+  role: string;
+  category: 'live-projects' | 'figma-converters';
+  clientType: 'individual' | 'organization';
+  about: string[];
+  clientInfo: string[];
+  challenges: string[];
+  results: string[];
+  businessImpact: string[];
+  logo: string | null;
+  resultScreenshots: string[];
+}
 import Link from 'next/link';
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -20,8 +61,8 @@ import { Label } from "@/components/ui/label";
 function ProjectDetailContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
-    const [project, setProject] = useState<any>(null);
-    const [moreProjects, setMoreProjects] = useState<any[]>([]);
+    const [project, setProject] = useState<Project | null>(null);
+    const [moreProjects, setMoreProjects] = useState<Project[]>([]);
     const [requestModalOpen, setRequestModalOpen] = useState(false);
     const [requestName, setRequestName] = useState("");
     const [requestEmail, setRequestEmail] = useState("");
@@ -121,7 +162,7 @@ function ProjectDetailContent() {
 
     return (
         <Providers>
-            <div className="min-h-screen bg-transparent text-foreground font-sans selection:bg-primary/30">
+            <div className="min-h-screen bg-transparent text-foreground selection:bg-primary/30">
                 <Header />
 
             <main className="pt-24 pb-20 ">
@@ -527,7 +568,7 @@ function MetaItem({ label, value, icon, logo }: { label: string, value: string, 
     );
 }
 
-function ProjectCardSimple({ project }: { project: any }) {
+function ProjectCardSimple({ project }: { project: Project }) {
     const [modalOpen, setModalOpen] = useState(false);
     const cardRef = useRef<HTMLDivElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);

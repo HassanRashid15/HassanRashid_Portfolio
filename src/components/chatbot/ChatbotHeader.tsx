@@ -1,45 +1,48 @@
 import React from 'react';
-import { MessageCircle } from 'lucide-react';
-import { NAV_LOGO_SRC } from './constants';
+import { Expand, Trash2, X } from 'lucide-react';
 
 interface ChatbotHeaderProps {
   onClose: () => void;
+  onExpand?: () => void;
+  isExpanded?: boolean;
+  isTyping?: boolean;
 }
 
-export const ChatbotHeader: React.FC<ChatbotHeaderProps> = ({ onClose }) => {
+export const ChatbotHeader: React.FC<ChatbotHeaderProps> = ({ onClose, onExpand, isExpanded = false, isTyping = false }) => {
   return (
-    <div className="p-4 text-white rounded-t-2xl" style={{backgroundColor: '#6e06f2', background: '#6e06f2 !important'}}>
-      <div className="flex items-center justify-between">
-        <div className="flex items-center space-x-3">
-          <div className="flex w-14 h-14 shrink-0 items-center justify-center overflow-hidden rounded-full glass">
-            <img
-              src={NAV_LOGO_SRC}
-              alt=""
-              className="w-36 h-36 object-contain"
-              onError={(e) => {
-                e.currentTarget.src = '';
-                e.currentTarget.style.display = 'none';
-                e.currentTarget.nextElementSibling?.classList.remove('hidden');
-              }}
-            />
-            <MessageCircle className="h-full w-full text-blue-600 hidden" strokeWidth={2} />
-          </div>
-          <div>
-            <div className="font-semibold">Hassan's Assistant</div>
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-              <p className="text-sm text-white/80">Online</p>
-            </div>
-          </div>
-        </div>
+    <div className="flex items-center justify-between rounded-t-[26px] border-b border-white/10 px-4 py-3 text-white">
+      <div className="flex items-center gap-2">
+        <span className="text-sm text-white/90">.</span>
+        <p className="text-sm font-medium text-white/90">
+          {isTyping ? "Assistant is thinking..." : "Assistant built by Hassan"}
+        </p>
+      </div>
+      <div className="flex items-center gap-1">
         <button
           onClick={onClose}
-          className="p-2 hover:bg-white/10 rounded-lg transition-colors"
-          aria-label="Close chat"
+          className="rounded-md p-1.5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+          aria-label="Clear chat"
+          type="button"
         >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <Trash2 className="h-4 w-4" />
+        </button>
+        <button
+          onClick={onExpand}
+          className={`rounded-md p-1.5 transition-colors hover:bg-white/10 hover:text-white ${
+            isExpanded ? 'text-white' : 'text-white/70'
+          }`}
+          aria-label="Expand chat"
+          type="button"
+        >
+          <Expand className="h-4 w-4" />
+        </button>
+        <button
+          onClick={onClose}
+          className="rounded-md p-1.5 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+          aria-label="Close chat"
+          type="button"
+        >
+          <X className="h-4 w-4" />
         </button>
       </div>
     </div>

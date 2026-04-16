@@ -9,7 +9,7 @@ export function Hero() {
   return (
     <Tooltip.Provider delayDuration={0}>
     <section className="min-h-screen flex items-center mt-1 justify-center relative overflow-hidden hero-gradient">
-      <div className="max-w-7xl mx-auto px-4 pb-20 pt-40 md:pt-3 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 py-20 pt-0 md:pt-3 relative z-10">
         <div className="max-w-7xl mx-auto">
           {/* Main Content Grid */}
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-screen mt-0">
@@ -39,7 +39,7 @@ export function Hero() {
                 initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ delay: 0.2, duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-                className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-start"
+                className="text-4xl md:text-6xl lg:text-7xl font-bold mb-2 leading-tight text-start"
               >
                 <motion.span
                   initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0 }}

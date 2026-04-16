@@ -17,7 +17,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
   return (
     <div className={`mb-4 flex gap-2 ${message.isUser ? 'justify-end' : 'justify-start'}`}>
       {!message.isUser && (
-        <div className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-200 p-0.5 shadow-sm">
+        <div className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0e1833] p-0.5 shadow-sm">
           <img
             src={NAV_LOGO_SRC}
             alt=""
@@ -30,13 +30,13 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
               e.currentTarget.nextElementSibling?.classList.remove('hidden');
             }}
           />
-          <MessageCircle className="h-full w-full text-blue-600 hidden" strokeWidth={2} />
+          <MessageCircle className="hidden h-full w-full text-emerald-400" strokeWidth={2} />
         </div>
       )}
       <div
-        className={`min-w-0 max-w-[calc(100%-2.5rem)] rounded-2xl px-4 py-3 sm:max-w-[75%] ${message.isUser
-            ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-br-none'
-            : 'bg-white text-gray-800 shadow-sm rounded-bl-none border border-gray-200'
+        className={`min-w-0 max-w-[calc(100%-2.5rem)] rounded-2xl px-4 py-3 text-sm sm:max-w-[78%] ${message.isUser
+            ? 'rounded-br-none bg-gradient-to-br from-[#4f7cff] to-[#4768db] text-white'
+            : 'rounded-bl-none border border-white/10 bg-[#0b142b] text-white/90'
           }`}
       >
         {/* Format text with line breaks */}
@@ -53,11 +53,11 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
               <button
                 key={idx}
                 onClick={() => onActionButtonClick(button.action)}
-                className={`w-full text-sm py-2 px-3 rounded-lg transition-all duration-200 ${button.isWhatsApp
-                    ? 'bg-green-500 hover:bg-green-600 text-white'
+                className={`w-full rounded-lg px-3 py-2 text-sm transition-all duration-200 ${button.isWhatsApp
+                    ? 'bg-emerald-500 text-white hover:bg-emerald-600'
                     : button.isEndConversation
-                      ? 'bg-gray-200 hover:bg-gray-300 text-gray-800'
-                      : 'bg-blue-50 hover:bg-blue-100 text-blue-700'
+                      ? 'bg-white/10 text-white/85 hover:bg-white/15'
+                      : 'bg-white/10 text-white hover:bg-white/15'
                   }`}
               >
                 <div className="flex items-center justify-center space-x-2">
@@ -80,7 +80,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
       </div>
       {message.isUser && (
         <div
-          className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-sm ring-2 ring-blue-400/40"
+          className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#4f7cff] to-[#4768db] text-white shadow-sm ring-2 ring-[#4f7cff]/35"
           aria-hidden
         >
           <User className="h-4 w-4" strokeWidth={2.25} />

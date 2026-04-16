@@ -14,7 +14,7 @@ import {
 
 const Chatbot: React.FC = memo(() => {
   // Typewriter ref for stopping animation
-  const typewriterRef = useRef<any>(null);
+  const typewriterRef = useRef<{ stop: () => void } | null>(null);
 
   // Use custom hook for chatbot logic
   const {
@@ -23,6 +23,8 @@ const Chatbot: React.FC = memo(() => {
     isEmailModalOpen,
     setIsEmailModalOpen,
     hasModalOpen,
+    isExpanded,
+    setIsExpanded,
     messages,
     inputValue,
     setInputValue,
@@ -57,6 +59,11 @@ const Chatbot: React.FC = memo(() => {
     setPlaceholderText,
   });
 
+  // Handle expand toggle
+  const handleExpand = () => {
+    setIsExpanded(!isExpanded);
+  };
+
   // Handle form submit
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,7 +93,7 @@ const Chatbot: React.FC = memo(() => {
           },
           subject: emailForm.subject,
           htmlContent: `
-            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <div style="font-family: 'Product Sans'; max-width: 600px; margin: 0 auto;">
               <h2 style="color: #333; margin-bottom: 20px;">New Portfolio Inquiry</h2>
               <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
                 <p style="margin: 0 0 10px 0; color: #666;"><strong>From:</strong> ${emailForm.clientEmail}</p>
@@ -97,7 +104,7 @@ const Chatbot: React.FC = memo(() => {
                 <h3 style="color: #333; margin-top: 0;">Message:</h3>
                 <div style="color: #555; line-height: 1.6; white-space: pre-wrap;">${emailForm.message}</div>
               </div>
-              <div style="margin-top: 20px; padding: 15px; background: #6e06f2; color: white; border-radius: 8px; text-align: center;">
+              <div style="margin-top: 20px; padding: 15px; background: #12b76a; color: white; border-radius: 8px; text-align: center;">
                 <p style="margin: 0; font-size: 14px;">Sent from Hassan Rashid's Portfolio Chatbot</p>
               </div>
             </div>
@@ -155,6 +162,8 @@ const Chatbot: React.FC = memo(() => {
         typewriterRef={typewriterRef}
         messagesEndRef={messagesEndRef}
         chatbotWindowRef={chatbotWindowRef}
+        isExpanded={isExpanded}
+        onExpand={handleExpand}
       />
 
       {/* Email Modal */}

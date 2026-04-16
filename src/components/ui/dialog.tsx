@@ -52,7 +52,7 @@ const DialogContent = React.forwardRef<
 DialogContent.displayName = DialogPrimitive.Content.displayName;
 
 const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("flex flex-col space-y-1.5 text-center sm:text-left fixed top-0 w-full glass z-50 border-0", className)} style={{padding: "7px"}} {...props} />
+  <div className={cn("flex flex-col space-y-1.5 text-center sm:text-left fixed top-0 w-full bg-[#21a66a] z-50 border-0", className)} style={{padding: "7px"}} {...props} />
 );
 DialogHeader.displayName = "DialogHeader";
 

@@ -84,7 +84,7 @@ export function Projects() {
 
   // Memoized data to prevent unnecessary recalculations
   const allProjects = useMemo(() => projectsData as Project[], []);
-  const featuredProjects = useMemo(() => getFeaturedProjects(allProjects, 4), [allProjects, refreshKey]);
+  const featuredProjects = useMemo(() => getFeaturedProjects(allProjects, 4), [allProjects]);
 
   const handleRefresh = () => {
     setRefreshKey(prev => prev + 1);
@@ -531,7 +531,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                       animate={isInView ? { opacity: 1, scale: 1 } : {}}
                       transition={{ duration: 0.2, delay: 0.5 + i * 0.05 }}
                       whileHover={{ scale: 1.03, y: -1 }}
-                      className="px-4 py-2 text-xs font-semibold bg-white/90 text-foreground rounded-xl border border-border/50 hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-all duration-300 cursor-pointer shadow-sm"
+                      className="px-4 py-2 text-xs font-semibold bg-transparent text-foreground rounded-xl border border-border/50 hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-all duration-300 cursor-pointer shadow-sm"
                     >
                       {tag}
                     </motion.span>

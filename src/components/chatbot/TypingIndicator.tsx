@@ -1,16 +1,15 @@
 import React from 'react';
-import Typewriter from 'typewriter-effect';
 import { MessageCircle } from 'lucide-react';
 import { NAV_LOGO_SRC } from './constants';
 
 interface TypingIndicatorProps {
-  typewriterRef: React.MutableRefObject<any>;
+  typewriterRef?: React.MutableRefObject<{ stop: () => void } | null>;
 }
 
 export const TypingIndicator: React.FC<TypingIndicatorProps> = ({ typewriterRef }) => {
   return (
     <div className="mb-4 flex justify-start gap-2">
-      <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-sm ring-2 ring-violet-200">
+      <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0e1833] p-0.5 shadow-sm">
         <img
           src={NAV_LOGO_SRC}
           alt=""
@@ -23,44 +22,47 @@ export const TypingIndicator: React.FC<TypingIndicatorProps> = ({ typewriterRef 
             e.currentTarget.nextElementSibling?.classList.remove('hidden');
           }}
         />
-        <MessageCircle className="h-full w-full text-blue-600 hidden" strokeWidth={2} />
+        <MessageCircle className="hidden h-full w-full text-emerald-400" strokeWidth={2} />
       </div>
-      <div className="bg-background rounded-2xl rounded-bl-none px-4 py-3 shadow-sm border border-gray-200">
+      <div className="rounded-2xl rounded-bl-none border border-white/10 bg-[#0b142b] px-4 py-3 shadow-sm">
         <div className="flex items-center space-x-2">
           <div className="flex space-x-1">
-            <div className="w-2 h-2 bg-primary rounded-full typing-dot"></div>
-            <div className="w-2 h-2 bg-primary rounded-full typing-dot"></div>
-            <div className="w-2 h-2 bg-primary rounded-full typing-dot"></div>
+            <div className="typing-dot h-2 w-2 rounded-full bg-white"></div>
+            <div className="typing-dot h-2 w-2 rounded-full bg-white"></div>
+            <div className="typing-dot h-2 w-2 rounded-full bg-white"></div>
           </div>
-          <div className="text-sm text-foreground">
-            <Typewriter
-              onInit={(typewriter) => {
-                typewriterRef.current = typewriter;
-                typewriter
-                  .typeString('AI is thinking')
-                  .pauseFor(1000)
-                  .deleteAll()
-                  .typeString('Generating response')
-                  .pauseFor(1000)
-                  .deleteAll()
-                  .typeString('Processing your request')
-                  .pauseFor(1000)
-                  .deleteAll()
-                  .typeString('Almost there')
-                  .pauseFor(1000)
-                  .deleteAll()
-                  .typeString('AI is thinking')
-                  .start();
-              }}
-              options={{
-                loop: true,
-                delay: 50,
-                deleteSpeed: 10,
-              }}
-            />
-          </div>
+          <span className="text-sm text-white/80">Typing...</span>
         </div>
       </div>
+      
+      <style jsx>{`
+        .typing-dot {
+          animation: typing 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) {
+          animation-delay: 0s;
+        }
+        
+        .typing-dot:nth-child(2) {
+          animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+          animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+          0%, 60%, 100% {
+            transform: translateY(0);
+            opacity: 0.7;
+          }
+          30% {
+            transform: translateY(-10px);
+            opacity: 1;
+          }
+        }
+      `}</style>
     </div>
   );
 };

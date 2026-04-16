@@ -190,7 +190,7 @@ export function About() {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={isVisible ? { opacity: 1, scale: 1 } : {}}
                     transition={{ duration: 0.3, delay: index * 0.1 + 0.6 + tagIndex * 0.05 }}
-                    className="inline-block px-6 sm:px-4 py-1 sm:py-1 bg-[var(--primary-color)]/10 border border-[var(--primary-color)]/30 rounded-full text-xs font-medium text-white hover:text-blue-400 hover:bg-[var(--primary-color)]/20 hover:border-[var(--primary-color)]/50 hover:translate-y-[-2px] transition-all duration-300 about-skill-tag-capsule cursor-pointer"
+                    className="inline-block px-6 sm:px-4 py-1 sm:py-1 bg-[var(--primary-color)]/10 border border-[var(--primary-color)]/30 rounded-full text-xs font-medium text-white hover:text-green-400 hover:bg-[var(--primary-color)]/20 hover:border-[var(--primary-color)]/50 hover:translate-y-[-2px] transition-all duration-300 about-skill-tag-capsule cursor-pointer"
                   >
                     {tag}
                   </motion.span>

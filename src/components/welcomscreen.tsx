@@ -2,15 +2,9 @@
 
 import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { gsap } from 'gsap';
-import dynamic from 'next/dynamic';
 import { useTheme } from '@/components/ThemeProvider';
 import config from '@/data/welcomescreen.json';
 import './WelcomeScreen.css';
-
-const FloatingLines = dynamic(() => import('@/components/FloatingLines').then(mod => ({ default: mod.default })), {
-  ssr: false,
-  loading: () => <div className="fixed inset-0 overflow-hidden pointer-events-none z-0" />
-}) as any;
 
 interface WelcomeScreenProps {
   onDismiss?: () => void;
@@ -190,18 +184,6 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
       id="welcome-screen"
       className={`welcome-screen ${theme === 'dark' ? 'dark' : ''}`}
     >
-      {/* Animated Background */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <FloatingLines 
-          linesGradient={theme === 'dark' ? ['#6e06f2', '#e947f5', '#2f4ba2'] : ['#6e06f2', '#e947f5', '#2f4ba2']}
-          enabledWaves={['top', 'middle', 'bottom']}
-          lineCount={[8, 6, 4]}
-          animationSpeed={0.5}
-          interactive={true}
-          mixBlendMode="screen"
-        />
-      </div>
-
       <div className="welcome-content relative z-10">
         <div className="welcome-hello-container">
           <div className="welcome-hello-wrapper">

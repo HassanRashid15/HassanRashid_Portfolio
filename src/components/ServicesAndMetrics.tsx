@@ -29,7 +29,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, technolog
     const isInView = useInView(ref, { once: true, amount: 0.3 });
 
     // Map icon names to React Icon components
-    const iconMap: { [key: string]: React.ComponentType<any> } = {
+    const iconMap: { [key: string]: React.ComponentType<{ size?: number; style?: React.CSSProperties; className?: string }> } = {
         'FaShieldAlt': FaShieldAlt,
         'FaCheckCircle': FaCheckCircle,
         'FaReact': FaReact,
@@ -51,7 +51,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, technolog
             whileHover={{ scale: 1.02, boxShadow: '0 0 40px rgba(0,255,255,0.2)' }}
             transition={{ duration: 0.6 }}
         >
-            {IconComponent && (
+            {/* {IconComponent && (
                 <motion.div
                     className="mb-4"
                     initial={{ opacity: 0, scale: 0.8 }}
@@ -63,9 +63,9 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, technolog
                         style={{ color }} 
                     />
                 </motion.div>
-            )}
-            <div className={`h-1 w-12 rounded-full mb-2 transition-all duration-300 group-hover:w-16`} style={{ backgroundColor: color }}></div>
+            )} */}
             <h3 className="text-xl font-bold text-white mb-2 mt-4">{title}</h3>
+            {/* <div className={`h-1 w-12 rounded-full mb-2 transition-all duration-300 group-hover:w-16`} style={{ backgroundColor: color }}></div> */}
             <p className="text-gray-300 text-sm mb-4">{description}</p>
             {technologies && (
                 <div className="flex flex-wrap gap-1.5 mt-3">
@@ -100,7 +100,7 @@ const Metric: React.FC<MetricProps> = ({ value, label, color, icon }) => {
     const isInView = useInView(ref, { once: true, amount: 0.5 });
 
     // Map icon names to React Icon components
-    const iconMap: { [key: string]: React.ComponentType<any> } = {
+    const iconMap: { [key: string]: React.ComponentType<{ size?: number; style?: React.CSSProperties; className?: string }> } = {
         'FaShieldAlt': FaShieldAlt,
         'FaCheckCircle': FaCheckCircle,
         'FaReact': FaReact,

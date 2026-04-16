@@ -23,7 +23,7 @@ export default function QRCodePage() {
         <div className="space-y-4 text-sm">
           <div className="bg-gray-900 p-4 rounded-lg">
             <p className="text-gray-400 mb-2">Direct URL:</p>
-            <p className="font-mono text-blue-400 break-all">
+            <p className="font-mono text-green-400 break-all">
               http://192.168.1.7:3000
             </p>
           </div>
@@ -37,7 +37,7 @@ export default function QRCodePage() {
         <div className="mt-8">
           <a
             href="/"
-            className="inline-block bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg transition-colors"
+            className="inline-block bg-green-600 hover:bg-green-700 px-6 py-3 rounded-lg transition-colors"
           >
             ← Back to Portfolio
           </a>

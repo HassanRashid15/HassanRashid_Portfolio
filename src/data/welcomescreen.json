@@ -14,7 +14,6 @@
     "defaultLanguage": "ar"
   },
   "languages": [
-
     {
       "text": "Hello",
       "lang": "English",
@@ -51,7 +50,7 @@
       "lang": "Arabic",
       "code": "ar",
       "default": true
-  },
+    },
     {
       "text": "Guten Tag",
       "lang": "German",
@@ -99,7 +98,7 @@
       "primaryHover": "var(--primary-color-hover)",
       "text": "var(--text-color)",
       "textSecondary": "var(--text-secondary)",
-      "buttonShadow": "rgba(110, 6, 242, 0.3)"
+      "buttonShadow": "rgba(18, 183, 106, 0.3)"
     }
   }
 }
