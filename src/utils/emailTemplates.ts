@@ -12,7 +12,7 @@ interface EmailData {
 export const getUserConfirmationEmail = (data: EmailData) => ({
   subject: `Meeting Scheduled - ${format(data.dateTime, "EEEE, MMMM d, yyyy")} at ${format(data.dateTime, "h:mm a")}`,
   htmlContent: `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <div style="font-family: 'Product Sans'; max-width: 600px; margin: 0 auto; padding: 20px;">
       <div style="text-align: center; margin-bottom: 30px;">
         <img src="https://your-domain.com/src/Assets/weblogo.png" alt="${data.senderName} Logo" style="max-width: 120px; height: auto;" />
       </div>
@@ -43,7 +43,7 @@ export const getUserConfirmationEmail = (data: EmailData) => ({
 export const getOwnerNotificationEmail = (data: EmailData) => ({
   subject: `New Meeting Scheduled: ${data.name} - ${format(data.dateTime, "MMM d, h:mm a")}`,
   htmlContent: `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <div style="font-family: 'Product Sans'; max-width: 600px; margin: 0 auto; padding: 20px;">
       <div style="text-align: center; margin-bottom: 30px;">
         <img src="https://your-domain.com/src/Assets/weblogo.png" alt="Portfolio Logo" style="max-width: 120px; height: auto;" />
       </div>

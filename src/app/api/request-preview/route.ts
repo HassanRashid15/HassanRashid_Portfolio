@@ -2,6 +2,20 @@ import { NextResponse } from "next/server";
 import axios from "axios";
 import projects from "@/data/projects.json";
 
+interface Project {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  tags: string[];
+  image: string;
+  live?: string;
+  github?: string;
+  logo: string;
+  resultScreenshots: string[];
+  caseStudy?: Record<string, unknown>;
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -21,7 +35,7 @@ export async function POST(request: Request) {
     }
 
     // Find project data to get image
-    const project = projects.find((p: any) => p.id === projectId);
+    const project = projects.find((p: Project) => p.id === projectId);
     const projectImage = project?.image || "";
 
     // Prepare email data
@@ -38,7 +52,7 @@ export async function POST(request: Request) {
       ],
       subject: `New Live Preview Request: ${projectTitle}`,
       htmlContent: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+        <div style="font-family: 'Product Sans'; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px;">New Live Preview Request</h2>
           
           ${projectImage ? `

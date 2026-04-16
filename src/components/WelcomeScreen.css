@@ -30,7 +30,6 @@ html.welcome-screen-active::-webkit-scrollbar {
   justify-content: center;
   opacity: 1;
   transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  background: radial-gradient(circle at center, #ffffff 0%, #f0f0f0 100%);
   overflow: hidden;
 }
 
@@ -39,11 +38,15 @@ html.welcome-screen-active::-webkit-scrollbar {
 }
 
 .welcome-screen::before {
-  content: "";
+  content: '';
   position: absolute;
   width: 150%;
   height: 150%;
-  background: radial-gradient(circle at center, var(--primary-color, #6e06f2) 0%, transparent 70%);
+  background: radial-gradient(
+    circle at center,
+    var(--primary-color, #12b76a) 0%,
+    transparent 70%
+  );
   opacity: 0.05;
   top: 50%;
   left: 50%;
@@ -128,17 +131,17 @@ html.welcome-screen-active::-webkit-scrollbar {
 }
 
 .welcome-continue-btn {
-padding: 0.4rem 5rem;
-    font-size: 1.2rem;
+  padding: 0.4rem 5rem;
+  font-size: 1.2rem;
   font-weight: 600;
   color: white;
-  background: var(--primary-color, #6e06f2);
+  background: var(--primary-color, #12b76a);
   border: 1px solid transparent;
   border-radius: 100px;
   cursor: pointer;
   opacity: 0;
   transform: translateY(20px);
-  box-shadow: 0 10px 30px rgba(110, 6, 242, 0.4);
+  box-shadow: 0 10px 30px rgba(18, 183, 106, 0.35);
   will-change: opacity, transform, box-shadow;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   position: relative;
@@ -146,16 +149,18 @@ padding: 0.4rem 5rem;
 }
 
 .welcome-continue-btn::after {
-  content: "";
+  content: '';
   position: absolute;
   top: 0;
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg,
-      transparent,
-      rgba(255, 255, 255, 0.2),
-      transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
   transition: 0.5s;
 }
 
@@ -164,10 +169,10 @@ padding: 0.4rem 5rem;
 }
 
 .welcome-continue-btn:hover {
-  background: var(--primary-color, #6e06f2);
+  background: var(--primary-color, #12b76a);
   color: white;
   transform: translateY(-5px) scale(1.05);
-  box-shadow: 0 15px 40px rgba(110, 6, 242, 0.5);
+  box-shadow: 0 15px 40px rgba(18, 183, 106, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.2);
   letter-spacing: 0.1em;
 }

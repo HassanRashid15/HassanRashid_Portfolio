@@ -6,6 +6,7 @@ export { MessageBubble } from './MessageBubble';
 export { TypingIndicator } from './TypingIndicator';
 export { ChatInput } from './ChatInput';
 export { EmailModal } from './EmailModal';
+export { AnimatedCapsules } from './AnimatedCapsules';
 
 // Hooks
 export { useChatbot } from './hooks/useChatbot';

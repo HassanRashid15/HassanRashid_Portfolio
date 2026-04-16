@@ -7,6 +7,7 @@ export const useChatbot = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isEmailModalOpen, setIsEmailModalOpen] = useState<boolean>(false);
   const [hasModalOpen, setHasModalOpen] = useState<boolean>(false);
+  const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
@@ -74,7 +75,7 @@ export const useChatbot = () => {
       responseType = 'inappropriate';
     }
     // Check for "who is hassan" questions
-    else if (message.match(/^(who is hassan|who\'s hassan|tell me about hassan|what is hassan)/)) {
+    else if (message.match(/^(who is hassan|who's hassan|tell me about hassan|what is hassan)/)) {
       response = knowledgeBase.who_is_hassan[Math.floor(Math.random() * knowledgeBase.who_is_hassan.length)];
       responseType = 'who_is_hassan';
     }
@@ -99,7 +100,7 @@ export const useChatbot = () => {
       responseType = 'goodbye';
     }
     // Check for "how are you"
-    else if (message.match(/^(how are you|how are you doing|how\'s it going|what\'s up)/)) {
+    else if (message.match(/^(how are you|how are you doing|how's it going|what's up)/)) {
       response = knowledgeBase.how_are_you[Math.floor(Math.random() * knowledgeBase.how_are_you.length)];
       responseType = 'how_are_you';
     }
@@ -191,7 +192,7 @@ export const useChatbot = () => {
     
     // Default suggestions for new conversations
     return quickButtons;
-  }, [messages.length]);
+  }, [messages]);
 
   // Get action buttons
   const getActionButtons = useCallback((responseType: string): ActionButton[] => {
@@ -370,6 +371,8 @@ export const useChatbot = () => {
 
   // Close on escape key
   useEffect(() => {
+    const currentTimer = closeTimerRef.current;
+    
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (isEmailModalOpen) {
@@ -383,8 +386,8 @@ export const useChatbot = () => {
     document.addEventListener('keydown', handleEscape);
     return () => {
       document.removeEventListener('keydown', handleEscape);
-      if (closeTimerRef.current) {
-        clearTimeout(closeTimerRef.current);
+      if (currentTimer) {
+        clearTimeout(currentTimer);
       }
     };
   }, [isOpen, isEmailModalOpen]);
@@ -396,6 +399,8 @@ export const useChatbot = () => {
     isEmailModalOpen,
     setIsEmailModalOpen,
     hasModalOpen,
+    isExpanded,
+    setIsExpanded,
     messages,
     inputValue,
     setInputValue,

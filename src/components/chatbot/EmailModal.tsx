@@ -54,7 +54,7 @@ export const EmailModal: React.FC<EmailModalProps> = ({
                 value={emailForm.clientEmail}
                 onChange={(e) => setEmailForm({ ...emailForm, clientEmail: e.target.value })}
                 placeholder="your.email@example.com"
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
               />
             </div>
 
@@ -69,7 +69,7 @@ export const EmailModal: React.FC<EmailModalProps> = ({
                 value={emailForm.subject}
                 onChange={(e) => setEmailForm({ ...emailForm, subject: e.target.value })}
                 placeholder="Portfolio Inquiry"
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
               />
             </div>
 
@@ -84,7 +84,7 @@ export const EmailModal: React.FC<EmailModalProps> = ({
                 value={emailForm.message}
                 onChange={(e) => setEmailForm({ ...emailForm, message: e.target.value })}
                 placeholder="Hi Hassan,\n\nI'm interested in your services..."
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none"
               />
             </div>
           </div>
@@ -92,7 +92,7 @@ export const EmailModal: React.FC<EmailModalProps> = ({
           <button
             type="submit"
             disabled={isSendingEmail}
-            className="w-full mt-6 py-3 px-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl 
+            className="w-full mt-6 py-3 px-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-xl 
               hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 
               flex items-center justify-center space-x-2"
           >
