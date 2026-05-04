@@ -15,8 +15,16 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"Product Sans"'],
-        mono: ['"Product Sans"'],
+        sans: [
+          '"Product Sans"',
+          "Inter",
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          '"Segoe UI"',
+          "sans-serif",
+        ],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", '"Liberation Mono"', '"Courier New"', "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",

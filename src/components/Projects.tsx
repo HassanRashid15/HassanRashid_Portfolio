@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { CaseStudyModal } from "./CaseStudyModal";
 import projectsData from "@/data/projects.json";
 import { getProjectForModal } from "@/lib/project-data";
+import { ScrollFloatText } from "@/components/ScrollFloatText";
+import ShinyText from "./ShinyText";
 
 // TypeScript interfaces for better type safety
 interface Project {
@@ -175,14 +177,14 @@ export function Projects() {
                 stiffness: 80,
                 damping: 12
               }}
-              className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 text-white flex items-center justify-center "
+              className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 text-white flex flex-wrap items-center justify-center gap-x-2"
             >
-              Featured
-              <motion.span
-                className="text-primary glow-text inline-block"
-              >
-                Projects
-              </motion.span>
+              <ScrollFloatText
+                segments={[
+                  { text: "Featured" },
+                  { text: "Projects", className: "text-primary glow-text" },
+                ]}
+              />
             </motion.h2>
 
             <motion.p
@@ -482,9 +484,19 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                   transition={{ duration: 0.3, delay: 0.4 }}
                   className="inline-flex items-center gap-2 w-full"
                 >
-                  <span className="px-4 py-1.5 text-xs font-normal uppercase tracking-wider bg-gradient-to-r from-primary/20 to-accent/20 text-white rounded-full border border-primary/30">
-                    Featured Project
-                  </span>
+                  <ShinyText
+                    text="Featured Project"
+                    speed={2}
+                    delay={0}
+                    color="#ffffff"
+                    shineColor="#10b981"
+                    spread={100}
+                    direction="left"
+                    yoyo={false}
+                    pauseOnHover={false}
+                    disabled={false}
+                    className="px-4 py-1.5 text-xs font-normal uppercase tracking-wider bg-gradient-to-r from-primary/20 to-accent/20 text-white rounded-full border border-primary/30"
+                  />
                 </motion.div>
 
                 {/* Title - Enhanced */}
@@ -499,8 +511,20 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                       />
                     </div>
                   )}
-                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-white transition-all duration-500">
-                    {project.title}<span className="text-primary" >.</span>
+                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-white transition-all duration-500 flex flex-wrap items-center gap-x-2">
+                    <ShinyText
+                      text={project.title + "."}
+                      speed={2}
+                      delay={0}
+                      color="#ffffff"
+                      shineColor="#10b981"
+                      spread={100}
+                      direction="left"
+                      yoyo={false}
+                      pauseOnHover={false}
+                      disabled={false}
+                    /><span className="text-primary">.</span>
+                    
                   </h3>
                 </div>
 
@@ -508,7 +532,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-[2px] bg-gradient-to-r from-primary to-accent rounded-full" />
                   <p className="text-lg md:text-xl text-white font-semibold">
-                    {project.subtitle}
+                    <ScrollFloatText text={project.subtitle} />
                   </p>
                 </div>
 

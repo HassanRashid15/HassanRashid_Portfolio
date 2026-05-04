@@ -43,7 +43,7 @@ export default function RootLayout({
               }
               
               body {
-                font-family: "Product Sans";
+                font-family: "Product Sans", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
                 line-height: 1.5;
                 -webkit-font-smoothing: antialiased;
                 -moz-osx-font-smoothing: grayscale;

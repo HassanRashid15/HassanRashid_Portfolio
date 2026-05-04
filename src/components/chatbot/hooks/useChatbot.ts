@@ -3,12 +3,7 @@ import { Message, QuickButton, ActionButton, EmailForm } from '../types';
 import { knowledgeBase, quickButtons, WHATSAPP_PHONE } from '../constants';
 
 export const useChatbot = () => {
-  // State
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [isEmailModalOpen, setIsEmailModalOpen] = useState<boolean>(false);
-  const [hasModalOpen, setHasModalOpen] = useState<boolean>(false);
-  const [isExpanded, setIsExpanded] = useState<boolean>(false);
-  const [messages, setMessages] = useState<Message[]>([
+  const initialMessages: Message[] = [
     {
       id: '1',
       text: "Hi! 👋 I'm Hassan's assistant. How can I assist you today?",
@@ -21,7 +16,14 @@ export const useChatbot = () => {
       isUser: false,
       timestamp: new Date(),
     },
-  ]);
+  ];
+
+  // State
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isEmailModalOpen, setIsEmailModalOpen] = useState<boolean>(false);
+  const [hasModalOpen, setHasModalOpen] = useState<boolean>(false);
+  const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [inputValue, setInputValue] = useState<string>('');
   const [isTyping, setIsTyping] = useState<boolean>(false);
   const [isUserTyping, setIsUserTyping] = useState<boolean>(false);
@@ -54,6 +56,25 @@ export const useChatbot = () => {
     };
     setMessages(prev => [...prev, newMessage]);
   }, [generateMessageId]);
+
+  const resetConversation = useCallback(() => {
+    setMessages([
+      {
+        id: '1',
+        text: "Hi! 👋 I'm Hassan's assistant. How can I assist you today?",
+        isUser: false,
+        timestamp: new Date(),
+      },
+      {
+        id: '2',
+        text: "You can ask me about:",
+        isUser: false,
+        timestamp: new Date(),
+      },
+    ]);
+    setInputValue('');
+    setIsTyping(false);
+  }, []);
 
   // Get bot response
   const getBotResponse = (userMessage: string) => {
@@ -297,26 +318,12 @@ export const useChatbot = () => {
         addMessage('Thank you for chatting! Feel free to reach out anytime. 😊', false);
         setTimeout(() => {
           // Clear conversation and reset to initial state
-          setMessages([
-            {
-              id: '1',
-              text: "Hi! 👋 I'm Hassan's assistant. How can I assist you today?",
-              isUser: false,
-              timestamp: new Date(),
-            },
-            {
-              id: '2',
-              text: "You can ask me about:",
-              isUser: false,
-              timestamp: new Date(),
-            },
-          ]);
-          setInputValue('');
+          resetConversation();
           setIsOpen(false);
         }, 2000);
         break;
     }
-  }, [addMessage, handleUserMessage]);
+  }, [addMessage, handleUserMessage, resetConversation]);
 
   // Handle quick button click
   const handleQuickButton = useCallback((action: string) => {
@@ -429,5 +436,6 @@ export const useChatbot = () => {
     handleActionButton,
     handleQuickButton,
     scrollToBottom,
+    resetConversation,
   };
 };

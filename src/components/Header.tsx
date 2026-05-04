@@ -1,14 +1,14 @@
 "use client";
 
 import { motion, useMotionTemplate, useScroll, useTransform } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { useState, useCallback, memo } from "react";
+import { memo } from "react";
 import Link from "next/link";
 import { TbMessageCircle } from "react-icons/tb";
-import { useRouter } from "next/navigation";
-import { handleSmoothScrollWithRouter } from "@/lib/smooth-scroll";
+import { useRouter, usePathname } from "next/navigation";
+import { handleSmoothScrollWithRouter, smoothScroll } from "@/lib/smooth-scroll";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { cn } from "@/lib/utils";
+import StaggeredMenu from "./StaggeredMenu";
 
 const SCROLL_SECTION_IDS = ["about", "projects", "skills", "testimonials", "contact"] as const;
 
@@ -19,6 +19,45 @@ const navLinks = [
   { href: "/#testimonials", label: "Testimonials", sectionId: "testimonials" },
 ] as const;
 
+const mobileMenuItems = [
+  { 
+    label: 'About', 
+    ariaLabel: 'Learn about us', 
+    link: '/#about',
+    sectionId: 'about'
+  },
+  { 
+    label: 'Projects', 
+    ariaLabel: 'View our projects', 
+    link: '/#projects',
+    sectionId: 'projects'
+  },
+  { 
+    label: 'Skills', 
+    ariaLabel: 'View our skills', 
+    link: '/#skills',
+    sectionId: 'skills'
+  },
+  { 
+    label: 'Testimonials', 
+    ariaLabel: 'Read testimonials', 
+    link: '/#testimonials',
+    sectionId: 'testimonials'
+  },
+  { 
+    label: 'Contact', 
+    ariaLabel: 'Get in touch', 
+    link: '/#contact',
+    sectionId: 'contact'
+  }
+];
+
+const socialItems = [
+  { label: 'Twitter', link: 'https://twitter.com' },
+  { label: 'GitHub', link: 'https://github.com' },
+  { label: 'LinkedIn', link: 'https://linkedin.com' }
+];
+
 const navLinkClass = (active: boolean) =>
   cn(
     "link link--metis relative text-sm font-medium capitalize tracking-wide transition-colors duration-300",
@@ -26,10 +65,24 @@ const navLinkClass = (active: boolean) =>
   );
 
 export const Header = memo(function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
   const activeSectionId = useScrollSpy(SCROLL_SECTION_IDS);
   const { scrollY } = useScroll();
+
+  const handleMobileMenuNavigation = (href: string) => {
+    if (href.startsWith("/#") || href.startsWith("#")) {
+      const targetId = href.replace("/", "");
+      if (window.location.pathname === "/") {
+        smoothScroll(targetId);
+        window.history.pushState(null, "", href);
+      } else {
+        router.push(href);
+      }
+      return;
+    }
+    router.push(href);
+  };
 
   // Continuous scroll-driven values (works both directions in real-time).
   const compactProgress = useTransform(scrollY, [0, 220], [0, 1], { clamp: true });
@@ -40,19 +93,19 @@ export const Header = memo(function Header() {
   const navBorderOpacity = useTransform(compactProgress, [0, 1], [0.02, 0.2]);
   const navBackgroundOpacity = useTransform(compactProgress, [0, 1], [0.03, 0.09]);
   const navShadowOpacity = useTransform(compactProgress, [0, 1], [0.05, 0.28]);
+  const logoWidth = useTransform(compactProgress, [0, 1], [120, 80]);
+  const logoHeight = useTransform(compactProgress, [0, 1], [36, 30]);
 
   const navWidth = useMotionTemplate`clamp(320px, ${navWidthVw}vw, ${navMaxWidthPx}px)`;
   const navBorderColor = useTransform(navBorderOpacity, (value) => `rgba(255, 255, 255, ${value})`);
   const navBackground = useTransform(navBackgroundOpacity, (value) => `rgba(255, 255, 255, ${value})`);
   const navShadow = useTransform(navShadowOpacity, (value) => `0 10px 28px rgba(0, 0, 0, ${value})`);
-
-  const toggleMobileMenu = useCallback(() => {
-    setMobileMenuOpen(prev => !prev);
-  }, []);
-
-  const closeMobileMenu = useCallback(() => {
-    setMobileMenuOpen(false);
-  }, []);
+  // Check if we're on a project-related page to mark Projects nav as active
+  const isProjectPage = pathname.startsWith('/project-detail');
+  const activeMobileItemIndex = mobileMenuItems.findIndex((item) => {
+    if (isProjectPage && item.sectionId === 'projects') return true;
+    return item.sectionId === activeSectionId;
+  });
 
   return (
     <motion.header
@@ -73,8 +126,7 @@ export const Header = memo(function Header() {
           WebkitBackdropFilter: "blur(14px)",
         }}
         className={cn(
-          "w-full rounded-full mx-auto py-3 md:py-2.5 border flex items-center justify-between transition-all duration-300 min-h-[52px] md:min-h-[56px]"
-          
+          "w-full rounded-full mx-auto py-2 md:py-2 border flex items-center justify-between transition-all duration-300 min-h-[48px] md:min-h-[52px] pl-0 md:pl-0"
         )}
       >
         <Link
@@ -82,14 +134,13 @@ export const Header = memo(function Header() {
           className="flex items-center shrink-0 ps-1.5 pe-2 min-w-0"
           aria-label="Go to homepage"
         >
-          <img
+          <motion.img
             src="/Assets/projectImage/NavLogo.png"
             alt=""
-            width={160}
-            height={64}
+            style={{ width: logoWidth, height: logoHeight }}
             decoding="async"
             draggable={false}
-            className="h-8 w-auto max-h-9 md:h-9 md:max-h-10 max-w-[7.5rem] md:max-w-[8.5rem] object-contain object-left block"
+            className="object-contain object-left block"
           />
           {/* <span className="text-lg font-bold text-gradient">Dev</span> */}
         </Link>
@@ -97,7 +148,8 @@ export const Header = memo(function Header() {
         {/* Desktop Nav */}
         <ul className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => {
-            const isActive = activeSectionId === link.sectionId;
+            const isActive = activeSectionId === link.sectionId || 
+                            (isProjectPage && link.sectionId === 'projects');
             return (
               <li key={link.href}>
                 <Link
@@ -137,57 +189,32 @@ export const Header = memo(function Header() {
             />
           </Link>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={toggleMobileMenu}
-            className="md:hidden p-2 rounded-full text-white"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? (
-              <X className="w-5 h-5" />
-            ) : (
-              <Menu className="w-5 h-5" />
-            )}
-          </button>
+          {/* Mobile Staggered Menu */}
+          <div className="md:hidden">
+            <StaggeredMenu
+              position="right"
+              items={mobileMenuItems.map(item => ({
+                ...item,
+                onClick: () => {
+                  handleMobileMenuNavigation(item.link!);
+                }
+              }))}
+              socialItems={socialItems}
+              displaySocials={true}
+              displayItemNumbering={true}
+              menuButtonColor="#ffffff"
+              openMenuButtonColor="#111111"
+              changeMenuColorOnOpen={true}
+              colors={['#9BE7C4', '#12B76A']}
+              logoUrl="/Assets/projectImage/NavLogo.png"
+              activeItemIndex={activeMobileItemIndex >= 0 ? activeMobileItemIndex : null}
+              accentColor="#12B76A"
+              onMenuOpen={() => console.log('Mobile menu opened')}
+              onMenuClose={() => console.log('Mobile menu closed')}
+            />
+          </div>
         </div>
       </motion.nav>
-
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          className="md:hidden glass mt-2 rounded-2xl p-4 max-w-5xl mx-auto"
-        >
-          <ul className="flex flex-col gap-4">
-            {navLinks.map((link) => {
-              const isActive = activeSectionId === link.sectionId;
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    aria-current={isActive ? "location" : undefined}
-                    onClick={(e) => {
-                      if (link.href.startsWith("/#") || link.href.startsWith("#")) {
-                        handleSmoothScrollWithRouter(e, link.href, router);
-                      }
-                      closeMobileMenu();
-                    }}
-                    className={cn(
-                      "link link--metis relative py-2 text-sm font-medium tracking-wide transition-colors duration-300",
-                      isActive ? "text-primary" : "text-white hover:text-primary"
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </motion.div>
-      )}
-
 
     </motion.header>
   );

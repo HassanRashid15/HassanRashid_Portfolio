@@ -4,9 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { Header } from '../Header'
 
 // Mock the hooks and utilities
-jest.mock('../../hooks/use-scroll-spy', () => ({
-  useScrollSpy: jest.fn(() => 'about')
-}))
+jest.mock('../../hooks/use-scroll-spy')
 
 jest.mock('../../lib/smooth-scroll', () => ({
   handleSmoothScrollWithRouter: jest.fn()
@@ -20,7 +18,23 @@ jest.mock('next/navigation', () => ({
     back: jest.fn(),
     forward: jest.fn(),
     prefetch: jest.fn(),
-  }))
+  })),
+  usePathname: jest.fn(() => '/')
+}))
+
+jest.mock('gsap', () => ({
+  gsap: {
+    timeline: jest.fn(() => ({
+      to: jest.fn().mockReturnThis(),
+      fromTo: jest.fn().mockReturnThis(),
+      set: jest.fn().mockReturnThis(),
+      kill: jest.fn()
+    })),
+    to: jest.fn(),
+    fromTo: jest.fn(),
+    set: jest.fn(),
+    kill: jest.fn()
+  }
 }))
 
 describe('Header Component', () => {
@@ -44,10 +58,11 @@ describe('Header Component', () => {
   it('renders navigation links', () => {
     render(<Header />)
     
-    expect(screen.getByText('About')).toBeInTheDocument()
-    expect(screen.getByText('Projects')).toBeInTheDocument()
-    expect(screen.getByText('Skills')).toBeInTheDocument()
-    expect(screen.getByText('Testimonials')).toBeInTheDocument()
+    // Check for desktop navigation links using getAllByText to handle multiple elements
+    expect(screen.getAllByText('About')).toHaveLength(2) // Desktop + Mobile
+    expect(screen.getAllByText('Projects')).toHaveLength(2) // Desktop + Mobile
+    expect(screen.getAllByText('Skills')).toHaveLength(2) // Desktop + Mobile
+    expect(screen.getAllByText('Testimonials')).toHaveLength(2) // Desktop + Mobile
   })
 
   it('renders contact icon', () => {
@@ -69,7 +84,9 @@ describe('Header Component', () => {
     render(<Header />)
     
     const menuButton = screen.getByLabelText('Toggle menu')
-    expect(menuButton.querySelector('.lucide-menu')).toBeInTheDocument()
+    // Check for the menu icon (StaggeredMenu uses custom icon structure)
+    expect(menuButton.querySelector('.sm-icon-line')).toBeInTheDocument()
+    expect(menuButton.querySelector('.sm-icon-line--vertical')).toBeInTheDocument()
   })
 
   it('toggles mobile menu when button is clicked', async () => {
@@ -79,13 +96,13 @@ describe('Header Component', () => {
     const menuButton = screen.getByLabelText('Toggle menu')
     
     // Initially the menu button should show menu icon
-    expect(menuButton.querySelector('.lucide-menu')).toBeInTheDocument()
+    expect(menuButton.querySelector('.sm-icon')).toBeInTheDocument()
     
     // Click to open
     await user.click(menuButton)
     
-    // Should show close icon instead
-    expect(menuButton.querySelector('.lucide-x')).toBeInTheDocument()
+    // Menu should be open (check for panel visibility)
+    expect(screen.getByLabelText('Toggle menu')).toHaveAttribute('aria-expanded', 'true')
   })
 
   it('has proper accessibility attributes', () => {
@@ -125,7 +142,8 @@ describe('Header Component', () => {
     
     render(<Header />)
     
-    const aboutLink = screen.getByText('About')
+    // Find the About link in desktop navigation (not in mobile menu)
+    const aboutLink = screen.getByRole('link', { name: 'About' })
     await user.click(aboutLink)
     
     expect(handleSmoothScrollWithRouter).toHaveBeenCalled()
@@ -135,15 +153,23 @@ describe('Header Component', () => {
     const user = userEvent.setup()
     render(<Header />)
     
-    // Open mobile menu
+    // Open mobile menu first
     const menuButton = screen.getByLabelText('Toggle menu')
     await user.click(menuButton)
     
-    // Click a link in mobile menu
-    const aboutLink = screen.getAllByText('About')[1] // Mobile version
-    await user.click(aboutLink)
+    // Find and click a link in the mobile menu
+    const aboutLinks = screen.getAllByText('About')
+    const mobileAboutLink = aboutLinks.find(link => 
+      link.closest('.staggered-menu-panel') || link.closest('[data-position]')
+    ) || aboutLinks[aboutLinks.length - 1] // Fallback to last occurrence
     
-    // Menu should close (this is tested by checking if the mobile menu is still visible)
-    // The actual closing logic is handled by the component
+    if (mobileAboutLink) {
+      // Remove pointer-events style to allow clicking
+      mobileAboutLink.style.pointerEvents = 'auto'
+      await user.click(mobileAboutLink)
+    }
+    
+    // The menu should close automatically after clicking a link
+    // This is handled by the StaggeredMenu component's handleItemClick
   })
 })

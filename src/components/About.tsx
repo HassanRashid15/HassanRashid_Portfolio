@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
+import { ScrollFloatText } from "@/components/ScrollFloatText";
 
 const skills = [
   {
@@ -211,9 +212,15 @@ export function About() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 text-white"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 text-white text-center flex flex-wrap items-center justify-center gap-x-2"
           >
-            About <span className="text-primary">Me</span>.
+            <ScrollFloatText
+              segments={[
+                { text: "About" },
+                { text: "Me", className: "text-primary" },
+                { text: ".", className: "text-white" },
+              ]}
+            />
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -238,8 +245,14 @@ export function About() {
                     <div className="space-y-6 sm:space-y-8 text-base sm:text-lg leading-relaxed px-2 sm:px-0"
                       style={{ color: "var(--text-color)" }}>
                       <div className="py-4 mb-6 text-center sm:text-left">
-                        <h2 className="text-xl sm:text-3xl font-bold mb-0 text-white">
-                          My <span className="text-primary">Journey</span>.
+                        <h2 className="text-xl sm:text-3xl font-bold mb-0 text-white flex flex-wrap items-center justify-center sm:justify-start gap-x-2">
+                          <ScrollFloatText
+                            segments={[
+                              { text: "My" },
+                              { text: "Journey", className: "text-primary" },
+                              { text: ".", className: "text-white" },
+                            ]}
+                          />
                         </h2>
                       </div>
 
@@ -272,8 +285,14 @@ export function About() {
 
                   {/* What Makes Me Stand Out */}
                   <div className="w-full text-center sm:text-left">
-                    <h3 className="text-xl sm:text-2xl font-bold mb-8 md:mb-10 text-white">
-                      What Makes Me Stan<span className="text-primary">d Out</span>.
+                    <h3 className="text-xl sm:text-2xl font-bold mb-8 md:mb-10 text-white flex flex-wrap items-center justify-center sm:justify-start gap-x-2">
+                      <ScrollFloatText
+                        segments={[
+                          { text: "What Makes Me Stan" },
+                          { text: "d Out", className: "text-primary" },
+                          { text: ".", className: "text-white" },
+                        ]}
+                      />
                     </h3>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
@@ -300,8 +319,14 @@ export function About() {
               {/* Right Side - Skills Cards */}
               <div ref={rightColumnRef} className="right-column w-full lg:w-1/2 flex flex-col relative overflow-hidden lg:h-full mt-12 lg:mt-0">
                 <div className="sticky top-0 z-10 py-4 mb-6 text-center sm:text-left">
-                  <h3 className="text-xl sm:text-3xl font-bold text-white">
-                    Technical <span className="text-primary">Expertise</span>.
+                  <h3 className="text-xl sm:text-3xl font-bold text-white flex flex-wrap items-center justify-center sm:justify-start gap-x-2">
+                    <ScrollFloatText
+                      segments={[
+                        { text: "Technical" },
+                        { text: "Expertise", className: "text-primary" },
+                        { text: ".", className: "text-white" },
+                      ]}
+                    />
                   </h3>
                 </div>
                 <div className="scroll-content flex-1 overflow-y-auto pr-2 scrollbar-hide rounded-2xl">

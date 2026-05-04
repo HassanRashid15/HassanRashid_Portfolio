@@ -17,6 +17,7 @@ interface ChatbotWindowProps {
   setIsUserTyping: (typing: boolean) => void;
   placeholderText: string;
   onClose: () => void;
+  onClear: () => void;
   onSendMessage: () => void;
   onQuickButtonClick: (action: string) => void;
   onActionButtonClick: (action: string) => void;
@@ -40,6 +41,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
   setIsUserTyping,
   placeholderText,
   onClose,
+  onClear,
   onSendMessage,
   onQuickButtonClick,
   onActionButtonClick,
@@ -56,19 +58,11 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
   return (
     <div
       ref={chatbotWindowRef}
-      className={`fixed right-3 bottom-24 flex flex-col overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-b from-[#070b1d] to-[#050814] text-white shadow-[0_20px_60px_rgba(0,0,0,0.5)] transition-all duration-300 ease-out md:right-6 w-[calc(100vw-1.5rem)] ${isOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0 pointer-events-none'} ${hasModalOpen ? '' : 'z-50'} ${isExpanded ? 'h-[700px] max-w-[450px]' : 'h-[580px] max-w-[390px]'}`}
+      className={`fixed bottom-24 right-3 flex max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-b from-[#070b1d] to-[#050814] text-white shadow-[0_20px_60px_rgba(0,0,0,0.5)] transition-all duration-300 ease-out md:right-6 ${isOpen ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-full opacity-0'} ${hasModalOpen ? '' : 'z-50'} ${isExpanded ? 'h-[700px] w-[560px]' : 'h-[580px] w-[390px]'}`}
       style={{ transform: 'translate3d(0,0,0)', backfaceVisibility: 'hidden' }}
     >
       {/* Header */}
-      <ChatbotHeader onClose={onClose} onExpand={onExpand} isExpanded={isExpanded} isTyping={isTyping} />
-      
-      {/* Test Button */}
-      <button 
-        onClick={onExpand}
-        className="m-2 px-3 py-1 bg-blue-500 text-white rounded text-xs"
-      >
-        Test Expand ({isExpanded ? 'Expanded' : 'Normal'})
-      </button>
+      <ChatbotHeader onClose={onClose} onClear={onClear} onExpand={onExpand} isExpanded={isExpanded} isTyping={isTyping} />
 
       {/* Messages Container */}
       <div className="flex-1 overflow-y-auto px-4 pb-3 pt-5">

@@ -8,7 +8,7 @@ jest.mock('../Hero', () => {
     <section className="min-h-screen flex items-center mt-1 justify-center relative overflow-hidden hero-gradient" role="region">
       <div className="max-w-7xl mx-auto px-4 py-20 pt-0 md:pt-3 relative z-10">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-screen mt-0">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mt-0">
             <div className="text-center lg:text-left order-2 lg:order-1">
               <div className="w-full text-start">
                 <div className="inline-flex items-center gap-2 px-4 py-2 mb-2 glass rounded-full">

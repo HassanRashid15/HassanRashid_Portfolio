@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
+import { ScrollFloatText } from '@/components/ScrollFloatText';
 import { 
   FaShieldAlt, 
   FaCheckCircle, 
@@ -64,7 +65,9 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, technolog
                     />
                 </motion.div>
             )} */}
-            <h3 className="text-xl font-bold text-white mb-2 mt-4">{title}</h3>
+            <h3 className="text-xl font-bold text-white mb-2 mt-4">
+              <ScrollFloatText text={title} />
+            </h3>
             {/* <div className={`h-1 w-12 rounded-full mb-2 transition-all duration-300 group-hover:w-16`} style={{ backgroundColor: color }}></div> */}
             <p className="text-gray-300 text-sm mb-4">{description}</p>
             {technologies && (
@@ -174,8 +177,14 @@ export const ServicesAndMetrics: React.FC = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                     >
-                        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
-                            My <span className="text-gradient">Services</span>.
+                        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white flex flex-wrap items-center gap-x-2">
+                            <ScrollFloatText
+                              segments={[
+                                { text: 'My' },
+                                { text: 'Services', className: 'text-gradient' },
+                                { text: '.', className: 'text-white' },
+                              ]}
+                            />
                         </h2>
                         <p className="text-white/90 text-xl max-w-2xl">
                             Comprehensive solutions tailored to transform your business challenges into opportunities
@@ -205,8 +214,14 @@ export const ServicesAndMetrics: React.FC = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                     >
-                        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
-                            Key <span className="text-gradient">Metrics</span>.
+                        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white flex flex-wrap items-start gap-x-2">
+                            <ScrollFloatText
+                              segments={[
+                                { text: 'Key' },
+                                { text: 'Metrics', className: 'text-gradient' },
+                                { text: '.', className: 'text-white' },
+                              ]}
+                            />
                         </h2>
                         <p className="text-white/90 max-w-2xl text-xl">
                             Quantifiable results that demonstrate expertise and impact

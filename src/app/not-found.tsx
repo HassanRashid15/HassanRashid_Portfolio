@@ -4,13 +4,34 @@ import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import FuzzyText from "@/components/ui/fuzzy-text";
 
 const NotFound = () => {
     return (
         <div className="min-h-screen flex items-center justify-center bg-transparent px-4">
             <div className="text-center">
-                <h1 className="text-9xl font-bold text-primary mb-4">404</h1>
-                <p className="text-2xl font-semibold mb-8">Oops! Page not found</p>
+                <div className="mb-8 flex justify-center">
+                    <FuzzyText 
+                        text="404" 
+                        className="w-[300px] h-[120px]"
+                        fontSize={96}
+                        intensity={3}
+                        speed={0.03}
+                        color="hsl(var(--primary))"
+                        hoverIntensity={6}
+                    />
+                </div>
+                <div className="mb-8 flex justify-center">
+                    <FuzzyText 
+                        text="Oops! Page not found" 
+                        className="w-[400px] h-[60px]"
+                        fontSize={32}
+                        intensity={2}
+                        speed={0.02}
+                        color="hsl(var(--foreground))"
+                        hoverIntensity={4}
+                    />
+                </div>
                 <p className="text-muted-foreground mb-12 max-w-md mx-auto">
                     The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
                 </p>

@@ -18,6 +18,7 @@ describe('ChatInput Component', () => {
     onSendMessage: jest.fn(),
     onQuickButtonClick: jest.fn(),
     quickButtons: mockQuickButtons,
+    isWelcomeState: false,
   }
 
   beforeEach(() => {
