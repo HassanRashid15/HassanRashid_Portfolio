@@ -5,6 +5,7 @@ import { useRef, memo } from "react";
 import { Quote, ExternalLink } from "lucide-react";
 import recommendationsData from "@/data/Recommendations.json";
 import { cn } from "@/lib/utils";
+import { ScrollFloatText } from "@/components/ScrollFloatText";
 import "./Testimonials.css";
 
 const recommendations = recommendationsData.recommendations;
@@ -146,10 +147,16 @@ export const Testimonials = memo(function Testimonials() {
       >
         <motion.div className="mb-12 text-center flex justify-center flex-col" variants={itemVariants}>
           <motion.h2
-            className="text-2xl md:text-3xl lg:text-4xl text-white xl:text-5xl font-bold mb-0 mx-auto text-center"
+            className="text-2xl md:text-3xl lg:text-4xl text-white xl:text-5xl font-bold mb-0 mx-auto text-center flex flex-wrap items-center justify-center gap-x-2"
             variants={itemVariants}
           >
-            What People <span className="text-gradient glow-text">Can Say</span><span>.</span>
+            <ScrollFloatText
+              segments={[
+                { text: "What People" },
+                { text: "Can Say", className: "text-gradient glow-text" },
+                { text: ".", className: "text-white" },
+              ]}
+            />
           </motion.h2>
 
           <motion.p className="text-white/90 max-w-2xl mx-auto text-base md:text-lg" variants={itemVariants}>

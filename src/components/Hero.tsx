@@ -3,12 +3,14 @@ import { Github, Linkedin, Mail, Download } from "lucide-react";
 import Image from "next/image";
 import { FlipWords } from "./FlipWords";
 import { BlurText } from "./BlurText";
+import { ScrollFloatText } from "./ScrollFloatText";
+import CalypsoButton from "./CalypsoButton";
 import * as Tooltip from "@radix-ui/react-tooltip";
 
 export function Hero() {
   return (
     <Tooltip.Provider delayDuration={0}>
-    <section className="min-h-screen flex items-center mt-1 justify-center relative overflow-hidden hero-gradient">
+    <section className="flex items-center justify-center relative overflow-hidden hero-gradient">
       <div className="max-w-7xl mx-auto px-4 py-20 pt-0 md:pt-3 relative z-10">
         <div className="max-w-7xl mx-auto">
           {/* Main Content Grid */}
@@ -70,6 +72,9 @@ export function Hero() {
                 transition={{ delay: 0.3, duration: 0.6 }}
                 className="mb-6"
               >
+                {/* <div className="text-sm md:text-base text-primary/90 text-start mb-2 font-medium">
+                  <ScrollFloatText text="Crafting smooth and immersive web interactions" />
+                </div> */}
                 <div className="text-xl md:text-2xl lg:text-3xl font-medium text-white text-start ">
                   I'm a{" "}
                   <BlurText delay={0.4} duration={0.8} blurAmount={10}>
@@ -93,7 +98,7 @@ export function Hero() {
                 transition={{ delay: 0.4, duration: 0.8 }}
                 className="text-white/90 md:text-base text-start md:text-lg lg:text-xl mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
               >
-                based in Pakistan, specializing in building beautiful, user-centric websites. By integrating AI-powered tools into my development process, I enhance design quality, optimize performance, and deliver modern digital experiences users truly enjoy.
+               focused on building modern, user-centric web experiences. I leverage AI-driven tools to enhance design quality, optimize performance, and deliver fast, engaging digital products.
               </motion.p>
 
               {/* CTA Buttons */}
@@ -107,20 +112,21 @@ export function Hero() {
                   { href: "#contact", text: "Get in Touch", primary: true },
                   { href: "#projects", text: "View My Work", primary: false }
                 ].map((button, index) => (
-                  <motion.a
-                    key={button.text}
-                    href={button.href}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className={`w-full sm:w-auto px-14 py-2.5 rounded-full font-semibold transition-all duration-200 text-center text-base ${
-                      button.primary 
-                        ? 'bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/25 hover:scale-105' 
-                        : 'glass hover:bg-primary/5 border border-primary/20 text-white hover:scale-105'
-                    }`}
-                  >
-                    {button.text}
-                  </motion.a>
-                  
+                  button.primary ? (
+                    <CalypsoButton key={button.text} href={button.href}>
+                      {button.text}
+                    </CalypsoButton>
+                  ) : (
+                    <motion.a
+                      key={button.text}
+                      href={button.href}
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="w-full sm:w-auto px-14 py-2.5 rounded-full font-semibold transition-all duration-200 text-center text-base glass border border-primary border-2 text-white hover:scale-105 hover:bg-primary"
+                    >
+                      {button.text}
+                    </motion.a>
+                  )
                 ))}
                   <Tooltip.Root>
                     <Tooltip.Trigger asChild>
@@ -233,7 +239,7 @@ function CircleImage() {
         <div className="w-full h-full relative transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] rounded-full overflow-hidden group-hover:scale-105">
           {/* Profile image - Optimized for LCP */}
           <Image
-            src="/Assets/Images/portfolioimg.webp"
+            src="/Assets/Images/portfolioimg.svg"
             alt="Profile Image"
             fill
             className="object-cover"

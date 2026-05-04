@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { Suspense } from 'react';
 
 export const metadata: Metadata = {
-    title: "Hire Hassan - Frontend Developer and Designer Consultant | Portfolio",
+    title: "AI-Driven Frontend Developer | React SaaS & Automation | Hire Hassan",
     description: "Personal portfolio showcasing projects, skills, and professional work by Hassan Rashid",
 };
 

@@ -165,7 +165,7 @@ function ProjectDetailContent() {
             <div className="min-h-screen bg-transparent text-foreground selection:bg-primary/30">
                 <Header />
 
-            <main className="pt-24 pb-20 ">
+            <main className="pt-20 pb-20 ">
                 <div className=" mx-auto px-6 max-w-7xl mt-16">
                     {/* Header Section - Matches top of image */}
                     <div className="max-w-7xl mx-auto text-center mb-12">
@@ -295,11 +295,11 @@ function ProjectDetailContent() {
                             </section>
 
                             {/* Pain Points */}
-                            {project.painPoints && project.painPoints.length > 0 && (
+                            {project.caseStudy?.painPoints && project.caseStudy.painPoints.length > 0 && (
                                 <section>
                                     <h2 className="text-2xl font-bold mb-6 text-white">Pain Points<span className='text-primary' >.</span></h2>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-white/90 leading-relaxed">
-                                        {project.painPoints.map((item: string, i: number) => (
+                                        {project.caseStudy.painPoints.map((item: string, i: number) => (
                                             <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg glass">
                                                 <span className="text-primary mt-1 flex-shrink-0">•</span>
                                                 <span>{item}</span>

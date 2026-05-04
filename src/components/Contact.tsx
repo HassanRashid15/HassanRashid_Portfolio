@@ -8,6 +8,7 @@ import { SchedulingCalendar } from "./SchedulingCalendar";
 import { format } from "date-fns";
 import axios from 'axios';
 import { getUserConfirmationEmail, getOwnerNotificationEmail } from '../utils/emailTemplates';
+import { ScrollFloatText } from "@/components/ScrollFloatText";
 
 export function Contact() {
   const ref = useRef(null);
@@ -262,7 +263,7 @@ export function Contact() {
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
-          <motion.div className="text-center mb-8 mx-auto flex justify-center items-center flex-col" variants={itemVariants}>
+          <motion.div className="mb-8 mx-auto flex flex-col max-w-7xl mx-auto" variants={itemVariants}>
             {/* <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
@@ -274,14 +275,20 @@ export function Contact() {
             </motion.div> */}
 
             <motion.h2
-              className="text-2xl md:text-3xl text-white lg:text-4xl xl:text-5xl font-bold mb-0"
+              className="text-2xl md:text-3xl text-white lg:text-4xl xl:text-5xl font-bold mb-4 md:mb-6 flex flex-wrap gap-x-2 text-balance"
               variants={itemVariants}
             >
-              Get in <span className="text-gradient glow-text">Touch</span><span>.</span>
+              <ScrollFloatText
+                segments={[
+                  { text: "Get in" },
+                  { text: "Touch", className: "text-gradient" },
+                  { text: ".", className: "text-white" },
+                ]}
+              />
             </motion.h2>
 
             <motion.p
-              className="text-white/90 max-w-2xl mx-auto text-base md:text-lg"
+              className="text-white/90 text-base md:text-lg"
               variants={itemVariants}
             >
               Have a project in mind or want to collaborate? I'd love to hear from you.
@@ -310,13 +317,19 @@ export function Contact() {
 
                 <div className="relative z-10 flex flex-col items-start py-0 px-2 md:p-12 justify-center h-full">
                   <motion.h3
-                    className="text-xl text-white md:text-3xl font-bold mb-6 flex items-center gap-1"
+                    className="text-xl text-white md:text-3xl font-bold mb-6 flex flex-wrap items-center gap-x-2 gap-y-1"
                     initial={{ opacity: 0, x: -20 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
                     transition={{ delay: 0.4 }}
                   >
-                    <Sparkles className="w-8 h-8 text-primary" />
-                     Let's <span className="text-primary" >Talk<span className="text-white" >.</span></span>
+                    <Sparkles className="w-8 h-8 text-primary shrink-0" />
+                    <ScrollFloatText
+                      segments={[
+                        { text: "Let's" },
+                        { text: "Talk", className: "text-primary" },
+                        { text: ".", className: "text-white" },
+                      ]}
+                    />
                   </motion.h3>
 
                   <motion.p
@@ -600,29 +613,15 @@ export function Contact() {
                           )}
                         </div>
                       </motion.div>
-
                       <motion.button
                         type="submit"
-                        className="w-full px-8 py-4 bg-primary text-primary-foreground rounded-xl font-semibold transition-all flex items-center justify-center gap-2 relative overflow-hidden border-none"
+                        className="button--calypso w-full !px-8 !py-4 !rounded-xl !font-semibold !text-sm"
                         variants={itemVariants}
-                        whileHover={{ scale: 1.02, boxShadow: "0 10px 40px hsl(var(--primary) / 0.4)" }}
+                        whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                       >
-                        <motion.span
-                          className="absolute inset-0 bg-gradient-to-r from-accent to-primary opacity-0"
-                          whileHover={{ opacity: 1 }}
-                          transition={{ duration: 0.3 }}
-                        />
-                        <span className="relative z-10 text-sm">Send Message</span>
-                        <motion.div
-                          className="relative z-10"
-                          // animate={{ x: [0, 5, 0] }}
-                          // transition={{ duration: 1.5, repeat: Infinity }}
-                        >
-                          <AiOutlineSend className="w-5 h-5" />
-                        </motion.div>
+                        <span>Send Message <AiOutlineSend className="w-5 h-5" /></span>
                       </motion.button>
-
                       {/* Test button for debugging */}
                       <motion.button
                         type="button"

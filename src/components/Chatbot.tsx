@@ -48,6 +48,7 @@ const Chatbot: React.FC = memo(() => {
     handleUserMessage,
     handleActionButton,
     handleQuickButton,
+    resetConversation,
   } = useChatbot();
 
   // Use placeholder effect hook
@@ -154,6 +155,7 @@ const Chatbot: React.FC = memo(() => {
         setIsUserTyping={setIsUserTyping}
         placeholderText={placeholderText}
         onClose={() => setIsOpen(false)}
+        onClear={resetConversation}
         onSendMessage={() => handleUserMessage(inputValue)}
         onQuickButtonClick={handleQuickButton}
         onActionButtonClick={handleActionButton}

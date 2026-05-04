@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useRef, useMemo, memo } from "react";
 import { cn } from "@/lib/utils";
+import { ScrollFloatText } from "@/components/ScrollFloatText";
 import "./SkillsMarquee.css";
 
 const skills = [
@@ -136,8 +137,14 @@ export const SkillsMarquee = memo(function SkillsMarquee() {
             {/* <h2 className="text-sm font-semibold text-primary tracking-wide uppercase mb-3">
               03. Skills
             </h2> */}
-            <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white text-center mb-4 tracking-tight">
-              Technologies I Work <span className="text-primary">With<span className="text-white">.</span></span>
+            <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white text-center mb-4 tracking-tight flex flex-wrap items-center justify-center gap-x-2">
+              <ScrollFloatText
+                segments={[
+                  { text: "Technologies I Work" },
+                  { text: "With", className: "text-primary" },
+                  { text: ".", className: "text-white" },
+                ]}
+              />
             </h3>
             <p className="text-base md:text-lg text-white/90">
               Constantly learning and adapting to new technologies to build better solutions.

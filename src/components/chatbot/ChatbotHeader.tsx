@@ -3,12 +3,19 @@ import { Expand, Trash2, X } from 'lucide-react';
 
 interface ChatbotHeaderProps {
   onClose: () => void;
+  onClear: () => void;
   onExpand?: () => void;
   isExpanded?: boolean;
   isTyping?: boolean;
 }
 
-export const ChatbotHeader: React.FC<ChatbotHeaderProps> = ({ onClose, onExpand, isExpanded = false, isTyping = false }) => {
+export const ChatbotHeader: React.FC<ChatbotHeaderProps> = ({
+  onClose,
+  onClear,
+  onExpand,
+  isExpanded = false,
+  isTyping = false,
+}) => {
   return (
     <div className="flex items-center justify-between rounded-t-[26px] border-b border-white/10 px-4 py-3 text-white">
       <div className="flex items-center gap-2">
@@ -19,7 +26,7 @@ export const ChatbotHeader: React.FC<ChatbotHeaderProps> = ({ onClose, onExpand,
       </div>
       <div className="flex items-center gap-1">
         <button
-          onClick={onClose}
+          onClick={onClear}
           className="rounded-md p-1.5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
           aria-label="Clear chat"
           type="button"

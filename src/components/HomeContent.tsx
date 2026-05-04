@@ -39,6 +39,11 @@ const WelcomeScreen = dynamic(() => import("@/components/welcomscreen").then(mod
   ssr: false
 });
 
+const ConstructionOverlay = dynamic(() => import("@/components/ConstructionOverlay").then(mod => ({ default: mod.default })), {
+  loading: () => null,
+  ssr: false
+});
+
 const Providers = dynamic(() => import("@/components/Providers").then(mod => ({ default: mod.Providers })), {
   loading: () => <div className="min-h-screen">Loading...</div>,
   ssr: false
@@ -64,6 +69,7 @@ const Contact = dynamic(() => import("@/components/Contact").then(mod => ({ defa
 export function HomeContent() {
   const [welcomeScreenDismissed, setWelcomeScreenDismissed] = useState(false);
   const [showWelcomeScreen, setShowWelcomeScreen] = useState(false);
+  const [showConstructionOverlay, setShowConstructionOverlay] = useState(false);
   const [isClient, setIsClient] = useState(false);
 
   const scrollToHash = useCallback(() => {
@@ -97,10 +103,14 @@ export function HomeContent() {
     setIsClient(true);
 
     const wasShown = localStorage.getItem('welcomeScreenShown') === 'true';
+    const constructionSeen = localStorage.getItem('constructionOverlaySeen') === 'true';
+
+    console.log('Debug - wasShown:', wasShown, 'constructionSeen:', constructionSeen);
 
     if (!wasShown) {
       setWelcomeScreenDismissed(false);
       setShowWelcomeScreen(true);
+      console.log('Debug - Showing welcome screen');
     } else {
       setWelcomeScreenDismissed(true);
       setShowWelcomeScreen(false);
@@ -109,12 +119,35 @@ export function HomeContent() {
         document.documentElement.classList.remove('welcome-loading');
       }
 
+      // Show construction overlay if not seen before
+      if (!constructionSeen) {
+        console.log('Debug - Will show construction overlay in 1s');
+        setTimeout(() => {
+          console.log('Debug - Showing construction overlay now');
+          setShowConstructionOverlay(true);
+        }, 1000); // Show 1 second after welcome screen would have been
+      }
+
       // Scroll to hash if present
       scrollToHash();
+    }
+
+    // Add keyboard shortcut for testing (Ctrl+Shift+C)
+    const handleKeyPress = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.shiftKey && e.key === 'C') {
+        console.log('Debug - Manual trigger: Ctrl+Shift+C pressed');
+        setShowConstructionOverlay(true);
+      }
+    };
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('keydown', handleKeyPress);
+      return () => window.removeEventListener('keydown', handleKeyPress);
     }
   }, [scrollToHash]);
 
   const handleWelcomeScreenDismiss = useCallback(() => {
+    console.log('Debug - Welcome screen dismissed');
     setWelcomeScreenDismissed(true);
     setShowWelcomeScreen(false);
     localStorage.setItem('welcomeScreenShown', 'true');
@@ -126,11 +159,38 @@ export function HomeContent() {
       // After dismissal, scroll to hash if one was specified
       scrollToHash();
     });
+
+    // Show construction overlay after a short delay
+    const constructionSeen = localStorage.getItem('constructionOverlaySeen') === 'true';
+    console.log('Debug - constructionSeen in dismiss handler:', constructionSeen);
+    if (!constructionSeen) {
+      console.log('Debug - Will show construction overlay in 0.8s');
+      setTimeout(() => {
+        console.log('Debug - Showing construction overlay from dismiss handler');
+        setShowConstructionOverlay(true);
+      }, 800); // Show 0.8 seconds after welcome screen dismissal
+    }
   }, [scrollToHash]);
+
+  const handleConstructionOverlayClose = useCallback(() => {
+    setShowConstructionOverlay(false);
+    localStorage.setItem('constructionOverlaySeen', 'true');
+  }, []);
 
   return (
     <Providers showChatbot={welcomeScreenDismissed} includeThemeProvider={false}>
       <main className="bg-transparent relative">
+        {/* Debug info - remove in production */}
+        {process.env.NODE_ENV === 'development' && (
+          <div className="fixed top-4 left-4 bg-black/80 text-white p-2 rounded text-xs z-[10000]">
+            <div>isClient: {isClient.toString()}</div>
+            <div>showWelcomeScreen: {showWelcomeScreen.toString()}</div>
+            <div>welcomeScreenDismissed: {welcomeScreenDismissed.toString()}</div>
+            <div>showConstructionOverlay: {showConstructionOverlay.toString()}</div>
+            <div className="mt-1 text-yellow-300">Press Ctrl+Shift+C to test overlay</div>
+          </div>
+        )}
+
         {/* Skip to main content link for keyboard navigation */}
         <a
           href="#main-content"
@@ -141,6 +201,14 @@ export function HomeContent() {
 
         {/* Show welcome screen immediately for first-time visitors */}
         {isClient && showWelcomeScreen && <WelcomeScreen onDismiss={handleWelcomeScreenDismiss} />}
+
+        {/* Show construction overlay after welcome screen dismissal */}
+        {isClient && showConstructionOverlay && (
+          <ConstructionOverlay 
+            isVisible={showConstructionOverlay} 
+            onClose={handleConstructionOverlayClose} 
+          />
+        )}
 
         <div
           className={`main-content-wrapper relative z-10 transition-opacity duration-1000 ${welcomeScreenDismissed ? 'opacity-100' : 'opacity-0 pointer-events-none'
