@@ -126,5 +126,8 @@ export default function RootLayout({
   );
 }
 
+export const dynamic = 'auto';
+export const revalidate = 0;
+
 // eslint-disable-next-line react-refresh/only-export-components
 export { metadata } from "./metadata";

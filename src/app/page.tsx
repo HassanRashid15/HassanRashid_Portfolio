@@ -1,11 +1,11 @@
 import { HomeContent } from "@/components/HomeContent";
-import { Metadata } from "next";
 import { Suspense } from 'react';
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-    title: "AI-Driven Frontend Developer | React SaaS & Automation | Hire Hassan",
-    description: "Personal portfolio showcasing projects, skills, and professional work by Hassan Rashid",
-};
+export const metadata = pageMetadata;
+
+export const dynamic = 'auto';
+export const revalidate = 0;
 
 // Loading fallback for SSR
 function LoadingFallback() {

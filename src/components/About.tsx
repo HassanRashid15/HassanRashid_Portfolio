@@ -207,12 +207,12 @@ export function About() {
   return (
     <section id="about" className="technical-skills-section py-8 sm:py-12 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 sm:mb-16 flex flex-col items-center">
+        <div className="mb-12 sm:mb-16 flex flex-col">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 text-white text-center flex flex-wrap items-center justify-center gap-x-2"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 text-white flex flex-wrap items-start justify-start gap-x-2"
           >
             <ScrollFloatText
               segments={[
@@ -245,7 +245,7 @@ export function About() {
                     <div className="space-y-6 sm:space-y-8 text-base sm:text-lg leading-relaxed px-2 sm:px-0"
                       style={{ color: "var(--text-color)" }}>
                       <div className="py-4 mb-6 text-center sm:text-left">
-                        <h2 className="text-xl sm:text-3xl font-bold mb-0 text-white flex flex-wrap items-center justify-center sm:justify-start gap-x-2">
+                        <h2 className="text-xl sm:text-3xl font-bold mb-0 text-white flex flex-wrap items-center justify-start sm:justify-start gap-x-2">
                           <ScrollFloatText
                             segments={[
                               { text: "My" },
@@ -256,27 +256,26 @@ export function About() {
                         </h2>
                       </div>
 
-                    <div className="space-y-6 text-white/90">
-  <p>
-    I began my professional journey as a <span className="font-semibold text-primary">Front-End Intern</span> in 
-    <span className="font-semibold text-primary"> 2024</span> at 
-    <span className="font-semibold text-primary"> Cybernest</span>, where I gained hands-on experience building real-world projects and collaborating within professional development teams.
-  </p>
+                    <div className="space-y-6 text-white/90 !mt-3">
+                      <p>
+                        As a <span className="font-semibold text-primary">Front-End Web Designer</span>, I specialize in creating clean, responsive interfaces that deliver exceptional user experiences across all devices.
+                      </p>
 
-  <p>
-    I'm a <span className="font-semibold text-primary">Front-End Web Designer</span> passionate about creating clean, responsive, and user-focused interfaces that deliver seamless experiences across devices. I also work with <span className="font-semibold text-primary">startup MVPs</span>, helping turn early-stage ideas into functional digital products.
-  </p>
+                      <p>
+                        My professional experience began as a <span className="font-semibold text-primary">Front-End Intern</span> at 
+                        <span className="font-semibold text-primary"> Cybernest</span> in 2024, where I collaborated on real-world projects and honed my development skills.
+                      </p>
 
-  <p>
-    My work includes projects such as <span className="font-semibold text-primary">Buoyant Health</span>, 
-    <span className="font-semibold text-primary"> Jokester</span>, and 
-    <span className="font-semibold text-primary"> Devstitch</span>, where I applied modern design principles to build high-quality front-end solutions.
-  </p>
+                      <p>
+                        I've delivered high-quality solutions for notable projects including <span className="font-semibold text-primary">Buoyant Health</span>, 
+                        <span className="font-semibold text-primary"> Jokester</span>, and 
+                        <span className="font-semibold text-primary"> Devstitch</span>, with expertise in transforming startup MVPs into polished digital products.
+                      </p>
 
-  <p>
-    Currently, I’m seeking opportunities to <span className="font-semibold text-primary">work with companies</span> and expand my skills, while also starting my <span className="font-semibold text-primary">freelancing journey</span> to help individuals bring their ideas to life.
-  </p>
-</div>
+                      <p>
+                        Currently seeking opportunities to contribute to innovative companies while expanding my freelance practice, helping clients transform their vision into functional, user-centric web applications.
+                      </p>
+                    </div>
                     </div>
                   </div>
 
@@ -319,7 +318,7 @@ export function About() {
               {/* Right Side - Skills Cards */}
               <div ref={rightColumnRef} className="right-column w-full lg:w-1/2 flex flex-col relative overflow-hidden lg:h-full mt-12 lg:mt-0">
                 <div className="sticky top-0 z-10 py-4 mb-6 text-center sm:text-left">
-                  <h3 className="text-xl sm:text-3xl font-bold text-white flex flex-wrap items-center justify-center sm:justify-start gap-x-2">
+                  <h3 className="text-xl sm:text-3xl font-bold text-white flex flex-wrap items-center justify-start sm:justify-start gap-x-2">
                     <ScrollFloatText
                       segments={[
                         { text: "Technical" },
@@ -330,7 +329,7 @@ export function About() {
                   </h3>
                 </div>
                 <div className="scroll-content flex-1 overflow-y-auto pr-2 scrollbar-hide rounded-2xl">
-                  <div className="flex flex-col gap-4 sm:gap-6 pb-4">
+                  <div className="flex flex-col gap-4 sm:gap-6 pb-4 mt-3">
                     {skills.map((skill, index) => (
                       <SkillCard key={index} skill={skill} index={index} />
                     ))}

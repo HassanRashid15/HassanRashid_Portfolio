@@ -14,8 +14,41 @@ import { FaFigma, FaReact, FaNodeJs, FaPython, FaAws, FaDocker, FaGitAlt, FaSass
 import { SiTypescript, SiNextdotjs, SiTailwindcss, SiMongodb, SiPostgresql, SiGraphql, SiJest, SiCypress } from "react-icons/si";
 import { Providers } from "@/components/Providers";
 
+export const dynamic = 'auto';
+export const revalidate = 0;
+
 // Define project type
 type ProjectType = 'all' | 'live' | 'figma' | 'ai' | 'request';
+
+// Define project interface
+interface Project {
+    id: string;
+    title: string;
+    description: string;
+    tags: string[];
+    image: string;
+    link: string;
+    client: string;
+    year: string;
+    role: string;
+    category: 'live-projects' | 'figma-converters';
+    clientType: 'individual' | 'organization';
+    about: string[];
+    clientInfo: string[];
+    challenges: string[];
+    results: string[];
+    businessImpact: string[];
+    logo: string | null;
+    resultScreenshots: string[];
+}
+
+interface ProjectCardProps {
+    project: Project;
+    index: number;
+    currentPage: number;
+    projectsPerPage: number;
+    onRequestProjects: string[];
+}
 
 export default function ProjectsPage() {
     const ref = useRef(null);
@@ -253,7 +286,7 @@ export default function ProjectsPage() {
     );
 }
 
-function ProjectCard({ project, index, currentPage, projectsPerPage, onRequestProjects }: any) {
+function ProjectCard({ project, index, currentPage, projectsPerPage, onRequestProjects }: ProjectCardProps) {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-100px" });
     const [modalOpen, setModalOpen] = useState(false);
@@ -379,7 +412,7 @@ function ProjectCard({ project, index, currentPage, projectsPerPage, onRequestPr
 
                         {/* Tags */}
                         <div className="flex flex-wrap gap-2 mb-6">
-                            {project.tags.map((tag: any) => {
+                            {project.tags.map((tag: string) => {
                                 const getTagIcon = (tag: string) => {
                                     switch (tag.toLowerCase()) {
                                         case 'react': return <FaReact className="w-3 h-3" />;

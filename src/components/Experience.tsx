@@ -64,7 +64,7 @@ export function Experience() {
       className="py-20 md:py-24 relative overflow-hidden"
     >
       {/* Background — aligned with Projects / Contact */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
+      {/* <div className="absolute inset-0 -z-10 overflow-hidden">
         <motion.div
           animate={{ x: [0, 60, 0], y: [0, -40, 0] }}
           transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
@@ -76,7 +76,7 @@ export function Experience() {
           className="absolute -bottom-32 -left-32 w-80 h-80 bg-gradient-to-tr from-accent/10 via-primary/8 to-transparent rounded-full blur-3xl"
         />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(110,6,242,0.06),transparent)]" />
-      </div>
+      </div> */}
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div

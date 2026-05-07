@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
         deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
         imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
         qualities: [75, 85],
-        minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
+        minimumCacheTTL: 60 * 60 * 24, // 24 hours instead of 30 days
     },
     // allowedDevOrigins: ["*.replit.dev", "*.repl.co"], // Removed - no longer using Replit
     // Enable compression and optimization
@@ -95,12 +95,31 @@ const nextConfig: NextConfig = {
                     },
                 ],
             },
+            // Allow back/forward cache but prevent stale content
+            {
+                source: '/projects',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'private, max-age=0, must-revalidate',
+                    },
+                ],
+            },
+            {
+                source: '/project-detail',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'private, max-age=0, must-revalidate',
+                    },
+                ],
+            },
             {
                 source: '/Assets/Images/(.*)',
                 headers: [
                     {
                         key: 'Cache-Control',
-                        value: 'public, max-age=31536000, immutable',
+                        value: 'public, max-age=86400, must-revalidate', // 24 hours
                     },
                 ],
             },
@@ -109,7 +128,7 @@ const nextConfig: NextConfig = {
                 headers: [
                     {
                         key: 'Cache-Control',
-                        value: 'public, max-age=31536000, immutable',
+                        value: 'public, max-age=86400, must-revalidate', // 24 hours with revalidation
                     },
                 ],
             },

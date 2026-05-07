@@ -4,6 +4,9 @@ import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import projectData from '@/lib/project-data';
 
+export const dynamic = 'auto';
+export const revalidate = 0;
+
 interface Project {
   id: string;
   title: string;
@@ -101,7 +104,11 @@ function ProjectDetailContent() {
         try {
             await fetch("/api/request-preview", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: { 
+                    "Content-Type": "application/json",
+                    "Cache-Control": "no-cache"
+                },
+                cache: 'no-store',
                 body: JSON.stringify({
                     projectId: project.id,
                     projectTitle: project.title,
