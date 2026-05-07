@@ -16,7 +16,8 @@ const ShinyText = ({
   delay = 0
 }) => {
   const [isPaused, setIsPaused] = useState(false);
-  const progress = useMotionValue(0);
+  const progressX = useMotionValue(0);
+  const progressY = useMotionValue(0);
   const elapsedRef = useRef(0);
   const lastTimeRef = useRef(null);
   const directionRef = useRef(direction === 'left' ? 1 : -1);
@@ -40,51 +41,36 @@ const ShinyText = ({
 
     elapsedRef.current += deltaTime;
 
-    if (yoyo) {
-      const cycleDuration = animationDuration + delayDuration;
-      const fullCycle = cycleDuration * 2;
-      const cycleTime = elapsedRef.current % fullCycle;
+    // Simple left to right movement
+    const cycleDuration = animationDuration + delayDuration;
+    const cycleTime = elapsedRef.current % cycleDuration;
 
-      if (cycleTime < animationDuration) {
-        // Forward animation: 0 -> 100
-        const p = (cycleTime / animationDuration) * 100;
-        progress.set(directionRef.current === 1 ? p : 100 - p);
-      } else if (cycleTime < cycleDuration) {
-        // Delay at end
-        progress.set(directionRef.current === 1 ? 100 : 0);
-      } else if (cycleTime < cycleDuration + animationDuration) {
-        // Reverse animation: 100 -> 0
-        const reverseTime = cycleTime - cycleDuration;
-        const p = 100 - (reverseTime / animationDuration) * 100;
-        progress.set(directionRef.current === 1 ? p : 100 - p);
-      } else {
-        // Delay at start
-        progress.set(directionRef.current === 1 ? 0 : 100);
-      }
+    if (cycleTime < animationDuration) {
+      // Animation phase: 0 -> 100 (left to right)
+      const p = (cycleTime / animationDuration) * 100;
+      progressX.set(p);
     } else {
-      const cycleDuration = animationDuration + delayDuration;
-      const cycleTime = elapsedRef.current % cycleDuration;
-
-      if (cycleTime < animationDuration) {
-        // Animation phase: 0 -> 100
-        const p = (cycleTime / animationDuration) * 100;
-        progress.set(directionRef.current === 1 ? p : 100 - p);
-      } else {
-        // Delay phase - hold at end (shine off-screen)
-        progress.set(directionRef.current === 1 ? 100 : 0);
-      }
+      // Delay phase - hold at end (shine off-screen)
+      progressX.set(100);
     }
+    
+    progressY.set(50); // Keep Y centered
   });
 
   useEffect(() => {
     directionRef.current = direction === 'left' ? 1 : -1;
     elapsedRef.current = 0;
-    progress.set(0);
+    progressX.set(0);
+    progressY.set(0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [direction]);
 
-  // Transform: p=0 -> center -50% (shine off top), p=100 -> center 150% (shine off bottom)
-  const backgroundPosition = useTransform(progress, p => `center ${-50 + p * 2}%`);
+  // Transform for diagonal movement using both X and Y progress
+  const backgroundPosition = useTransform([progressX, progressY], ([x, y]: [number, number]) => {
+    const xPos = -50 + (x * 2); // Convert 0-100 to -50% to 150%
+    const yPos = -50 + (y * 2); // Convert 0-100 to -50% to 150%
+    return `${xPos}% ${yPos}%`;
+  });
 
   const handleMouseEnter = useCallback(() => {
     if (pauseOnHover) setIsPaused(true);
@@ -95,8 +81,8 @@ const ShinyText = ({
   }, [pauseOnHover]);
 
   const gradientStyle = {
-    backgroundImage: `linear-gradient(to bottom, ${color} 0%, ${color} 35%, ${shineColor} 50%, ${color} 65%, ${color} 100%)`,
-    backgroundSize: 'auto 200%',
+    backgroundImage: `linear-gradient(to right, ${color} 0%, ${color} 35%, ${shineColor} 50%, ${color} 65%, ${color} 100%)`,
+    backgroundSize: '200% auto',
     WebkitBackgroundClip: 'text',
     backgroundClip: 'text',
     WebkitTextFillColor: 'transparent',

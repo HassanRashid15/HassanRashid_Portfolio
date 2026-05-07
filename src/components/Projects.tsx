@@ -177,7 +177,7 @@ export function Projects() {
                 stiffness: 80,
                 damping: 12
               }}
-              className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 text-white flex flex-wrap items-center justify-center gap-x-2"
+              className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 text-white flex flex-wrap items-start justify-start gap-x-2"
             >
               <ScrollFloatText
                 segments={[

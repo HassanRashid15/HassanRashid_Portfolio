@@ -50,7 +50,7 @@ const skills = [
   // Backend & Database
   {
     name: "Supabase",
-    icon: "https://logo.svgcdn.com/logos/supabase-icon.svg",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg",
   },
   {
     name: "Firebase",
@@ -90,25 +90,31 @@ const skills = [
   // https://cdn.jsdelivr.net/npm/shadcdn/+esm
 ];
 
+const MemoizedSkillItem = memo(function SkillItem({ skill }: { skill: typeof skills[0] }) {
+  return (
+    <div className="flex flex-col items-center justify-center gap-4 w-40 h-40 border border-border/50 rounded-2xl hover:shadow-lg shadow-lg overflow-hidden backdrop-filter backdrop-blur-sm bg-white/[0.05] group cursor-pointer transition-all duration-300 hover:scale-105">
+      <div className="relative w-16 h-16 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all duration-300 opacity-80 group-hover:opacity-100">
+        <img
+          src={skill.icon}
+          alt={skill.name}
+          className="w-full h-full object-contain"
+          loading="lazy"
+        />
+      </div>
+      <span className="text-md font-medium text-white/90 group-hover:text-primary transition-colors">
+        {skill.name}
+      </span>
+    </div>
+  );
+});
+
+MemoizedSkillItem.displayName = 'SkillItem';
+
 const MemoizedMarqueeGroup = memo(function MarqueeGroup({ items }: { items: typeof skills }) {
   return (
     <div className="flex shrink-0 animate-marquee gap-8 pr-8">
       {items.map((skill) => (
-        <div
-          key={skill.name}
-          className="flex flex-col items-center justify-center gap-4 w-40 h-40 border border-border/50 rounded-2xl hover:shadow-lg shadow-lg overflow-hidden backdrop-filter backdrop-blur-sm bg-white/[0.05] group cursor-pointer transition-all duration-300 hover:scale-105"
-        >
-          <div className="relative w-16 h-16 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all duration-300 opacity-80 group-hover:opacity-100">
-            <img
-              src={skill.icon}
-              alt={skill.name}
-              className="w-full h-full object-contain"
-            />
-          </div>
-          <span className="text-md font-medium text-white/90 group-hover:text-primary transition-colors">
-            {skill.name}
-          </span>
-        </div>
+        <MemoizedSkillItem key={skill.name} skill={skill} />
       ))}
     </div>
   );
