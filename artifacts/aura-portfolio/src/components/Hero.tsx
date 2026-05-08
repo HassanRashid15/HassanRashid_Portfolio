@@ -5,6 +5,7 @@ import { BlurText } from "./BlurText";
 import { ScrollFloatText } from "./ScrollFloatText";
 import CalypsoButton from "./CalypsoButton";
 import * as Tooltip from "@radix-ui/react-tooltip";
+import { MultiLineShiny } from "./MultiLineShiny";
 
 export function Hero() {
   return (
@@ -97,7 +98,12 @@ export function Hero() {
                 transition={{ delay: 0.4, duration: 0.8 }}
                 className="text-white/90 md:text-base text-start md:text-lg lg:text-xl mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
               >
-               focused on building modern, user-centric web experiences. I leverage AI-driven tools to enhance design quality, optimize performance, and deliver fast, engaging digital products.
+                <MultiLineShiny
+                  text="focused on building modern, user-centric web experiences. I leverage AI-driven tools to enhance design quality, optimize performance, and deliver fast, engaging digital products."
+                  color="#e5e7eb"
+                  shineColor="#10b981"
+                  speed={3}
+                />
               </motion.p>
 
               {/* CTA Buttons */}
