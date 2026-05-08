@@ -1,7 +1,7 @@
 
 import { motion, Variants } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState, useMemo, memo } from "react";
+import { useRef, useState, useMemo, memo, useLayoutEffect, useCallback } from "react";
 import { ArrowRight, FileText, Github, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyModal } from "./CaseStudyModal";
@@ -9,6 +9,72 @@ import projectsData from "@/data/projects.json";
 import { getProjectForModal } from "@/lib/project-data";
 import { ScrollFloatText } from "@/components/ScrollFloatText";
 import ShinyText from "./ShinyText";
+
+// Row-by-row shiny text: detects visual line breaks and staggers the shine per row
+function MultiLineShiny({ text, color = '#ffffff', shineColor = '#10b981', speed = 2 }: {
+  text: string; color?: string; shineColor?: string; speed?: number;
+}) {
+  const measureRef = useRef<HTMLSpanElement>(null);
+  const [lines, setLines] = useState<string[]>([text]);
+
+  useLayoutEffect(() => {
+    const measure = measureRef.current;
+    if (!measure) return;
+
+    const detect = () => {
+      const spans = Array.from(measure.querySelectorAll<HTMLSpanElement>('[data-wi]'));
+      if (!spans.length) return;
+      const rowMap = new Map<number, string[]>();
+      spans.forEach(span => {
+        const top = Math.round(span.getBoundingClientRect().top / 2) * 2;
+        const word = span.dataset.wi!;
+        if (!rowMap.has(top)) rowMap.set(top, []);
+        rowMap.get(top)!.push(word);
+      });
+      const sorted = Array.from(rowMap.entries())
+        .sort(([a], [b]) => a - b)
+        .map(([, ws]) => ws.join(' '));
+      if (sorted.length > 0) setLines(sorted);
+    };
+
+    detect();
+    const ro = new ResizeObserver(detect);
+    ro.observe(measure);
+    return () => ro.disconnect();
+  }, [text]);
+
+  return (
+    <span style={{ display: 'block', position: 'relative' }}>
+      {/* Invisible measurement layer — same font as the h3 around it */}
+      <span
+        ref={measureRef}
+        aria-hidden
+        style={{
+          position: 'absolute', top: 0, left: 0, right: 0,
+          visibility: 'hidden', pointerEvents: 'none',
+          whiteSpace: 'normal', wordBreak: 'break-word',
+        }}
+      >
+        {text.split(' ').map((w, i, arr) => (
+          <span key={i} data-wi={w}>{w}{i < arr.length - 1 ? ' ' : ''}</span>
+        ))}
+      </span>
+      {/* Rendered lines with staggered delay */}
+      {lines.map((line, i) => (
+        <span key={i} style={{ display: 'block' }}>
+          <ShinyText
+            text={line}
+            color={color}
+            shineColor={shineColor}
+            speed={speed}
+            delay={i * speed * 0.85}
+            direction="right"
+          />
+        </span>
+      ))}
+    </span>
+  );
+}
 
 // TypeScript interfaces for better type safety
 interface Project {
@@ -348,6 +414,22 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
   const [logoError, setLogoError] = useState(false);
   const modalProject = getProjectForModal(project.id) ?? (project as Project & { logo?: string | null; resultScreenshots?: string[] });
 
+  // Hover parallax state
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const imageWrapRef = useRef<HTMLDivElement>(null);
+
+  const handleImageMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = imageWrapRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = (e.clientX - rect.left) / rect.width - 0.5;   // -0.5 → 0.5
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x, y });
+  }, []);
+
+  const handleImageMouseLeave = useCallback(() => {
+    setTilt({ x: 0, y: 0 });
+  }, []);
+
   return (
     <>
       <motion.div
@@ -372,9 +454,22 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
               animate={isInView ? { scale: 1, opacity: 1 } : {}}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
               className="w-full relative"
+              style={{ perspective: 800 }}
             >
-              {/* Image Container with enhanced styling */}
-              <div className="relative w-full h-auto aspect-video overflow-hidden rounded-2xl md:rounded-3xl shadow-lg shadow-primary/8 group-hover:shadow-primary/15 transition-shadow duration-700">
+              {/* Image Container with parallax tilt */}
+              <motion.div
+                ref={imageWrapRef}
+                onMouseMove={handleImageMouseMove}
+                onMouseLeave={handleImageMouseLeave}
+                animate={{
+                  rotateY: tilt.x * 10,
+                  rotateX: -tilt.y * 8,
+                  scale: tilt.x !== 0 || tilt.y !== 0 ? 1.02 : 1,
+                }}
+                transition={{ type: "spring", stiffness: 200, damping: 20 }}
+                style={{ transformStyle: "preserve-3d", willChange: "transform" }}
+                className="relative w-full h-auto aspect-video overflow-hidden rounded-2xl md:rounded-3xl shadow-lg shadow-primary/8 group-hover:shadow-primary/15 transition-shadow duration-700"
+              >
                 {/* Loading placeholder with shimmer */}
                 {/* {!imageLoaded && (
                   <div className="absolute inset-0 bg-gradient-to-br from-muted/30 via-muted/10 to-muted/30 animate-pulse">
@@ -419,7 +514,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 >
                   <span className="text-primary-foreground font-bold text-lg">{String(index + 1).padStart(2, "0")}</span>
                 </motion.div> */}
-              </div>
+              </motion.div>
             </motion.div>
 
             {/* Enhanced Decorative Corner Accents */}
@@ -450,7 +545,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                     color="#ffffff"
                     shineColor="#10b981"
                     spread={100}
-                    direction="left"
+                    direction="right"
                     yoyo={false}
                     pauseOnHover={false}
                     disabled={false}
@@ -470,20 +565,13 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                       />
                     </div>
                   )}
-                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-white transition-all duration-500 flex flex-wrap items-center gap-x-2">
-                    <ShinyText
+                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-white transition-all duration-500 w-full">
+                    <MultiLineShiny
                       text={project.title + "."}
-                      speed={2}
-                      delay={0}
                       color="#ffffff"
                       shineColor="#10b981"
-                      spread={100}
-                      direction="left"
-                      yoyo={false}
-                      pauseOnHover={false}
-                      disabled={false}
-                    /><span className="text-primary">.</span>
-                    
+                      speed={2}
+                    />
                   </h3>
                 </div>
 

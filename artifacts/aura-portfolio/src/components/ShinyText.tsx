@@ -66,9 +66,13 @@ const ShinyText = ({
   }, [direction]);
 
   // Transform for diagonal movement using both X and Y progress
+  // direction="right" → shine moves left-to-right (position 150% → -50%)
+  // direction="left"  → shine moves right-to-left (position -50% → 150%)
   const backgroundPosition = useTransform([progressX, progressY], ([x, y]: [number, number]) => {
-    const xPos = -50 + (x * 2); // Convert 0-100 to -50% to 150%
-    const yPos = -50 + (y * 2); // Convert 0-100 to -50% to 150%
+    const xPos = direction === 'right'
+      ? 150 - (x * 2)   // 150% → -50%  (left-to-right visual sweep)
+      : -50 + (x * 2);  // -50% → 150%  (right-to-left visual sweep)
+    const yPos = -50 + (y * 2);
     return `${xPos}% ${yPos}%`;
   });
 
