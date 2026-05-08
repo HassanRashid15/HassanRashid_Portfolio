@@ -46,37 +46,6 @@ const getFeaturedProjects = (projects: Project[], count: number): Project[] => {
   return shuffled.slice(0, count);
 };
 
-// Optimized animation variants
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-      delayChildren: 0.3
-    }
-  }
-};
-
-const itemVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 50,
-    scale: 0.95
-  },
-  visible: (index: number) => ({
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.8,
-      type: "spring" as const,
-      stiffness: 60,
-      damping: 15,
-      delay: index * 0.1
-    }
-  })
-};
 
 export function Projects() {
   const ref = useRef(null);
@@ -86,6 +55,12 @@ export function Projects() {
   // Memoized data to prevent unnecessary recalculations
   const allProjects = useMemo(() => projectsData as Project[], []);
   const featuredProjects = useMemo(() => getFeaturedProjects(allProjects, 4), [allProjects]);
+  const statsBar = useMemo(() => [
+    { value: `${(projectsData as Project[]).length}+`, label: "Total Projects", delay: 0.1 },
+    { value: "100%", label: "Client Satisfaction", delay: 0.2 },
+    { value: "4", label: "Featured", delay: 0.3 },
+    { value: "50+", label: "Technologies Used", delay: 0.4 }
+  ], []);
 
   const handleRefresh = () => {
     setRefreshKey(prev => prev + 1);
@@ -231,28 +206,18 @@ export function Projects() {
 
       {/* Full Width Project Cards */}
       <div className="container mx-auto px-0">
-        <motion.div
-          className="space-y-16 md:space-y-24 lg:space-y-32"
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          variants={containerVariants}
-        >
+        <div className="space-y-16 md:space-y-24 lg:space-y-32">
           {featuredProjects.map((project, index) => (
-            <motion.div
+            <ProjectCard
               key={`${project.id}-${refreshKey}`}
-              variants={itemVariants}
-              custom={index}
-            >
-              <ProjectCard
-                project={project}
-                index={index}
-                isReversed={index % 2 !== 0}
-                isLast={index === featuredProjects.length - 1}
-                cachedData={allProjects}
-              />
-            </motion.div>
+              project={project}
+              index={index}
+              isReversed={index % 2 !== 0}
+              isLast={index === featuredProjects.length - 1}
+              cachedData={allProjects}
+            />
           ))}
-        </motion.div>
+        </div>
       </div>
 
       {/* Refresh Button */}
@@ -332,12 +297,7 @@ export function Projects() {
           />
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 relative z-10">
-            {useMemo(() => [
-              { value: `${allProjects.length}+`, label: "Total Projects", delay: 0.1 },
-              { value: "100%", label: "Client Satisfaction", delay: 0.2 },
-              { value: "4", label: "Featured", delay: 0.3 },
-              { value: "50+", label: "Technologies Used", delay: 0.4 }
-            ], [allProjects.length]).map((stat, index) => (
+            {statsBar.map((stat, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, scale: 0.8 }}
