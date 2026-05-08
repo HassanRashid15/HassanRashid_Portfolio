@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { ScrollFloatText } from "@/components/ScrollFloatText";
+import { ScrollReveal, ScrollRevealBlock } from "@/components/ScrollReveal";
 
 const skills = [
   {
@@ -222,14 +223,11 @@ export function About() {
               ]}
             />
           </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-base sm:text-lg md:text-xl leading-relaxed text-white"
-          >
-            Passionate Frontend Developer Crafting Beautiful, Responsive Web Experiences with Modern Technologies.
-          </motion.p>
+          <p className="text-base sm:text-lg md:text-xl leading-relaxed text-white">
+            <ScrollReveal delay={0.2}>
+              Passionate Frontend Developer Crafting Beautiful, Responsive Web Experiences with Modern Technologies.
+            </ScrollReveal>
+          </p>
         </div>
 
         <div className="max-w-7xl mx-auto relative">
@@ -257,24 +255,32 @@ export function About() {
                       </div>
 
                     <div className="space-y-6 text-white/90 !mt-3">
-                      <p>
-                        As a <span className="font-semibold text-primary">Front-End Web Designer</span>, I specialize in creating clean, responsive interfaces that deliver exceptional user experiences across all devices.
-                      </p>
+                      <ScrollRevealBlock delay={0}>
+                        <p>
+                          As a <span className="font-semibold text-primary">Front-End Web Designer</span>, I specialize in creating clean, responsive interfaces that deliver exceptional user experiences across all devices.
+                        </p>
+                      </ScrollRevealBlock>
 
-                      <p>
-                        My professional experience began as a <span className="font-semibold text-primary">Front-End Intern</span> at 
-                        <span className="font-semibold text-primary"> Cybernest</span> in 2024, where I collaborated on real-world projects and honed my development skills.
-                      </p>
+                      <ScrollRevealBlock delay={0.05}>
+                        <p>
+                          My professional experience began as a <span className="font-semibold text-primary">Front-End Intern</span> at 
+                          <span className="font-semibold text-primary"> Cybernest</span> in 2024, where I collaborated on real-world projects and honed my development skills.
+                        </p>
+                      </ScrollRevealBlock>
 
-                      <p>
-                        I've delivered high-quality solutions for notable projects including <span className="font-semibold text-primary">Buoyant Health</span>, 
-                        <span className="font-semibold text-primary"> Jokester</span>, and 
-                        <span className="font-semibold text-primary"> Devstitch</span>, with expertise in transforming startup MVPs into polished digital products.
-                      </p>
+                      <ScrollRevealBlock delay={0.1}>
+                        <p>
+                          I've delivered high-quality solutions for notable projects including <span className="font-semibold text-primary">Buoyant Health</span>, 
+                          <span className="font-semibold text-primary"> Jokester</span>, and 
+                          <span className="font-semibold text-primary"> Devstitch</span>, with expertise in transforming startup MVPs into polished digital products.
+                        </p>
+                      </ScrollRevealBlock>
 
-                      <p>
-                        Currently seeking opportunities to contribute to innovative companies while expanding my freelance practice, helping clients transform their vision into functional, user-centric web applications.
-                      </p>
+                      <ScrollRevealBlock delay={0.15}>
+                        <p>
+                          Currently seeking opportunities to contribute to innovative companies while expanding my freelance practice, helping clients transform their vision into functional, user-centric web applications.
+                        </p>
+                      </ScrollRevealBlock>
                     </div>
                     </div>
                   </div>

@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { Mail, MapPin, Phone, Sparkles, CheckCircle, MessageCircle } from "lucide-react";
 import { AiOutlineSend } from "react-icons/ai";
 import { FaWhatsapp } from "react-icons/fa";
@@ -279,12 +280,11 @@ export function Contact() {
               />
             </motion.h2>
 
-            <motion.p
-              className="text-white/90 text-base md:text-lg"
-              variants={itemVariants}
-            >
-              Have a project in mind or want to collaborate? I'd love to hear from you.
-            </motion.p>
+            <p className="text-white/90 text-base md:text-lg">
+              <ScrollReveal delay={0.2}>
+                Have a project in mind or want to collaborate? I'd love to hear from you.
+              </ScrollReveal>
+            </p>
 
             <motion.div
               initial={{ scaleX: 0 }}
@@ -324,16 +324,11 @@ export function Contact() {
                     />
                   </motion.h3>
 
-                  <motion.p
-                    className="text-white/90 mb-8 text-lg"
-                    initial={{ opacity: 0 }}
-                    animate={isInView ? { opacity: 1 } : {}}
-                    transition={{ delay: 0.5 }}
-                  >
-                    I'm currently available for freelance work and open to discussing
-                    new opportunities. Whether you have a question or just want to say hi,
-                    I'll try my best to get back to you!
-                  </motion.p>
+                  <p className="text-white/90 mb-8 text-lg">
+                    <ScrollReveal delay={0.1}>
+                      I'm currently available for freelance work and open to discussing new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+                    </ScrollReveal>
+                  </p>
 
                   <motion.div
                     className="space-y-6"

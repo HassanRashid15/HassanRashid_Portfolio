@@ -3,6 +3,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { ScrollFloatText } from '@/components/ScrollFloatText';
+import { ScrollReveal } from '@/components/ScrollReveal';
 import BorderGlow from '@/components/BorderGlow';
 import { 
   FaShieldAlt, 
@@ -208,7 +209,9 @@ export const ServicesAndMetrics: React.FC = () => {
                             />
                         </h2>
                         <p className="text-white/90 text-xl max-w-2xl">
-                            Comprehensive solutions tailored to transform your business challenges into opportunities
+                            <ScrollReveal delay={0.15}>
+                              Comprehensive solutions tailored to transform your business challenges into opportunities
+                            </ScrollReveal>
                         </p>
                     </motion.div>
 
@@ -246,7 +249,9 @@ export const ServicesAndMetrics: React.FC = () => {
                             />
                         </h2>
                         <p className="text-white/90 max-w-2xl text-xl">
-                            Quantifiable results that demonstrate expertise and impact
+                            <ScrollReveal delay={0.15}>
+                              Quantifiable results that demonstrate expertise and impact
+                            </ScrollReveal>
                         </p>
                     </motion.div>
 
