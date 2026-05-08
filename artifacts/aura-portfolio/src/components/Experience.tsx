@@ -35,19 +35,21 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.2,
+      staggerChildren: 0.2,
+      delayChildren: 0.1,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 48, filter: "blur(8px)", scale: 0.97 },
   visible: {
     opacity: 1,
     y: 0,
+    filter: "blur(0px)",
+    scale: 1,
     transition: {
-      duration: 0.6,
+      duration: 0.7,
       ease: [0.22, 1, 0.36, 1] as const,
     },
   },
@@ -55,7 +57,7 @@ const itemVariants = {
 
 export function Experience() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.15 });
+  const isInView = useInView(ref, { once: false, amount: 0.1 });
 
   return (
     <section
@@ -158,10 +160,15 @@ export function Experience() {
                   <span className="w-3 h-3 rounded-full bg-primary shadow-[0_0_12px_rgba(110,6,242,0.6)] ring-4 ring-background" />
                 </div>
 
-                <div
-                  className="rounded-xl sm:rounded-2xl border border-gray-700/80 bg-card/40 backdrop-blur-sm
-                  hover:border-primary/40 hover:shadow-[0_10px_40px_rgba(110,6,242,0.12)]
-                  transition-all duration-300 overflow-hidden"
+                <motion.div
+                  className="rounded-xl sm:rounded-2xl border border-gray-700/80 bg-card/40 backdrop-blur-sm overflow-hidden"
+                  whileHover={{
+                    y: -6,
+                    scale: 1.015,
+                    borderColor: "rgba(16,185,129,0.4)",
+                    boxShadow: "0 20px 48px rgba(16,185,129,0.10)",
+                  }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 >
                   {/* Top accent — matches skill cards in About */}
                   <div className="h-1 w-full bg-gradient-to-r from-primary via-primary/60 to-transparent" />
@@ -218,7 +225,7 @@ export function Experience() {
                       ))}
                     </div>
                   </div>
-                </div>
+                </motion.div>
               </motion.article>
             ))}
           </div>

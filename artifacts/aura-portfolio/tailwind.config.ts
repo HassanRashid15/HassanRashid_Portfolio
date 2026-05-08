@@ -16,12 +16,11 @@ export default {
     extend: {
       fontFamily: {
         sans: [
+          '"DM Sans"',
           '"Product Sans"',
-          "Inter",
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
-          '"Segoe UI"',
           "sans-serif",
         ],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", '"Liberation Mono"', '"Courier New"', "monospace"],

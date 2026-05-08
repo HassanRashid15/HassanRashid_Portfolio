@@ -8,20 +8,26 @@ html {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
-    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'DM Sans', 'Product Sans', ui-sans-serif, system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.5;
 }
 
-/* Fallback fonts since Product Sans files are missing */
+/* Map "Product Sans" → DM Sans (closest freely-available equivalent) */
+@font-face {
+  font-family: 'Product Sans';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: local('DM Sans Light'), local('DMSans-Light');
+}
+
 @font-face {
   font-family: 'Product Sans';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: local('Arial'), local('Helvetica'), local('sans-serif');
+  src: local('DM Sans'), local('DMSans-Regular');
 }
 
 @font-face {
@@ -29,7 +35,7 @@ html {
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: local('Arial'), local('Helvetica'), local('sans-serif');
+  src: local('DM Sans Medium'), local('DMSans-Medium');
 }
 
 @font-face {
@@ -37,7 +43,7 @@ html {
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: local('Arial'), local('Helvetica'), local('sans-serif');
+  src: local('DM Sans SemiBold'), local('DMSans-SemiBold');
 }
 
 @font-face {
@@ -45,7 +51,15 @@ html {
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: local('Arial'), local('Helvetica'), local('sans-serif');
+  src: local('DM Sans Bold'), local('DMSans-Bold');
+}
+
+@font-face {
+  font-family: 'Product Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: local('DM Sans ExtraBold'), local('DMSans-ExtraBold');
 }
 
 @layer base {
@@ -126,13 +140,13 @@ html {
   body {
     @apply bg-background text-foreground font-sans text-base antialiased;
     font-family:
+      'DM Sans',
       'Product Sans',
-      Inter,
       ui-sans-serif,
       system-ui,
       -apple-system,
-      'Segoe UI',
       sans-serif;
+    font-weight: 400;
     line-height: 1.6;
     letter-spacing: -0.01em;
     min-height: 100vh;
@@ -151,6 +165,41 @@ html {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     background: none;
+  }
+
+  /* Global heading weights — DM Sans optical sizes */
+  h1 {
+    font-family: 'DM Sans', 'Product Sans', ui-sans-serif, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-family: 'DM Sans', 'Product Sans', ui-sans-serif, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  h3 {
+    font-family: 'DM Sans', 'Product Sans', ui-sans-serif, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  h4, h5, h6 {
+    font-family: 'DM Sans', 'Product Sans', ui-sans-serif, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    font-weight: 400;
+  }
+
+  strong, b {
+    font-weight: 700;
   }
 
   code,
