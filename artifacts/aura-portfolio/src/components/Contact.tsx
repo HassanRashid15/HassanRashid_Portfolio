@@ -13,7 +13,7 @@ import { ScrollFloatText } from "@/components/ScrollFloatText";
 
 export function Contact() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: false, margin: "-100px" });
 
   const [formData, setFormData] = useState({
     name: "",

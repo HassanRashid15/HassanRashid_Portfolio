@@ -24,7 +24,7 @@ export function ScrollReveal({
   className = "",
   delay = 0,
   stagger = 0.1,
-  once = true,
+  once = false,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once, margin: "0px 0px -50px 0px" });
@@ -81,7 +81,7 @@ export function ScrollRevealBlock({
   children,
   className = "",
   delay = 0,
-  once = true,
+  once = false,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once, margin: "0px 0px -50px 0px" });

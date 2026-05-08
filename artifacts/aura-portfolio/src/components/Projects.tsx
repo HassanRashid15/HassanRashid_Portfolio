@@ -80,7 +80,7 @@ const itemVariants: Variants = {
 
 export function Projects() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const isInView = useInView(ref, { once: false, amount: 0.2 });
   const [refreshKey, setRefreshKey] = useState(0);
 
   // Memoized data to prevent unnecessary recalculations
@@ -259,7 +259,7 @@ export function Projects() {
       {/* <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
+        viewport={{ once: false, amount: 0.5 }}
         transition={{ duration: 0.5, delay: 0.3 }}
         className="max-w-7xl mx-auto px-4 my-8 text-center flex justify-center hidden"
       >
@@ -278,7 +278,7 @@ export function Projects() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
+        viewport={{ once: false, amount: 0.5 }}
         transition={{ duration: 0.5, delay: 0.2 }}
         className="max-w-7xl mx-auto px-4 my-16 md:my-16 text-center flex justify-center"
       >
@@ -297,7 +297,7 @@ export function Projects() {
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
+        viewport={{ once: false, amount: 0.3 }}
         transition={{
           duration: 0.8,
           type: "spring",
@@ -342,7 +342,7 @@ export function Projects() {
                 key={index}
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
+                viewport={{ once: false }}
                 transition={{
                   delay: stat.delay,
                   duration: 0.6,
@@ -382,7 +382,7 @@ interface ProjectCardProps {
 
 const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLast, cachedData }: ProjectCardProps) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const isInView = useInView(ref, { once: false, amount: 0.2 });
   const [modalOpen, setModalOpen] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
   const [logoError, setLogoError] = useState(false);

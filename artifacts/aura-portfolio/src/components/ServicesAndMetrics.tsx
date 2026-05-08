@@ -181,8 +181,8 @@ export const ServicesAndMetrics: React.FC = () => {
 
   const servicesGridRef = React.useRef(null);
   const metricsGridRef = React.useRef(null);
-  const isServicesInView = useInView(servicesGridRef, { once: true, amount: 0.1 });
-  const isMetricsInView = useInView(metricsGridRef, { once: true, amount: 0.1 });
+  const isServicesInView = useInView(servicesGridRef, { once: false, amount: 0.1 });
+  const isMetricsInView = useInView(metricsGridRef, { once: false, amount: 0.1 });
 
   return (
     <section className="py-24 relative overflow-hidden">

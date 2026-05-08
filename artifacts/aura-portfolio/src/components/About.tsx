@@ -90,7 +90,7 @@ const standoutFeatures = [
 
 export function About() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: false, margin: "-100px" });
   const leftColumnRef = useRef<HTMLDivElement>(null);
   const rightColumnRef = useRef<HTMLDivElement>(null);
 
@@ -129,12 +129,10 @@ export function About() {
   const SkillCard = ({ skill, index }: { skill: typeof skills[0]; index: number }) => {
     const [isVisible, setIsVisible] = useState(false);
     const cardRef = useRef(null);
-    const isCardInView = useInView(cardRef, { once: true, margin: "-50px" });
+    const isCardInView = useInView(cardRef, { once: false, margin: "-50px" });
 
     useEffect(() => {
-      if (isCardInView) {
-        setIsVisible(true);
-      }
+      setIsVisible(isCardInView);
     }, [isCardInView]);
 
     return (
@@ -306,7 +304,7 @@ export function About() {
                           key={feature.id}
                           initial={{ opacity: 0, y: 28, filter: "blur(4px)" }}
                           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                          viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+                          viewport={{ once: false, margin: "0px 0px -40px 0px" }}
                           transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
                           className="p-5 rounded-2xl transition-all duration-300 hover:shadow-xl hover:translate-y-[-4px] card-custombox group cursor-pointer"
                         >
