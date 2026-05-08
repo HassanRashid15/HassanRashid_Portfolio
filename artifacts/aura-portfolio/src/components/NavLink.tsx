@@ -17,7 +17,7 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkCompatProps>(
       <Link
         href={href}
         className={cn(className, isActive && activeClassName)}
-        {...(props as any)}
+        {...props}
       />
     );
   },
