@@ -302,7 +302,14 @@ export function About() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                       {standoutFeatures.map((feature, index) => (
-                        <div key={feature.id} className="p-5 rounded-2xl transition-all duration-300 hover:shadow-xl hover:translate-y-[-4px] card-custombox group cursor-pointer">
+                        <motion.div
+                          key={feature.id}
+                          initial={{ opacity: 0, y: 28, filter: "blur(4px)" }}
+                          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                          viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+                          transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                          className="p-5 rounded-2xl transition-all duration-300 hover:shadow-xl hover:translate-y-[-4px] card-custombox group cursor-pointer"
+                        >
                           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
                             <span className="text-primary font-bold text-3xl opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0">{feature.id}</span>
                             <div>
@@ -314,7 +321,7 @@ export function About() {
                               </p>
                             </div>
                           </div>
-                        </div>
+                        </motion.div>
                       ))}
                     </div>
                   </div>
