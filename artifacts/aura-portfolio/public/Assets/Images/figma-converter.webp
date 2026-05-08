@@ -1,0 +1,63 @@
+{
+  "id": "figma-converter",
+  "title": "Figma to Code Converter",
+  "subtitle": "AI-Powered Design-to-Code Tool",
+  "description": "An intelligent tool that converts Figma designs into clean, production-ready React code. Features include component extraction, responsive code generation, and real-time preview functionality.",
+  "tags": [
+    "React",
+    "TypeScript",
+    "Figma API",
+    "AI/ML",
+    "Tailwind CSS"
+  ],
+  "image": "/Assets/Images/figma-converter.webp",
+  "live": "https://figma-converter-demo.vercel.app",
+  "github": "https://github.com/username/figma-converter",
+  "logo": "/Assets/Images/portfolioimg.webp",
+  "resultScreenshots": [
+    "/Assets/Images/figma-converter-1.webp",
+    "/Assets/Images/figma-converter-2.webp",
+    "/Assets/Images/figma-converter-3.webp"
+  ],
+  "caseStudy": {
+    "painPoints": [
+      "Manual conversion of Figma designs to code was time-consuming",
+      "Inconsistent code quality across different developers",
+      "Difficulty maintaining design system consistency"
+    ],
+    "overview": {
+      "challenge": "Automate the conversion of Figma designs into clean, production-ready React code while maintaining design system consistency.",
+      "solution": "Built an AI-powered tool that analyzes Figma designs and generates optimized React components with Tailwind CSS.",
+      "impact": "Reduced development time by 80% and ensured 100% design consistency across projects.",
+      "client": "Design System Team",
+      "industry": "Developer Tools",
+      "duration": "3 months",
+      "teamSize": "2 developers, 1 AI engineer"
+    },
+    "challenge": [
+      "Complex component hierarchy extraction from Figma",
+      "Maintaining responsive design principles",
+      "Handling design tokens and variables"
+    ],
+    "solution": [
+      "Implemented advanced Figma API parsing algorithms",
+      "Created intelligent component detection system",
+      "Built responsive code generation engine"
+    ],
+    "process": [
+      "Figma API integration and testing",
+      "AI model training for design pattern recognition",
+      "Code generation engine development"
+    ],
+    "results": [
+      "80% reduction in design-to-code time",
+      "100% design consistency maintained",
+      "Support for 50+ component patterns"
+    ],
+    "technical": [
+      "Figma API for design extraction",
+      "GPT-4 for intelligent code generation",
+      "React with TypeScript for the interface"
+    ]
+  }
+}

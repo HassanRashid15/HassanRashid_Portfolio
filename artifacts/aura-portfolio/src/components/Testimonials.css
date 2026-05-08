@@ -1,0 +1,36 @@
+.testimonials-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@keyframes testimonials-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-testimonials-marquee {
+  animation: testimonials-marquee 55s linear infinite;
+}
+
+.animate-testimonials-marquee-reverse {
+  animation: testimonials-marquee 60s linear infinite reverse;
+}
+
+.testimonials-marquee-track:hover .testimonials-marquee-group {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-testimonials-marquee,
+  .animate-testimonials-marquee-reverse {
+    animation: none;
+  }
+
+  .testimonials-marquee-outer {
+    overflow-x: auto;
+    justify-content: center;
+  }
+}
