@@ -55,7 +55,7 @@ function App() {
         <TooltipProvider>
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <SplashCursorWrapper />
-            <div id="root" className="relative z-10">
+            <div className="relative z-10">
               <Router />
               <BackToTop />
               <CacheClearButton />

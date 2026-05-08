@@ -23,6 +23,15 @@ router.get("/resume", async (_req: Request, res: Response) => {
   }
 });
 
+function escapeHtml(str: string): string {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 // Request live preview — sends a notification email via Brevo
 router.post("/request-preview", async (req: Request, res: Response) => {
   try {
@@ -40,27 +49,34 @@ router.post("/request-preview", async (req: Request, res: Response) => {
       return;
     }
 
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safePhone = phone ? escapeHtml(phone) : "";
+    const safeProjectId = escapeHtml(projectId);
+    const safeProjectTitle = escapeHtml(projectTitle);
+    const safeMessage = message ? escapeHtml(message) : "";
+
     const emailData = {
       sender: { email: BREVO_SENDER_EMAIL, name: BREVO_SENDER_NAME },
       to: [{ email: BREVO_SENDER_EMAIL, name: BREVO_SENDER_NAME }],
-      subject: `New Live Preview Request: ${projectTitle}`,
+      subject: `New Live Preview Request: ${safeProjectTitle}`,
       htmlContent: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #333; border-bottom: 2px solid #12B76A; padding-bottom: 10px;">New Live Preview Request</h2>
           <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <h3 style="color: #12B76A; margin-top: 0;">Project Details</h3>
-            <p><strong>Project:</strong> ${projectTitle} (${projectId})</p>
+            <p><strong>Project:</strong> ${safeProjectTitle} (${safeProjectId})</p>
           </div>
           <div style="background-color: #e9ecef; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <h3 style="color: #28a745; margin-top: 0;">Contact Information</h3>
-            <p><strong>Name:</strong> ${name}</p>
-            <p><strong>Email:</strong> ${email}</p>
-            ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ""}
+            <p><strong>Name:</strong> ${safeName}</p>
+            <p><strong>Email:</strong> ${safeEmail}</p>
+            ${safePhone ? `<p><strong>Phone:</strong> ${safePhone}</p>` : ""}
           </div>
-          ${message ? `
+          ${safeMessage ? `
             <div style="background-color: #fff3cd; padding: 20px; border-radius: 8px; margin: 20px 0;">
               <h3 style="color: #856404; margin-top: 0;">Additional Message</h3>
-              <p>${message}</p>
+              <p>${safeMessage}</p>
             </div>
           ` : ""}
         </div>
