@@ -13,17 +13,19 @@ const ShinyText = ({
   yoyo = false,
   pauseOnHover = false,
   direction = 'left',
-  delay = 0
+  delay = 0,
+  initialDelay = 0,
 }) => {
   const [isPaused, setIsPaused] = useState(false);
-  const progressX = useMotionValue(0);
-  const progressY = useMotionValue(0);
+  const progressX = useMotionValue(100);
+  const progressY = useMotionValue(50);
   const elapsedRef = useRef(0);
   const lastTimeRef = useRef(null);
   const directionRef = useRef(direction === 'left' ? 1 : -1);
 
   const animationDuration = speed * 1000;
   const delayDuration = delay * 1000;
+  const initialDelayMs = initialDelay * 1000;
 
   useAnimationFrame(time => {
     if (disabled || isPaused) {
@@ -41,37 +43,41 @@ const ShinyText = ({
 
     elapsedRef.current += deltaTime;
 
-    // Simple left to right movement
+    // Hold off-screen until initialDelay passes
+    if (elapsedRef.current < initialDelayMs) {
+      progressX.set(100);
+      progressY.set(50);
+      return;
+    }
+
+    const adjustedElapsed = elapsedRef.current - initialDelayMs;
     const cycleDuration = animationDuration + delayDuration;
-    const cycleTime = elapsedRef.current % cycleDuration;
+    const cycleTime = adjustedElapsed % cycleDuration;
 
     if (cycleTime < animationDuration) {
-      // Animation phase: 0 -> 100 (left to right)
       const p = (cycleTime / animationDuration) * 100;
       progressX.set(p);
     } else {
-      // Delay phase - hold at end (shine off-screen)
       progressX.set(100);
     }
-    
-    progressY.set(50); // Keep Y centered
+
+    progressY.set(50);
   });
 
   useEffect(() => {
     directionRef.current = direction === 'left' ? 1 : -1;
     elapsedRef.current = 0;
-    progressX.set(0);
-    progressY.set(0);
+    progressX.set(100);
+    progressY.set(50);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [direction]);
 
-  // Transform for diagonal movement using both X and Y progress
   // direction="right" → shine moves left-to-right (position 150% → -50%)
   // direction="left"  → shine moves right-to-left (position -50% → 150%)
   const backgroundPosition = useTransform([progressX, progressY], ([x, y]: [number, number]) => {
     const xPos = direction === 'right'
-      ? 150 - (x * 2)   // 150% → -50%  (left-to-right visual sweep)
-      : -50 + (x * 2);  // -50% → 150%  (right-to-left visual sweep)
+      ? 150 - (x * 2)
+      : -50 + (x * 2);
     const yPos = -50 + (y * 2);
     return `${xPos}% ${yPos}%`;
   });

@@ -67,7 +67,8 @@ function MultiLineShiny({ text, color = '#ffffff', shineColor = '#10b981', speed
             color={color}
             shineColor={shineColor}
             speed={speed}
-            delay={i * speed * 0.85}
+            initialDelay={i * speed}
+            delay={speed * Math.max(0, lines.length - 1)}
             direction="right"
           />
         </span>
