@@ -5,26 +5,17 @@ interface ScrollRevealProps {
   children: ReactNode;
   className?: string;
   delay?: number;
+  stagger?: number;
   once?: boolean;
-  as?: keyof JSX.IntrinsicElements;
 }
 
-const blockVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.08,
-    },
-  },
-};
-
 const wordVariants: Variants = {
-  hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
+  hidden: { opacity: 0, y: 18, filter: "blur(6px)" },
   visible: {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -32,45 +23,54 @@ export function ScrollReveal({
   children,
   className = "",
   delay = 0,
+  stagger = 0.1,
   once = true,
 }: ScrollRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once, margin: "0px 0px -60px 0px" });
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once, margin: "0px 0px -50px 0px" });
 
   if (typeof children !== "string") {
     return (
-      <motion.div
+      <motion.span
         ref={ref}
         className={className}
-        initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
+        initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
         animate={isInView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay }}
       >
         {children}
-      </motion.div>
+      </motion.span>
     );
   }
 
-  const words = (children as string).split(" ");
+  const words = (children as string).trim().split(/\s+/);
+
+  const containerVariants: Variants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: stagger,
+        delayChildren: delay,
+      },
+    },
+  };
 
   return (
     <motion.span
       ref={ref}
       className={className}
-      variants={blockVariants}
+      variants={containerVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      style={{ display: "inline", willChange: "auto" }}
-      custom={delay}
+      style={{ display: "inline" }}
     >
       {words.map((word, i) => (
         <motion.span
           key={i}
           variants={wordVariants}
-          style={{ display: "inline-block", whiteSpace: "pre" }}
-          transition={{ delay: delay + i * 0.08 }}
+          style={{ display: "inline-block" }}
         >
-          {word}{i < words.length - 1 ? " " : ""}
+          {word}{i < words.length - 1 ? "\u00A0" : ""}
         </motion.span>
       ))}
     </motion.span>
@@ -84,15 +84,15 @@ export function ScrollRevealBlock({
   once = true,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once, margin: "0px 0px -60px 0px" });
+  const isInView = useInView(ref, { once, margin: "0px 0px -50px 0px" });
 
   return (
     <motion.div
       ref={ref}
       className={className}
-      initial={{ opacity: 0, y: 24, filter: "blur(4px)" }}
+      initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
       animate={isInView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
-      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
     >
       {children}
     </motion.div>
