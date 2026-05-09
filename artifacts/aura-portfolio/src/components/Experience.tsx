@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Briefcase, MapPin, Calendar } from "lucide-react";
+import { FloatingShapes } from "./FloatingShapes";
 
 const experiences = [
   {
@@ -64,6 +65,7 @@ export function Experience() {
       id="experience"
       className="py-20 md:py-24 relative overflow-hidden"
     >
+      <FloatingShapes variant="experience" />
       {/* Background — aligned with Projects / Contact */}
       {/* <div className="absolute inset-0 -z-10 overflow-hidden">
         <motion.div

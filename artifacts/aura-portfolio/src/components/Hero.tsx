@@ -6,11 +6,13 @@ import { ScrollFloatText } from "./ScrollFloatText";
 import CalypsoButton from "./CalypsoButton";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { MultiLineShiny } from "./MultiLineShiny";
+import { FloatingShapes } from "./FloatingShapes";
 
 export function Hero() {
   return (
     <Tooltip.Provider delayDuration={0}>
     <section className="flex items-center justify-center relative overflow-hidden hero-gradient">
+      <FloatingShapes variant="hero" />
       <div className="max-w-7xl mx-auto px-4 py-20 pt-0 md:pt-3 relative z-10">
         <div className="max-w-7xl mx-auto">
           {/* Main Content Grid */}

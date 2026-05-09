@@ -16,6 +16,7 @@ import {
   FaCheck
 } from 'react-icons/fa';
 import servicesMetricsData from '@/data/services.json';
+import { FloatingShapes } from '@/components/FloatingShapes';
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; style?: React.CSSProperties; className?: string }>> = {
   FaShieldAlt, FaCheckCircle, FaReact, FaMobileAlt,
@@ -186,6 +187,7 @@ export const ServicesAndMetrics: React.FC = () => {
 
   return (
     <section className="py-24 relative overflow-hidden">
+      <FloatingShapes variant="services" />
       <div className="max-w-7xl mx-auto px-4 relative z-10">
 
         {/* Services Section */}

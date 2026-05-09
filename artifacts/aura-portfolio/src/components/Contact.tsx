@@ -10,6 +10,7 @@ import { format } from "date-fns";
 import axios from 'axios';
 import { getUserConfirmationEmail, getOwnerNotificationEmail } from '../utils/emailTemplates';
 import { ScrollFloatText } from "@/components/ScrollFloatText";
+import { FloatingShapes } from "@/components/FloatingShapes";
 
 export function Contact() {
   const ref = useRef(null);
@@ -238,6 +239,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="py-24 relative overflow-hidden">
+      <FloatingShapes variant="contact" />
       {/* Background decorations */}
       <motion.div
         className="absolute inset-0 -z-10"

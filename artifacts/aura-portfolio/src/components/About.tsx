@@ -3,6 +3,7 @@ import { useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { ScrollFloatText } from "@/components/ScrollFloatText";
 import { ScrollReveal, ScrollRevealBlock } from "@/components/ScrollReveal";
+import { FloatingShapes } from "@/components/FloatingShapes";
 
 const skills = [
   {
@@ -204,7 +205,8 @@ export function About() {
   };
 
   return (
-    <section id="about" className="technical-skills-section py-8 sm:py-12 md:py-24">
+    <section id="about" className="technical-skills-section py-8 sm:py-12 md:py-24 relative overflow-hidden">
+      <FloatingShapes variant="about" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12 sm:mb-16 flex flex-col">
           <motion.h2 

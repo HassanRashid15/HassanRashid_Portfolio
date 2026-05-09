@@ -10,6 +10,7 @@ import { getProjectForModal } from "@/lib/project-data";
 import { ScrollFloatText } from "@/components/ScrollFloatText";
 import ShinyText from "./ShinyText";
 import { MultiLineShiny } from "./MultiLineShiny";
+import { FloatingShapes } from "./FloatingShapes";
 
 // TypeScript interfaces for better type safety
 interface Project {
@@ -69,6 +70,7 @@ export function Projects() {
 
   return (
     <section id="projects" className="py-20 md:py-24 relative overflow-hidden">
+      <FloatingShapes variant="projects" />
       {/* Enhanced background with sophisticated gradients */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         {/* Animated gradient orbs */}
