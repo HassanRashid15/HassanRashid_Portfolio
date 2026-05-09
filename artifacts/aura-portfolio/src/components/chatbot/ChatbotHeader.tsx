@@ -1,5 +1,5 @@
 import React from 'react';
-import { Expand, Trash2, X } from 'lucide-react';
+import { Trash2, Maximize2, X, Sparkles } from 'lucide-react';
 
 interface ChatbotHeaderProps {
   onClose: () => void;
@@ -17,17 +17,18 @@ export const ChatbotHeader: React.FC<ChatbotHeaderProps> = ({
   isTyping = false,
 }) => {
   return (
-    <div className="flex items-center justify-between rounded-t-[26px] border-b border-white/10 px-4 py-3 text-white">
+    <div className="flex items-center justify-between rounded-t-[26px] border-b border-white/8 bg-[#0d0d0d] px-4 py-3 text-white">
       <div className="flex items-center gap-2">
-        <span className="text-sm text-white/90">.</span>
-        <p className="text-sm font-medium text-white/90">
-          {isTyping ? "Assistant is thinking..." : "Assistant built by Hassan"}
+        <Sparkles className="h-3.5 w-3.5 text-white/80" strokeWidth={1.5} />
+        <p className="text-sm text-white/90">
+          <span className="font-semibold text-white">Assistant</span>{' '}
+          {isTyping ? 'is thinking...' : 'built by Hassan'}
         </p>
       </div>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-0.5">
         <button
           onClick={onClear}
-          className="rounded-md p-1.5 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+          className="rounded-md p-1.5 text-white/50 transition-colors hover:bg-white/8 hover:text-white"
           aria-label="Clear chat"
           type="button"
         >
@@ -35,17 +36,17 @@ export const ChatbotHeader: React.FC<ChatbotHeaderProps> = ({
         </button>
         <button
           onClick={onExpand}
-          className={`rounded-md p-1.5 transition-colors hover:bg-white/10 hover:text-white ${
-            isExpanded ? 'text-white' : 'text-white/70'
+          className={`rounded-md p-1.5 transition-colors hover:bg-white/8 hover:text-white ${
+            isExpanded ? 'text-white' : 'text-white/50'
           }`}
           aria-label="Expand chat"
           type="button"
         >
-          <Expand className="h-4 w-4" />
+          <Maximize2 className="h-4 w-4" />
         </button>
         <button
           onClick={onClose}
-          className="rounded-md p-1.5 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+          className="rounded-md p-1.5 text-white/50 transition-colors hover:bg-white/8 hover:text-white"
           aria-label="Close chat"
           type="button"
         >

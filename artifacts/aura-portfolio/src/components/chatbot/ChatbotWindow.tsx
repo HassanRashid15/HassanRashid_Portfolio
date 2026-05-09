@@ -30,6 +30,13 @@ interface ChatbotWindowProps {
   onExpand?: () => void;
 }
 
+/* Fixed welcome-screen quick actions matching the reference design */
+const WELCOME_ACTIONS = [
+  { label: 'About Me',          subtitle: 'Who are you?',           action: 'about_me'    },
+  { label: 'Skills & Expertise', subtitle: 'View your core skills', action: 'services'    },
+  { label: 'Work Experience',   subtitle: 'See past experience',    action: 'portfolio'   },
+];
+
 export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
   isOpen,
   hasModalOpen,
@@ -53,41 +60,53 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
   isExpanded = false,
   onExpand,
 }) => {
-  const isWelcomeState = messages.length <= 2 && messages.every((message) => !message.isUser);
+  const isWelcomeState = messages.length <= 2 && messages.every((m) => !m.isUser);
 
   return (
     <div
       ref={chatbotWindowRef}
-      className={`fixed bottom-24 right-3 flex max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-b from-[#070b1d] to-[#050814] text-white shadow-[0_20px_60px_rgba(0,0,0,0.5)] transition-all duration-300 ease-out md:right-6 ${isOpen ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-full opacity-0'} ${hasModalOpen ? '' : 'z-50'} ${isExpanded ? 'h-[700px] w-[560px]' : 'h-[580px] w-[390px]'}`}
+      className={`fixed bottom-24 right-3 flex max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-[20px] border border-white/8 bg-[#0d0d0d] text-white shadow-[0_24px_64px_rgba(0,0,0,0.6)] transition-all duration-300 ease-out md:right-6 ${
+        isOpen ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-full opacity-0'
+      } ${hasModalOpen ? '' : 'z-50'} ${isExpanded ? 'h-[700px] w-[560px]' : 'h-[580px] w-[390px]'}`}
       style={{ transform: 'translate3d(0,0,0)', backfaceVisibility: 'hidden' }}
     >
       {/* Header */}
-      <ChatbotHeader onClose={onClose} onClear={onClear} onExpand={onExpand} isExpanded={isExpanded} isTyping={isTyping} />
+      <ChatbotHeader
+        onClose={onClose}
+        onClear={onClear}
+        onExpand={onExpand}
+        isExpanded={isExpanded}
+        isTyping={isTyping}
+      />
 
       {/* Messages Container */}
-      <div className="flex-1 overflow-y-auto px-4 pb-3 pt-5">
+      <div className="flex-1 overflow-y-auto px-5 pb-4 pt-6 scrollbar-hide">
         {isWelcomeState ? (
-          <div className="space-y-6">
-            <div className="space-y-1 px-1">
-              <h2 className="text-[42px] leading-[1.02] font-semibold tracking-tight text-white">
-                Hello there! <span className="text-3xl">👋</span>
+          <div className="space-y-8">
+            {/* Greeting */}
+            <div className="space-y-1">
+              <h2 className="text-[38px] font-bold leading-[1.05] tracking-tight text-white">
+                Hello there! <span className="text-3xl">🤙</span>
               </h2>
-              <p className="text-[29px] leading-tight text-white/60">How can I help you today?</p>
+              <p className="text-[22px] leading-snug text-white/50">
+                How can I help you today?
+              </p>
             </div>
 
-            <div className="space-y-3">
-              {quickButtons.slice(0, 3).map((button) => (
+            {/* Quick action buttons */}
+            <div className="space-y-2.5">
+              {WELCOME_ACTIONS.map((btn) => (
                 <button
-                  key={button.action}
+                  key={btn.action}
                   type="button"
-                  onClick={() => onQuickButtonClick(button.action)}
-                  className="w-full rounded-2xl border border-white/10 bg-[#0a1226] px-4 py-3 text-left transition-all duration-200 hover:border-white/20 hover:bg-[#101a35]"
+                  onClick={() => onQuickButtonClick(btn.action)}
+                  className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-left transition-all duration-200 hover:border-white/18 hover:bg-white/[0.07]"
                 >
-                  <span className="block text-base font-semibold text-white">{button.text}</span>
-                  <span className="text-sm text-white/55">
-                    {button.action === 'services' && 'View core skills'}
-                    {button.action === 'availability' && 'Check current schedule'}
-                    {button.action === 'portfolio' && 'See past experience'}
+                  <span className="block text-[15px] font-semibold text-white">
+                    {btn.label}
+                  </span>
+                  <span className="mt-0.5 block text-[13px] text-white/45">
+                    {btn.subtitle}
                   </span>
                 </button>
               ))}
@@ -103,16 +122,13 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
                 onActionButtonClick={onActionButtonClick}
               />
             ))}
-
-            {/* Typing Indicator */}
             {isTyping && <TypingIndicator typewriterRef={typewriterRef} />}
           </>
         )}
-
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Input Area */}
+      {/* Input */}
       <ChatInput
         inputValue={inputValue}
         setInputValue={setInputValue}
@@ -123,9 +139,9 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
         onQuickButtonClick={onQuickButtonClick}
         quickButtons={quickButtons}
         isWelcomeState={isWelcomeState}
+        isTyping={isTyping}
       />
-      
-      {/* Animated Capsules */}
+
       <AnimatedCapsules isVisible={isExpanded} />
     </div>
   );
