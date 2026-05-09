@@ -65,7 +65,7 @@ export function Hero() {
                     className="absolute inset-0 bg-gradient-to-r from-primary/15 to-transparent"
                   />
                   <span className="text-white" >Hassan<span className="text-gradient glow-text">Rashid</span>.</span>
-                  <span className="sr-only">Senior Frontend Developer & UI UX Specialist</span>
+                  <span className="sr-only">Hire Hassan Rashid | AI-Driven Frontend Dev, SaaS & Automation Expert</span>
                 </motion.span>
               </motion.h1>
 
@@ -84,7 +84,7 @@ export function Hero() {
                   <BlurText delay={0.4} duration={0.8} blurAmount={10}>
                     <span className="text-white font-semibold">
                       <FlipWords 
-                        words={["Ai Based Frontend Developer", "UI Focused Developer", "Interactive Web Specialist" ,"React Js Developer", "Digital Experience Builder", "Creative Coder"]} 
+                        words={["AI-Driven Frontend Developer", "SaaS Solutions Architect", "Automation Specialist" ,"Next.js AI Expert", "Digital Automation Builder", "Creative SaaS Developer"]} 
                         typingSpeed={150}
                         deletingSpeed={40}
                         pauseDuration={2500}
@@ -103,7 +103,7 @@ export function Hero() {
                 className="text-white/90 md:text-base text-start md:text-lg lg:text-xl mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
               >
                 <MultiLineShiny
-                  text="focused on building modern, user-centric web experiences. I leverage AI-driven tools to enhance design quality, optimize performance, and deliver fast, engaging digital products."
+                  text="specializing in AI-powered SaaS platforms and intelligent workflow automation. I leverage cutting-edge AI tools and modern frontend architecture to build high-scale, autonomous digital products."
                   color="#e5e7eb"
                   shineColor="#10b981"
                   speed={3}
@@ -249,7 +249,7 @@ function CircleImage() {
           {/* Profile image - Optimized for LCP */}
           <Image
             src="/Assets/Images/portfolioimg.svg"
-            alt="Hassan Rashid - Senior Frontend Developer & UI Specialist"
+            alt="Hire Hassan Rashid - AI-Driven Frontend Dev & Automation Expert"
             width={448}
             height={448}
             priority

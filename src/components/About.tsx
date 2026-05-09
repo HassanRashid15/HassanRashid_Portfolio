@@ -7,84 +7,84 @@ import { AnimatedLines } from "@/components/AnimatedLines";
 
 const skills = [
   {
+    icon: '🤖',
+    title: 'AI & Automation',
+    description: 'Integrating LLMs and building autonomous agents',
+    tags: ['OpenAI SDK', 'Vercel AI SDK', 'Cursor', 'LangChain', 'Workflow Automation'],
+    percentage: 95
+  },
+  {
+    icon: '🚀',
+    title: 'SaaS Development',
+    description: 'Building scalable multi-tenant SaaS architectures',
+    tags: ['Next.js', 'Auth.js', 'Stripe', 'Supabase', 'Serverless'],
+    percentage: 88
+  },
+  {
     icon: '💻',
-    title: 'Frontend Development',
-    description: 'Building responsive and modern web interfaces',
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS', 'Bootstrap'],
+    title: 'Frontend Engineering',
+    description: 'Performance-first, interactive user interfaces',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'GSAP'],
+    percentage: 92
+  },
+  {
+    icon: '⚙️',
+    title: 'Intelligent Workflow',
+    description: 'Modern CI/CD and AI-enhanced development pipelines',
+    tags: ['Git', 'Vercel', 'npm', 'Chrome DevTools', 'AI Code Review'],
     percentage: 90
   },
   {
     icon: '🎨',
     title: 'UI/UX Design',
-    description: 'Crafting visually appealing and user-friendly interfaces',
-    tags: ['Figma Converter', 'Wireframing', 'Prototyping', 'Design Systems'],
+    description: 'AI-assisted design systems and pixel-perfect UIs',
+    tags: ['Figma', 'Design Systems', 'Micro-interactions', 'Prototyping'],
     percentage: 85
   },
   {
-    icon: '📱',
-    title: 'Responsive Design',
-    description: 'Mobile-first approach for all screen sizes',
-    tags: ['Mobile-First', 'Flexbox', 'Grid', 'Media Queries', 'Cross-Browser'],
-    percentage: 92
-  },
-  {
-    icon: '⚙️',
-    title: 'Tools & Workflow',
-    description: 'Modern development tools and version control',
-    tags: ['Git', 'GitHub', 'VS Code', 'npm', 'Chrome DevTools', 'Vercel', 'Cursor'],
-    percentage: 88
-  },
-  {
-    icon: '🚀',
-    title: 'Frameworks & Libraries',
-    description: 'Popular frontend frameworks and utilities',
-    tags: ['React', 'jQuery', 'PostCSS', 'Webpack'],
-    percentage: 80
-  },
-  {
     icon: '⚡',
-    title: 'Performance & Optimization',
-    description: 'Fast loading and optimized web experiences',
-    tags: ['SEO', 'Lazy Loading', 'Minification', 'Image Optimization', 'Caching'],
-    percentage: 75
+    title: 'Optimization & SEO',
+    description: 'High-performance web apps with top-tier SEO signals',
+    tags: ['Lighthouse', 'Image Optimization', 'Edge Functions', 'Schema.org'],
+    percentage: 80
   }
 ];
 
 const standoutFeatures = [
   {
     id: '01',
-    title: 'Web Design Principles',
-    description: 'Modern UI layouts and design standards for excellence',
+    title: 'AI Integration',
+    description: 'Embedding intelligent features and LLMs into web apps',
     useWhiteText: true
   },
   {
     id: '02',
-    title: 'Responsive Design',
-    description: 'Mobile-first approach optimized for all screen sizes',
+    title: 'SaaS Architecture',
+    description: 'Designing scalable systems for subscription-based products',
     useWhiteText: true
   },
   {
     id: '03',
-    title: 'CSS Frameworks',
-    description: 'Expertise in Tailwind CSS and Bootstrap development',
+    title: 'Workflow Automation',
+    description: 'Automating repetitive tasks to boost product efficiency',
     useWhiteText: true
   },
   {
     id: '04',
-    title: 'Pixel Perfect',
-    description: 'High attention to detail across multiple browsers',
+    title: 'Performance-First',
+    description: 'Optimizing for Core Web Vitals and lightning-fast speeds',
     useWhiteText: true
   },
   {
     id: '05',
-    title: 'Team Collaboration',
-    description: 'Effective coordination and clear communication habits',
+    title: 'Next-Gen UI/UX',
+    description: 'Building immersive, AI-assisted user experiences',
     useWhiteText: true
   },
   {
     id: '06',
-    title: 'Deadline Driven',
-    description: 'Consistently meeting project completion milestones',
+    title: 'Modern Tech Stack',
+    description: 'Leveraging the power of Next.js, React, and AI SDKs',
     useWhiteText: true
   }
 ];
@@ -225,7 +225,7 @@ export function About() {
           </motion.h2>
           <p className="text-base sm:text-lg md:text-xl leading-relaxed text-white">
             <ScrollReveal delay={0.2}>
-              Passionate Frontend Developer Crafting Beautiful, Responsive Web Experiences with Modern Technologies.
+              AI-Driven Frontend Developer specialized in building intelligent SaaS platforms and high-performance automation workflows.
             </ScrollReveal>
           </p>
         </div>
@@ -257,28 +257,25 @@ export function About() {
                     <div className="space-y-6 text-white/90 !mt-3">
                       <ScrollRevealBlock delay={0}>
                         <p>
-                          As a <span className="font-semibold text-primary">Front-End Web Designer</span>, I specialize in creating clean, responsive interfaces that deliver exceptional user experiences across all devices.
+                          As an <span className="font-semibold text-primary">AI-Driven Frontend Engineer</span>, I specialize in building intelligent SaaS architectures that merge high-end design with autonomous functionality.
                         </p>
                       </ScrollRevealBlock>
-
+ 
                       <ScrollRevealBlock delay={0.05}>
                         <p>
-                          My professional experience began as a <span className="font-semibold text-primary">Front-End Intern</span> at 
-                          <span className="font-semibold text-primary"> Cybernest</span> in 2024, where I collaborated on real-world projects and honed my development skills.
+                          My journey has been defined by a deep curiosity for <span className="font-semibold text-primary">SaaS Scalability</span> and <span className="font-semibold text-primary">Intelligent Automation</span>, starting with my work at Cybernest and evolving into complex freelance solutions.
                         </p>
                       </ScrollRevealBlock>
-
+ 
                       <ScrollRevealBlock delay={0.1}>
                         <p>
-                          I've delivered high-quality solutions for notable projects including <span className="font-semibold text-primary">Buoyant Health</span>, 
-                          <span className="font-semibold text-primary"> Jokester</span>, and 
-                          <span className="font-semibold text-primary"> Devstitch</span>, with expertise in transforming startup MVPs into polished digital products.
+                          I've helped startups like <span className="font-semibold text-primary">Devstitch</span> and <span className="font-semibold text-primary">Buoyant Health</span> transition into AI-first platforms, focusing on reducing operational friction through smart frontend engineering.
                         </p>
                       </ScrollRevealBlock>
-
+ 
                       <ScrollRevealBlock delay={0.15}>
                         <p>
-                          Currently seeking opportunities to contribute to innovative companies while expanding my freelance practice, helping clients transform their vision into functional, user-centric web applications.
+                          I'm now focused on building the next generation of <span className="font-semibold text-primary">AI-Native Apps</span>, helping clients automate their workflows and deliver predictive user experiences.
                         </p>
                       </ScrollRevealBlock>
                     </div>

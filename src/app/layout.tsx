@@ -8,20 +8,20 @@ import { CacheClearButton } from "@/components/CacheClearButton";
 
 export const metadata: Metadata = {
   title: {
-    default: "Hassan Rashid | Senior Frontend Developer & UI Specialist",
+    default: "Hire Hassan Rashid | AI-Driven Frontend Dev, SaaS & Automation Expert",
     template: "%s | Hassan Rashid"
   },
-  description: "Senior Frontend Developer specializing in React, Next.js, and AI-driven UI/UX. Building high-performance, accessible, and stunning digital experiences.",
-  keywords: ["Frontend Developer", "React Developer", "Next.js", "UI/UX Designer", "Hassan Rashid", "Web Development", "JavaScript", "TypeScript", "Tailwind CSS"],
+  description: "Specializing in AI-powered frontend development, SaaS architecture, and intelligent automation. Building scalable, high-performance web applications with an AI-first approach.",
+  keywords: ["AI-Driven Frontend", "SaaS Developer", "Automation Specialist", "AI Automation", "Hire Hassan Rashid", "Next.js AI", "React SaaS", "Workflow Automation", "Web Development"],
   authors: [{ name: "Hassan Rashid" }],
   creator: "Hassan Rashid",
-  metadataBase: new URL("https://hassan-rashid-portfolio.vercel.app"), // Placeholder, adjust if different
+  metadataBase: new URL("https://hassan-rashid-portfolio.vercel.app"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Hassan Rashid | Senior Frontend Developer & UI Specialist",
-    description: "Building modern, user-centric web experiences with React and Next.js.",
+    title: "Hire Hassan Rashid | AI-Driven Frontend Dev & SaaS Expert",
+    description: "Building the future of web apps with AI-driven development, SaaS solutions, and intelligent automation.",
     url: "https://hassan-rashid-portfolio.vercel.app",
     siteName: "Hassan Rashid Portfolio",
     images: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: "/opengraph.jpg",
         width: 1200,
         height: 630,
-        alt: "Hassan Rashid Portfolio",
+        alt: "Hassan Rashid - AI-Driven Dev & Automation",
       },
     ],
     locale: "en_US",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hassan Rashid | Senior Frontend Developer",
-    description: "Building modern, user-centric web experiences with React and Next.js.",
-    creator: "@hassan_rashid", // Adjust if different
+    title: "Hassan Rashid | AI-Driven Frontend & Automation Expert",
+    description: "Building modern, AI-first SaaS experiences with React and Next.js.",
+    creator: "@hassan_rashid",
     images: ["/opengraph.jpg"],
   },
   robots: {

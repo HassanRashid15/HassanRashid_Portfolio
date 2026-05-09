@@ -177,8 +177,7 @@ export function Projects() {
               }}
               className="text-white emax-w-2xl mx-auto text-center md:text-lg leading-relaxed"
             >
-              A curated selection of projects showcasing my expertise in building
-              modern web applications from concept to deployment.
+              A curated selection of AI-driven solutions and high-scale SaaS platforms showcasing my expertise in modern automation and intelligent frontend architecture.
             </motion.p>
 
             {/* Enhanced decorative line with gradient animation */}
