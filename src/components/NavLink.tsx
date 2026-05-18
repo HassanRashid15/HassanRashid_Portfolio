@@ -1,4 +1,5 @@
-import { Link, useLocation } from "wouter";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
@@ -10,8 +11,8 @@ interface NavLinkCompatProps extends React.AnchorHTMLAttributes<HTMLAnchorElemen
 
 const NavLink = forwardRef<HTMLAnchorElement, NavLinkCompatProps>(
   ({ className, activeClassName, pendingClassName, href, ...props }, ref) => {
-    const [location] = useLocation();
-    const isActive = location === href;
+    const pathname = usePathname();
+    const isActive = pathname === href;
     
     return (
       <Link

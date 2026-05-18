@@ -2,7 +2,6 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Briefcase, MapPin, Calendar } from "lucide-react";
-import { AnimatedLines } from "./AnimatedLines";
 
 const experiences = [
   {
@@ -65,7 +64,6 @@ export function Experience() {
       id="experience"
       className="py-20 md:py-24 relative overflow-hidden"
     >
-      <AnimatedLines variant="experience" speed={0.8} />
       {/* Background — aligned with Projects / Contact */}
       {/* <div className="absolute inset-0 -z-10 overflow-hidden">
         <motion.div

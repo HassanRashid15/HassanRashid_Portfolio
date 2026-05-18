@@ -4,16 +4,15 @@ import { Github, Linkedin, Mail, Download } from "lucide-react";
 import { FlipWords } from "./FlipWords";
 import { BlurText } from "./BlurText";
 import { ScrollFloatText } from "./ScrollFloatText";
+import { ScrollReveal } from "./ScrollReveal";
 import CalypsoButton from "./CalypsoButton";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { MultiLineShiny } from "./MultiLineShiny";
-import { AnimatedLines } from "./AnimatedLines";
 
 export function Hero() {
   return (
     <Tooltip.Provider delayDuration={0}>
     <section className="flex items-center justify-center relative overflow-hidden hero-gradient">
-      <AnimatedLines variant="hero" speed={0.9} />
       <div className="max-w-7xl mx-auto px-4 py-20 pt-0 md:pt-3 relative z-10">
         <div className="max-w-7xl mx-auto">
           {/* Main Content Grid */}
@@ -64,8 +63,8 @@ export function Hero() {
                     transition={{ delay: 0.4, duration: 1.8, ease: "easeOut" }}
                     className="absolute inset-0 bg-gradient-to-r from-primary/15 to-transparent"
                   />
-                  <span className="text-white" >Hassan<span className="text-gradient glow-text">Rashid</span>.</span>
-                  <span className="sr-only">Hire Hassan Rashid | AI-Driven Frontend Dev, SaaS & Automation Expert</span>
+                  <span className="text-white" >Hassan<span className="text-gradient glow-text">Rashid</span><span className="text-primary font-bold">.</span></span>
+                  <span className="sr-only">Hire Hassan | Ai_Driven Frontend Dev | SaaS & Automation</span>
                 </motion.span>
               </motion.h1>
 
@@ -84,7 +83,7 @@ export function Hero() {
                   <BlurText delay={0.4} duration={0.8} blurAmount={10}>
                     <span className="text-white font-semibold">
                       <FlipWords 
-                        words={["AI-Driven Frontend Developer", "SaaS Solutions Architect", "Automation Specialist" ,"Next.js AI Expert", "Digital Automation Builder", "Creative SaaS Developer"]} 
+                        words={["AI Frontend Developer", "Frontend React Js Developer" ,"SaaS Builder & Automation" , "Smart Interface Builder", "AI-Enhanced Designer", "Intelligent UX Engineer"]} 
                         typingSpeed={150}
                         deletingSpeed={40}
                         pauseDuration={2500}
@@ -102,12 +101,9 @@ export function Hero() {
                 transition={{ delay: 0.4, duration: 0.8 }}
                 className="text-white/90 md:text-base text-start md:text-lg lg:text-xl mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
               >
-                <MultiLineShiny
-                  text="specializing in AI-powered SaaS platforms and intelligent workflow automation. I leverage cutting-edge AI tools and modern frontend architecture to build high-scale, autonomous digital products."
-                  color="#e5e7eb"
-                  shineColor="#10b981"
-                  speed={3}
-                />
+              <ScrollReveal delay={0.3}>
+                  {`specializing in AI-powered SaaS platforms and intelligent workflow automation. I leverage cutting-edge AI tools and modern frontend architecture to build high-scale, autonomous digital products.`}
+                </ScrollReveal>
               </motion.p>
 
               {/* CTA Buttons */}
@@ -240,12 +236,12 @@ function CircleImage() {
       transition={{ duration: 1, delay: 0.5 }}
       className="inline-block"
     >
-      <div className="relative cursor-pointer transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] group w-56 h-56 sm:w-80 sm:h-80 lg:w-96 lg:h-96 xl:w-[28rem] xl:h-[28rem]">
+      <div className="relative cursor-pointer transition-all duration-&lsqb;600ms&rsqb; ease-&lsqb;cubic-bezier(0.4,0,0.2,1)&rsqb; group w-56 h-56 sm:w-80 sm:h-80 lg:w-96 lg:h-96 xl:w-[28rem] xl:h-[28rem]">
         {/* Outer circular border that expands on hover */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full border-2 border-transparent rounded-full transition-all duration-[800ms] ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none group-hover:scale-[1.2] group-hover:border-[4px] group-hover:border-primary group-hover:shadow-[0_0_30px_hsl(var(--primary)/0.4)]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full border-2 border-transparent rounded-full transition-all duration-&lsqb;800ms&rsqb; ease-&lsqb;cubic-bezier(0.4,0,0.2,1)&rsqb; pointer-events-none group-hover:scale-[1.2] group-hover:border-[4px] group-hover:border-primary group-hover:shadow-[0_0_30px_hsl(var(--primary)/0.4)]" />
 
         {/* Circular image content */}
-        <div className="w-full h-full relative transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] rounded-full overflow-hidden group-hover:scale-105">
+        <div className="w-full h-full relative transition-all duration-&lsqb;600ms&rsqb; ease-&lsqb;cubic-bezier(0.4,0,0.2,1)&rsqb; rounded-full overflow-hidden group-hover:scale-105">
           {/* Profile image - Optimized for LCP */}
           <Image
             src="/Assets/Images/portfolioimg.svg"
@@ -257,7 +253,7 @@ function CircleImage() {
           />
 
           {/* Hover overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-primary/10 opacity-0 transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] rounded-full pointer-events-none group-hover:opacity-100" />
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-primary/10 opacity-0 transition-all duration-&lsqb;600ms&rsqb; ease-&lsqb;cubic-bezier(0.4,0,0.2,1)&rsqb; rounded-full pointer-events-none group-hover:opacity-100" />
         </div>
       </div>
     </motion.div>

@@ -1,4 +1,4 @@
-import { useLocation } from "wouter";
+import { usePathname } from "next/navigation";
 import { useState, useEffect, useCallback, useRef } from "react";
 
 /**
@@ -6,7 +6,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
  * Pass section ids in page order. Caller should pass a stable `sectionIds` array (e.g. module-level const).
  */
 export function useScrollSpy(sectionIds: readonly string[], headerOffsetPx = 96) {
-  const [pathname] = useLocation();
+  const pathname = usePathname();
   const [activeId, setActiveId] = useState<string | null>(null);
   const idsRef = useRef(sectionIds);
   idsRef.current = sectionIds;

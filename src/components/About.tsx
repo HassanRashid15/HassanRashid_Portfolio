@@ -3,7 +3,6 @@ import { useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { ScrollFloatText } from "@/components/ScrollFloatText";
 import { ScrollReveal, ScrollRevealBlock } from "@/components/ScrollReveal";
-import { AnimatedLines } from "@/components/AnimatedLines";
 
 const skills = [
   {
@@ -142,10 +141,10 @@ export function About() {
         initial={{ opacity: 0, y: 30 }}
         animate={isCardInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6, delay: index * 0.1 }}
-        className="skill-card bg-[var(--card-dark)] border border-gray-700 hover:border-[var(--primary-color)] hover:translate-y-[-4px] hover:shadow-[0_10px_30px_rgba(var(--primary-color-rgb),0.2)] transition-all duration-300 p-4 sm:p-5 md:p-6 cursor-pointer rounded-lg sm:rounded-xl relative technical-skill-boxes bg-[var(--card-dark)]/90 backdrop-blur-sm border-1"
+        className="skill-card bg-[var(--card-dark)] border border-gray-700 hover:border-[var(--primary-color)] hover:translate-y-[-4px] hover:shadow-[0_10px_30px_rgba(var(--primary-color-rgb),0.2)] transition-all duration-300 p-4 sm:p-5 md:p-6 cursor-pointer rounded-lg sm:rounded-xl relative technical-skill-boxes bg-[var(--card-dark)]/90 backdrop-blur-sm border-1 h-full flex flex-col"
       >
-        <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
-          <div className="flex-1 min-w-0 w-full">
+        <div className="flex flex-col h-full">
+          <div className="flex-1 flex flex-col">
             <div className="top-bar-container mb-2">
               <div className="top-bar h-1 w-12 bg-gradient-to-r from-[var(--primary-color)] to-transparent rounded-full"></div>
             </div>
@@ -179,12 +178,12 @@ export function About() {
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4 text-white/80">
+            <p className="text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4 text-white/80 flex-1">
               {skill.description}
             </p>
 
             {skill.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 sm:gap-2.5">
+              <div className="flex flex-wrap gap-2 sm:gap-2.5 mt-auto">
                 {skill.tags.map((tag, tagIndex) => (
                   <motion.span
                     key={tagIndex}
@@ -206,7 +205,6 @@ export function About() {
 
   return (
     <section id="about" className="technical-skills-section py-8 sm:py-12 md:py-24 relative overflow-hidden">
-      <AnimatedLines variant="about" speed={0.6} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12 sm:mb-16 flex flex-col">
           <motion.h2 
@@ -223,7 +221,7 @@ export function About() {
               ]}
             />
           </motion.h2>
-          <p className="text-base sm:text-lg md:text-xl leading-relaxed text-white">
+          <p className="text-base sm:text-lg md:text-xl leading-relaxed text-white max-w-4xl">
             <ScrollReveal delay={0.2}>
               AI-Driven Frontend Developer specialized in building intelligent SaaS platforms and high-performance automation workflows.
             </ScrollReveal>
@@ -255,27 +253,21 @@ export function About() {
                       </div>
 
                     <div className="space-y-6 text-white/90 !mt-3">
-                      <ScrollRevealBlock delay={0}>
+                      <ScrollReveal delay={0.2}>
                         <p>
-                          As an <span className="font-semibold text-primary">AI-Driven Frontend Engineer</span>, I specialize in building intelligent SaaS architectures that merge high-end design with autonomous functionality.
+                          As an <span className="font-semibold text-primary">AI-Driven Frontend Dev</span>, I bridge the gap between high-end UI design and intelligent SaaS automation, ensuring every interface is as smart as it is beautiful.
                         </p>
-                      </ScrollRevealBlock>
+                      </ScrollReveal>
  
                       <ScrollRevealBlock delay={0.05}>
                         <p>
-                          My journey has been defined by a deep curiosity for <span className="font-semibold text-primary">SaaS Scalability</span> and <span className="font-semibold text-primary">Intelligent Automation</span>, starting with my work at Cybernest and evolving into complex freelance solutions.
+                          My professional path started as a <span className="font-semibold text-primary">Front-End Intern</span> at <span className="font-semibold text-primary">Cybernest</span> in 2024, where I first discovered the power of merging clean code with scalable design.
                         </p>
                       </ScrollRevealBlock>
  
                       <ScrollRevealBlock delay={0.1}>
                         <p>
-                          I've helped startups like <span className="font-semibold text-primary">Devstitch</span> and <span className="font-semibold text-primary">Buoyant Health</span> transition into AI-first platforms, focusing on reducing operational friction through smart frontend engineering.
-                        </p>
-                      </ScrollRevealBlock>
- 
-                      <ScrollRevealBlock delay={0.15}>
-                        <p>
-                          I'm now focused on building the next generation of <span className="font-semibold text-primary">AI-Native Apps</span>, helping clients automate their workflows and deliver predictive user experiences.
+                          Since then, I've delivered AI-enhanced solutions for projects like <span className="font-semibold text-primary">Buoyant Health</span> and <span className="font-semibold text-primary">Devstitch</span>, transforming startup MVPs into robust, automated digital products.
                         </p>
                       </ScrollRevealBlock>
                     </div>
@@ -338,7 +330,7 @@ export function About() {
                     />
                   </h3>
                 </div>
-                <div className="scroll-content flex-1 overflow-y-auto pr-2 scrollbar-hide rounded-2xl">
+                <div className="scroll-content flex-1 overflow-y-auto pr-2 scrollbar-hide rounded-2xl" style={{ maxHeight: '600px' }}>
                   <div className="flex flex-col gap-4 sm:gap-6 pb-4 mt-3">
                     {skills.map((skill, index) => (
                       <SkillCard key={index} skill={skill} index={index} />

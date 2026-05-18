@@ -138,10 +138,10 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
         </div>
 
         <DialogFooter className="p-6 border-t bg-muted/20">
-          <Button className="w-full" asChild>
+          <Button className="w-full button--calypso" asChild>
             <a href={`/project-detail?id=${id}`}>
               View Detail
-              <ArrowRight className="ml-2 w-4 h-4" />
+              <ArrowRight className="ml-2 w-4 h-4 arrow-icon" />
             </a>
           </Button>
         </DialogFooter>

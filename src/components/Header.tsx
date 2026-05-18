@@ -1,7 +1,8 @@
 import { motion, useMotionTemplate, useScroll, useTransform } from "framer-motion";
 import { memo } from "react";
-import { Link, useLocation } from "wouter";
-import { TbMessageCircle } from "react-icons/tb";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { MessageCircle } from "lucide-react";
 import { handleSmoothScrollWithRouter, smoothScroll } from "@/lib/smooth-scroll";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { cn } from "@/lib/utils";
@@ -50,9 +51,9 @@ const mobileMenuItems = [
 ];
 
 const socialItems = [
-  { label: 'Twitter', link: 'https://twitter.com' },
-  { label: 'GitHub', link: 'https://github.com' },
-  { label: 'LinkedIn', link: 'https://linkedin.com' }
+  { label: 'GitHub', link: 'https://github.com/HassanRashid15?tab=repositories' },
+  { label: 'LinkedIn', link: 'https://www.linkedin.com/in/hassan-rashid-61136823b/' },
+  { label: 'Twitter', link: 'https://x.com' },
 ];
 
 const navLinkClass = (active: boolean) =>
@@ -62,7 +63,8 @@ const navLinkClass = (active: boolean) =>
   );
 
 export const Header = memo(function Header() {
-  const [pathname, navigate] = useLocation();
+  const pathname = usePathname();
+  const router = useRouter();
   const activeSectionId = useScrollSpy(SCROLL_SECTION_IDS);
   const { scrollY } = useScroll();
 
@@ -73,11 +75,12 @@ export const Header = memo(function Header() {
         smoothScroll(targetId);
         window.history.pushState(null, "", href);
       } else {
-        navigate(href);
+        router.push("/");
+        setTimeout(() => smoothScroll(targetId), 100);
       }
       return;
     }
-    navigate(href);
+    router.push(href);
   };
 
   // Continuous scroll-driven values (works both directions in real-time).
@@ -108,7 +111,7 @@ export const Header = memo(function Header() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="sticky top-0 z-50 px-2 sm:px-4 py-4 transition-all duration-300"
+      className="fixed top-0 left-0 right-0 z-50 px-2 sm:px-4 py-4 transition-all duration-300"
     >
       <motion.nav
         style={{
@@ -151,7 +154,7 @@ export const Header = memo(function Header() {
                   aria-current={isActive ? "location" : undefined}
                   onClick={(e) => {
                     if (link.href.startsWith("/#") || link.href.startsWith("#")) {
-                      handleSmoothScrollWithRouter(e, link.href, { push: navigate });
+                      handleSmoothScrollWithRouter(e, link.href, { push: router.push });
                     }
                   }}
                   className={navLinkClass(isActive)}
@@ -163,19 +166,19 @@ export const Header = memo(function Header() {
           })}
         </ul>
 
-        <div className="flex items-center gap-0">
+        <div className="flex items-center gap-2">
           {/* Contact Icon */}
           <a
             href="/#contact"
             aria-current={activeSectionId === "contact" ? "location" : undefined}
-            onClick={(e) => handleSmoothScrollWithRouter(e, "/#contact", { push: navigate })}
+            onClick={(e) => handleSmoothScrollWithRouter(e, "/#contact", { push: router.push })}
             className={cn(
               "p-2 rounded-full transition-colors duration-300",
               activeSectionId === "contact" && "bg-primary/15 text-primary"
             )}
             aria-label="Contact"
           >
-            <TbMessageCircle
+            <MessageCircle
               className={cn(
                 "w-5 h-5 transition-colors",
                 activeSectionId === "contact" ? "text-primary" : "text-white hover:text-primary"
@@ -184,9 +187,11 @@ export const Header = memo(function Header() {
           </a>
 
           {/* Mobile Staggered Menu */}
-          <div className="md:hidden">
+          <div className="md:hidden ml-auto">
             <StaggeredMenu
               position="right"
+              logoUrl="/Assets/projectImage/NavLogo.png"
+              logoHref="/"
               items={mobileMenuItems.map(item => ({
                 ...item,
                 onClick: () => {
@@ -200,9 +205,9 @@ export const Header = memo(function Header() {
               openMenuButtonColor="#111111"
               changeMenuColorOnOpen={true}
               colors={['#9BE7C4', '#12B76A']}
-              logoUrl="/Assets/projectImage/NavLogo.png"
               activeItemIndex={activeMobileItemIndex >= 0 ? activeMobileItemIndex : null}
               accentColor="#12B76A"
+              isFixed={false}
               onMenuOpen={() => {}}
               onMenuClose={() => {}}
             />

@@ -9,9 +9,9 @@ import { CaseStudyModal } from "./CaseStudyModal";
 import projectsData from "@/data/projects.json";
 import { getProjectForModal } from "@/lib/project-data";
 import { ScrollFloatText } from "@/components/ScrollFloatText";
+import { ScrollReveal, ScrollRevealBlock } from "@/components/ScrollReveal";
 import ShinyText from "./ShinyText";
 import { MultiLineShiny } from "./MultiLineShiny";
-import { AnimatedLines } from "./AnimatedLines";
 
 // TypeScript interfaces for better type safety
 interface Project {
@@ -71,7 +71,6 @@ export function Projects() {
 
   return (
     <section id="projects" className="py-20 md:py-24 relative overflow-hidden">
-      <AnimatedLines variant="projects" speed={1} />
       {/* Enhanced background with sophisticated gradients */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         {/* Animated gradient orbs */}
@@ -164,22 +163,22 @@ export function Projects() {
                 ]}
               />
             </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{
-                duration: 0.8,
-                delay: 0.3,
-                type: "spring",
-                stiffness: 60,
-                damping: 15
-              }}
-              className="text-white emax-w-2xl mx-auto text-center md:text-lg leading-relaxed"
-            >
-              A curated selection of AI-driven solutions and high-scale SaaS platforms showcasing my expertise in modern automation and intelligent frontend architecture.
-            </motion.p>
-
+           <ScrollRevealBlock delay={0.2}>
+              <motion.p
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{
+                  duration: 0.8,
+                  delay: 0.3,
+                  type: "spring",
+                  stiffness: 60,
+                  damping: 15
+                }}
+                className="text-white emax-w-2xl mx-auto text-center md:text-lg leading-relaxed"
+              >
+                A curated selection of AI-driven solutions and high-scale SaaS platforms showcasing my expertise in modern automation and intelligent frontend architecture.
+              </motion.p>
+            </ScrollRevealBlock>
             {/* Enhanced decorative line with gradient animation */}
             <motion.div
               initial={{ scaleX: 0, opacity: 0 }}
@@ -525,9 +524,11 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 <div className="relative group/card">
                   <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-accent/10 rounded-2xl blur-xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-500" />
                   <div className="relative glass rounded-2xl p-6 border border-border/50 hover:border-primary/40 transition-all duration-300 backdrop-blur-xl">
-                    <p className="text-white/90 leading-relaxed md:leading-loose text-sm md:text-base">
-                      {project.description}
-                    </p>
+                    <ScrollRevealBlock delay={0.1}>
+                      <p className="text-white/90 leading-relaxed md:leading-loose text-sm md:text-base">
+                        {project.description}
+                      </p>
+                    </ScrollRevealBlock>
                   </div>
                 </div>
 
@@ -551,13 +552,13 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                 <div className="flex flex-row sm:flex-row items-start sm:items-center gap-4 pt-3">
                   <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
                     <Button
-                      className="relative overflow-hidden bg-primary hover:bg-transparent text-primary-foreground px-5 sm:px-8 py-3 h-auto rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group/btn"
+                      className="relative overflow-hidden bg-primary hover:bg-transparent text-primary-foreground px-5 sm:px-8 py-3 h-auto rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300 group/btn button--calypso"
                       asChild
                     >
                       <a href={`/project-detail?id=${project.id}`} className="flex items-center gap-2">
                         <span className="relative z-10 text-sm hidden sm:inline">View Detail</span>
                         <span className="relative z-10 text-sm sm:hidden">Detail</span>
-                        <ArrowRight className="relative z-10 w-5 h-5 sm:ml-2 transition-transform group-hover/btn:translate-x-1" />
+                        <ArrowRight className="relative z-10 w-5 h-5 sm:ml-2 transition-transform group-hover/btn:translate-x-1 arrow-icon" />
                       </a>
                     </Button>
                   </motion.div>

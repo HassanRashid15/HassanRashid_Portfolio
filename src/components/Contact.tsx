@@ -2,15 +2,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { Mail, MapPin, Phone, Sparkles, CheckCircle, MessageCircle } from "lucide-react";
-import { AiOutlineSend } from "react-icons/ai";
-import { FaWhatsapp } from "react-icons/fa";
+import { Mail, MapPin, Phone, Sparkles, CheckCircle, MessageCircle, Send, MessageSquare } from "lucide-react";
 import { SchedulingCalendar } from "./SchedulingCalendar";
 import { format } from "date-fns";
-import axios from 'axios';
-import { getUserConfirmationEmail, getOwnerNotificationEmail } from '../utils/emailTemplates';
 import { ScrollFloatText } from "@/components/ScrollFloatText";
-import { AnimatedLines } from "@/components/AnimatedLines";
 
 export function Contact() {
   const ref = useRef(null);
@@ -81,82 +76,30 @@ export function Contact() {
     setShowSuccess(true);
     setCountdown(5); // Reset countdown to 5 when success screen shows
     
-    // Send emails with Brevo API
+    // Send emails via server-side API endpoint
     try {
-      console.log("Starting email send process...");
+      console.log("Initiating server-side email dispatch...");
       
-      const apiKey = import.meta.env.VITE_BREVO_API_KEY;
-      console.log("API Key exists:", !!apiKey);
-      console.log("API Key length:", apiKey?.length || 0);
-      
-      if (!apiKey || apiKey === 'your_brevo_api_key') {
-        throw new Error('Please configure your Brevo API key in .env.local');
-      }
-
-      // Prepare email data
-      const emailData = {
-        name: formData.name,
-        email: formData.email,
-        message: formData.message,
-        dateTime: dateTime,
-        senderName: import.meta.env.VITE_BREVO_SENDER_NAME || "Your Name",
-        senderEmail: import.meta.env.VITE_BREVO_SENDER_EMAIL || "your_email@example.com"
-      };
-
-      // Get professional email templates
-      const userEmailTemplate = getUserConfirmationEmail(emailData);
-      const ownerEmailTemplate = getOwnerNotificationEmail(emailData);
-
-      // 1. Send confirmation email to USER
-      const userEmailData = {
-        sender: {
-          name: emailData.senderName,
-          email: emailData.senderEmail
-        },
-        to: [{
-          email: emailData.email,
-          name: emailData.name
-        }],
-        subject: userEmailTemplate.subject,
-        htmlContent: userEmailTemplate.htmlContent
-      };
-
-      // 2. Send notification email to YOU (portfolio owner)
-      const ownerEmailData = {
-        sender: {
-          name: "Portfolio System",
-          email: emailData.senderEmail
-        },
-        to: [{
-          email: emailData.senderEmail,
-          name: emailData.senderName
-        }],
-        subject: ownerEmailTemplate.subject,
-        htmlContent: ownerEmailTemplate.htmlContent
-      };
-
-      console.log("Sending email to user:", emailData.email);
-      console.log("Sending notification to owner:", emailData.senderEmail);
-
-      // Send both emails
-      const [userResponse, ownerResponse] = await Promise.all([
-        axios.post('https://api.brevo.com/v3/smtp/email', userEmailData, {
-          headers: { 'api-key': apiKey, 'Content-Type': 'application/json' }
+      const response = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          dateTime: dateTime.toISOString(),
         }),
-        axios.post('https://api.brevo.com/v3/smtp/email', ownerEmailData, {
-          headers: { 'api-key': apiKey, 'Content-Type': 'application/json' }
-        })
-      ]);
-      
-      console.log("User email sent:", userResponse.data);
-      console.log("Owner notification sent:", ownerResponse.data);
-      console.log("Both emails sent successfully via Brevo!");
-    } catch (error) {
-      console.error("Failed to send email via Brevo:", error);
-      if (error.response) {
-        console.error("API Error Response:", error.response.data);
+      });
+
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.error || "Failed to dispatch email");
       }
-      // Still show success even if email fails
+      
+      console.log("Emails successfully dispatched via server API!", result);
+    } catch (error) {
+      console.error("Error dispatching email via server-side handler:", error);
+      // Fallback: Still show success modal to visitor even if email fails
     }
     
     console.log("Meeting scheduled:", {
@@ -239,7 +182,6 @@ export function Contact() {
 
   return (
     <section id="contact" className="py-24 relative overflow-hidden">
-      <AnimatedLines variant="contact" />
       {/* Background decorations */}
       <motion.div
         className="absolute inset-0 -z-10"
@@ -304,7 +246,7 @@ export function Contact() {
               >
                 {/* Animated background gradient */}
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0"
+                  className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 rounded-tl-3xl"
                   whileHover={{ opacity: 1 }}
                   transition={{ duration: 0.5 }}
                 />
@@ -609,7 +551,7 @@ export function Contact() {
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                       >
-                        <span>Send Message <AiOutlineSend className="w-5 h-5" /></span>
+                        <span>Send Message <Send className="w-5 h-5" /></span>
                       </motion.button>
                       {/* Test button for debugging */}
                       <motion.button
@@ -660,7 +602,7 @@ export function Contact() {
 
               <div className="text-center">
                 <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <FaWhatsapp className="w-8 h-8 text-green-700" />
+                  <MessageSquare className="w-8 h-8 text-green-700" />
                 </div>
                 <div className="flex flex-col" >
                   <h3 className="text-xl font-semibold text-white mb-2 mx-auto !text-center">

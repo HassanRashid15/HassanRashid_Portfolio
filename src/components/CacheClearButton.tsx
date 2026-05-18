@@ -6,11 +6,34 @@ export function CacheClearButton() {
   const [isLoading, setIsLoading] = useState(false);
   const [showResult, setShowResult] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
-  // Prevent hydration mismatch
+  // Prevent hydration mismatch & bind active trigger parameters
   useEffect(() => {
     setIsMounted(true);
-  }, []);
+
+    if (typeof window !== 'undefined') {
+      // 1. Enable via URL query string parameter (e.g. ?dev=1 or ?dev=true)
+      const searchParams = new URLSearchParams(window.location.search);
+      if (searchParams.get('dev') === '1' || searchParams.get('dev') === 'true') {
+        setIsVisible(true);
+      }
+
+      // 2. Enable via shortcut toggle Ctrl + Shift + Y
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'y') {
+          e.preventDefault();
+          setIsVisible((prev) => !prev);
+          console.log("Developer Cache Utility toggled. Visible:", !isVisible);
+        }
+      };
+
+      window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        window.removeEventListener('keydown', handleKeyDown);
+      };
+    }
+  }, [isVisible]);
 
   const clearCache = async () => {
     if (!isMounted) return;
@@ -31,7 +54,7 @@ export function CacheClearButton() {
       
       if (data.success) {
         setShowResult(true);
-        // Clear browser cache
+        // Clear client-side service worker cache storage
         if (typeof window !== 'undefined' && 'caches' in window) {
           caches.keys().then((cacheNames: string[]) => {
             return Promise.all(
@@ -40,7 +63,7 @@ export function CacheClearButton() {
           });
         }
         
-        // Reload after a short delay
+        // Soft reload standard browser window
         setTimeout(() => {
           if (typeof window !== 'undefined') {
             (window as any).location.reload();
@@ -54,13 +77,13 @@ export function CacheClearButton() {
     }
   };
 
-  // Don't render until mounted to prevent hydration mismatch
-  if (!isMounted) {
+  // Prevent hydration mismatches and only render when active
+  if (!isMounted || !isVisible) {
     return null;
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 hidden">
+    <div className="fixed bottom-6 right-6 z-50">
       <button
         onClick={clearCache}
         disabled={isLoading}

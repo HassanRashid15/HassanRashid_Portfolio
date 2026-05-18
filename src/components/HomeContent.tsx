@@ -8,7 +8,6 @@ const SkillsMarquee = lazy(() => import("@/components/SkillsMarquee").then(mod =
 const Footer = lazy(() => import("@/components/Footer").then(mod => ({ default: mod.Footer })));
 const WelcomeScreen = lazy(() => import("@/components/welcomscreen"));
 const ConstructionOverlay = lazy(() => import("@/components/ConstructionOverlay"));
-const Providers = lazy(() => import("@/components/Providers").then(mod => ({ default: mod.Providers })));
 const Projects = lazy(() => import("@/components/Projects").then(mod => ({ default: mod.Projects })));
 const Testimonials = lazy(() => import("@/components/Testimonials").then(mod => ({ default: mod.Testimonials })));
 const Contact = lazy(() => import("@/components/Contact").then(mod => ({ default: mod.Contact })));
@@ -106,7 +105,6 @@ export function HomeContent() {
 
   return (
     <Suspense fallback={<div className="min-h-screen bg-background" />}>
-      <Providers showChatbot={welcomeScreenDismissed} includeThemeProvider={false}>
         <main className="bg-transparent relative">
           <a
             href="#main-content"
@@ -164,7 +162,6 @@ export function HomeContent() {
             </Suspense>
           </div>
         </main>
-      </Providers>
     </Suspense>
   );
 }

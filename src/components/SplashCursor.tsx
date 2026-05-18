@@ -1284,7 +1284,7 @@ export default function SplashCursor({
   // Without it, the dye texture fills the canvas and alpha-blends like a solid tint.
   return (
     <div
-      className="fixed inset-0 z-50 pointer-events-none w-full h-full mix-blend-screen"
+      className="fixed inset-0 z-0 pointer-events-none w-full h-full mix-blend-screen"
       aria-hidden
     >
       <canvas

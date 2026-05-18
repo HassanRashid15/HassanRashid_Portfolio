@@ -1,11 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useMemo, memo } from "react";
-import type { IconType } from "react-icons";
-import { FaLinkedinIn } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
-
-import { FaGithub } from "react-icons/fa";
-import { Heart, ArrowUp } from "lucide-react";
+import { Linkedin, Twitter, Github, Heart, ArrowUp } from "lucide-react";
 
 export const Footer = memo(function Footer() {
   const currentYear = useMemo(() => new Date().getFullYear(), []);
@@ -36,14 +31,10 @@ export const Footer = memo(function Footer() {
   };
 
   // ✅ Properly typed social links
-  const socialLinks: {
-    icon: IconType;
-    href: string;
-    label: string;
-  }[] = [
-    { icon: FaGithub, href: "https://github.com/HassanRashid15?tab=repositories", label: "GitHub" },
-    { icon: FaLinkedinIn, href: "https://www.linkedin.com/in/hassan-rashid-61136823b/", label: "LinkedIn" },
-    { icon: FaXTwitter, href: "https://x.com", label: "X" },
+  const socialLinks = [
+    { icon: Github, href: "https://github.com/HassanRashid15?tab=repositories", label: "GitHub" },
+    { icon: Linkedin, href: "https://www.linkedin.com/in/hassan-rashid-61136823b/", label: "LinkedIn" },
+    { icon: Twitter, href: "https://x.com", label: "X" },
   ];
 
   return (

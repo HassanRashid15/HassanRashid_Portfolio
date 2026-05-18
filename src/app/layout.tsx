@@ -5,11 +5,12 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import SplashCursorWrapper from "@/components/SplashCursorWrapper";
 import { BackToTop } from "@/components/BackToTop";
 import { CacheClearButton } from "@/components/CacheClearButton";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 
 export const metadata: Metadata = {
   title: {
-    default: "Hire Hassan Rashid | AI-Driven Frontend Dev, SaaS & Automation Expert",
-    template: "%s | Hassan Rashid"
+    default: "Hassan Rashid — AI-Powered Frontend Engineer & SaaS Builder",
+    template: "%s | Hassan Rashid — AI-Powered Frontend Engineer"
   },
   description: "Specializing in AI-powered frontend development, SaaS architecture, and intelligent automation. Building scalable, high-performance web applications with an AI-first approach.",
   keywords: ["AI-Driven Frontend", "SaaS Developer", "Automation Specialist", "AI Automation", "Hire Hassan Rashid", "Next.js AI", "React SaaS", "Workflow Automation", "Web Development"],
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Hire Hassan Rashid | AI-Driven Frontend Dev & SaaS Expert",
+    title: "Hassan Rashid — AI-Powered Frontend Engineer & SaaS Builder",
     description: "Building the future of web apps with AI-driven development, SaaS solutions, and intelligent automation.",
     url: "https://hassan-rashid-portfolio.vercel.app",
     siteName: "Hassan Rashid Portfolio",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
         url: "/opengraph.jpg",
         width: 1200,
         height: 630,
-        alt: "Hassan Rashid - AI-Driven Dev & Automation",
+        alt: "Hassan Rashid - AI-Powered Frontend & Automation",
       },
     ],
     locale: "en_US",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hassan Rashid | AI-Driven Frontend & Automation Expert",
+    title: "Hassan Rashid — AI-Powered Frontend Engineer & SaaS Builder",
     description: "Building modern, AI-first SaaS experiences with React and Next.js.",
     creator: "@hassan_rashid",
     images: ["/opengraph.jpg"],
@@ -54,9 +55,12 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+    icon: [
+      { url: "/NavLogo.ico", sizes: "32x32" },
+      { url: "/favicon.ico" }
+    ],
+    shortcut: "/NavLogo.ico",
+    apple: "/NavLogo.ico",
   },
   manifest: "/manifest.json",
 };
@@ -68,14 +72,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="antialiased overflow-x-hidden">
+      <body className="antialiased body-custom">
         <Providers includeThemeProvider={true}>
-          <SplashCursorWrapper />
-          <div className="relative z-10">
-            {children}
-            <BackToTop />
-            <CacheClearButton />
-          </div>
+          <SmoothScrollProvider>
+            <SplashCursorWrapper />
+            <div className="relative z-10">
+              {children}
+              <BackToTop />
+              <CacheClearButton />
+            </div>
+          </SmoothScrollProvider>
         </Providers>
       </body>
     </html>
