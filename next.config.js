@@ -1,5 +1,11 @@
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  outputFileTracingRoot: projectRoot,
   reactStrictMode: true,
   images: {
     remotePatterns: [
@@ -17,7 +23,6 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  outputFileTracingRoot: 'C:\\Users\\Hp\\Documents\\Vercel\\HassanRashid_Portfolio',
   experimental: {
     optimizePackageImports: [
       'framer-motion',
