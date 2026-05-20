@@ -27,8 +27,14 @@ export const ChatInput: React.FC<ChatInputProps> = ({
   isWelcomeState,
   isTyping = false,
 }) => {
+  const resolvedPlaceholder = isUserTyping
+    ? "You're typing..."
+    : isTyping
+      ? 'Assistant is thinking...'
+      : placeholderText || '';
+
   return (
-    <div className="border-t border-white/8 bg-[#0d0d0d] p-3 space-y-2">
+    <div className="shrink-0 border-t border-white/8 bg-[#0d0d0d] p-3 space-y-2">
       {/* Quick chips — only outside welcome state */}
       {!isWelcomeState && (
         <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-0.5">
@@ -58,8 +64,8 @@ export const ChatInput: React.FC<ChatInputProps> = ({
             setIsUserTyping(e.target.value.length > 0);
           }}
           onKeyPress={(e) => e.key === 'Enter' && !e.shiftKey && onSendMessage()}
-          placeholder="Send a message... (type / for commands)"
-          className="w-full border-none bg-transparent text-sm text-white outline-none placeholder:text-white/35"
+          placeholder={resolvedPlaceholder}
+          className="w-full border-none bg-transparent text-sm text-white outline-none placeholder:text-white/35 transition-[placeholder] duration-100"
           aria-label="Send message"
         />
 

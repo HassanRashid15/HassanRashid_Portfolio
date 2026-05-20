@@ -37,6 +37,7 @@ interface StaggeredMenuProps {
   colors?: string[];
   logoUrl?: string;
   logoHref?: string;
+  onLogoClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
   accentColor?: string;
   isFixed?: boolean;
   closeOnClickAway?: boolean;
@@ -62,6 +63,7 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   colors = ['#B497CF', '#5227FF'],
   logoUrl,
   logoHref,
+  onLogoClick,
   accentColor = '#5227ff',
   isFixed = false,
   closeOnClickAway = true,
@@ -516,7 +518,10 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                 href={logoHref}
                 className="sm-logo-link"
                 aria-label="Go to homepage"
-                onClick={() => closeMenu()}
+                onClick={(e) => {
+                  onLogoClick?.(e);
+                  closeMenu();
+                }}
               >
                 <img src={logoUrl} alt="" className="sm-logo-img" />
               </a>

@@ -7,6 +7,8 @@ export const BREVO_SENDER_EMAIL = "hassanrashid0018@gmail.com";
 export const BREVO_SENDER_NAME = "Hassan Rashid";
 export const BREVO_EMAIL_TEMPLATE = 1; // Template ID from Brevo
 
+export const PLACEHOLDER_PREFIX = 'Ask: ';
+
 export const placeholderSuggestions = [
   "What services do you offer?",
   "Are you available for projects?",

@@ -6,6 +6,7 @@ import { Quote, ExternalLink } from "lucide-react";
 import recommendationsData from "@/data/Recommendations.json";
 import { cn } from "@/lib/utils";
 import { ScrollFloatText } from "@/components/ScrollFloatText";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import "./Testimonials.css";
 
 const recommendations = recommendationsData.recommendations;
@@ -160,7 +161,9 @@ export const Testimonials = memo(function Testimonials() {
           </motion.h2>
 
           <motion.p className="text-white/90 max-w-2xl mx-auto text-sm sm:text-base md:text-lg" variants={itemVariants}>
-            What colleagues and clients say about working with me.
+            <ScrollReveal delay={0.15}>
+              What colleagues and clients say about working with me.
+            </ScrollReveal>
           </motion.p>
 
           <motion.div

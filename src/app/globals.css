@@ -969,6 +969,25 @@ html {
   /* Safari and Chrome */
 }
 
+/* Nested scroll areas — hidden scrollbar, scroll still works */
+.about-skills-scroll,
+.chatbot-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.about-skills-scroll::-webkit-scrollbar,
+.chatbot-scroll::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent;
+}
+
 .right-column-container {
   display: flex;
   flex-direction: column;
@@ -1234,24 +1253,33 @@ html {
   }
 }
 
-/* Custom scrollbar for modal tabs */
-.modal-content-scroll::-webkit-scrollbar {
-  width: 6px;
+/* Hidden scrollbar — scroll still works (modal, detail pages) */
+.modal-content-scroll,
+.page-scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
 }
 
-.modal-content-scroll::-webkit-scrollbar-track {
-  background: hsl(var(--muted) / 0.3);
-  border-radius: 3px;
+.modal-content-scroll::-webkit-scrollbar,
+html.page-scrollbar-hidden::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent;
 }
 
-.modal-content-scroll::-webkit-scrollbar-thumb {
-  background: hsl(var(--primary) / 0.6);
-  border-radius: 3px;
-  transition: background 0.2s ease;
+html.page-scrollbar-hidden,
+html.page-scrollbar-hidden body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-.modal-content-scroll::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--primary) / 0.8);
+html.modal-open,
+body.modal-open {
+  overflow: hidden !important;
+  overscroll-behavior: none;
 }
 
 /* Responsive adjustments */

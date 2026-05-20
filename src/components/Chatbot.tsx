@@ -54,6 +54,7 @@ const Chatbot: React.FC = memo(() => {
   // Use placeholder effect hook
   usePlaceholderEffect({
     isUserTyping,
+    isBotTyping: isTyping,
     isOpen,
     currentPlaceholderIndex,
     setCurrentPlaceholderIndex,

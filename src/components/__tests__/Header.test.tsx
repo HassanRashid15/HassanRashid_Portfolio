@@ -7,7 +7,10 @@ import { Header } from '../Header'
 jest.mock('../../hooks/use-scroll-spy')
 
 jest.mock('../../lib/smooth-scroll', () => ({
-  handleSmoothScrollWithRouter: jest.fn()
+  handleSmoothScrollWithRouter: jest.fn(),
+  smoothScrollToTop: jest.fn(),
+  markPendingScrollToTop: jest.fn(),
+  smoothScroll: jest.fn(),
 }))
 
 jest.mock('next/navigation', () => ({

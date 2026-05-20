@@ -3,6 +3,7 @@ import { useRef, useMemo, memo } from "react";
 import { cn } from "@/lib/utils";
 import { ScrollFloatText } from "@/components/ScrollFloatText";
 import "./SkillsMarquee.css";
+import { ScrollReveal } from "./ScrollReveal";
 
 const skills = [
   {
@@ -86,6 +87,10 @@ const skills = [
     name: "Shadcn UI",
     icon: "https://ui.shadcn.com/favicon.ico",
   },
+  {
+    name: "ReactBits",
+    icon: "/Assets/Images/reactbits.webp",
+  }
 
   // https://cdn.jsdelivr.net/npm/shadcdn/+esm
 ];
@@ -153,7 +158,9 @@ export const SkillsMarquee = memo(function SkillsMarquee() {
               />
             </h3>
             <p className="text-sm sm:text-base md:text-lg text-white/90">
-              Constantly learning and adapting to new technologies to build better solutions.
+              <ScrollReveal delay={0.15}>
+                Constantly learning and adapting to new technologies to build better solutions.
+              </ScrollReveal>
             </p>
           </motion.div>
         </div>

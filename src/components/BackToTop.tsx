@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import { smoothScrollToTop } from "@/lib/smooth-scroll";
 
 export function BackToTop() {
   const [isVisible, setIsVisible] = useState(false);
@@ -50,10 +51,7 @@ export function BackToTop() {
 
   const scrollToTop = () => {
     if (!isMounted) return;
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    smoothScrollToTop();
   };
 
   if (!isMounted) {

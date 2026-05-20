@@ -6,6 +6,7 @@ import { Mail, MapPin, Phone, Sparkles, CheckCircle, MessageCircle, Send, Messag
 import { SchedulingCalendar } from "./SchedulingCalendar";
 import { format } from "date-fns";
 import { ScrollFloatText } from "@/components/ScrollFloatText";
+import { PUBLIC_CONTACT_EMAIL } from "@/lib/public-contact";
 
 export function Contact() {
   const ref = useRef(null);
@@ -281,7 +282,12 @@ export function Contact() {
                     animate={isInView ? "visible" : "hidden"}
                   >
                     {[
-                      { icon: Mail, label: "Email", value: "hassanrashid0018@gmail.com", href: "mailto:hassanrashid0018@gmail.com" },
+                      {
+                        icon: Mail,
+                        label: "Email",
+                        value: PUBLIC_CONTACT_EMAIL,
+                        href: `mailto:${PUBLIC_CONTACT_EMAIL}`,
+                      },
                       { icon: MapPin, label: "Location", value: "Lahore , Pakistan", href: null },
                       { icon: Phone, label: "Phone", value: "+92-3349-978525", href: "tel:+923349978525" },
                     ].map((item) => (

@@ -22,11 +22,7 @@ import { Footer } from "@/components/Footer";
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, X, Quote } from 'lucide-react';
 import gsap from 'gsap';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
+import { RequestPreviewModal } from "./components/RequestPreviewModal";
 
 interface Project {
   id: string;
@@ -164,65 +160,6 @@ export default function ProjectDetailContent() {
     const [moreProjects, setMoreProjects] = useState<Project[]>([]);
     const [projectData, setProjectData] = useState<Record<string, Project>>({});
     const [requestModalOpen, setRequestModalOpen] = useState(false);
-    const [requestName, setRequestName] = useState("");
-    const [requestEmail, setRequestEmail] = useState("");
-    const [requestPhone, setRequestPhone] = useState("");
-    const [requestMessage, setRequestMessage] = useState("");
-    const [requestSubmitting, setRequestSubmitting] = useState(false);
-    const [requestSubmitted, setRequestSubmitted] = useState(false);
-    const [formErrors, setFormErrors] = useState<{name?: string, email?: string}>({});
-    const validateForm = () => {
-        const errors: {name?: string, email?: string} = {};
-        
-        if (!requestName.trim()) {
-            errors.name = "Name is required";
-        }
-        
-        if (!requestEmail.trim()) {
-            errors.email = "Email is required";
-        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(requestEmail)) {
-            errors.email = "Please enter a valid email";
-        }
-        
-        setFormErrors(errors);
-        return Object.keys(errors).length === 0;
-    };
-
-    const handleSubmit = async (e: React.MouseEvent) => {
-        e.preventDefault();
-        
-        if (!validateForm() || !project) {
-            return;
-        }
-        
-        if (requestSubmitting) return;
-        setRequestSubmitting(true);
-        setRequestSubmitted(false);
-        try {
-            await fetch("/api/request-preview", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    projectId: project.id,
-                    projectTitle: project.title,
-                    name: requestName,
-                    email: requestEmail,
-                    phone: requestPhone,
-                    message: requestMessage,
-                }),
-            });
-            setRequestSubmitted(true);
-            setRequestName("");
-            setRequestEmail("");
-            setRequestPhone("");
-            setRequestMessage("");
-            setFormErrors({});
-        } catch (error) {
-            console.error("Failed to submit preview request", error);
-        } finally {
-            setRequestSubmitting(false);
-        }
-    };
     const [previewImage, setPreviewImage] = useState<{ src: string, alt: string } | null>(null);
     const projectId = searchParams.get('id');
     const moreProjectsRef = useRef<HTMLDivElement>(null);
@@ -286,6 +223,11 @@ export default function ProjectDetailContent() {
     const openImagePreview = (src: string, alt: string) => {
         setPreviewImage({ src, alt });
     };
+
+    useEffect(() => {
+        document.documentElement.classList.add("page-scrollbar-hidden");
+        return () => document.documentElement.classList.remove("page-scrollbar-hidden");
+    }, []);
 
     if (!project) return (
         <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
@@ -451,153 +393,12 @@ export default function ProjectDetailContent() {
                 )}
             </AnimatePresence>
 
-            {/* Request Live Preview modal (for AI Dashboard) */}
             {project && (
-                <Dialog open={requestModalOpen} onOpenChange={setRequestModalOpen} modal>
-                    <DialogContent 
-                        className="max-w-lg w-full glass py-6 h-5/6 flex flex-col border-white/80 bg-transparent rounded-none"
-                        onPointerDownOutside={(e) => e.preventDefault()}
-                    >
-                        <DialogHeader className="flex-shrink-0 left-0">
-                            <DialogTitle className="text-xl md:text-xl p-3 font-bold text-white">
-                                <span>Request Live Preview</span>
-                            </DialogTitle>
-                        </DialogHeader>
-
-                        <div className="flex-grow overflow-y-auto scrollbar-hide space-y-5" style={{ paddingTop: '3rem', paddingBottom: '1rem' }}>
-<span className="text-xs md:text-lg font-semibold text-white">
-                                    {project.title}
-                                </span>
-                                {project.logo && (
-                                    <div className="flex justify-center mb-4">
-                                        <Image
-                                            src={project.logo}
-                                            alt={`${project.title} logo`}
-                                            width={96}
-                                            height={96}
-                                            className="h-24 w-auto object-contain"
-                                        />
-                                    </div>
-                                )}
-                            <div className="rounded-xl overflow-hidden border border-border/60 bg-muted/20 aspect-video flex items-center justify-center relative">
-                                <Image
-                                    src={project.image}
-                                    alt={project.title}
-                                    fill
-                                    className="object-cover"
-                                    sizes="(max-width: 768px) 100vw, 60vw"
-                                />
-                            </div>
-
-                            <form className="space-y-4">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-1">
-                                    <div>
-                                        <Label htmlFor="preview-name" className="text-white/80 text-sm">
-                                            Name
-                                        </Label>
-                                        <Input
-                                            id="preview-name"
-                                            required
-                                            placeholder="Your full name"
-                                            value={requestName}
-                                            onChange={(e) => {
-                                                setRequestName(e.target.value);
-                                                if (formErrors.name) {
-                                                    setFormErrors({...formErrors, name: undefined});
-                                                }
-                                            }}
-                                            className="mt-1 bg-background/60 border-border/60 text-white placeholder:text-white/40 focus:border-transparent focus:outline-none"
-                                        />
-                                        {formErrors.name && (
-                                            <p className="text-red-500 text-xs mt-1">{formErrors.name}</p>
-                                        )}
-                                    </div>
-                                    <div>
-                                        <Label htmlFor="preview-email" className="text-white/80 text-sm">
-                                            Email
-                                        </Label>
-                                        <Input
-                                            id="preview-email"
-                                            type="email"
-                                            required
-                                            placeholder="you@example.com"
-                                            value={requestEmail}
-                                            onChange={(e) => {
-                                                setRequestEmail(e.target.value);
-                                                if (formErrors.email) {
-                                                    setFormErrors({...formErrors, email: undefined});
-                                                }
-                                            }}
-                                            className="mt-1 bg-background/60 border-border/60 text-white placeholder:text-white/40 focus:border-transparent focus:outline-none "
-                                        />
-                                        {formErrors.email && (
-                                            <p className="text-red-500 text-xs mt-1">{formErrors.email}</p>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-2">
-                                    <div>
-                                        <Label htmlFor="preview-phone" className="text-white/80 text-sm">
-                                            Phone (optional)
-                                        </Label>
-                                        <Input
-                                            id="preview-phone"
-                                            placeholder="With country code"
-                                            value={requestPhone}
-                                            onChange={(e) => setRequestPhone(e.target.value)}
-                                            className="mt-1 bg-background/60 border-border/60 text-white placeholder:text-white/40 focus:border-transparent focus:outline-none"
-                                        />
-                                    </div>
-                                    <div>
-                                        <Label htmlFor="preview-company" className="text-white/80 text-sm">
-                                            Organization (optional)
-                                        </Label>
-                                        <Input
-                                            id="preview-company"
-                                            placeholder="Company or team name"
-                                            className="mt-1 bg-background/60 border-border/60 text-white placeholder:text-white/40 focus:border-transparent focus:outline-none"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div className="p-2" >
-                                    <Label htmlFor="preview-message" className="text-white/80 text-sm p-2">
-                                        Project context (optional)
-                                    </Label>
-                                    <Textarea
-                                        id="preview-message"
-                                        rows={3}
-                                        placeholder="Share how you plan to use the dashboard or any specific scenarios you'd like to see."
-                                        value={requestMessage}
-                                        onChange={(e) => setRequestMessage(e.target.value)}
-                                        className="mt-1 bg-background/60 border-border/60 text-white placeholder:text-white/40 focus:border-transparent focus:outline-none"
-                                    />
-                                </div>
-
-                                {requestSubmitted && (
-                                    <p className="text-xs text-emerald-400">
-                                        Request sent. I&apos;ll get back to you with a private preview link.
-                                    </p>
-                                )}
-                            </form>
-                        </div>
-                        
-                        <DialogFooter className="flex-shrink-0 mt-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
-                            <p className="text-xs text-white/50 sm:text-left text-center">
-                                Your details are used only to respond to this request.
-                            </p>
-                            <Button
-                                type="button"
-                                className="min-w-[160px]"
-                                disabled={requestSubmitting}
-                                onClick={handleSubmit}
-                            >
-                                {requestSubmitting ? "Sending..." : "Send Request"}
-                            </Button>
-                        </DialogFooter>
-                    </DialogContent>
-                </Dialog>
+                <RequestPreviewModal
+                    project={project}
+                    open={requestModalOpen}
+                    onOpenChange={setRequestModalOpen}
+                />
             )}
         </div>
     );

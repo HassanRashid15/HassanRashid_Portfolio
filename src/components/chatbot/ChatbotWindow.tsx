@@ -1,4 +1,5 @@
 import React from 'react';
+import { cn } from '@/lib/utils';
 import { Message, QuickButton, ActionButton } from './types';
 import { ChatbotHeader } from './ChatbotHeader';
 import { MessageBubble } from './MessageBubble';
@@ -35,6 +36,7 @@ const WELCOME_ACTIONS = [
   { label: 'About Me',          subtitle: 'Who are you?',           action: 'about_me'    },
   { label: 'Skills & Expertise', subtitle: 'View your core skills', action: 'services'    },
   { label: 'Work Experience',   subtitle: 'See past experience',    action: 'portfolio'   },
+  { label: 'Contact Me',   subtitle: 'Get in touch',    action: 'contact'   },
 ];
 
 export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
@@ -65,9 +67,19 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
   return (
     <div
       ref={chatbotWindowRef}
-      className={`fixed bottom-24 right-3 flex max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-[20px] border border-white/8 bg-[#0d0d0d] text-white shadow-[0_24px_64px_rgba(0,0,0,0.6)] transition-all duration-300 ease-out md:right-6 ${
-        isOpen ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-full opacity-0'
-      } ${hasModalOpen ? '' : 'z-50'} ${isExpanded ? 'h-[700px] w-[560px]' : 'h-[580px] w-[390px]'}`}
+      data-lenis-prevent
+      className={cn(
+        'fixed flex flex-col overflow-hidden rounded-[20px] border border-white/8 bg-[#0d0d0d] text-white shadow-[0_24px_64px_rgba(0,0,0,0.6)] transition-all duration-300 ease-out',
+        isOpen ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-full opacity-0',
+        hasModalOpen ? '' : 'z-50',
+        // Full height on all breakpoints (top → above toggle); width changes on expand
+        'top-4 left-3 right-3',
+        isOpen ? 'bottom-6' : 'bottom-28',
+        'sm:left-auto sm:right-6',
+        isExpanded
+          ? 'sm:w-[min(640px,calc(100vw-3rem))]'
+          : 'sm:w-[min(390px,calc(100vw-3rem))]'
+      )}
       style={{ transform: 'translate3d(0,0,0)', backfaceVisibility: 'hidden' }}
     >
       {/* Header */}
@@ -79,8 +91,14 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
         isTyping={isTyping}
       />
 
-      {/* Messages Container */}
-      <div className="flex-1 overflow-y-auto px-5 pb-4 pt-6 scrollbar-hide">
+      {/* Messages Container — absolute fill so overflow scroll works inside flex layout */}
+      <div className="relative min-h-0 flex-1">
+        <div
+          className="chatbot-scroll absolute inset-0 overflow-y-auto overscroll-y-contain px-5 pb-6 pt-6"
+          data-lenis-prevent
+          data-lenis-prevent-wheel
+          onWheel={(e) => e.stopPropagation()}
+        >
         {isWelcomeState ? (
           <div className="space-y-8">
             {/* Greeting */}
@@ -126,7 +144,14 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
           </>
         )}
         <div ref={messagesEndRef} />
+        </div>
       </div>
+
+      <AnimatedCapsules
+        isVisible={isExpanded}
+        onPrimaryClick={() => onQuickButtonClick('services')}
+        onSecondaryClick={() => onQuickButtonClick('contact')}
+      />
 
       {/* Input */}
       <ChatInput
@@ -140,12 +165,6 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
         quickButtons={quickButtons}
         isWelcomeState={isWelcomeState}
         isTyping={isTyping}
-      />
-
-      <AnimatedCapsules
-        isVisible={isExpanded}
-        onPrimaryClick={() => onQuickButtonClick('services')}
-        onSecondaryClick={() => onQuickButtonClick('contact')}
       />
     </div>
   );

@@ -1,49 +1,80 @@
-export const smoothScroll = (targetId: string) => {
-  const element = document.getElementById(targetId.replace('#', ''));
+import type Lenis from "lenis";
 
-  if (element) {
-    // Add a small delay to ensure the page is fully loaded
-    setTimeout(() => {
-      element.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-        inline: 'nearest'
-      });
-    }, 100);
+let lenisInstance: Lenis | null = null;
+
+/** Fixed header offset when scrolling to sections */
+const HEADER_OFFSET = -88;
+
+export function registerLenis(lenis: Lenis | null) {
+  lenisInstance = lenis;
+}
+
+export function smoothScrollToTop() {
+  if (lenisInstance) {
+    lenisInstance.scrollTo(0, { duration: 1.2 });
+    return;
   }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+export function markPendingScrollToTop() {
+  if (typeof window !== "undefined") {
+    sessionStorage.setItem("pendingScrollTop", "1");
+  }
+}
+
+export const smoothScroll = (targetId: string) => {
+  const id = targetId.replace(/^#\/?/, "").replace(/^\//, "");
+
+  if (!id) {
+    smoothScrollToTop();
+    return;
+  }
+
+  const run = () => {
+    const element = document.getElementById(id);
+    if (!element) return;
+
+    if (lenisInstance) {
+      lenisInstance.scrollTo(element, { offset: HEADER_OFFSET, duration: 1.2 });
+    } else {
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+        inline: "nearest",
+      });
+    }
+  };
+
+  setTimeout(run, 100);
 };
 
 export const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-  // Check if it's an anchor link
-  if (href.startsWith('/#') || href.startsWith('#')) {
-    const targetId = href.replace('/', '');
-
-    // Always prevent default and handle scrolling manually
+  if (href.startsWith("/#") || href.startsWith("#")) {
+    const targetId = href.replace("/", "");
     e.preventDefault();
 
-    // Check if we're on the home page
-    if (window.location.pathname === '/') {
-      // We're on home page, just scroll
+    if (window.location.pathname === "/") {
       smoothScroll(targetId);
-
-      // Update the URL hash without triggering a scroll jump
-      window.history.pushState(null, '', href);
+      window.history.pushState(null, "", href);
     } else {
-      // If we're not on the home page, navigate to home with hash
-      // Use window.location for now since we don't have router access here
       window.location.href = href;
     }
   }
 };
 
-export const handleSmoothScrollWithRouter = (e: React.MouseEvent<HTMLAnchorElement>, href: string, router: { push: (href: string) => void }) => {
-  if (href.startsWith('/#') || href.startsWith('#')) {
-    const targetId = href.replace('/', '');
+export const handleSmoothScrollWithRouter = (
+  e: React.MouseEvent<HTMLAnchorElement>,
+  href: string,
+  router: { push: (href: string) => void },
+) => {
+  if (href.startsWith("/#") || href.startsWith("#")) {
+    const targetId = href.replace("/", "");
     e.preventDefault();
 
-    if (window.location.pathname === '/') {
+    if (window.location.pathname === "/") {
       smoothScroll(targetId);
-      window.history.pushState(null, '', href);
+      window.history.pushState(null, "", href);
     } else {
       router.push(href);
     }

@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollReveal } from '@/components/ScrollReveal';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 
@@ -49,9 +50,9 @@ export function ProjectHeader({ project, onRequestProjects, onRequestClick }: Pr
           )}
         </h1>
       </motion.div>
-      <p className="text-white text-mg md:text-lg max-w-5xl text-start leading-relaxed">
+      <ScrollReveal delay={0.5}> <p className="text-white text-mg md:text-lg max-w-5xl text-start leading-relaxed">
         {project.description}
-      </p>
+      </p> </ScrollReveal>
     </div>
   );
 }

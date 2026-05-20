@@ -6,84 +6,84 @@ import { ScrollReveal, ScrollRevealBlock } from "@/components/ScrollReveal";
 
 const skills = [
   {
-    icon: '🤖',
-    title: 'AI & Automation',
-    description: 'Integrating LLMs and building autonomous agents',
-    tags: ['OpenAI SDK', 'Vercel AI SDK', 'Cursor', 'LangChain', 'Workflow Automation'],
+    icon: '💻',
+    title: 'Frontend Engineering',
+    description: 'Building fast, accessible, and interactive interfaces with modern React ecosystems',
+    tags: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
     percentage: 95
   },
   {
-    icon: '🚀',
-    title: 'SaaS Development',
-    description: 'Building scalable multi-tenant SaaS architectures',
-    tags: ['Next.js', 'Auth.js', 'Stripe', 'Supabase', 'Serverless'],
-    percentage: 88
-  },
-  {
-    icon: '💻',
-    title: 'Frontend Engineering',
-    description: 'Performance-first, interactive user interfaces',
-    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'GSAP'],
+    icon: '🤖',
+    title: 'AI-Driven Development',
+    description: 'Embedding LLMs, chatbots, and smart UX into production-ready web apps',
+    tags: ['Vercel AI SDK', 'OpenAI API', 'Cursor', 'Prompt Engineering', 'AI Chatbots'],
     percentage: 92
   },
   {
-    icon: '⚙️',
-    title: 'Intelligent Workflow',
-    description: 'Modern CI/CD and AI-enhanced development pipelines',
-    tags: ['Git', 'Vercel', 'npm', 'Chrome DevTools', 'AI Code Review'],
+    icon: '🚀',
+    title: 'SaaS & Product UI',
+    description: 'Shipping scalable SaaS frontends with auth, payments, and real-time features',
+    tags: ['Next.js App Router', 'Supabase', 'Stripe', 'Auth.js', 'REST APIs'],
     percentage: 90
   },
   {
     icon: '🎨',
-    title: 'UI/UX Design',
-    description: 'AI-assisted design systems and pixel-perfect UIs',
-    tags: ['Figma', 'Design Systems', 'Micro-interactions', 'Prototyping'],
-    percentage: 85
+    title: 'UI/UX & Design Systems',
+    description: 'Crafting polished, responsive layouts with reusable component libraries',
+    tags: ['Shadcn UI', 'Figma', 'Design Systems', 'GSAP', 'Micro-interactions'],
+    percentage: 88
+  },
+  {
+    icon: '⚙️',
+    title: 'AI-Enhanced Workflow',
+    description: 'Accelerating delivery with AI-assisted coding, testing, and deployment pipelines',
+    tags: ['Cursor', 'Git', 'Vercel', 'CI/CD', 'Chrome DevTools'],
+    percentage: 87
   },
   {
     icon: '⚡',
-    title: 'Optimization & SEO',
-    description: 'High-performance web apps with top-tier SEO signals',
-    tags: ['Lighthouse', 'Image Optimization', 'Edge Functions', 'Schema.org'],
-    percentage: 80
+    title: 'Performance & SEO',
+    description: 'Optimizing Core Web Vitals, SEO, and edge-ready frontend architecture',
+    tags: ['Lighthouse', 'Image Optimization', 'Lenis', 'Edge Functions'],
+    percentage: 85
   }
 ];
 
 const standoutFeatures = [
   {
     id: '01',
-    title: 'AI Integration',
-    description: 'Embedding intelligent features and LLMs into web apps',
+    title: 'Frontend-First Mindset',
+    description: 'React & Next.js interfaces built for speed, clarity, and scale',
     useWhiteText: true
   },
   {
     id: '02',
-    title: 'SaaS Architecture',
-    description: 'Designing scalable systems for subscription-based products',
+    title: 'AI-Powered Products',
+    description: 'Chatbots, smart forms, and LLM features woven into real UIs',
     useWhiteText: true
   },
   {
     id: '03',
-    title: 'Workflow Automation',
-    description: 'Automating repetitive tasks to boost product efficiency',
+    title: 'SaaS-Ready Builds',
+    description: 'Auth, dashboards, and subscription flows that ship fast',
     useWhiteText: true
   },
   {
     id: '04',
-    title: 'Performance-First',
-    description: 'Optimizing for Core Web Vitals and lightning-fast speeds',
+    title: 'Pixel-Perfect UI',
+    description: 'Responsive layouts with motion and design-system consistency',
     useWhiteText: true
   },
   {
     id: '05',
-    title: 'Next-Gen UI/UX',
-    description: 'Building immersive, AI-assisted user experiences',
+    title: 'AI-Assisted Delivery',
+    description: 'Cursor-driven workflows that cut build time without sacrificing quality',
     useWhiteText: true
   },
   {
     id: '06',
-    title: 'Modern Tech Stack',
-    description: 'Leveraging the power of Next.js, React, and AI SDKs',
+    title: 'Performance & SEO',
+    description: 'Core Web Vitals, accessibility, and search-ready architecture',
     useWhiteText: true
   }
 ];
@@ -141,7 +141,7 @@ export function About() {
         initial={{ opacity: 0, y: 30 }}
         animate={isCardInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6, delay: index * 0.1 }}
-        className="skill-card bg-[var(--card-dark)] border border-gray-700 hover:border-[var(--primary-color)] hover:translate-y-[-4px] hover:shadow-[0_10px_30px_rgba(var(--primary-color-rgb),0.2)] transition-all duration-300 p-4 sm:p-5 md:p-6 cursor-pointer rounded-lg sm:rounded-xl relative technical-skill-boxes bg-[var(--card-dark)]/90 backdrop-blur-sm border-1 h-full flex flex-col"
+        className="skill-card bg-[var(--card-dark)] border border-2 border-gray-700 hover:border-[var(--text-gradient)] hover:translate-y-[-4px] hover:shadow-[0_10px_30px_rgba(var(--primary-color-rgb),0.2)] transition-all duration-300 p-4 sm:p-5 md:p-6 cursor-pointer rounded-lg sm:rounded-xl relative technical-skill-boxes bg-[var(--card-dark)]/90 backdrop-blur-sm border-1 h-full flex flex-col"
       >
         <div className="flex flex-col h-full">
           <div className="flex-1 flex flex-col">
@@ -318,8 +318,8 @@ export function About() {
               </div>
 
               {/* Right Side - Skills Cards */}
-              <div ref={rightColumnRef} className="right-column w-full lg:w-1/2 flex flex-col relative overflow-hidden lg:h-full mt-12 lg:mt-0">
-                <div className="sticky top-0 z-10 py-4 mb-6 text-center sm:text-left">
+              <div ref={rightColumnRef} className="right-column w-full lg:w-1/2 flex flex-col relative min-h-0 overflow-hidden mt-12 lg:mt-0">
+                <div className="sticky top-0 z-10 shrink-0 py-4 mb-6 text-center sm:text-left">
                   <h3 className="text-xl sm:text-3xl font-bold text-white flex flex-wrap items-center justify-start sm:justify-start gap-x-2">
                     <ScrollFloatText
                       segments={[
@@ -330,11 +330,18 @@ export function About() {
                     />
                   </h3>
                 </div>
-                <div className="scroll-content flex-1 overflow-y-auto pr-2 scrollbar-hide rounded-2xl" style={{ maxHeight: '600px' }}>
-                  <div className="flex flex-col gap-4 sm:gap-6 pb-4 mt-3">
-                    {skills.map((skill, index) => (
-                      <SkillCard key={index} skill={skill} index={index} />
-                    ))}
+                <div className="relative min-h-0 flex-1 w-full">
+                  <div
+                    className="about-skills-scroll overflow-y-auto overscroll-y-contain pr-2 rounded-2xl max-h-[min(560px,calc(100dvh-12rem))] lg:absolute lg:inset-0 lg:max-h-none"
+                    data-lenis-prevent
+                    data-lenis-prevent-wheel
+                    onWheel={(e) => e.stopPropagation()}
+                  >
+                    <div className="flex flex-col gap-4 sm:gap-6 pb-4 mt-1">
+                      {skills.map((skill, index) => (
+                        <SkillCard key={index} skill={skill} index={index} />
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>

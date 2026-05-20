@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePathname } from "next/navigation";
+import { registerLenis } from "@/lib/smooth-scroll";
 
 // Register ScrollTrigger globally
 gsap.registerPlugin(ScrollTrigger);
@@ -28,9 +29,17 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       gestureOrientation: "vertical",
       smoothWheel: true,
       wheelMultiplier: 1.0,
+      prevent: (node) =>
+        node instanceof Element &&
+        Boolean(
+          node.closest(
+            "[data-lenis-prevent], [data-lenis-prevent-wheel], .chatbot-scroll, .about-skills-scroll",
+          ),
+        ),
     });
 
     lenisRef.current = lenis;
+    registerLenis(lenis);
     setLenisInstance(lenis);
 
     // 2. Sync Lenis scroll ticks directly with GSAP ScrollTrigger
@@ -49,6 +58,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
     return () => {
       lenis.destroy();
+      registerLenis(null);
       gsap.ticker.remove(updateLoop);
       lenisRef.current = null;
       setLenisInstance(null);
@@ -58,17 +68,24 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
   // 4. Reset scroll state on route transition
   useEffect(() => {
-    if (lenisRef.current) {
-      // Instantly reset scroll container offset to top on new page loading
-      lenisRef.current.scrollTo(0, { immediate: true });
-      
-      // Let the browser paint the new page DOM, then refresh trigger offsets
-      const timer = setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 100);
+    if (!lenisRef.current) return;
 
-      return () => clearTimeout(timer);
+    const pendingSmoothTop =
+      typeof window !== "undefined" && sessionStorage.getItem("pendingScrollTop") === "1";
+
+    if (pendingSmoothTop) {
+      sessionStorage.removeItem("pendingScrollTop");
     }
+
+    const timer = setTimeout(() => {
+      lenisRef.current?.scrollTo(0, {
+        immediate: !pendingSmoothTop,
+        duration: pendingSmoothTop ? 1.2 : undefined,
+      });
+      ScrollTrigger.refresh();
+    }, 100);
+
+    return () => clearTimeout(timer);
   }, [pathname]);
 
   return (

@@ -3,7 +3,12 @@ import { memo } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { MessageCircle } from "lucide-react";
-import { handleSmoothScrollWithRouter, smoothScroll } from "@/lib/smooth-scroll";
+import {
+  handleSmoothScrollWithRouter,
+  markPendingScrollToTop,
+  smoothScroll,
+  smoothScrollToTop,
+} from "@/lib/smooth-scroll";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { cn } from "@/lib/utils";
 import StaggeredMenu from "./StaggeredMenu";
@@ -68,6 +73,17 @@ export const Header = memo(function Header() {
   const activeSectionId = useScrollSpy(SCROLL_SECTION_IDS);
   const { scrollY } = useScroll();
 
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (pathname === "/") {
+      smoothScrollToTop();
+      window.history.pushState(null, "", "/");
+    } else {
+      markPendingScrollToTop();
+      router.push("/");
+    }
+  };
+
   const handleMobileMenuNavigation = (href: string) => {
     if (href.startsWith("/#") || href.startsWith("#")) {
       const targetId = href.replace("/", "");
@@ -131,6 +147,7 @@ export const Header = memo(function Header() {
           href="/"
           className="flex items-center shrink-0 ps-1.5 pe-2 min-w-0"
           aria-label="Go to homepage"
+          onClick={handleLogoClick}
         >
           <motion.img
             src="/Assets/projectImage/NavLogo.png"
@@ -192,6 +209,7 @@ export const Header = memo(function Header() {
               position="right"
               logoUrl="/Assets/projectImage/NavLogo.png"
               logoHref="/"
+              onLogoClick={handleLogoClick}
               items={mobileMenuItems.map(item => ({
                 ...item,
                 onClick: () => {

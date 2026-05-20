@@ -174,7 +174,7 @@ export function Projects() {
                   stiffness: 60,
                   damping: 15
                 }}
-                className="text-white emax-w-2xl mx-auto text-center md:text-lg leading-relaxed"
+                className="text-white/90 text-xl max-w-3xl mt-2 text-start"
               >
                 A curated selection of AI-driven solutions and high-scale SaaS platforms showcasing my expertise in modern automation and intelligent frontend architecture.
               </motion.p>

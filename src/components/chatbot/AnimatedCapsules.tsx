@@ -16,9 +16,8 @@ export const AnimatedCapsules: React.FC<AnimatedCapsulesProps> = ({
   }
 
   return (
-    <div
-      className="absolute bottom-0 left-0 right-0 flex justify-center gap-4 p-4 transition-all duration-500 ease-out translate-y-0 opacity-100"
-    >
+    <>
+    {/* <div className="flex shrink-0 justify-center gap-3 border-t border-white/8 bg-[#0d0d0d] px-4 py-3">
       <style>{`
         @keyframes slide-up {
           from { transform: translateY(100%); opacity: 0; }
@@ -48,6 +47,7 @@ export const AnimatedCapsules: React.FC<AnimatedCapsulesProps> = ({
           More Options
         </span>
       </button>
-    </div>
+    </div> */}
+    </>
   );
 };

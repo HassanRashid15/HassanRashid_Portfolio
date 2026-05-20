@@ -65,7 +65,11 @@ export const ChatbotToggle: React.FC<ChatbotToggleProps> = ({ isOpen, onToggle }
   }, []);
 
   return (
-    <div className="site-floating-control fixed bottom-6 right-6 z-50 group">
+    <div
+      className={`site-floating-control fixed bottom-6 right-6 z-50 group transition-opacity duration-300 ${
+        isOpen ? 'pointer-events-none opacity-0' : 'opacity-100'
+      }`}
+    >
       {/* Tooltip */}
       <div className={`absolute bottom-full right-0 mb-3 rounded-xl bg-gray-900/95 backdrop-blur-sm px-4 py-2.5 text-sm text-white whitespace-nowrap transition-all duration-300 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:translate-y-[-2px] shadow-lg ${
         isOpen ? 'hidden' : ''

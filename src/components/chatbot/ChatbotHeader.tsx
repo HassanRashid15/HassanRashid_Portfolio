@@ -1,5 +1,5 @@
 import React from 'react';
-import { Trash2, Maximize2, X, Sparkles } from 'lucide-react';
+import { Trash2, Maximize2, Minimize2, X, Sparkles } from 'lucide-react';
 
 interface ChatbotHeaderProps {
   onClose: () => void;
@@ -17,7 +17,7 @@ export const ChatbotHeader: React.FC<ChatbotHeaderProps> = ({
   isTyping = false,
 }) => {
   return (
-    <div className="flex items-center justify-between rounded-t-[26px] border-b border-white/8 bg-[#0d0d0d] px-4 py-3 text-white">
+    <div className="flex shrink-0 items-center justify-between rounded-t-[26px] border-b border-white/8 bg-[#0d0d0d] px-4 py-3 text-white">
       <style>{`
         @keyframes thinking-shimmer {
           0% { background-position: 200% 50%; }
@@ -60,10 +60,14 @@ export const ChatbotHeader: React.FC<ChatbotHeaderProps> = ({
           className={`rounded-md p-1.5 transition-colors hover:bg-white/8 hover:text-white ${
             isExpanded ? 'text-white' : 'text-white/50'
           }`}
-          aria-label="Expand chat"
+          aria-label={isExpanded ? 'Collapse chat' : 'Expand chat'}
           type="button"
         >
-          <Maximize2 className="h-4 w-4" />
+          {isExpanded ? (
+            <Minimize2 className="h-4 w-4" />
+          ) : (
+            <Maximize2 className="h-4 w-4" />
+          )}
         </button>
         <button
           onClick={onClose}
