@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 
 const Header = lazy(() => import("@/components/Header").then(mod => ({ default: mod.Header })));

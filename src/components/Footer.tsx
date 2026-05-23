@@ -1,34 +1,8 @@
-import { motion, useInView } from "framer-motion";
-import { useRef, useMemo, memo } from "react";
-import { Linkedin, Twitter, Github, Heart, ArrowUp } from "lucide-react";
+import { memo } from "react";
+import { Linkedin, Twitter, Github, Heart } from "lucide-react";
 
 export const Footer = memo(function Footer() {
-  const currentYear = useMemo(() => new Date().getFullYear(), []);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: "easeOut" as const,
-      },
-    },
-  };
+  const currentYear = new Date().getFullYear();
 
   // ✅ Properly typed social links
   const socialLinks = [
@@ -38,83 +12,45 @@ export const Footer = memo(function Footer() {
   ];
 
   return (
-    <motion.footer
-      ref={ref}
-      className="py-8 pb-4 px-3 md:px-0"
-      variants={containerVariants}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-    >
+    <footer className="py-8 pb-4 px-3 md:px-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          className="flex flex-col md:flex-row items-center justify-between gap-6"
-          variants={itemVariants}
-        >
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Social Links */}
-          <motion.div
-            className="flex items-center gap-2"
-            variants={itemVariants}
-          >
-            {socialLinks.map((social, index) => {
+          <div className="flex items-center gap-2">
+            {socialLinks.map((social) => {
               const Icon = social.icon;
 
               return (
-                <motion.a
+                <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-lg transition-colors"
+                  className="p-2 rounded-lg transition-colors hover:text-primary"
                   aria-label={social.label}
-                  whileHover={{ scale: 1.1, y: -3 }}
-                  whileTap={{ scale: 0.95 }}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.2 + index * 0.1 }}
                 >
                   <Icon className="w-5 h-5 text-white hover:text-primary transition-colors" />
-                </motion.a>
+                </a>
               );
             })}
-          </motion.div>
+          </div>
 
           {/* Copyright */}
-          <motion.div className="text-center w-full" variants={itemVariants}>
-            <motion.p
-              className="font-medium text-white text-sm flex items-center gap-2 justify-center"
-              initial={{ opacity: 0 }}
-              animate={isInView ? { opacity: 1 } : {}}
-              transition={{ delay: 0.4 }}
-            >
+          <div className="text-center w-full">
+            <p className="font-medium text-white text-sm flex items-center gap-2 justify-center">
               &copy; {currentYear} All Rights Reserved. Made with
-              <motion.span
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 1, repeat: Infinity }}
-              >
+              <span className="inline-flex items-center justify-center w-5 h-5">
                 <Heart className="w-4 h-4 text-destructive fill-destructive" />
-              </motion.span>
+              </span>
               by{" "}
               <span className="text-primary font-bold text-lg">
                 HRTECH.
               </span>
-            </motion.p>
-          </motion.div>
-
-          {/* Back to top */}
-          {/* <motion.button
-            onClick={() =>
-              window.scrollTo({ top: 0, behavior: "smooth" })
-            }
-            className="px-4 py-2 rounded-full bg-primary/10 text-primary font-medium text-base hover:bg-primary/20 transition-colors flex items-center gap-2"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            variants={itemVariants}
-          >
-            Back to Top <ArrowUp className="w-4 h-4" />
-          </motion.button> */}
-        </motion.div>
+            </p>
+          </div>
+        </div>
       </div>
-    </motion.footer>
+    </footer>
   );
 });
 

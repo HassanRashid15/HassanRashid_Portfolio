@@ -2,12 +2,13 @@
   "name": "Aura Portfolio",
   "short_name": "Aura",
   "description": "A modern portfolio website showcasing creative work and skills",
-  "start_url": "/",
+  "start_url": "/aura/",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
   "orientation": "portrait-primary",
-  "scope": "/",
+  "scope": "/aura/",
+  "id": "/aura/",
   "icons": [
     {
       "src": "/Assets/projectImage/NavLogo.png",

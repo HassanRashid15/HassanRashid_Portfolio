@@ -1,12 +1,13 @@
+const SCOPE_PREFIX = '/aura';
 const CACHE_NAME = 'aura-portfolio-v2';
 const urlsToCache = [
-  '/',
-  '/manifest.json',
-  '/_next/static/css/app/layout.css',
-  '/_next/static/chunks/app/layout.js',
-  '/_next/static/chunks/app/page.js',
-  '/Assets/Images/hero-bg.jpg',
-  '/favicon.ico'
+  `${SCOPE_PREFIX}/`,
+  `${SCOPE_PREFIX}/manifest.json`,
+  `${SCOPE_PREFIX}/_next/static/css/app/layout.css`,
+  `${SCOPE_PREFIX}/_next/static/chunks/app/layout.js`,
+  `${SCOPE_PREFIX}/_next/static/chunks/app/page.js`,
+  `${SCOPE_PREFIX}/Assets/Images/hero-bg.jpg`,
+  `${SCOPE_PREFIX}/favicon.ico`
 ];
 
 // Install event - cache resources
@@ -45,28 +46,27 @@ self.addEventListener('activate', (event) => {
 
 // Fetch event - serve from cache when offline
 self.addEventListener('fetch', (event) => {
+  // Only handle requests within the configured scope prefix to avoid
+  // interfering with other projects on the same origin.
+  const reqUrl = new URL(event.request.url);
+  if (!reqUrl.pathname.startsWith(SCOPE_PREFIX)) {
+    return; // let the network handle it
+  }
+
   event.respondWith(
     caches.match(event.request)
       .then((response) => {
-        // Return cached version or fetch from network
-        if (response) {
-          return response;
-        }
-        
-        // Clone the request since it can only be used once
+        if (response) return response;
+
         const fetchRequest = event.request.clone();
-        
-        return fetch(fetchRequest).then((response) => {
-          // Check if valid response
-          if (!response || response.status !== 200 || response.type !== 'basic') {
-            return response;
+        return fetch(fetchRequest).then((networkResponse) => {
+          if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
+            return networkResponse;
           }
-          
-          // Clone the response since it can only be used once
-          const responseToCache = response.clone();
-          
-          // Cache successful responses
-          if (event.request.url.includes('/_next/') || 
+
+          const responseToCache = networkResponse.clone();
+
+          if (event.request.url.includes('/_next/') ||
               event.request.url.includes('/Assets/') ||
               event.request.url.endsWith('.css') ||
               event.request.url.endsWith('.js') ||
@@ -74,17 +74,15 @@ self.addEventListener('fetch', (event) => {
               event.request.url.endsWith('.png') ||
               event.request.url.endsWith('.webp') ||
               event.request.url.endsWith('.avif')) {
-            
             caches.open(CACHE_NAME).then((cache) => {
               cache.put(event.request, responseToCache);
             });
           }
-          
-          return response;
+
+          return networkResponse;
         }).catch(() => {
-          // Return offline fallback for HTML requests
-          if (event.request.headers.get('accept').includes('text/html')) {
-            return caches.match('/');
+          if (event.request.headers.get('accept')?.includes('text/html')) {
+            return caches.match(`${SCOPE_PREFIX}/`);
           }
         });
       })

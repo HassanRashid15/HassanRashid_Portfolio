@@ -1,12 +1,5 @@
-"use client";
-
-import dynamic from 'next/dynamic';
-
-const HomeContent = dynamic(() => import("@/components/HomeContent").then(mod => mod.HomeContent), { 
-  ssr: false,
-  loading: () => <div className="min-h-screen bg-black" />
-});
+import HomePageClient from '@/components/HomePageClient';
 
 export default function Home() {
-  return <HomeContent />;
+  return <HomePageClient />;
 }

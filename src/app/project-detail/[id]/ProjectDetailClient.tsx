@@ -1,11 +1,16 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
 
 // Lazy load heavy components
 const CaseStudyModal = dynamic(() => import("@/components/CaseStudyModal").then(mod => ({ default: mod.CaseStudyModal })), {
+  loading: () => <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>,
+  ssr: false
+});
+const Header = dynamic(() => import("@/components/Header").then((mod) => ({ default: mod.Header })), { ssr: false });
+const Footer = dynamic(() => import("@/components/Footer").then((mod) => ({ default: mod.Footer })), { ssr: false });
+const RequestPreviewModal = dynamic(() => import("../components/RequestPreviewModal").then((mod) => ({ default: mod.RequestPreviewModal })), {
   loading: () => <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>,
   ssr: false
 });
@@ -17,15 +22,7 @@ const ProjectMetadata = dynamic(() => import("../components/ProjectMetadata").th
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, X, Quote } from 'lucide-react';
-import { RequestPreviewModal } from "../components/RequestPreviewModal";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface Project {
   id: string;
@@ -151,40 +148,8 @@ export default function ProjectDetailClient({ project, moreProjects }: ProjectDe
     const [previewImage, setPreviewImage] = useState<{ src: string, alt: string } | null>(null);
 
     useEffect(() => {
-        if (typeof window === "undefined") return;
-
-        const ctx = gsap.context(() => {
-            // Results gallery cards reveal
-            gsap.from(".result-screenshot-card", {
-                scrollTrigger: {
-                    trigger: ".results-gallery-section",
-                    start: "top 85%",
-                    toggleActions: "play none none none",
-                },
-                opacity: 0,
-                y: 50,
-                scale: 0.98,
-                stagger: 0.15,
-                duration: 0.8,
-                ease: "power2.out",
-            });
-
-            // More Projects simple cards reveal
-            gsap.from(".more-projects-card", {
-                scrollTrigger: {
-                    trigger: ".more-projects-section",
-                    start: "top 85%",
-                    toggleActions: "play none none none",
-                },
-                opacity: 0,
-                y: 50,
-                stagger: 0.15,
-                duration: 0.8,
-                ease: "power2.out",
-            });
-        });
-
-        return () => ctx.revert();
+        document.documentElement.classList.add("page-scrollbar-hidden");
+        return () => document.documentElement.classList.remove("page-scrollbar-hidden");
     }, []);
 
     // Configuration for projects that need "On Request" handling
@@ -193,11 +158,6 @@ export default function ProjectDetailClient({ project, moreProjects }: ProjectDe
     const openImagePreview = (src: string, alt: string) => {
         setPreviewImage({ src, alt });
     };
-
-    useEffect(() => {
-        document.documentElement.classList.add("page-scrollbar-hidden");
-        return () => document.documentElement.classList.remove("page-scrollbar-hidden");
-    }, []);
 
     return (
         <div className="min-h-screen bg-transparent text-foreground selection:bg-primary/30">
@@ -274,20 +234,16 @@ export default function ProjectDetailClient({ project, moreProjects }: ProjectDe
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-7xl mx-auto">
                             {project.resultScreenshots?.slice(0, 4).map((item: string, i: number) => {
                                 return (
-                                    <div
+                                    <button
                                         key={i}
-                                        className="rounded-lg p-0 cursor-pointer result-screenshot-card"
+                                        type="button"
                                         onClick={() => openImagePreview(item, `Gallery ${i + 1}`)}
+                                        className="rounded-lg overflow-hidden group h-full result-screenshot-card"
                                     >
-                                        <motion.div
-                                            whileHover={{ y: -5 }}
-                                            className="h-full"
-                                        >
-                                            <div className="rounded-lg overflow-hidden h-full relative aspect-video">
-                                                <Image src={item} alt="" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
-                                            </div>
-                                        </motion.div>
-                                    </div>
+                                        <div className="rounded-lg overflow-hidden h-full relative aspect-video transition-transform duration-300 group-hover:-translate-y-1">
+                                            <Image src={item} alt="" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+                                        </div>
+                                    </button>
                                 );
                             })}
                         </div>
@@ -338,29 +294,21 @@ export default function ProjectDetailClient({ project, moreProjects }: ProjectDe
             <Footer />
 
             {/* Image Preview Modal */}
-            <AnimatePresence>
-                {previewImage && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[20000] bg-black/50 backdrop-blur-md flex items-center justify-center p-6 md:p-12 cursor-zoom-out"
-                        onClick={() => setPreviewImage(null)}
-                    >
-                        <button className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors">
-                            <X size={32} />
-                        </button>
-                        <motion.img
-                            initial={{ scale: 0.9, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.9, opacity: 0 }}
-                            src={previewImage.src}
-                            alt={previewImage.alt}
-                            className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
-                        />
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            {previewImage && (
+                <div
+                    className="fixed inset-0 z-[20000] bg-black/50 backdrop-blur-md flex items-center justify-center p-6 md:p-12 cursor-zoom-out"
+                    onClick={() => setPreviewImage(null)}
+                >
+                    <button className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors">
+                        <X size={32} />
+                    </button>
+                    <img
+                        src={previewImage.src}
+                        alt={previewImage.alt}
+                        className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+                    />
+                </div>
+            )}
 
             <RequestPreviewModal
                 project={project}

@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Loader2, X } from "lucide-react";
 import {
   Dialog,
@@ -303,38 +302,23 @@ export function RequestPreviewModal({
             <p className="text-xs text-white/50 sm:text-left text-center">
               Your details are used only to respond to this request.
             </p>
-            <motion.div whileTap={{ scale: requestSubmitting ? 1 : 0.97 }}>
+            <div className="transition-transform duration-150 active:scale-95">
               <Button
                 type="button"
                 className="min-w-[160px] relative overflow-hidden"
                 disabled={requestSubmitting}
                 onClick={handleSubmit}
               >
-                <AnimatePresence mode="wait" initial={false}>
-                  {requestSubmitting ? (
-                    <motion.span
-                      key="sending"
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      className="inline-flex items-center gap-2"
-                    >
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Sending...
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="send"
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                    >
-                      Send Request
-                    </motion.span>
-                  )}
-                </AnimatePresence>
+                {requestSubmitting ? (
+                  <span className="inline-flex items-center gap-2">
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Sending...
+                  </span>
+                ) : (
+                  <span>Send Request</span>
+                )}
               </Button>
-            </motion.div>
+            </div>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -356,22 +340,12 @@ export function RequestPreviewModal({
           </div>
 
           <div className="px-5 sm:px-6 py-6 text-center">
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 260, damping: 18 }}
-              className="mx-auto mb-5 w-[72px] h-[72px] rounded-full bg-primary/20 ring-1 ring-primary/40 flex items-center justify-center"
-            >
+            <div className="mx-auto mb-5 w-[72px] h-[72px] rounded-full bg-primary/20 ring-1 ring-primary/40 flex items-center justify-center">
               <CheckCircle2 className="w-10 h-10 text-primary" />
-            </motion.div>
+            </div>
 
             {submittedSnapshot && (
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.08 }}
-                className="text-sm sm:text-[15px] text-white/85 leading-relaxed space-y-3"
-              >
+              <div className="text-sm sm:text-[15px] text-white/85 leading-relaxed space-y-3">
                 <p>
                   Hi{" "}
                   <span className="text-white font-semibold">{submittedSnapshot.name}</span>,
@@ -388,7 +362,7 @@ export function RequestPreviewModal({
                   </span>
                   .
                 </p>
-              </motion.div>
+              </div>
             )}
 
             <p className="mt-4 text-xs text-white/45">

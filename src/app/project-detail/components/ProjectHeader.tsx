@@ -1,7 +1,6 @@
 "use client";
 
 import { ScrollReveal } from '@/components/ScrollReveal';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 
 interface Project {
@@ -21,11 +20,7 @@ interface ProjectHeaderProps {
 export function ProjectHeader({ project, onRequestProjects, onRequestClick }: ProjectHeaderProps) {
   return (
     <div className="max-w-7xl mx-auto text-center mb-12">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="flex items-center justify-center gap-4 mb-4"
-      >
+      <div className="flex items-center justify-center gap-4 mb-4">
         {project.logo && (
           <div className="w-12 h-12 overflow-hidden relative">
             <Image src={project.logo} alt="" fill className="object-contain" sizes="48px" />
@@ -49,10 +44,10 @@ export function ProjectHeader({ project, onRequestProjects, onRequestClick }: Pr
             </a>
           )}
         </h1>
-      </motion.div>
-      <ScrollReveal delay={0.5}> <p className="text-white text-mg md:text-lg max-w-5xl text-start leading-relaxed">
-        {project.description}
-      </p> </ScrollReveal>
+      </div>
+      <p className="text-white/90 text-base md:text-lg max-w-5xl text-start leading-relaxed transition-opacity duration-700">
+        <ScrollReveal delay={0.5}>{project.description}</ScrollReveal>
+      </p>
     </div>
   );
 }

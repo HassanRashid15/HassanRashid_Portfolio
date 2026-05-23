@@ -1,5 +1,4 @@
-import { motion, useMotionTemplate, useScroll, useTransform } from "framer-motion";
-import { memo } from "react";
+import { memo, useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { MessageCircle } from "lucide-react";
@@ -71,9 +70,9 @@ export const Header = memo(function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const activeSectionId = useScrollSpy(SCROLL_SECTION_IDS);
-  const { scrollY } = useScroll();
+  const [scrolled, setScrolled] = useState(false);
 
-  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleLogoClick = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     if (pathname === "/") {
       smoothScrollToTop();
@@ -99,21 +98,28 @@ export const Header = memo(function Header() {
     router.push(href);
   };
 
-  // Continuous scroll-driven values (works both directions in real-time).
-  const compactProgress = useTransform(scrollY, [0, 220], [0, 1], { clamp: true });
-  const navWidthVw = useTransform(compactProgress, [0, 1], [96, 90]);
-  const navMaxWidthPx = useTransform(compactProgress, [0, 1], [1280, 850]);
-  const navOffsetY = useTransform(compactProgress, [0, 1], [0, 8]);
-  const navPaddingX = useTransform(compactProgress, [0, 1], [24, 16]);
-  const navBorderOpacity = useTransform(compactProgress, [0, 1], [0.02, 0.2]);
-  const navShadowOpacity = useTransform(compactProgress, [0, 1], [0.05, 0.28]);
-  const logoWidth = useTransform(compactProgress, [0, 1], [120, 80]);
-  const logoHeight = useTransform(compactProgress, [0, 1], [36, 30]);
+  useEffect(() => {
+    const updateScrolled = () => setScrolled(window.scrollY > 48);
+    updateScrolled();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolled);
+  }, []);
 
-  // Keep nav inside viewport on very small devices (e.g. 320px wide).
-  const navWidth = useMotionTemplate`min(calc(100vw - 1rem), clamp(260px, ${navWidthVw}vw, ${navMaxWidthPx}px))`;
-  const navBorderColor = useTransform(navBorderOpacity, (value) => `rgba(255, 255, 255, ${value})`);
-  const navShadow = useTransform(navShadowOpacity, (value) => `0 10px 28px rgba(0, 0, 0, ${value})`);
+  const navStyle = {
+    width: "min(calc(100vw - 1rem), clamp(260px, 96vw, 1280px))",
+    maxWidth: scrolled ? 850 : 1280,
+    transform: scrolled ? "translateY(8px)" : "translateY(0)",
+    paddingInline: scrolled ? 16 : 24,
+    borderColor: scrolled ? "rgba(255, 255, 255, 0.2)" : "rgba(255, 255, 255, 0.02)",
+    boxShadow: scrolled ? "0 10px 28px rgba(0, 0, 0, 0.28)" : "0 10px 28px rgba(0, 0, 0, 0.05)",
+    transition: "all 240ms ease",
+  };
+
+  const logoSize = {
+    width: scrolled ? 80 : 120,
+    height: scrolled ? 30 : 36,
+    transition: "all 240ms ease",
+  };
 
   // Check if we're on a project-related page to mark Projects nav as active
   const isProjectPage = pathname.startsWith('/project-detail');
@@ -123,24 +129,15 @@ export const Header = memo(function Header() {
   });
 
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-0 left-0 right-0 z-50 px-2 sm:px-4 py-4 transition-all duration-300"
-    >
-      <motion.nav
+    <header className="fixed top-0 left-0 right-0 z-50 px-2 sm:px-4 py-4 transition-all duration-300">
+      <nav
         style={{
-          y: navOffsetY,
-          width: navWidth,
-          paddingInline: navPaddingX,
-          borderColor: navBorderColor,
-          boxShadow: navShadow,
+          ...navStyle,
           backdropFilter: "blur(14px)",
           WebkitBackdropFilter: "blur(14px)",
         }}
         className={cn(
-          "w-full rounded-full mx-auto py-2 md:py-2 border flex items-center justify-between transition-all duration-300 min-h-[48px] md:min-h-[52px] pl-0 md:pl-0"
+          "rounded-full mx-auto py-2 md:py-2 border flex items-center justify-between min-h-[48px] md:min-h-[52px] pl-0 md:pl-0 bg-background/70",
         )}
       >
         <Link
@@ -149,10 +146,10 @@ export const Header = memo(function Header() {
           aria-label="Go to homepage"
           onClick={handleLogoClick}
         >
-          <motion.img
+          <img
             src="/Assets/projectImage/NavLogo.png"
             alt=""
-            style={{ width: logoWidth, height: logoHeight }}
+            style={logoSize}
             decoding="async"
             draggable={false}
             className="object-contain object-left block"
@@ -231,9 +228,9 @@ export const Header = memo(function Header() {
             />
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
-    </motion.header>
+    </header>
   );
 });
 

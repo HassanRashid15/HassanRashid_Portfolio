@@ -13,27 +13,22 @@ export function CacheClearButton() {
     setIsMounted(true);
 
     if (typeof window !== 'undefined') {
-      // 1. Enable via URL query string parameter (e.g. ?dev=1 or ?dev=true)
       const searchParams = new URLSearchParams(window.location.search);
       if (searchParams.get('dev') === '1' || searchParams.get('dev') === 'true') {
         setIsVisible(true);
       }
 
-      // 2. Enable via shortcut toggle Ctrl + Shift + Y
       const handleKeyDown = (e: KeyboardEvent) => {
         if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'y') {
           e.preventDefault();
           setIsVisible((prev) => !prev);
-          console.log("Developer Cache Utility toggled. Visible:", !isVisible);
         }
       };
 
       window.addEventListener('keydown', handleKeyDown);
-      return () => {
-        window.removeEventListener('keydown', handleKeyDown);
-      };
+      return () => window.removeEventListener('keydown', handleKeyDown);
     }
-  }, [isVisible]);
+  }, []);
 
   const clearCache = async () => {
     if (!isMounted) return;

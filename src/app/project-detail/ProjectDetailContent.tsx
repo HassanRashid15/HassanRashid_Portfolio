@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef, Suspense } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 
@@ -15,14 +15,17 @@ const ProjectHeader = dynamic(() => import("./components/ProjectHeader").then(mo
 const ProjectHero = dynamic(() => import("./components/ProjectHero").then(mod => ({ default: mod.ProjectHero })), { ssr: false });
 const ProjectMetadata = dynamic(() => import("./components/ProjectMetadata").then(mod => ({ default: mod.ProjectMetadata })), { ssr: false });
 
+const Header = dynamic(() => import("@/components/Header").then((mod) => ({ default: mod.Header })), { ssr: false });
+const Footer = dynamic(() => import("@/components/Footer").then((mod) => ({ default: mod.Footer })), { ssr: false });
+const RequestPreviewModal = dynamic(() => import("./components/RequestPreviewModal").then((mod) => ({ default: mod.RequestPreviewModal })), {
+  loading: () => <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>,
+  ssr: false
+});
+
 import Link from 'next/link';
 import Image from 'next/image';
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { motion, AnimatePresence } from 'framer-motion';
+import { ScrollReveal, ScrollRevealBlock } from '@/components/ScrollReveal';
 import { ArrowRight, X, Quote } from 'lucide-react';
-import gsap from 'gsap';
-import { RequestPreviewModal } from "./components/RequestPreviewModal";
 
 interface Project {
   id: string;
@@ -69,28 +72,10 @@ interface Project {
 
 function ProjectCardSimple({ project }: { project: Project }) {
     const [modalOpen, setModalOpen] = useState(false);
-    const cardRef = useRef<HTMLDivElement>(null);
-    const contentRef = useRef<HTMLDivElement>(null);
-    const defaultRef = useRef<HTMLDivElement>(null);
-
-    const onMouseEnter = () => {
-        if (!cardRef.current || !contentRef.current || !defaultRef.current) return;
-        gsap.timeline()
-            .to(defaultRef.current, { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" })
-            .to(contentRef.current, { y: "0%", opacity: 1, duration: 0.5, ease: "power2.out" }, "-=0.2");
-    };
-
-    const onMouseLeave = () => {
-        if (!cardRef.current || !contentRef.current || !defaultRef.current) return;
-        gsap.timeline()
-            .to(contentRef.current, { y: "100%", opacity: 0, duration: 0.3, ease: "power2.in" })
-            .to(defaultRef.current, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, "-=0.1");
-    };
 
     return (
         <>
             <div
-                ref={cardRef} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}
                 onClick={() => setModalOpen(true)}
                 className="relative h-[400px] rounded-2xl overflow-hidden group cursor-pointer"
             >
@@ -103,7 +88,7 @@ function ProjectCardSimple({ project }: { project: Project }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
-                <div ref={defaultRef} className="absolute bottom-6 left-6 right-6 flex items-center gap-0">
+                <div className="absolute bottom-6 left-6 right-6 flex items-center gap-0 opacity-100 group-hover:opacity-0 transition-opacity duration-300">
                     {project.logo && (
                         <div className="w-12 h-12 rounded-lg overflow-hidden p-1.5 relative">
                             <Image src={project.logo} alt="" fill className="object-contain" sizes="48px" />
@@ -112,7 +97,7 @@ function ProjectCardSimple({ project }: { project: Project }) {
                     <div className="text-lg font-bold text-white uppercase tracking-tight">{project.title}<span className="text-primary" >.</span></div>
                 </div>
 
-                <div ref={contentRef} className="absolute inset-0 bg-primary/80 flex flex-col justify-between p-8 translate-y-full">
+                <div className="absolute inset-0 bg-primary/80 flex flex-col justify-between p-8 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
                     <div>
                         <div className="flex items-center gap-3 mb-4">
                             {project.logo && (
@@ -260,7 +245,9 @@ export default function ProjectDetailContent() {
                                 <h2 className="text-2xl font-bold mb-6 text-white">About<span className='text-primary' >.</span></h2>
                                 <div className="space-y-1 text-white/90 leading-relaxed text-lg">
                                     {project.about?.map((para: string, i: number) => (
-                                        <p key={i}>{para}</p>
+                                        <ScrollRevealBlock key={i} delay={0.1 + i * 0.05}>
+                                            <p>{para}</p>
+                                        </ScrollRevealBlock>
                                     ))}
                                 </div>
                             </section>
@@ -270,7 +257,9 @@ export default function ProjectDetailContent() {
                                 <h2 className="text-2xl font-bold mb-6 text-white">Our {project.clientType === 'individual' ? 'Client' : 'Organization'}<span className="text-primary" >.</span></h2>
                                 <div className="space-y-1 text-white/90 leading-relaxed">
                                     {project.clientInfo?.map((para: string, i: number) => (
-                                        <p key={i}>{para}</p>
+                                        <ScrollRevealBlock key={i} delay={0.15 + i * 0.05}>
+                                            <p>{para}</p>
+                                        </ScrollRevealBlock>
                                     ))}
                                 </div>
                             </section>
@@ -280,10 +269,12 @@ export default function ProjectDetailContent() {
                                 <h2 className="text-2xl font-bold mb-6 text-white">Challenges<span className='text-primary' >.</span></h2>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-white/90 leading-relaxed">
                                     {project.challenges?.map((item: string, i: number) => (
-                                        <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg glass">
-                                            <span className="text-primary mt-1 flex-shrink-0">•</span>
-                                            <span>{item}</span>
-                                        </div>
+                                        <ScrollRevealBlock key={i} delay={0.2 + i * 0.05}>
+                                            <div className="flex items-start gap-3 p-3 border border-white/10 rounded-lg glass">
+                                                <span className="text-primary mt-1 flex-shrink-0">•</span>
+                                                <span>{item}</span>
+                                            </div>
+                                        </ScrollRevealBlock>
                                     ))}
                                 </div>
                             </section>
@@ -293,10 +284,12 @@ export default function ProjectDetailContent() {
                                 <h2 className="text-2xl font-bold mb-6 text-white">Results<span className='text-primary' >.</span></h2>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-white/90 leading-relaxed">
                                     {project.results?.map((item: string, i: number) => (
-                                        <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg glass">
-                                            <span className="text-primary mt-1 flex-shrink-0">•</span>
-                                            <span>{item}</span>
-                                        </div>
+                                        <ScrollRevealBlock key={i} delay={0.25 + i * 0.05}>
+                                            <div className="flex items-start gap-3 p-3 border border-white/10 rounded-lg glass">
+                                                <span className="text-primary mt-1 flex-shrink-0">•</span>
+                                                <span>{item}</span>
+                                            </div>
+                                        </ScrollRevealBlock>
                                     ))}
                                 </div>
                             </section>
@@ -310,16 +303,16 @@ export default function ProjectDetailContent() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-7xl mx-auto">
                             {project.resultScreenshots?.slice(0, 4).map((item: string, i: number) => {
                                 return (
-                                    <motion.div
+                                    <button
                                         key={i}
-                                        whileHover={{ y: -5 }}
-                                        className="rounded-lg p-0 cursor-pointer"
+                                        type="button"
                                         onClick={() => openImagePreview(item, `Gallery ${i + 1}`)}
+                                        className="rounded-lg p-0 cursor-pointer overflow-hidden group"
                                     >
-                                        <div className="rounded-lg overflow-hidden h-full relative aspect-video">
+                                        <div className="rounded-lg overflow-hidden h-full relative aspect-video transition-transform duration-300 group-hover:-translate-y-1">
                                             <Image src={item} alt="" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
                                         </div>
-                                    </motion.div>
+                                    </button>
                                 );
                             })}
                         </div>
@@ -369,29 +362,21 @@ export default function ProjectDetailContent() {
             <Footer />
 
             {/* Image Preview Modal */}
-            <AnimatePresence>
-                {previewImage && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[20000] bg-black/50 backdrop-blur-md flex items-center justify-center p-6 md:p-12 cursor-zoom-out"
-                        onClick={() => setPreviewImage(null)}
-                    >
-                        <button className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors">
-                            <X size={32} />
-                        </button>
-                        <motion.img
-                            initial={{ scale: 0.9, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.9, opacity: 0 }}
-                            src={previewImage.src}
-                            alt={previewImage.alt}
-                            className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
-                        />
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            {previewImage && (
+                <div
+                    className="fixed inset-0 z-[20000] bg-black/50 backdrop-blur-md flex items-center justify-center p-6 md:p-12 cursor-zoom-out"
+                    onClick={() => setPreviewImage(null)}
+                >
+                    <button className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors">
+                        <X size={32} />
+                    </button>
+                    <img
+                        src={previewImage.src}
+                        alt={previewImage.alt}
+                        className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+                    />
+                </div>
+            )}
 
             {project && (
                 <RequestPreviewModal

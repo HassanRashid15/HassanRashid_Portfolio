@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import ProjectsWrapper from './ProjectsWrapper';
+import { PageFeatureWrapper } from '@/components/PageFeatureWrapper';
 
 export const metadata: Metadata = {
   title: "All Projects",
@@ -9,8 +10,10 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-black" />}>
-      <ProjectsWrapper />
-    </Suspense>
+    <PageFeatureWrapper>
+      <Suspense fallback={<div className="min-h-screen bg-black" />}>
+        <ProjectsWrapper />
+      </Suspense>
+    </PageFeatureWrapper>
   );
 }

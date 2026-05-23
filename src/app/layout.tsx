@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
+import { RootClient } from "@/components/RootClient";
 import "./globals.css";
-import { Providers } from "@/components/Providers";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import SplashCursorWrapper from "@/components/SplashCursorWrapper";
-import { BackToTop } from "@/components/BackToTop";
-import { CacheClearButton } from "@/components/CacheClearButton";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 
 export const metadata: Metadata = {
   title: {
@@ -73,16 +68,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="antialiased body-custom">
-        <Providers includeThemeProvider={true}>
-          <SmoothScrollProvider>
-            <SplashCursorWrapper />
-            <div className="relative z-10">
-              {children}
-              <BackToTop />
-              <CacheClearButton />
-            </div>
-          </SmoothScrollProvider>
-        </Providers>
+        <RootClient>{children}</RootClient>
       </body>
     </html>
   );
