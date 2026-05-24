@@ -240,6 +240,7 @@ export default function ProjectDetailClient({ project, moreProjects }: ProjectDe
                                         type="button"
                                         onClick={() => openImagePreview(item, `Gallery ${i + 1}`)}
                                         className="rounded-lg overflow-hidden group h-full result-screenshot-card"
+                                        aria-label={`View gallery image ${i + 1}`}
                                     >
                                         <div className="rounded-lg overflow-hidden h-full relative aspect-video transition-transform duration-300 group-hover:-translate-y-1">
                                             <Image src={item} alt="" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />

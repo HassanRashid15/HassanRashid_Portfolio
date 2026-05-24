@@ -308,6 +308,7 @@ export default function ProjectDetailContent() {
                                         type="button"
                                         onClick={() => openImagePreview(item, `Gallery ${i + 1}`)}
                                         className="rounded-lg p-0 cursor-pointer overflow-hidden group"
+                                        aria-label={`View gallery image ${i + 1}`}
                                     >
                                         <div className="rounded-lg overflow-hidden h-full relative aspect-video transition-transform duration-300 group-hover:-translate-y-1">
                                             <Image src={item} alt="" fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
