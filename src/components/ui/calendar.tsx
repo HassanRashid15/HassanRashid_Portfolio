@@ -38,8 +38,16 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
         ...classNames,
       }}
       components={{
-        PreviousMonthButton: () => <ChevronLeft className="h-4 w-4" />,
-        NextMonthButton: () => <ChevronRight className="h-4 w-4" />,
+        PreviousMonthButton: ({ ...props }) => (
+          <button {...props} aria-label="Previous month">
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+        ),
+        NextMonthButton: ({ ...props }) => (
+          <button {...props} aria-label="Next month">
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        ),
       }}
       {...props}
     />
