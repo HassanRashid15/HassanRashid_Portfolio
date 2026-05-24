@@ -1,13 +1,29 @@
+import { Suspense } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { Github, Linkedin, Mail, Download } from "lucide-react";
-import { FlipWords } from "./FlipWords";
-import { BlurText } from "./BlurText";
-import { ScrollFloatText } from "./ScrollFloatText";
-import { ScrollReveal } from "./ScrollReveal";
-import CalypsoButton from "./CalypsoButton";
+
+// Dynamic imports for heavy animation components
+const FlipWords = dynamic(() => import("./FlipWords").then(mod => ({ default: mod.FlipWords })), {
+  ssr: false,
+  loading: () => <span className="inline-block">AI Frontend Developer</span>
+});
+
+const BlurText = dynamic(() => import("./BlurText").then(mod => ({ default: mod.BlurText })), {
+  ssr: false
+});
+
+const ScrollReveal = dynamic(() => import("./ScrollReveal").then(mod => ({ default: mod.ScrollReveal })), {
+  ssr: false
+});
+
+const CalypsoButton = dynamic(() => import("./CalypsoButton").then(mod => ({ default: mod.default })), {
+  ssr: false,
+  loading: () => <button className="px-6 py-3 rounded-full bg-primary text-white">Loading...</button>
+});
+
 import * as Tooltip from "@radix-ui/react-tooltip";
-import { MultiLineShiny } from "./MultiLineShiny";
 
 export function Hero() {
   return (
@@ -80,17 +96,19 @@ export function Hero() {
                 </div> */}
                 <div className="text-xl md:text-2xl lg:text-3xl font-medium text-white text-start ">
                   I'm a{" "}
-                  <BlurText delay={0.4} duration={0.8} blurAmount={10}>
-                    <span className="text-white font-semibold">
-                      <FlipWords 
-                        words={["AI Frontend Developer", "Frontend React Js Developer" ,"SaaS Builder & Automation" , "Smart Interface Builder", "AI-Enhanced Designer", "Intelligent UX Engineer"]} 
-                        typingSpeed={150}
-                        deletingSpeed={40}
-                        pauseDuration={2500}
-                        className="inline-block"
-                      />
-                    </span>
-                  </BlurText>
+                  <Suspense fallback={<span className="text-white font-semibold">AI Frontend Developer</span>}>
+                    <BlurText delay={0.4} duration={0.8} blurAmount={10}>
+                      <span className="text-white font-semibold">
+                        <FlipWords
+                          words={["AI Frontend Developer", "Frontend React Js Developer" ,"SaaS Builder & Automation" , "Smart Interface Builder", "AI-Enhanced Designer", "Intelligent UX Engineer"]}
+                          typingSpeed={150}
+                          deletingSpeed={40}
+                          pauseDuration={2500}
+                          className="inline-block"
+                        />
+                      </span>
+                    </BlurText>
+                  </Suspense>
                 </div>
               </motion.div>
 
@@ -101,9 +119,11 @@ export function Hero() {
                 transition={{ delay: 0.4, duration: 0.8 }}
                 className="text-white/90 md:text-base text-start md:text-lg lg:text-xl mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed"
               >
-              <ScrollReveal delay={0.3}>
-                  {`specializing in AI-powered SaaS platforms and intelligent workflow automation. I leverage cutting-edge AI tools and modern frontend architecture to build high-scale, autonomous digital products.`}
-                </ScrollReveal>
+                <Suspense fallback={<span>specializing in AI-powered SaaS platforms and intelligent workflow automation.</span>}>
+                  <ScrollReveal delay={0.3}>
+                    {`specializing in AI-powered SaaS platforms and intelligent workflow automation. I leverage cutting-edge AI tools and modern frontend architecture to build high-scale, autonomous digital products.`}
+                  </ScrollReveal>
+                </Suspense>
               </motion.p>
 
               {/* CTA Buttons */}
@@ -113,15 +133,16 @@ export function Hero() {
                 transition={{ delay: 0.2, duration: 0.4 }}
                 className="flex flex-col sm:flex-row items-center justify-start lg:justify-start gap-3 sm:gap-4 mb-10 w-full flex-wrap"
               >
-                {[
-                  { href: "#contact", text: "Get in Touch", primary: true },
-                  { href: "#projects", text: "View My Work", primary: false }
-                ].map((button, index) => (
-                  button.primary ? (
-                    <CalypsoButton key={button.text} href={button.href}>
-                      {button.text}
-                    </CalypsoButton>
-                  ) : (
+                <Suspense fallback={<button className="px-6 py-3 rounded-full bg-primary text-white">Get in Touch</button>}>
+                  {[
+                    { href: "#contact", text: "Get in Touch", primary: true },
+                    { href: "#projects", text: "View My Work", primary: false }
+                  ].map((button, index) => (
+                    button.primary ? (
+                      <CalypsoButton key={button.text} href={button.href}>
+                        {button.text}
+                      </CalypsoButton>
+                    ) : (
                     <motion.a
                       key={button.text}
                       href={button.href}
@@ -133,6 +154,7 @@ export function Hero() {
                     </motion.a>
                   )
                 ))}
+                </Suspense>
                   <Tooltip.Root>
                     <Tooltip.Trigger asChild>
                     <motion.a

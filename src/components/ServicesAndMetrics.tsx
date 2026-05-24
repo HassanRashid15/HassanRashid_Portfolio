@@ -1,9 +1,23 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, Suspense } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ScrollFloatText } from '@/components/ScrollFloatText';
-import { ScrollReveal, ScrollRevealBlock } from '@/components/ScrollReveal';
-import BorderGlow from '@/components/BorderGlow';
+import dynamic from 'next/dynamic';
+
+const ScrollFloatText = dynamic(() => import('@/components/ScrollFloatText').then(mod => ({ default: mod.ScrollFloatText })), {
+  ssr: false
+});
+
+const ScrollReveal = dynamic(() => import('@/components/ScrollReveal').then(mod => ({ default: mod.ScrollReveal })), {
+  ssr: false
+});
+
+const ScrollRevealBlock = dynamic(() => import('@/components/ScrollReveal').then(mod => ({ default: mod.ScrollRevealBlock })), {
+  ssr: false
+});
+
+const BorderGlow = dynamic(() => import('@/components/BorderGlow').then(mod => ({ default: mod.default })), {
+  ssr: false
+});
 import {
   FaShieldAlt,
   FaCheckCircle,

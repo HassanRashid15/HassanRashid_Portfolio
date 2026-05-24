@@ -1,8 +1,18 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
-import { ScrollFloatText } from "@/components/ScrollFloatText";
-import { ScrollReveal, ScrollRevealBlock } from "@/components/ScrollReveal";
+import { motion, useInView } from "framer-motion";
+import { useRef, useEffect, useState, Suspense } from "react";
+import dynamic from "next/dynamic";
+
+const ScrollFloatText = dynamic(() => import("@/components/ScrollFloatText").then(mod => ({ default: mod.ScrollFloatText })), {
+  ssr: false
+});
+
+const ScrollReveal = dynamic(() => import("@/components/ScrollReveal").then(mod => ({ default: mod.ScrollReveal })), {
+  ssr: false
+});
+
+const ScrollRevealBlock = dynamic(() => import("@/components/ScrollReveal").then(mod => ({ default: mod.ScrollRevealBlock })), {
+  ssr: false
+});
 
 const skills = [
   {

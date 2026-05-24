@@ -67,11 +67,14 @@ const nextConfig = {
       usedExports: true,
       sideEffects: true,
       moduleIds: 'deterministic',
+      // Enable more aggressive tree shaking
+      concatenateModules: true,
     };
-    
+
     // Reduce chunk size for better performance
     config.optimization.splitChunks = {
       chunks: 'all',
+      maxSize: 244000, // Limit chunks to ~244KB for better caching
       cacheGroups: {
         default: false,
         vendors: false,
@@ -82,11 +85,23 @@ const nextConfig = {
           priority: 40,
           enforce: true,
         },
-        // Split animation libraries
-        animations: {
-          name: 'animations',
-          test: /[\\/]node_modules[\\/](framer-motion|gsap|lenis)[\\/]/,
-          priority: 30,
+        // Split animation libraries into smaller chunks
+        framerMotion: {
+          name: 'framer-motion',
+          test: /[\\/]node_modules[\\/](framer-motion)[\\/]/,
+          priority: 35,
+          enforce: true,
+        },
+        gsap: {
+          name: 'gsap',
+          test: /[\\/]node_modules[\\/](gsap)[\\/]/,
+          priority: 34,
+          enforce: true,
+        },
+        lenis: {
+          name: 'lenis',
+          test: /[\\/]node_modules[\\/](lenis)[\\/]/,
+          priority: 33,
           enforce: true,
         },
         // Split UI library chunks
@@ -94,6 +109,13 @@ const nextConfig = {
           name: 'ui',
           test: /[\\/]node_modules[\\/](@radix-ui)[\\/]/,
           priority: 20,
+          enforce: true,
+        },
+        // Split icon library
+        icons: {
+          name: 'icons',
+          test: /[\\/]node_modules[\\/](lucide-react|react-icons)[\\/]/,
+          priority: 25,
           enforce: true,
         },
         // Split other vendor chunks
@@ -114,7 +136,7 @@ const nextConfig = {
         }
       }
     };
-    
+
     return config;
   },
 };
