@@ -22,7 +22,7 @@ const FuzzyText: React.FC<FuzzyTextProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isHovered, setIsHovered] = useState(false);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number>(undefined);
   const timeRef = useRef(0);
 
   useEffect(() => {

@@ -177,11 +177,11 @@ export function About() {
                 />
               </div>
             </div>
-
+<ScrollRevealBlock delay={0.05}>
             <p className="text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4 text-white/80 flex-1">
               {skill.description}
             </p>
-
+</ScrollRevealBlock>
             {skill.tags.length > 0 && (
               <div className="flex flex-wrap gap-2 sm:gap-2.5 mt-auto">
                 {skill.tags.map((tag, tagIndex) => (
@@ -253,21 +253,20 @@ export function About() {
                       </div>
 
                     <div className="space-y-6 text-white/90 !mt-3">
-                      <ScrollReveal delay={0.2}>
-                        <p>
+<ScrollRevealBlock delay={0.05}>                        <p>
                           As an <span className="font-semibold text-primary">AI-Driven Frontend Dev</span>, I bridge the gap between high-end UI design and intelligent SaaS automation, ensuring every interface is as smart as it is beautiful.
-                        </p>
-                      </ScrollReveal>
- 
-                      <ScrollRevealBlock delay={0.05}>
-                        <p>
-                          My professional path started as a <span className="font-semibold text-primary">Front-End Intern</span> at <span className="font-semibold text-primary">Cybernest</span> in 2024, where I first discovered the power of merging clean code with scalable design.
                         </p>
                       </ScrollRevealBlock>
  
-                      <ScrollRevealBlock delay={0.1}>
+                      <ScrollRevealBlock delay={0.05}>
                         <p>
-                          Since then, I've delivered AI-enhanced solutions for projects like <span className="font-semibold text-primary">Buoyant Health</span> and <span className="font-semibold text-primary">Devstitch</span>, transforming startup MVPs into robust, automated digital products.
+                          My professional path started as a {" "}<span className="font-semibold text-primary">Front-End Intern</span>{" "}at {" "}<span className="font-semibold text-primary">Cybernest</span>{" "}in 2024, where I first discovered the power of merging clean code with scalable design.
+                        </p>
+                      </ScrollRevealBlock>
+ 
+                      <ScrollRevealBlock delay={0.45}>
+                        <p>
+                          Since then, I've delivered AI-enhanced solutions for projects like {" "}<span className="font-semibold text-primary">Buoyant Health</span>{" "}and {" "}<span className="font-semibold text-primary">Devstitch</span>, transforming startup MVPs into robust, automated digital products.
                         </p>
                       </ScrollRevealBlock>
                     </div>
@@ -305,9 +304,11 @@ export function About() {
                               <p className="font-semibold text-base text-white">
                                 {feature.title}
                               </p>
+                              <ScrollRevealBlock delay={0.05}>
                               <p className="text-sm mt-1 text-white/90">
                                 {feature.description}
                               </p>
+                              </ScrollRevealBlock>
                             </div>
                           </div>
                         </motion.div>

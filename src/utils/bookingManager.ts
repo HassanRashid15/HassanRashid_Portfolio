@@ -19,8 +19,15 @@ class BookingManager {
       const stored = localStorage.getItem(this.STORAGE_KEY);
       if (!stored) return [];
       
-      const bookings = JSON.parse(stored);
-      return bookings.map((booking: any) => ({
+      const bookings = JSON.parse(stored) as Array<{
+        id: string;
+        dateTime: string;
+        name: string;
+        email: string;
+        message: string;
+        bookedAt: string;
+      }>;
+      return bookings.map((booking) => ({
         ...booking,
         dateTime: new Date(booking.dateTime),
         bookedAt: new Date(booking.bookedAt)

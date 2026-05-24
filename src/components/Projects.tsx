@@ -72,7 +72,7 @@ export function Projects() {
   return (
     <section id="projects" className="py-20 md:py-24 relative overflow-hidden">
       {/* Enhanced background with sophisticated gradients */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
+      <div>
         {/* Animated gradient orbs */}
         <motion.div
           animate={{
@@ -84,8 +84,7 @@ export function Projects() {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute -top-40 -right-40 w-96 h-96 bg-gradient-to-br from-primary/15 via-purple-500/10 to-accent/15 rounded-full blur-3xl"
-        />
+          />
         <motion.div
           animate={{
             x: [0, -80, 0],
@@ -98,7 +97,6 @@ export function Projects() {
           }}
           className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-accent/15 via-blue-500/10 to-primary/15 rounded-full blur-3xl"
         />
-        {/* Central glow effect */}
         <motion.div
           animate={{
             scale: [1, 1.2, 1],
@@ -111,7 +109,6 @@ export function Projects() {
           }}
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial from-primary/5 via-transparent to-transparent rounded-full blur-[120px]"
         />
-        {/* Floating particles */}
         {[...Array(6)].map((_, i) => (
           <motion.div
             key={i}
@@ -134,7 +131,6 @@ export function Projects() {
           />
         ))}
       </div>
-
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
@@ -320,11 +316,12 @@ export function Projects() {
                   whileHover={{
                     textShadow: "0 0 20px rgba(59, 130, 246, 0.5)"
                   }}
-
                 >
                   {stat.value}
                 </motion.p>
-                <p className="text-sm md:text-base text-muted-foreground">{stat.label}</p>
+                <ScrollRevealBlock delay={stat.delay + 0.1}>
+                  <p className="text-sm md:text-base text-muted-foreground">{stat.label}</p>
+                </ScrollRevealBlock>
               </motion.div>
             ))}
           </div>

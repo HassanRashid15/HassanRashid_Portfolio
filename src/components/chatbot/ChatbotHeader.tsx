@@ -25,14 +25,14 @@ export const ChatbotHeader: React.FC<ChatbotHeaderProps> = ({
         }
       `}</style>
       <div className="flex items-center gap-2">
-        <Sparkles className="h-3.5 w-3.5 text-white/80" strokeWidth={1.5} />
+        <Sparkles className="h-3.5 w-3.5" style={{ color: 'var(--text-gradient)' }} strokeWidth={1.5} />
         <p className="text-sm text-white/90">
           <span className="font-semibold text-white">Assistant</span>{' '}
           {isTyping ? (
             <span
               className="font-medium text-transparent"
               style={{
-                backgroundImage: 'linear-gradient(110deg, rgba(255,255,255,0.45) 30%, rgba(255,255,255,0.95) 50%, rgba(255,255,255,0.45) 70%)',
+                backgroundImage: 'linear-gradient(110deg, var(--text-gradient) 30%, rgba(255,255,255,0.95) 50%, var(--text-gradient) 70%)',
                 backgroundSize: '220% 100%',
                 backgroundClip: 'text',
                 WebkitBackgroundClip: 'text',

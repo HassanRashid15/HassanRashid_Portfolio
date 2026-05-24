@@ -14,9 +14,9 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
   const [isVisible, setIsVisible] = useState(true);
   const [showButton, setShowButton] = useState(false);
   const [currentLanguageIndex, setCurrentLanguageIndex] = useState(0);
-  const helloRef = useRef(null);
-  const buttonRef = useRef(null);
-  const screenRef = useRef(null);
+  const helloRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const screenRef = useRef<HTMLDivElement>(null);
 
   const animateLanguages = useCallback(() => {
     if (!helloRef.current) return;

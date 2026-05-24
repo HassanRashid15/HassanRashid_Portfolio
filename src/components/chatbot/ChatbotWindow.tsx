@@ -25,8 +25,8 @@ interface ChatbotWindowProps {
   quickButtons: QuickButton[];
   getActionButtons: (responseType: string) => ActionButton[];
   typewriterRef: React.MutableRefObject<{ stop: () => void } | null>;
-  messagesEndRef: React.RefObject<HTMLDivElement>;
-  chatbotWindowRef: React.RefObject<HTMLDivElement>;
+  messagesEndRef: React.MutableRefObject<HTMLDivElement | null>;
+  chatbotWindowRef: React.MutableRefObject<HTMLDivElement | null>;
   isExpanded?: boolean;
   onExpand?: () => void;
 }

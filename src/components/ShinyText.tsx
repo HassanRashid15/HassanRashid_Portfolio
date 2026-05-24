@@ -2,6 +2,21 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import { motion, useMotionValue, useAnimationFrame, useTransform } from 'framer-motion';
 import './ShinyText.css';
 
+interface ShinyTextProps {
+  text: string;
+  disabled?: boolean;
+  speed?: number;
+  className?: string;
+  color?: string;
+  shineColor?: string;
+  spread?: number;
+  yoyo?: boolean;
+  pauseOnHover?: boolean;
+  direction?: 'left' | 'right';
+  delay?: number;
+  initialDelay?: number;
+}
+
 const ShinyText = ({
   text,
   disabled = false,
@@ -15,12 +30,12 @@ const ShinyText = ({
   direction = 'left',
   delay = 0,
   initialDelay = 0,
-}) => {
+}: ShinyTextProps) => {
   const [isPaused, setIsPaused] = useState(false);
   const progressX = useMotionValue(100);
   const progressY = useMotionValue(50);
   const elapsedRef = useRef(0);
-  const lastTimeRef = useRef(null);
+  const lastTimeRef = useRef<number | null>(null);
   const directionRef = useRef(direction === 'left' ? 1 : -1);
 
   const animationDuration = speed * 1000;
@@ -74,13 +89,17 @@ const ShinyText = ({
 
   // direction="right" → shine moves left-to-right (position 150% → -50%)
   // direction="left"  → shine moves right-to-left (position -50% → 150%)
-  const backgroundPosition = useTransform([progressX, progressY], ([x, y]: [number, number]) => {
-    const xPos = direction === 'right'
-      ? 150 - (x * 2)
-      : -50 + (x * 2);
-    const yPos = -50 + (y * 2);
-    return `${xPos}% ${yPos}%`;
-  });
+  const backgroundPosition = useTransform(
+    [progressX, progressY] as [typeof progressX, typeof progressY],
+    (latest) => {
+      const [x, y] = latest as [number, number];
+      const xPos = direction === 'right'
+        ? 150 - (x * 2)
+        : -50 + (x * 2);
+      const yPos = -50 + (y * 2);
+      return `${xPos}% ${yPos}%`;
+    }
+  );
 
   const handleMouseEnter = useCallback(() => {
     if (pauseOnHover) setIsPaused(true);

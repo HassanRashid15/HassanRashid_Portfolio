@@ -89,7 +89,6 @@ const ConstructionOverlay: React.FC<ConstructionOverlayProps> = ({ isVisible, on
             <button
               onClick={() => {
                 // Could add email subscription or notification system here
-                console.log('Notify me when ready');
               }}
               className="flex-1 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-lg font-medium transition-colors"
             >

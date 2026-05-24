@@ -12,10 +12,7 @@ export const CacheManager = () => {
     const success = await clearCache();
     setIsClearing(false);
     
-    if (success) {
-      console.log('Cache cleared successfully');
-      // Optionally show a toast notification
-    } else {
+    if (!success) {
       console.error('Failed to clear cache');
     }
   };

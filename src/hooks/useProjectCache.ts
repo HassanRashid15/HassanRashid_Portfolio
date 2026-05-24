@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 // Simple in-memory cache for project data
 const CACHE_KEY = 'projects-cache';
@@ -52,8 +52,10 @@ const FALLBACK_DATA = [
   }
 ];
 
+type CachedProject = (typeof FALLBACK_DATA)[number];
+
 export function useProjectCache() {
-  const [cachedData, setCachedData] = useState<any[] | null>(null);
+  const [cachedData, setCachedData] = useState<CachedProject[] | null>(null);
   const [loading, setLoading] = useState(false);
 
   const fetchWithCache = async () => {

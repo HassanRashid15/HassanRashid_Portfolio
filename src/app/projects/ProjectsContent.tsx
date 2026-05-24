@@ -11,6 +11,7 @@ import projectsData from "@/data/projects.json";
 import { getProjectForModal } from "@/lib/project-data";
 import { FaFigma, FaReact, FaNodeJs, FaPython, FaAws, FaDocker, FaGitAlt, FaSass } from "react-icons/fa";
 import { SiTypescript, SiNextdotjs, SiTailwindcss, SiMongodb, SiPostgresql, SiGraphql, SiJest, SiCypress } from "react-icons/si";
+import { ScrollRevealBlock } from "@/components/ScrollReveal";
 
 type ProjectType = 'all' | 'live' | 'figma' | 'ai' | 'request';
 
@@ -94,7 +95,9 @@ function ProjectCard({ project, index, currentPage, projectsPerPage, onRequestPr
                                 <h3 className="text-2xl font-bold text-white transition-colors">{project.title}<span className="text-primary">.</span></h3>
                             </div>
                         </div>
+                        <ScrollRevealBlock delay={0.3}>
                         <p className="text-white/90 text-[18px] flex-1">{project.description}</p>
+                        </ScrollRevealBlock>
                         <div className="flex flex-wrap gap-2 mt-auto mb-4">{project.tags.map(tag => (
                             <span key={tag} className="flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-mono bg-primary/10 text-white/80 rounded-full border border-primary/20 hover:bg-primary/20 transition-colors">{tag}</span>
                         ))}</div>

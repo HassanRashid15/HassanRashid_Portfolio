@@ -23,7 +23,9 @@ export async function sendBrevoEmail(
     result = { message: rawBody };
   }
 
-  console.log(`[BREVO:${logLabel}] HTTP status:`, response.status);
+  if (process.env.NODE_ENV === 'development') {
+    console.log(`[BREVO:${logLabel}] HTTP status:`, response.status);
+  }
 
   if (!response.ok) {
     throw new Error(result.message || `Failed to dispatch ${logLabel} email`);

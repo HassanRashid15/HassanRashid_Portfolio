@@ -17,12 +17,8 @@ const nextConfig = {
       },
     ],
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+  // Removing build-time ignore settings so TypeScript and ESLint issues
+  // are surfaced and fixed rather than bypassed.
   experimental: {
     optimizePackageImports: [
       'framer-motion',

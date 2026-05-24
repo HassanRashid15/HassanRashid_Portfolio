@@ -9,13 +9,13 @@ interface CalypsoButtonProps {
   disabled?: boolean;
 }
 
-const CalypsoButton = forwardRef<HTMLAnchorElement | HTMLButtonElement, CalypsoButtonProps>(
+const CalypsoButton = forwardRef<HTMLElement, CalypsoButtonProps>(
   ({ children, href, onClick, className = '', disabled = false }, ref) => {
     const Component = href ? motion.a : motion.button;
     
     return (
       <Component
-        ref={ref}
+        ref={ref as any}
         href={href}
         onClick={onClick}
         disabled={disabled}

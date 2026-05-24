@@ -70,12 +70,12 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, technolog
 
   return (
     <motion.div
-      className="h-full flex flex-col"
+      className="h-full flex flex-col fm-motion"
       initial={{ opacity: 0, y: 40 }}
       animate={isGridInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
     >
-      <motion.div className='h-full group'  whileHover={{ scale: 1.05, transition: { duration: 0.3 } }}>
+      <motion.div className='h-full group fm-hover'  whileHover={{ scale: 1.05, transition: { duration: 0.3 } }}>
         <BorderGlow
           edgeSensitivity={0}
           glowColor="120 100 40"
@@ -92,7 +92,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, technolog
             <div className="flex-1 flex flex-col">
               {IconComponent && (
                 <motion.div
-                  className="mb-1"
+                  className="mb-1 fm-motion"
                   initial={{ opacity: 0, scale: 0.3 }}
                   animate={isGridInView ? { opacity: 1, scale: 1 } : {}}
                   transition={{ duration: 0.5, delay: delay + 0.2 }}
@@ -152,12 +152,12 @@ const Metric: React.FC<MetricProps> = ({ value, label, color, icon, index, isGri
 
   return (
     <motion.div
-      className="h-full"
+      className="h-full fm-motion"
       initial={{ opacity: 0, y: 30 }}
       animate={isGridInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
     >
-      <motion.div whileHover={{ scale: 1.05, transition: { duration: 0.3 } }}>
+      <motion.div className="fm-hover" whileHover={{ scale: 1.05, transition: { duration: 0.3 } }}>
         <BorderGlow
           edgeSensitivity={0}
           glowColor="120 100 40"
@@ -171,7 +171,7 @@ const Metric: React.FC<MetricProps> = ({ value, label, color, icon, index, isGri
           className="h-full"
         >
           <div className="flex items-center justify-between p-6 h-full">
-            <div>
+            <div className="h-full">
               <motion.p
                 className="text-3xl font-bold mb-2 tabular-nums"
                 style={{ color }}
@@ -187,7 +187,7 @@ const Metric: React.FC<MetricProps> = ({ value, label, color, icon, index, isGri
             </div>
             {IconComponent && (
               <motion.div
-                className="ml-4 flex justify-center"
+                className="ml-4 flex justify-center fm-motion"
                 initial={{ opacity: 0, scale: 0.6, rotate: -15 }}
                 animate={isGridInView ? { opacity: 1, scale: 1, rotate: 0 } : {}}
                 transition={{ duration: 0.5, delay: delay + 0.15, type: 'spring', stiffness: 200 }}
@@ -211,7 +211,7 @@ export const ServicesAndMetrics: React.FC = () => {
   const isMetricsInView = useInView(metricsGridRef, { once: false, amount: 0.1 });
 
   return (
-    <section className="py-24 relative overflow-hidden bg-gradient-to-b from-[#0A0F0C] via-[#0C1511] to-[#090D0B]">
+    <section className="py-24 relative overflow-hidden">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-50"
@@ -295,7 +295,7 @@ export const ServicesAndMetrics: React.FC = () => {
             {metrics.map((metric, i) => (
               <ScrollReveal key={metric.label} delay={0.1 + i * 0.1}>
                 <div className="h-full flex flex-col">
-                  <Metric
+                  <Metric 
                     value={metric.value}
                     label={metric.label}
                     color={metric.color}

@@ -21,7 +21,9 @@ export function RootClient({ children }: { children: ReactNode }) {
 
     // Register service worker with a narrowed scope to avoid cross-project control
     navigator.serviceWorker.register('/sw.js', { scope: '/aura/' }).then((reg) => {
-      console.log('Service worker registered with scope:', reg.scope);
+      if (process.env.NODE_ENV === 'development') {
+        console.log('Service worker registered with scope:', reg.scope);
+      }
     }).catch((err) => {
       console.warn('Service worker registration failed:', err);
     });

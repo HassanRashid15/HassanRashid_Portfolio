@@ -2101,3 +2101,6 @@ body.sm-menu-open .site-floating-control {
     color: #ffffff !important;
   }
 }
+.fm-hover{
+  height: 100%;
+}

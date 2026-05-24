@@ -43,11 +43,12 @@ interface ProjectData {
 
 // Convert the array format to an object format with IDs as keys
 const projectData: Record<string, ProjectData> = {};
-projectsData.forEach((project: any) => {
+projectsData.forEach((project) => {
   projectData[project.id] = {
     ...project,
     // Add additional properties that the component expects
     link: project.live || '#',
+    github: project.github || '#',
     client: project.caseStudy?.overview?.client || 'Client',
     year: '2024', // Default year
     role: 'Frontend Developer', // Default role
@@ -60,7 +61,6 @@ projectsData.forEach((project: any) => {
     ] : [],
     challenges: project.caseStudy?.challenge || [],
     results: project.caseStudy?.results || [],
-    painPoints: project.caseStudy?.painPoints || [],
     businessImpact: project.caseStudy?.results || [],
     logo: project.logo || null,
     resultScreenshots:

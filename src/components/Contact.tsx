@@ -56,14 +56,10 @@ export function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted!", formData);
-    
+
     // Only show calendar if form is valid
     if (formData.name && formData.email && formData.message) {
       setShowCalendar(true);
-      console.log("Set showCalendar to true");
-    } else {
-      console.log("Form validation failed");
     }
   };
 
@@ -79,8 +75,6 @@ export function Contact() {
     
     // Send emails via server-side API endpoint
     try {
-      console.log("Initiating server-side email dispatch...");
-      
       const response = await fetch("/api/send-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -96,17 +90,10 @@ export function Contact() {
       if (!response.ok) {
         throw new Error(result.error || "Failed to dispatch email");
       }
-      
-      console.log("Emails successfully dispatched via server API!", result);
     } catch (error) {
       console.error("Error dispatching email via server-side handler:", error);
       // Fallback: Still show success modal to visitor even if email fails
     }
-    
-    console.log("Meeting scheduled:", {
-      ...formData,
-      scheduledTime: dateTime
-    });
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {

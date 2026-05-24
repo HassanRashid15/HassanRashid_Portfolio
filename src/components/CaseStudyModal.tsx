@@ -87,15 +87,15 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
           </DialogHeader>
 
           <Tabs defaultValue="overview" className="mt-0 pl-6">
-            <TabsList className="w-full justify-start gap-1 bg-white/10 backdrop-blur-sm p-1 border border-white/20 text-white font-normal">
-              <TabsTrigger value="overview" className="data-[state=active]:bg-background">Overview</TabsTrigger>
-              <TabsTrigger value="challenge" className="data-[state=active]:bg-background">Challenge</TabsTrigger>
-              <TabsTrigger value="solution" className="data-[state=active]:bg-background">Solution</TabsTrigger>
-              <TabsTrigger value="process" className="data-[state=active]:bg-background">Process</TabsTrigger>
-              <TabsTrigger value="results" className="data-[state=active]:bg-background">Results</TabsTrigger>
-              <TabsTrigger value="technical" className="data-[state=active]:bg-background">Technical</TabsTrigger>
+            <TabsList className="w-full justify-start gap-1 bg-white/5 backdrop-blur-sm p-1 border border-white/10 text-white font-normal">
+              <TabsTrigger value="overview" className="data-[state=active]:bg-[var(--text-gradient)] hover:bg-gradient-to-r hover:from-white/15 hover:via-white/10 hover:to-white/15 transition-colors">Overview</TabsTrigger>
+              <TabsTrigger value="challenge" className="data-[state=active]:bg-[var(--text-gradient)] hover:bg-gradient-to-r hover:from-white/15 hover:via-white/10 hover:to-white/15 transition-colors">Challenge</TabsTrigger>
+              <TabsTrigger value="solution" className="data-[state=active]:bg-[var(--text-gradient)] hover:bg-gradient-to-r hover:from-white/15 hover:via-white/10 hover:to-white/15 transition-colors">Solution</TabsTrigger>
+              <TabsTrigger value="process" className="data-[state=active]:bg-[var(--text-gradient)] hover:bg-gradient-to-r hover:from-white/15 hover:via-white/10 hover:to-white/15 transition-colors">Process</TabsTrigger>
+              <TabsTrigger value="results" className="data-[state=active]:bg-[var(--text-gradient)] hover:bg-gradient-to-r hover:from-white/15 hover:via-white/10 hover:to-white/15 transition-colors">Results</TabsTrigger>
+              <TabsTrigger value="technical" className="data-[state=active]:bg-[var(--text-gradient)] hover:bg-gradient-to-r hover:from-white/15 hover:via-white/10 hover:to-white/15 transition-colors">Technical</TabsTrigger>
               {caseStudy.painPoints && (
-                <TabsTrigger value="painPoints" className="data-[state=active]:bg-background">Pain Points</TabsTrigger>
+                <TabsTrigger value="painPoints" className="data-[state=active]:bg-[var(--text-gradient)] hover:bg-gradient-to-r hover:from-white/15 hover:via-white/10 hover:to-white/15 transition-colors">Pain Points</TabsTrigger>
               )}
             </TabsList>
 

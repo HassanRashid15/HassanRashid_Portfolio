@@ -123,21 +123,6 @@ export function SchedulingCalendar({ formData, onBack, onComplete }: SchedulingC
                 }
               }}
               className="rdp-custom"
-              styles={{
-                head_cell: {
-                  color: 'hsl(var(--muted-foreground))',
-                  fontWeight: '500'
-                },
-                cell: {
-                  color: 'hsl(var(--foreground))'
-                },
-                nav_button: {
-                  color: 'hsl(var(--foreground))'
-                },
-                caption: {
-                  color: 'hsl(var(--foreground))'
-                }
-              }}
             />
           </div>
         </motion.div>

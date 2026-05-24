@@ -3,24 +3,22 @@ import { revalidatePath } from "next/cache";
 
 export async function POST(req: NextRequest) {
   try {
-    console.log("[API/clear-cache] Triggering dynamic Next.js path cache revalidation...");
-
-    // Revalidate dynamic and static static-page cache listings
+    // Revalidate dynamic and static page cache listings
     revalidatePath("/");
     revalidatePath("/projects");
     revalidatePath("/project-detail");
     revalidatePath("/project-detail/[id]");
 
-    console.log("[API/clear-cache] Core routes successfully revalidated.");
     return NextResponse.json({
       success: true,
       cleared: true,
       message: "Server static page caches successfully revalidated.",
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Internal Server Error";
     console.error("[API/clear-cache] Error processing cache revalidation:", error);
     return NextResponse.json(
-      { error: error.message || "Internal Server Error" },
+      { error: message },
       { status: 500 }
     );
   }

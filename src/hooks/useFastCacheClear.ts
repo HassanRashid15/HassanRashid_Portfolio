@@ -6,7 +6,6 @@ export const useFastCacheClear = () => {
   const clearCache = useCallback(async () => {
     // Prevent multiple concurrent cache clears
     if (isClearingRef.current) {
-      console.log('Cache clearing already in progress');
       return false;
     }
 
@@ -25,13 +24,10 @@ export const useFastCacheClear = () => {
       const result = await response.json();
       const duration = Date.now() - startTime;
 
-      console.log(`Cache clear request sent in ${duration}ms:`, result);
-
       // Optional: Clear browser cache in background
       if ('caches' in window) {
         caches.keys().then(cacheNames => {
           Promise.all(cacheNames.map(name => caches.delete(name)))
-            .then(() => console.log('Browser cache cleared'))
             .catch(err => console.warn('Browser cache clear failed:', err));
         });
       }

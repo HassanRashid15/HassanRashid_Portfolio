@@ -54,15 +54,12 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     // Disable standard lag smoothing since Lenis handles smooth interpolation
     gsap.ticker.lagSmoothing(0);
 
-    console.log("Lenis Smooth Scroll + GSAP ScrollTrigger successfully initialized.");
-
     return () => {
       lenis.destroy();
       registerLenis(null);
       gsap.ticker.remove(updateLoop);
       lenisRef.current = null;
       setLenisInstance(null);
-      console.log("Lenis Smooth Scroll + GSAP ScrollTrigger cleaned up.");
     };
   }, []);
 

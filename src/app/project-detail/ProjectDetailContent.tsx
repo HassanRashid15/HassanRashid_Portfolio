@@ -170,10 +170,10 @@ export default function ProjectDetailContent() {
                 // Load a few other projects for "more projects" section
                 import('@/data/projects.json')
                     .then((allProjectsModule) => {
-                        const allProjects = allProjectsModule.default;
-                        const otherProjects = allProjects.filter((p: any) => p.id !== projectId);
+                        const allProjects = allProjectsModule.default as Project[];
+                        const otherProjects = allProjects.filter((p) => p.id !== projectId);
                         const selectedIds = otherProjects.sort(() => Math.random() - 0.5).slice(0, 3);
-                        setMoreProjects(selectedIds.map((p: any) => ({ ...p, id: p.id })));
+                        setMoreProjects(selectedIds);
                     })
                     .catch(() => {
                         // Fallback if projects.json fails to load

@@ -61,7 +61,7 @@ export function CacheClearButton() {
         // Soft reload standard browser window
         setTimeout(() => {
           if (typeof window !== 'undefined') {
-            (window as any).location.reload();
+            window.location.reload();
           }
         }, 1500);
       }
