@@ -143,6 +143,7 @@ export function Hero() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="inline-flex items-center gap-3 px-6 py-3 glass text-primary-foreground rounded-full font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-primary/25 hover:scale-105 border-none"
+              aria-label="Download Hassan Rashid's Resume"
             >
               <Download className="w-5 h-5" />
             </motion.a>
