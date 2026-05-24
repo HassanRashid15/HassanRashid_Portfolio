@@ -1,6 +1,14 @@
 'use client';
 
-import SplashCursor from "@/components/SplashCursor";
+import dynamic from 'next/dynamic';
+
+const SplashCursor = dynamic(
+  () => import("@/components/SplashCursor"),
+  { 
+    ssr: false,
+    loading: () => null
+  }
+);
 
 export default function SplashCursorWrapper() {
   return (
