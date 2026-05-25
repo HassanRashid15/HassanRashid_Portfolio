@@ -1,5 +1,5 @@
-
 import React, { useEffect, useState, Suspense, useRef } from 'react';
+import './ServicesAndMetrics.css';
 import dynamic from 'next/dynamic';
 import { useInViewOnce } from '@/hooks/use-in-view-once';
 
@@ -19,28 +19,29 @@ const BorderGlow = dynamic(() => import('@/components/BorderGlow').then(mod => (
   ssr: false
 });
 import {
-  FaShieldAlt,
-  FaCheckCircle,
-  FaReact,
-  FaMobileAlt,
-  FaBriefcase,
-  FaUsers,
-  FaUser,
-  FaBuilding,
-  FaCheck,
-} from 'react-icons/fa';
+  Shield,
+  CheckCircle,
+  Code2,
+  Smartphone,
+  Briefcase,
+  Users,
+  User,
+  Building2,
+  Check,
+  type LucideIcon,
+} from 'lucide-react';
 import servicesMetricsData from '@/data/services.json';
 
-const iconMap: Record<string, React.ComponentType<{ size?: number; style?: React.CSSProperties; className?: string }>> = {
-  FaShieldAlt: FaShieldAlt,
-  FaCheckCircle: FaCheckCircle,
-  FaReact: FaReact,
-  FaMobileAlt: FaMobileAlt,
-  FaBriefcase: FaBriefcase,
-  FaUsers: FaUsers,
-  FaUser: FaUser,
-  FaBuilding: FaBuilding,
-  FaCheck: FaCheck,
+const iconMap: Record<string, LucideIcon> = {
+  FaShieldAlt: Shield,
+  FaCheckCircle: CheckCircle,
+  FaReact: Code2,
+  FaMobileAlt: Smartphone,
+  FaBriefcase: Briefcase,
+  FaUsers: Users,
+  FaUser: User,
+  FaBuilding: Building2,
+  FaCheck: Check,
 };
 
 function parseMetricValue(value: string): { num: number; suffix: string } {

@@ -1,4 +1,4 @@
-
+import '@/styles/calypso-button.css';
 import { motion, Variants } from "framer-motion";
 import Image from "next/image";
 import { useInView } from "framer-motion";

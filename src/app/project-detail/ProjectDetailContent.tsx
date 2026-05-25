@@ -1,5 +1,6 @@
 "use client";
 
+import './project-detail.css';
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';

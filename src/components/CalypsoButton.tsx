@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { forwardRef } from 'react';
+import '@/styles/calypso-button.css';
 
 interface CalypsoButtonProps {
   children: React.ReactNode;

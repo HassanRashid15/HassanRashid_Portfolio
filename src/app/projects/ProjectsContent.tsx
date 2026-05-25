@@ -1,4 +1,5 @@
 "use client";
+import '@/styles/calypso-button.css';
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";

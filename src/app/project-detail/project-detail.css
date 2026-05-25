@@ -1,0 +1,73 @@
+.custom-link {
+  cursor: pointer;
+  font-size: 18px;
+  position: relative;
+  white-space: nowrap;
+  color: #fff;
+  text-decoration: none;
+  line-height: 25px;
+}
+
+.custom-link::before,
+.custom-link::after {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: var(--text-gradient);
+  top: 100%;
+  left: 0;
+  pointer-events: none;
+}
+
+.custom-link:hover {
+  color: var(--text-gradient);
+}
+
+.custom-link::before {
+  content: '';
+  transform-origin: 100% 50%;
+  transform: scale3d(0, 1, 1);
+  transition: transform 0.3s cubic-bezier(0.2, 1, 0.8, 1);
+}
+
+.custom-link:hover::before {
+  transform-origin: 0% 50%;
+  transform: scale3d(1, 1, 1);
+  transition-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.custom-link::after {
+  content: '';
+  top: calc(100% + 4px);
+  transform-origin: 100% 50%;
+  transform: scale3d(0, 1, 1);
+  transition: transform 0.4s 0.1s cubic-bezier(0.2, 1, 0.8, 1);
+}
+
+.custom-link:hover::after {
+  transform-origin: 0% 50%;
+  transform: scale3d(1, 1, 1);
+  transition-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.modal-content-scroll,
+.page-scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-content-scroll::-webkit-scrollbar,
+html.page-scrollbar-hidden::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent;
+}
+
+html.page-scrollbar-hidden,
+html.page-scrollbar-hidden body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

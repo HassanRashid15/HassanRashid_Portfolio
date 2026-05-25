@@ -21,14 +21,11 @@ const CalypsoButton = dynamic(() => import("./CalypsoButton").then(mod => ({ def
   loading: () => <button className="px-6 py-3 rounded-full bg-primary text-white">Loading...</button>
 });
 
-import * as Tooltip from "@radix-ui/react-tooltip";
-
 const enter = "opacity-0 animate-fade-in [animation-fill-mode:forwards]";
 const enterLeft = "opacity-0 animate-slide-in [animation-fill-mode:forwards]";
 
 export function Hero() {
   return (
-    <Tooltip.Provider delayDuration={0}>
     <section className="flex items-center justify-center relative overflow-hidden hero-gradient">
       <div className="max-w-7xl mx-auto px-4 py-20 pt-0 md:pt-3 relative z-10">
         <div className="max-w-7xl mx-auto">
@@ -113,29 +110,17 @@ export function Hero() {
                   )
                 ))}
                 </Suspense>
-                  <Tooltip.Root>
-                    <Tooltip.Trigger asChild>
-                    <a
+                  <a
               href="/api/resume"
               download="Hassan-Rashid-Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
+              title="Download Resume"
               className="inline-flex items-center gap-3 px-6 py-3 glass text-primary-foreground rounded-full font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-primary/25 hover:scale-105 active:scale-[0.98] border-none"
               aria-label="Download Hassan Rashid's Resume"
             >
               <Download className="w-5 h-5" />
             </a>
-                    </Tooltip.Trigger>
-                    <Tooltip.Portal>
-                      <Tooltip.Content 
-                        className="bg-gray-900 text-white px-2 py-1 rounded text-sm z-50"
-                        sideOffset={5}
-                      >
-                        Download Resume
-                        <Tooltip.Arrow className="fill-gray-900" />
-                      </Tooltip.Content>
-                    </Tooltip.Portal>
-                  </Tooltip.Root>
               </div>
 
               <div
@@ -173,7 +158,6 @@ export function Hero() {
         </div>
       </div>
     </section>
-    </Tooltip.Provider>
   );
 }
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import './chatbot-scroll.css';
 import { cn } from '@/lib/utils';
 import { Message, QuickButton, ActionButton } from './types';
 import { ChatbotHeader } from './ChatbotHeader';
