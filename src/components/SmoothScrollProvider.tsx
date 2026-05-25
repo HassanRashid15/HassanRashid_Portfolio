@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { registerLenis } from "@/lib/smooth-scroll";
+import { runWhenIdle } from "@/lib/defer-idle";
 
 const ScrollContext = createContext<{ lenis: any }>({ lenis: null });
 
@@ -80,7 +81,9 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       }
     };
 
-    initScroll();
+    runWhenIdle(() => {
+      if (mounted) initScroll();
+    });
 
     return () => {
       mounted = false;

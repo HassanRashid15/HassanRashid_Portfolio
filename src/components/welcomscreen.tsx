@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
-import { gsap } from 'gsap';
+import type { gsap } from 'gsap';
 import { useTheme } from '@/components/ThemeProvider';
 import config from '@/data/welcomescreen.json';
 import './WelcomeScreen.css';
@@ -13,18 +13,27 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
   const { theme } = useTheme();
   const [isVisible, setIsVisible] = useState(true);
   const [showButton, setShowButton] = useState(false);
-  const [currentLanguageIndex, setCurrentLanguageIndex] = useState(0);
   const helloRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
+  const gsapRef = useRef<typeof gsap | null>(null);
+  const [gsapReady, setGsapReady] = useState(false);
+
+  useEffect(() => {
+    import('gsap').then((mod) => {
+      gsapRef.current = mod.gsap;
+      setGsapReady(true);
+    });
+  }, []);
 
   const animateLanguages = useCallback(() => {
-    if (!helloRef.current) return;
+    const gsap = gsapRef.current;
+    if (!gsap || !helloRef.current) return;
 
     let langIndex = 0;
 
     const runAnimation = () => {
-      if (!helloRef.current) return;
+      if (!gsapRef.current || !helloRef.current) return;
 
       if (langIndex >= config.languages.length) {
         langIndex = 0;
@@ -32,11 +41,9 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
 
       const language = config.languages[langIndex] as { text: string; lang?: string; code?: string; direction?: string };
 
-      // Apply RTL from config when present (e.g. Arabic, Urdu)
       const dir = language.direction ?? 'ltr';
       helloRef.current.setAttribute('dir', dir);
 
-      // Clear and split text into spans for staggered animation
       helloRef.current.innerHTML = language.text
         .split('')
         .map(char => `<span class="welcome-char">${char === ' ' ? '&nbsp;' : char}</span>`)
@@ -51,7 +58,6 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
         }
       });
 
-      // Always use staggered enter so loop from last → first is smooth
       tl.fromTo(chars,
         {
           opacity: 0,
@@ -72,7 +78,6 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
         }
       );
 
-      // Staggered exit animation, then next word starts via onComplete
       tl.to(chars, {
         duration: 0.5,
         opacity: 0,
@@ -89,14 +94,10 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
     runAnimation();
   }, []);
 
-  // Set classes on mount
   useEffect(() => {
-    // Theme is now forced to light
-
     document.documentElement.classList.add(config.settings.classes.active);
     document.body.classList.add(config.settings.classes.active);
 
-    // Small delay to ensure React has rendered the interactive screen before hiding the static one
     const timer = setTimeout(() => {
       if (typeof document !== 'undefined') {
         document.documentElement.classList.remove('welcome-loading');
@@ -106,21 +107,19 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
     return () => clearTimeout(timer);
   }, []);
 
-  // Language animation - GSAP version with enhanced smoothness
   useEffect(() => {
-    if (!isVisible) return;
-
+    if (!isVisible || !gsapReady) return;
     animateLanguages();
-  }, [isVisible, animateLanguages]);
+  }, [isVisible, gsapReady, animateLanguages]);
 
-  // Show button with a more elegant entrance
   useEffect(() => {
-    if (!isVisible || !buttonRef.current) return;
+    const gsap = gsapRef.current;
+    if (!isVisible || !gsapReady || !gsap || !buttonRef.current) return;
 
     const buttonTimer = setTimeout(() => {
-      if (buttonRef.current) {
+      if (buttonRef.current && gsapRef.current) {
         buttonRef.current.style.visibility = 'visible';
-        gsap.fromTo(buttonRef.current,
+        gsapRef.current.fromTo(buttonRef.current,
           {
             opacity: 0,
             y: 30,
@@ -135,44 +134,47 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
           }
         );
       }
-    }, 2500); // Slightly earlier than 3s
+    }, 2500);
 
     return () => clearTimeout(buttonTimer);
-  }, [isVisible]);
+  }, [isVisible, gsapReady]);
 
   const handleDismiss = () => {
-    if (screenRef.current) {
-      const tl = gsap.timeline({
-        onComplete: () => {
-          setIsVisible(false);
-          document.documentElement.classList.remove(config.settings.classes.active);
-          document.body.classList.remove(config.settings.classes.active);
-          localStorage.setItem(config.settings.localStorageKey, 'true');
-          document.documentElement.classList.add(config.settings.classes.hidden);
-
-          if (onDismiss) {
-            onDismiss();
-          }
-        }
-      });
-
-      // Dramatic exit: scale up, fade out, and blur increase
-      tl.to(screenRef.current, {
-        duration: 1.5,
-        opacity: 0,
-        transform: "scale(1.1)",
-        filter: "blur(20px)",
-        ease: "expo.inOut"
-      });
-
-      // Also scale down the content slightly
-      tl.to(".welcome-content", {
-        duration: 1,
-        transform: "scale(0.9)",
-        opacity: 0,
-        ease: "power2.inOut"
-      }, 0);
+    const gsap = gsapRef.current;
+    if (!gsap || !screenRef.current) {
+      setIsVisible(false);
+      onDismiss?.();
+      return;
     }
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setIsVisible(false);
+        document.documentElement.classList.remove(config.settings.classes.active);
+        document.body.classList.remove(config.settings.classes.active);
+        localStorage.setItem(config.settings.localStorageKey, 'true');
+        document.documentElement.classList.add(config.settings.classes.hidden);
+
+        if (onDismiss) {
+          onDismiss();
+        }
+      }
+    });
+
+    tl.to(screenRef.current, {
+      duration: 1.5,
+      opacity: 0,
+      transform: "scale(1.1)",
+      filter: "blur(20px)",
+      ease: "expo.inOut"
+    });
+
+    tl.to(".welcome-content", {
+      duration: 1,
+      transform: "scale(0.9)",
+      opacity: 0,
+      ease: "power2.inOut"
+    }, 0);
   };
 
   if (!isVisible) return null;

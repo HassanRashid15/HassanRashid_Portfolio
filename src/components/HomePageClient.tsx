@@ -6,7 +6,6 @@ import { PageFeatureWrapper } from '@/components/PageFeatureWrapper';
 const HomeContent = dynamic(
   () => import("@/components/HomeContent").then((mod) => mod.HomeContent),
   {
-    ssr: false,
     loading: () => <div className="min-h-screen bg-black" />,
   }
 );

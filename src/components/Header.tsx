@@ -1,5 +1,6 @@
 import { memo, useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import {
@@ -10,7 +11,8 @@ import {
 } from "@/lib/smooth-scroll";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { cn } from "@/lib/utils";
-import StaggeredMenu from "./StaggeredMenu";
+
+const StaggeredMenu = dynamic(() => import("./StaggeredMenu"), { ssr: false });
 
 const SCROLL_SECTION_IDS = ["about", "projects", "skills", "testimonials", "contact"] as const;
 

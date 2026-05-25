@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { gsap } from 'gsap';
+import type { gsap } from 'gsap';
 import { Github, Linkedin, Twitter, type LucideIcon } from 'lucide-react';
 import { useScrollContext } from '@/components/SmoothScrollProvider';
 
@@ -101,15 +101,25 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   const socialRefs = useRef<(HTMLAnchorElement)[]>([]);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const hoverDelayTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const gsapRef = useRef<typeof gsap | null>(null);
+  const [gsapReady, setGsapReady] = useState(false);
   const colorTweenRef = useRef<gsap.core.Tween | null>(null);
   const iconTweenRef = useRef<gsap.core.Timeline | null>(null);
   const textTweenRef = useRef<gsap.core.Tween | null>(null);
   const closeTweenRef = useRef<gsap.core.Tween | null>(null);
 
+  useEffect(() => {
+    import('gsap').then((mod) => {
+      gsapRef.current = mod.gsap;
+      setGsapReady(true);
+    });
+  }, []);
+
   const animateIcon = useCallback((opening: boolean) => {
+    const gsap = gsapRef.current;
     const h = plusHRef.current;
     const v = plusVRef.current;
-    if (!h || !v) return;
+    if (!gsap || !h || !v) return;
 
     iconTweenRef.current?.kill();
     iconTweenRef.current = gsap.timeline({ defaults: { ease: opening ? "power4.out" : "power3.inOut" } });
@@ -119,8 +129,9 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   }, []);
 
   const animateToggleText = useCallback((opening: boolean) => {
+    const gsap = gsapRef.current;
     const textInner = textInnerRef.current;
-    if (!textInner) return;
+    if (!gsap || !textInner) return;
 
     textTweenRef.current?.kill();
     const currentLabel = opening ? "Menu" : "Close";
@@ -147,7 +158,8 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   }, []);
 
   const animateToggleColor = useCallback((opening: boolean) => {
-    if (!toggleBtnRef.current) return;
+    const gsap = gsapRef.current;
+    if (!gsap || !toggleBtnRef.current) return;
     colorTweenRef.current?.kill();
     if (changeMenuColorOnOpen) {
       colorTweenRef.current = gsap.to(toggleBtnRef.current, {
@@ -188,6 +200,8 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
   // Handle menu item click
   const handleItemClick = (item: MenuItem, index: number) => {
+    const gsap = gsapRef.current;
+    if (!gsap) return;
     const tl = gsap.timeline();
     
     // Animate item click
@@ -252,6 +266,8 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
   // Handle social link click
   const handleSocialClick = (social: SocialItem, index: number) => {
+    const gsap = gsapRef.current;
+    if (!gsap) return;
     const tl = gsap.timeline();
     
     tl.to(socialRefs.current[index], {
@@ -268,7 +284,8 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
   // Animate menu open/close
   useEffect(() => {
-    if (!wrapperRef.current || !panelRef.current || !prelayerRef.current) return;
+    const gsap = gsapRef.current;
+    if (!gsap || !wrapperRef.current || !panelRef.current || !prelayerRef.current) return;
 
     const tl = gsap.timeline();
     const isLeft = position === 'left';
@@ -380,7 +397,7 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     return () => {
       tl.kill();
     };
-  }, [isOpen, position, animationDuration, staggerDelay, displaySocials, socialItems.length, className]);
+  }, [gsapReady, isOpen, position, animationDuration, staggerDelay, displaySocials, socialItems.length, className]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
