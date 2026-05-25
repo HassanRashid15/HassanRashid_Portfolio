@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from 'next/dynamic';
-import { PageFeatureWrapper } from '@/components/PageFeatureWrapper';
 
 const HomeContent = dynamic(
   () => import("@/components/HomeContent").then((mod) => mod.HomeContent),
@@ -17,9 +16,9 @@ const SplashCursorWrapper = dynamic(
 
 export default function HomePageClient() {
   return (
-    <PageFeatureWrapper>
-      <SplashCursorWrapper />
+    <>
       <HomeContent />
-    </PageFeatureWrapper>
+      <SplashCursorWrapper />
+    </>
   );
 }

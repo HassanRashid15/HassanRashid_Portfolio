@@ -1,6 +1,13 @@
 "use client";
 
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import dynamic from 'next/dynamic';
+import { LazyOnView } from '@/components/LazyOnView';
+
+const PageFeatureWrapper = dynamic(
+  () => import('@/components/PageFeatureWrapper').then((mod) => mod.PageFeatureWrapper),
+  { ssr: false },
+);
 
 const Header = lazy(() => import("@/components/Header").then(mod => ({ default: mod.Header })));
 const Hero = lazy(() => import("@/components/Hero").then(mod => ({ default: mod.Hero })));
@@ -121,7 +128,7 @@ export function HomeContent() {
             </Suspense>
           )}
 
-          {isClient && showConstructionOverlay && (
+          {isClient && welcomeScreenDismissed && showConstructionOverlay && (
             <Suspense fallback={null}>
               <ConstructionOverlay 
                 isVisible={showConstructionOverlay} 
@@ -130,39 +137,51 @@ export function HomeContent() {
             </Suspense>
           )}
 
-          <div
-            className={`main-content-wrapper relative z-10 transition-opacity duration-1000 ${welcomeScreenDismissed ? 'opacity-100' : 'opacity-0 pointer-events-none'
-              }`}
-            id="main-content"
-          >
-            <Suspense fallback={<div className="h-16 bg-background/80 backdrop-blur-sm" />}>
-              <Header />
-            </Suspense>
-            <Suspense fallback={null}>
-              <Hero />
-            </Suspense>
-            <Suspense fallback={<div className="py-20" />}>
-              <ServicesAndMetrics />
-            </Suspense>
-            <Suspense fallback={<div className="py-20" />}>
-              <About />
-            </Suspense>
-            <Suspense fallback={<div className="py-20" />}>
-              <Projects />
-            </Suspense>
-            <Suspense fallback={<div className="py-20" />}>
-              <SkillsMarquee />
-            </Suspense>
-            <Suspense fallback={<div className="py-20" />}>
-              <Testimonials />
-            </Suspense>
-            <Suspense fallback={<div className="py-20" />}>
-              <Contact />
-            </Suspense>
-            <Suspense fallback={<div className="h-20" />}>
-              <Footer />
-            </Suspense>
-          </div>
+          {welcomeScreenDismissed && (
+            <PageFeatureWrapper>
+              <div className="main-content-wrapper relative z-10 opacity-100" id="main-content">
+                <Suspense fallback={<div className="h-16 bg-background/80 backdrop-blur-sm" />}>
+                  <Header />
+                </Suspense>
+                <Suspense fallback={null}>
+                  <Hero />
+                </Suspense>
+                <LazyOnView fallback={<div className="py-20" />} minHeight="320px">
+                  <Suspense fallback={<div className="py-20" />}>
+                    <ServicesAndMetrics />
+                  </Suspense>
+                </LazyOnView>
+                <LazyOnView fallback={<div className="py-20" />} minHeight="400px">
+                  <Suspense fallback={<div className="py-20" />}>
+                    <About />
+                  </Suspense>
+                </LazyOnView>
+                <LazyOnView fallback={<div className="py-20" />} minHeight="400px">
+                  <Suspense fallback={<div className="py-20" />}>
+                    <Projects />
+                  </Suspense>
+                </LazyOnView>
+                <LazyOnView fallback={<div className="py-20" />} minHeight="200px">
+                  <Suspense fallback={<div className="py-20" />}>
+                    <SkillsMarquee />
+                  </Suspense>
+                </LazyOnView>
+                <LazyOnView fallback={<div className="py-20" />} minHeight="400px">
+                  <Suspense fallback={<div className="py-20" />}>
+                    <Testimonials />
+                  </Suspense>
+                </LazyOnView>
+                <LazyOnView fallback={<div className="py-20" />} minHeight="400px">
+                  <Suspense fallback={<div className="py-20" />}>
+                    <Contact />
+                  </Suspense>
+                </LazyOnView>
+                <Suspense fallback={<div className="h-20" />}>
+                  <Footer />
+                </Suspense>
+              </div>
+            </PageFeatureWrapper>
+          )}
         </main>
     </Suspense>
   );

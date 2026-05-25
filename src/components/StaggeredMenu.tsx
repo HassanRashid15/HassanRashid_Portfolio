@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import type { gsap } from 'gsap';
 import { Github, Linkedin, Twitter, type LucideIcon } from 'lucide-react';
+import './StaggeredMenu.css';
 import { useScrollContext } from '@/components/SmoothScrollProvider';
 
 const getSocialIcon = (label: string): LucideIcon | null => {

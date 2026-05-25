@@ -16,7 +16,23 @@ export default function SplashCursorWrapper() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    runWhenIdle(() => setReady(true), 4000);
+    const canLoad = () =>
+      typeof window !== 'undefined' &&
+      localStorage.getItem('welcomeScreenShown') === 'true';
+
+    if (canLoad()) {
+      runWhenIdle(() => setReady(true), 4000);
+      return;
+    }
+
+    const interval = setInterval(() => {
+      if (canLoad()) {
+        clearInterval(interval);
+        runWhenIdle(() => setReady(true), 4000);
+      }
+    }, 500);
+
+    return () => clearInterval(interval);
   }, []);
 
   if (!ready) return null;
