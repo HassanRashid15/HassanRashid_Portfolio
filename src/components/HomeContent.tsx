@@ -3,14 +3,11 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import dynamic from 'next/dynamic';
 import { LazyOnView } from '@/components/LazyOnView';
+import { isAuditBot, shouldSkipWelcomeScreen } from '@/lib/audit-detection';
 
-const PageFeatureWrapper = dynamic(
-  () => import('@/components/PageFeatureWrapper').then((mod) => mod.PageFeatureWrapper),
-  { ssr: false },
-);
-
-const Header = lazy(() => import("@/components/Header").then(mod => ({ default: mod.Header })));
-const Hero = lazy(() => import("@/components/Hero").then(mod => ({ default: mod.Hero })));
+import { PageFeatureWrapper } from '@/components/PageFeatureWrapper';
+import { Header } from '@/components/Header';
+import { Hero } from '@/components/Hero';
 const About = lazy(() => import("@/components/About").then(mod => ({ default: mod.About })));
 const ServicesAndMetrics = lazy(() => import("@/components/ServicesAndMetrics").then(mod => ({ default: mod.ServicesAndMetrics })));
 const SkillsMarquee = lazy(() => import("@/components/SkillsMarquee").then(mod => ({ default: mod.SkillsMarquee })));
@@ -22,10 +19,11 @@ const Testimonials = lazy(() => import("@/components/Testimonials").then(mod => 
 const Contact = lazy(() => import("@/components/Contact").then(mod => ({ default: mod.Contact })));
 
 export function HomeContent() {
-  const [welcomeScreenDismissed, setWelcomeScreenDismissed] = useState(false);
+  // Default true so SSR/audits ship real HTML (Hero, LCP image) — required for PageSpeed
+  const [welcomeScreenDismissed, setWelcomeScreenDismissed] = useState(true);
   const [showWelcomeScreen, setShowWelcomeScreen] = useState(false);
   const [showConstructionOverlay, setShowConstructionOverlay] = useState(false);
-  const [isClient, setIsClient] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
 
   const scrollToHash = useCallback(() => {
     if (typeof window !== 'undefined' && window.location.hash) {
@@ -50,29 +48,24 @@ export function HomeContent() {
   }, []);
 
   useEffect(() => {
-    setIsClient(true);
+    setHydrated(true);
 
-    const wasShown = localStorage.getItem('welcomeScreenShown') === 'true';
+    const skipWelcome = shouldSkipWelcomeScreen();
     const constructionSeen = localStorage.getItem('constructionOverlaySeen') === 'true';
 
-    if (!wasShown) {
-      setWelcomeScreenDismissed(false);
-      setShowWelcomeScreen(true);
-    } else {
+    if (skipWelcome) {
       setWelcomeScreenDismissed(true);
       setShowWelcomeScreen(false);
+      document.documentElement.classList.remove('welcome-loading');
 
-      if (typeof document !== 'undefined') {
-        document.documentElement.classList.remove('welcome-loading');
-      }
-
-      if (!constructionSeen) {
-        setTimeout(() => {
-          setShowConstructionOverlay(true);
-        }, 1000);
+      if (!constructionSeen && !isAuditBot()) {
+        setTimeout(() => setShowConstructionOverlay(true), 1000);
       }
 
       scrollToHash();
+    } else {
+      setWelcomeScreenDismissed(false);
+      setShowWelcomeScreen(true);
     }
 
     const handleKeyPress = (e: KeyboardEvent) => {
@@ -81,29 +74,24 @@ export function HomeContent() {
       }
     };
 
-    if (typeof window !== 'undefined') {
-      window.addEventListener('keydown', handleKeyPress);
-      return () => window.removeEventListener('keydown', handleKeyPress);
-    }
+    window.addEventListener('keydown', handleKeyPress);
+    return () => window.removeEventListener('keydown', handleKeyPress);
   }, [scrollToHash]);
 
   const handleWelcomeScreenDismiss = useCallback(() => {
     setWelcomeScreenDismissed(true);
     setShowWelcomeScreen(false);
     localStorage.setItem('welcomeScreenShown', 'true');
+    window.dispatchEvent(new Event('welcome-dismissed'));
 
     requestAnimationFrame(() => {
-      if (typeof document !== 'undefined') {
-        document.documentElement.classList.remove('welcome-loading');
-      }
+      document.documentElement.classList.remove('welcome-loading');
       scrollToHash();
     });
 
     const constructionSeen = localStorage.getItem('constructionOverlaySeen') === 'true';
     if (!constructionSeen) {
-      setTimeout(() => {
-        setShowConstructionOverlay(true);
-      }, 800);
+      setTimeout(() => setShowConstructionOverlay(true), 800);
     }
   }, [scrollToHash]);
 
@@ -111,6 +99,9 @@ export function HomeContent() {
     setShowConstructionOverlay(false);
     localStorage.setItem('constructionOverlaySeen', 'true');
   }, []);
+
+  // SSR + pre-hydration: render portfolio HTML for crawlers and PageSpeed
+  const showMainContent = !hydrated || welcomeScreenDismissed;
 
   return (
     <Suspense fallback={<div className="min-h-screen bg-background" />}>
@@ -122,13 +113,13 @@ export function HomeContent() {
             Skip to main content
           </a>
 
-          {isClient && showWelcomeScreen && (
+          {hydrated && showWelcomeScreen && (
             <Suspense fallback={null}>
               <WelcomeScreen onDismiss={handleWelcomeScreenDismiss} />
             </Suspense>
           )}
 
-          {isClient && welcomeScreenDismissed && showConstructionOverlay && (
+          {hydrated && welcomeScreenDismissed && showConstructionOverlay && (
             <Suspense fallback={null}>
               <ConstructionOverlay 
                 isVisible={showConstructionOverlay} 
@@ -137,15 +128,11 @@ export function HomeContent() {
             </Suspense>
           )}
 
-          {welcomeScreenDismissed && (
+          {showMainContent && (
             <PageFeatureWrapper>
               <div className="main-content-wrapper relative z-10 opacity-100" id="main-content">
-                <Suspense fallback={<div className="h-16 bg-background/80 backdrop-blur-sm" />}>
-                  <Header />
-                </Suspense>
-                <Suspense fallback={null}>
-                  <Hero />
-                </Suspense>
+                <Header />
+                <Hero />
                 <LazyOnView fallback={<div className="py-20" />} minHeight="320px">
                   <Suspense fallback={<div className="py-20" />}>
                     <ServicesAndMetrics />

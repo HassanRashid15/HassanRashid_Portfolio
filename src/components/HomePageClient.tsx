@@ -1,17 +1,11 @@
 "use client";
 
+import { HomeContent } from '@/components/HomeContent';
 import dynamic from 'next/dynamic';
 
-const HomeContent = dynamic(
-  () => import("@/components/HomeContent").then((mod) => mod.HomeContent),
-  {
-    loading: () => <div className="min-h-screen bg-black" />,
-  }
-);
-
 const SplashCursorWrapper = dynamic(
-  () => import("@/components/SplashCursorWrapper").then((mod) => mod.default),
-  { ssr: false }
+  () => import('@/components/SplashCursorWrapper').then((mod) => mod.default),
+  { ssr: false },
 );
 
 export default function HomePageClient() {

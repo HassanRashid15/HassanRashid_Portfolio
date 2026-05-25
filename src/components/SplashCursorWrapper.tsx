@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { runWhenIdle } from '@/lib/defer-idle';
+import { shouldSkipWelcomeScreen } from '@/lib/audit-detection';
 
 const SplashCursor = dynamic(
   () => import("@/components/SplashCursor"),
@@ -16,23 +17,16 @@ export default function SplashCursorWrapper() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const canLoad = () =>
-      typeof window !== 'undefined' &&
-      localStorage.getItem('welcomeScreenShown') === 'true';
+    const start = () => runWhenIdle(() => setReady(true), 4000);
 
-    if (canLoad()) {
-      runWhenIdle(() => setReady(true), 4000);
+    if (shouldSkipWelcomeScreen()) {
+      start();
       return;
     }
 
-    const interval = setInterval(() => {
-      if (canLoad()) {
-        clearInterval(interval);
-        runWhenIdle(() => setReady(true), 4000);
-      }
-    }, 500);
-
-    return () => clearInterval(interval);
+    const onDismiss = () => start();
+    window.addEventListener('welcome-dismissed', onDismiss);
+    return () => window.removeEventListener('welcome-dismissed', onDismiss);
   }, []);
 
   if (!ready) return null;

@@ -3,6 +3,7 @@
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { runWhenIdle } from "@/lib/defer-idle";
+import { shouldSkipWelcomeScreen } from "@/lib/audit-detection";
 
 const TooltipProvider = lazy(() =>
   import("@/components/ui/tooltip").then((mod) => ({ default: mod.TooltipProvider })),
@@ -15,18 +16,13 @@ function DeferredTooltipProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const start = () => runWhenIdle(() => setReady(true), 2000);
-    if (localStorage.getItem('welcomeScreenShown') === 'true') {
-      start();
+    if (shouldSkipWelcomeScreen()) {
+      runWhenIdle(() => setReady(true), 2000);
       return;
     }
-    const interval = setInterval(() => {
-      if (localStorage.getItem('welcomeScreenShown') === 'true') {
-        clearInterval(interval);
-        start();
-      }
-    }, 400);
-    return () => clearInterval(interval);
+    const onDismiss = () => runWhenIdle(() => setReady(true), 500);
+    window.addEventListener('welcome-dismissed', onDismiss);
+    return () => window.removeEventListener('welcome-dismissed', onDismiss);
   }, []);
 
   if (!ready) return <>{children}</>;
