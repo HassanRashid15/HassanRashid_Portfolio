@@ -1,13 +1,12 @@
 "use client";
 
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
-import dynamic from 'next/dynamic';
 import { LazyOnView } from '@/components/LazyOnView';
 import { isAuditBot, shouldSkipWelcomeScreen } from '@/lib/audit-detection';
-
 import { PageFeatureWrapper } from '@/components/PageFeatureWrapper';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
+
 const About = lazy(() => import("@/components/About").then(mod => ({ default: mod.About })));
 const ServicesAndMetrics = lazy(() => import("@/components/ServicesAndMetrics").then(mod => ({ default: mod.ServicesAndMetrics })));
 const SkillsMarquee = lazy(() => import("@/components/SkillsMarquee").then(mod => ({ default: mod.SkillsMarquee })));
@@ -19,11 +18,8 @@ const Testimonials = lazy(() => import("@/components/Testimonials").then(mod => 
 const Contact = lazy(() => import("@/components/Contact").then(mod => ({ default: mod.Contact })));
 
 export function HomeContent() {
-  // Default true so SSR/audits ship real HTML (Hero, LCP image) — required for PageSpeed
-  const [welcomeScreenDismissed, setWelcomeScreenDismissed] = useState(true);
   const [showWelcomeScreen, setShowWelcomeScreen] = useState(false);
   const [showConstructionOverlay, setShowConstructionOverlay] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
 
   const scrollToHash = useCallback(() => {
     if (typeof window !== 'undefined' && window.location.hash) {
@@ -48,13 +44,10 @@ export function HomeContent() {
   }, []);
 
   useEffect(() => {
-    setHydrated(true);
-
     const skipWelcome = shouldSkipWelcomeScreen();
     const constructionSeen = localStorage.getItem('constructionOverlaySeen') === 'true';
 
     if (skipWelcome) {
-      setWelcomeScreenDismissed(true);
       setShowWelcomeScreen(false);
       document.documentElement.classList.remove('welcome-loading');
 
@@ -64,7 +57,6 @@ export function HomeContent() {
 
       scrollToHash();
     } else {
-      setWelcomeScreenDismissed(false);
       setShowWelcomeScreen(true);
     }
 
@@ -79,7 +71,6 @@ export function HomeContent() {
   }, [scrollToHash]);
 
   const handleWelcomeScreenDismiss = useCallback(() => {
-    setWelcomeScreenDismissed(true);
     setShowWelcomeScreen(false);
     localStorage.setItem('welcomeScreenShown', 'true');
     window.dispatchEvent(new Event('welcome-dismissed'));
@@ -100,76 +91,78 @@ export function HomeContent() {
     localStorage.setItem('constructionOverlaySeen', 'true');
   }, []);
 
-  // SSR + pre-hydration: render portfolio HTML for crawlers and PageSpeed
-  const showMainContent = !hydrated || welcomeScreenDismissed;
-
   return (
     <Suspense fallback={<div className="min-h-screen bg-background" />}>
-        <main className="bg-transparent relative">
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary text-primary-foreground px-4 py-2 rounded-md z-50"
+      <main className="bg-transparent relative">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary text-primary-foreground px-4 py-2 rounded-md z-50"
+        >
+          Skip to main content
+        </a>
+
+        {showWelcomeScreen && (
+          <Suspense fallback={null}>
+            <WelcomeScreen onDismiss={handleWelcomeScreenDismiss} />
+          </Suspense>
+        )}
+
+        {!showWelcomeScreen && showConstructionOverlay && (
+          <Suspense fallback={null}>
+            <ConstructionOverlay
+              isVisible={showConstructionOverlay}
+              onClose={handleConstructionOverlayClose}
+            />
+          </Suspense>
+        )}
+
+        {/* Always in DOM so PageSpeed / SEO get LCP from Hero (welcome is overlay only) */}
+        <PageFeatureWrapper>
+          <div
+            className={`main-content-wrapper relative z-10 ${
+              showWelcomeScreen ? 'pointer-events-none' : ''
+            }`}
+            id="main-content"
+            inert={showWelcomeScreen ? true : undefined}
           >
-            Skip to main content
-          </a>
-
-          {hydrated && showWelcomeScreen && (
-            <Suspense fallback={null}>
-              <WelcomeScreen onDismiss={handleWelcomeScreenDismiss} />
+            <Header />
+            <Hero />
+            <LazyOnView fallback={<div className="py-20" />} minHeight="320px">
+              <Suspense fallback={<div className="py-20" />}>
+                <ServicesAndMetrics />
+              </Suspense>
+            </LazyOnView>
+            <LazyOnView fallback={<div className="py-20" />} minHeight="400px">
+              <Suspense fallback={<div className="py-20" />}>
+                <About />
+              </Suspense>
+            </LazyOnView>
+            <LazyOnView fallback={<div className="py-20" />} minHeight="400px">
+              <Suspense fallback={<div className="py-20" />}>
+                <Projects />
+              </Suspense>
+            </LazyOnView>
+            <LazyOnView fallback={<div className="py-20" />} minHeight="200px">
+              <Suspense fallback={<div className="py-20" />}>
+                <SkillsMarquee />
+              </Suspense>
+            </LazyOnView>
+            <LazyOnView fallback={<div className="py-20" />} minHeight="400px">
+              <Suspense fallback={<div className="py-20" />}>
+                <Testimonials />
+              </Suspense>
+            </LazyOnView>
+            <LazyOnView fallback={<div className="py-20" />} minHeight="400px">
+              <Suspense fallback={<div className="py-20" />}>
+                <Contact />
+              </Suspense>
+            </LazyOnView>
+            <Suspense fallback={<div className="h-20" />}>
+              <Footer />
             </Suspense>
-          )}
-
-          {hydrated && welcomeScreenDismissed && showConstructionOverlay && (
-            <Suspense fallback={null}>
-              <ConstructionOverlay 
-                isVisible={showConstructionOverlay} 
-                onClose={handleConstructionOverlayClose} 
-              />
-            </Suspense>
-          )}
-
-          {showMainContent && (
-            <PageFeatureWrapper>
-              <div className="main-content-wrapper relative z-10 opacity-100" id="main-content">
-                <Header />
-                <Hero />
-                <LazyOnView fallback={<div className="py-20" />} minHeight="320px">
-                  <Suspense fallback={<div className="py-20" />}>
-                    <ServicesAndMetrics />
-                  </Suspense>
-                </LazyOnView>
-                <LazyOnView fallback={<div className="py-20" />} minHeight="400px">
-                  <Suspense fallback={<div className="py-20" />}>
-                    <About />
-                  </Suspense>
-                </LazyOnView>
-                <LazyOnView fallback={<div className="py-20" />} minHeight="400px">
-                  <Suspense fallback={<div className="py-20" />}>
-                    <Projects />
-                  </Suspense>
-                </LazyOnView>
-                <LazyOnView fallback={<div className="py-20" />} minHeight="200px">
-                  <Suspense fallback={<div className="py-20" />}>
-                    <SkillsMarquee />
-                  </Suspense>
-                </LazyOnView>
-                <LazyOnView fallback={<div className="py-20" />} minHeight="400px">
-                  <Suspense fallback={<div className="py-20" />}>
-                    <Testimonials />
-                  </Suspense>
-                </LazyOnView>
-                <LazyOnView fallback={<div className="py-20" />} minHeight="400px">
-                  <Suspense fallback={<div className="py-20" />}>
-                    <Contact />
-                  </Suspense>
-                </LazyOnView>
-                <Suspense fallback={<div className="h-20" />}>
-                  <Footer />
-                </Suspense>
-              </div>
-            </PageFeatureWrapper>
-          )}
-        </main>
+          </div>
+        </PageFeatureWrapper>
+      </main>
     </Suspense>
   );
 }

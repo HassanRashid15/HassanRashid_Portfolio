@@ -1,5 +1,11 @@
-import HomePageClient from '@/components/HomePageClient';
+import { HomeContent } from "@/components/HomeContent";
+import { SplashCursorLazy } from "@/components/SplashCursorLazy";
 
 export default function Home() {
-  return <HomePageClient />;
+  return (
+    <>
+      <HomeContent />
+      <SplashCursorLazy />
+    </>
+  );
 }

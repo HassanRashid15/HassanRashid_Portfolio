@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect, useCallback, memo } from 'react';
 import { useTheme } from '@/components/ThemeProvider';
+import { shouldSkipWelcomeScreen } from '@/lib/audit-detection';
 import config from '@/data/welcomescreen.json';
 import './WelcomeScreen.css';
 
@@ -21,6 +22,11 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
   };
 
   useEffect(() => {
+    if (shouldSkipWelcomeScreen()) {
+      onDismiss?.();
+      return;
+    }
+
     document.documentElement.classList.add(config.settings.classes.active);
     document.body.classList.add(config.settings.classes.active);
 
@@ -29,7 +35,7 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
     }, 100);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [onDismiss]);
 
   useEffect(() => {
     if (!isVisible) return;

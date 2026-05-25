@@ -2,11 +2,7 @@
 
 import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
-
-const SmoothScrollProvider = dynamic(
-  () => import("./SmoothScrollProvider").then((mod) => mod.SmoothScrollProvider),
-  { ssr: false }
-);
+import { SmoothScrollProvider } from "./SmoothScrollProvider";
 
 const BackToTop = dynamic(
   () => import("./BackToTop").then((mod) => mod.BackToTop),
