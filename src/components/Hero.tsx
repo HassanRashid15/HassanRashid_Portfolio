@@ -1,7 +1,8 @@
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { Github, Linkedin, Mail, Download } from "lucide-react";
+import { ResumeModal } from "./ResumeModal";
 
 const FlipWords = dynamic(() => import("./FlipWords").then(mod => ({ default: mod.FlipWords })), {
   ssr: false,
@@ -25,7 +26,10 @@ const enter = "opacity-0 animate-fade-in [animation-fill-mode:forwards]";
 const enterLeft = "opacity-0 animate-slide-in [animation-fill-mode:forwards]";
 
 export function Hero() {
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+
   return (
+    <>
     <section className="flex items-center justify-center relative overflow-hidden hero-gradient">
       <div className="max-w-7xl mx-auto px-4 py-20 pt-0 md:pt-3 relative z-10">
         <div className="max-w-7xl mx-auto">
@@ -110,17 +114,14 @@ export function Hero() {
                   )
                 ))}
                 </Suspense>
-                  <a
-              href="/api/resume"
-              download="Hassan-Rashid-Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+                  <button
+              onClick={() => setIsResumeModalOpen(true)}
               title="Download Resume"
               className="inline-flex items-center gap-3 px-6 py-3 glass text-primary-foreground rounded-full font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-primary/25 hover:scale-105 active:scale-[0.98] border-none"
               aria-label="Download Hassan Rashid's Resume"
             >
               <Download className="w-5 h-5" />
-            </a>
+            </button>
               </div>
 
               <div
@@ -158,6 +159,9 @@ export function Hero() {
         </div>
       </div>
     </section>
+
+    <ResumeModal open={isResumeModalOpen} onOpenChange={setIsResumeModalOpen} />
+    </>
   );
 }
 
@@ -167,10 +171,10 @@ function CircleImage() {
       className={`inline-block ${enter}`}
       style={{ animationDelay: "0.5s", animationDuration: "1s" }}
     >
-      <div className="relative cursor-pointer transition-all duration-&lsqb;600ms&rsqb; ease-&lsqb;cubic-bezier(0.4,0,0.2,1)&rsqb; group w-56 h-56 sm:w-80 sm:h-80 lg:w-96 lg:h-96 xl:w-[28rem] xl:h-[28rem]">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full border-2 border-transparent rounded-full transition-all duration-&lsqb;800ms&rsqb; ease-&lsqb;cubic-bezier(0.4,0,0.2,1)&rsqb; pointer-events-none group-hover:scale-[1.2] group-hover:border-[4px] group-hover:border-primary group-hover:shadow-[0_0_30px_hsl(var(--primary)/0.4)]" />
+      <div className="relative cursor-pointer transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] group w-56 h-56 sm:w-80 sm:h-80 lg:w-96 lg:h-96 xl:w-[28rem] xl:h-[28rem]">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full border-2 border-transparent rounded-full transition-all duration-[800ms] ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none group-hover:scale-[1.2] group-hover:border-[4px] group-hover:border-primary group-hover:shadow-[0_0_30px_hsl(var(--primary)/0.4)]" />
 
-        <div className="w-full h-full relative transition-all duration-&lsqb;600ms&rsqb; ease-&lsqb;cubic-bezier(0.4,0,0.2,1)&rsqb; rounded-full overflow-hidden group-hover:scale-105">
+        <div className="w-full h-full relative transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] rounded-full overflow-hidden group-hover:scale-105">
           <Image
             src="/Assets/Images/portfolioimg.svg"
             alt="Hire Hassan Rashid - AI-Driven Frontend Dev & Automation Expert"
@@ -180,7 +184,7 @@ function CircleImage() {
             className="object-cover w-full h-full"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-primary/10 opacity-0 transition-all duration-&lsqb;600ms&rsqb; ease-&lsqb;cubic-bezier(0.4,0,0.2,1)&rsqb; rounded-full pointer-events-none group-hover:opacity-100" />
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-primary/10 opacity-0 transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] rounded-full pointer-events-none group-hover:opacity-100" />
         </div>
       </div>
     </div>

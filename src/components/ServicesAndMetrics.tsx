@@ -181,26 +181,31 @@ const Metric: React.FC<MetricProps> = ({ value, label, color, icon, index, isGri
           colors={[color, `${color}80`, `${color}40`]}
           className="h-full"
         >
-          <div className="flex items-center justify-between p-6 h-full">
-            <div className="h-full">
+          <div className="flex h-full flex-col justify-between p-6">
+            {/* Top row: label + icon */}
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <p className="text-sm font-medium text-gray-300">
+                <ScrollReveal delay={0.25}>{label}</ScrollReveal>
+              </p>
+              {IconComponent && (
+                <div
+                  className={`ml-2 flex justify-center fm-motion ${isGridInView ? 'fm-motion--in' : ''}`}
+                  style={{ animationDelay: `${delay + 0.15}s` }}
+                >
+                  <IconComponent size={20} style={{ color }} />
+                </div>
+              )}
+            </div>
+
+            {/* Main value */}
+            <div className="mt-auto">
               <p
-                className={`text-3xl font-bold mb-2 tabular-nums fm-motion ${isGridInView ? 'fm-motion--in' : ''}`}
+                className={`text-3xl font-bold tabular-nums fm-motion ${isGridInView ? 'fm-motion--in' : ''}`}
                 style={{ color, animationDelay: `${delay + 0.1}s` }}
               >
                 {displayValue}
               </p>
-              <p className="text-gray-300 text-md mb-2">
-                <ScrollReveal delay={0.25}>{label}</ScrollReveal>
-              </p>
             </div>
-            {IconComponent && (
-              <div
-                className={`ml-4 flex justify-center fm-motion ${isGridInView ? 'fm-motion--in' : ''}`}
-                style={{ animationDelay: `${delay + 0.15}s` }}
-              >
-                <IconComponent size={32} style={{ color }} />
-              </div>
-            )}
           </div>
         </BorderGlow>
       </div>
