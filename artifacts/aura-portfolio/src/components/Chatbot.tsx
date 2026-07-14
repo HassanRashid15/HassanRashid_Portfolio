@@ -5,7 +5,7 @@ import {
   EmailModal,
   useChatbot,
   usePlaceholderEffect,
-} from './chatbot';
+} from './chatbot/index';
 import {
   BREVO_API_KEY,
   BREVO_SENDER_EMAIL,
@@ -54,6 +54,7 @@ const Chatbot: React.FC = memo(() => {
   // Use placeholder effect hook
   usePlaceholderEffect({
     isUserTyping,
+    isBotTyping: isTyping,
     isOpen,
     currentPlaceholderIndex,
     setCurrentPlaceholderIndex,

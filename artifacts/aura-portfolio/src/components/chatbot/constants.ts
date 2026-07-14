@@ -7,6 +7,8 @@ export const BREVO_SENDER_EMAIL = "hassanrashid0018@gmail.com";
 export const BREVO_SENDER_NAME = "Hassan Rashid";
 export const BREVO_EMAIL_TEMPLATE = 1; // Template ID from Brevo
 
+export const PLACEHOLDER_PREFIX = 'Ask: ';
+
 export const placeholderSuggestions = [
   "What services do you offer?",
   "Are you available for projects?",
@@ -51,9 +53,19 @@ export const knowledgeBase = {
     "All systems working! What would you like to know about Hassan's web development expertise?"
   ],
   small_talk: [
-    "That's interesting! While I'm focused on helping with Hassan's services, portfolio, and contact information, I'd be happy to assist you with those topics. What would you like to know?",
-    "I appreciate the conversation! I'm here to help with information about Hassan's web development services, projects, and how to contact him. What can I help you with?",
-    "Great chat! I'm specifically designed to help with Hassan's professional information. Would you like to know about his services, see his portfolio, or get contact details?"
+    "That's a great question. I can best help with Hassan's services, project scope, portfolio details, timelines, and contact options. Tell me what you're planning and I will guide you professionally.",
+    "Happy to help. I focus on Hassan's web development work, pricing direction, availability, and delivery process. Share your requirement and I will suggest the best next step.",
+    "I can support general project questions in a professional way and then route you to the right portfolio details, services, or contact path. What do you need help with?"
+  ],
+  ethical_boundary: [
+    "I can help with professional and ethical guidance, but I can't assist with harmful, illegal, or abusive requests. If your goal is a legitimate project, I can help you with services, scope, timeline, and contact options.",
+    "I’m here to keep this conversation safe and professional. I can’t support harmful or unlawful instructions, but I can absolutely help with valid web project planning and next steps.",
+    "I can’t provide support for unsafe or illegal activity. If you want help with a real project requirement, portfolio guidance, or collaboration details, I’m ready to assist."
+  ],
+  specialist_topics: [
+    "I can give general guidance, but for medical, legal, or financial decisions you should consult a licensed professional. For web work, I can help with project scope, technologies, timeline, and execution.",
+    "For sensitive topics like legal, medical, or investment advice, please consult a qualified expert. I can still help you professionally with web development planning and implementation options.",
+    "I can provide high-level information, but not professional legal/medical/financial advice. If your need is project-related, I can guide you through services, deliverables, and next steps."
   ],
   who_is_hassan: [
     "Hassan Rashid is a passionate Frontend Web Developer specializing in creating modern, responsive web applications. He transforms ideas into beautiful, functional digital experiences using cutting-edge technologies like React, Next.js, and modern JavaScript.\n\nHis focus is on delivering high-quality, user-centric solutions that help businesses succeed online. Would you like to see his portfolio or know more about his services?",
@@ -90,6 +102,22 @@ export const knowledgeBase = {
   contact: {
     keywords: ["contact", "email", "phone", "reach", "get in touch", "how to contact"],
     response: "You can reach Hassan through:\n\n📧 Email: hassanrashid0018@gmail.com\n📱 Phone: +92-334-9878525\n💬 WhatsApp: Click the green button below!\n\nHe usually responds within 24-48 hours. For faster response, use WhatsApp! 😊"
+  },
+  pricing: {
+    keywords: ["price", "pricing", "cost", "budget", "quote", "rate", "charges"],
+    response: "Pricing depends on project scope, timeline, and complexity. Hassan shares clear estimates after understanding requirements.\n\nTypical process:\n\n• Quick requirement discussion\n• Scope and timeline alignment\n• Transparent quote with deliverables\n\nIf you share your project idea, I can help you prepare details before contacting him."
+  },
+  timeline: {
+    keywords: ["timeline", "deadline", "how long", "duration", "delivery", "eta"],
+    response: "Project timeline depends on scope and features. A typical process is:\n\n• Discovery and planning: 1-3 days\n• UI implementation: 3-10 days\n• Integrations and testing: 2-7 days\n• Final polish and delivery: 1-2 days\n\nFor an accurate timeline, share your requirements and expected launch date."
+  },
+  tech_stack: {
+    keywords: ["tech stack", "stack", "technology", "framework", "react", "next", "javascript", "typescript"],
+    response: "Hassan primarily works with modern frontend technologies:\n\n• React and Next.js\n• JavaScript / TypeScript\n• Tailwind CSS and modern UI systems\n• API integrations and performance optimization\n\nIf you share your existing stack, I can suggest the best-fit approach."
+  },
+  case_studies: {
+    keywords: ["case study", "case studies", "examples", "show me work", "past work", "project details"],
+    response: "Here are highlighted project categories Hassan has delivered:\n\n• Agency and business websites\n• Platform-style web applications\n• Appointment and workflow systems\n• Interactive UI-heavy products\n\nYou can open the Projects section for full details, or tell me your industry and I will point to the most relevant examples."
   },
   default: "I'm not sure I understand. Could you rephrase that? You can ask me about:\n\n• Services & Skills\n• Availability\n• Portfolio Projects\n• Contact Information\n\nOr feel free to contact Hassan directly via WhatsApp for more specific questions!"
 };

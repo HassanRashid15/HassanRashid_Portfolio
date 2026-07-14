@@ -68,7 +68,7 @@ export function FlipWords({
   }, [displayedText, isTyping, isDeleting, currentWord, typingSpeed, deletingSpeed, pauseDuration, words.length, isInView, hasStarted]);
 
   return (
-    <div ref={scopeRef} className={`inline-block ${className}`}>
+    <div ref={scopeRef} className={`inline-block max-w-full whitespace-normal break-words ${className}`}>
       {/* Screen reader only text for accessibility */}
       <span className="sr-only" aria-live="polite" aria-atomic="true">
         {currentWord}
@@ -93,9 +93,9 @@ export function FlipWords({
                 delay: isTyping && !isDeleting ? index * 0.05 : 0,
                 ease: "easeOut"
               }}
-              className="inline-block"
+              className="inline"
             >
-              {char === " " ? "\u00A0" : char}
+              {char}
             </motion.span>
           ))}
         </motion.div>

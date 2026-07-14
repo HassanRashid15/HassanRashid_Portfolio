@@ -1,90 +1,93 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
-import { ScrollFloatText } from "@/components/ScrollFloatText";
-import { ScrollReveal, ScrollRevealBlock } from "@/components/ScrollReveal";
-import { AnimatedLines } from "@/components/AnimatedLines";
+import './About.css';
+import { motion, useInView } from "framer-motion";
+import { useRef, useEffect, useState, Suspense } from "react";
+
+const ScrollFloatText = React.lazy(() => import("@/components/ScrollFloatText").then(mod => ({ default: mod.ScrollFloatText })));
+
+const ScrollReveal = React.lazy(() => import("@/components/ScrollReveal").then(mod => ({ default: mod.ScrollReveal })));
+
+const ScrollRevealBlock = React.lazy(() => import("@/components/ScrollReveal").then(mod => ({ default: mod.ScrollRevealBlock })));
 
 const skills = [
   {
     icon: '💻',
-    title: 'Frontend Development',
-    description: 'Building responsive and modern web interfaces',
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'Tailwind CSS', 'Bootstrap'],
+    title: 'Frontend Engineering',
+    description: 'Building fast, accessible, and interactive interfaces with modern React ecosystems',
+    tags: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+    percentage: 95
+  },
+  {
+    icon: '🤖',
+    title: 'AI-Driven Development',
+    description: 'Embedding LLMs, chatbots, and smart UX into production-ready web apps',
+    tags: ['Vercel AI SDK', 'OpenAI API', 'Cursor', 'Prompt Engineering', 'AI Chatbots'],
+    percentage: 92
+  },
+  {
+    icon: '🚀',
+    title: 'SaaS & Product UI',
+    description: 'Shipping scalable SaaS frontends with auth, payments, and real-time features',
+    tags: ['Next.js App Router', 'Supabase', 'Stripe', 'Auth.js', 'REST APIs'],
     percentage: 90
   },
   {
     icon: '🎨',
-    title: 'UI/UX Design',
-    description: 'Crafting visually appealing and user-friendly interfaces',
-    tags: ['Figma Converter', 'Wireframing', 'Prototyping', 'Design Systems'],
-    percentage: 85
-  },
-  {
-    icon: '📱',
-    title: 'Responsive Design',
-    description: 'Mobile-first approach for all screen sizes',
-    tags: ['Mobile-First', 'Flexbox', 'Grid', 'Media Queries', 'Cross-Browser'],
-    percentage: 92
-  },
-  {
-    icon: '⚙️',
-    title: 'Tools & Workflow',
-    description: 'Modern development tools and version control',
-    tags: ['Git', 'GitHub', 'VS Code', 'npm', 'Chrome DevTools', 'Vercel', 'Cursor'],
+    title: 'UI/UX & Design Systems',
+    description: 'Crafting polished, responsive layouts with reusable component libraries',
+    tags: ['Shadcn UI', 'Figma', 'Design Systems', 'GSAP', 'Micro-interactions'],
     percentage: 88
   },
   {
-    icon: '🚀',
-    title: 'Frameworks & Libraries',
-    description: 'Popular frontend frameworks and utilities',
-    tags: ['React', 'jQuery', 'PostCSS', 'Webpack'],
-    percentage: 80
+    icon: '⚙️',
+    title: 'AI-Enhanced Workflow',
+    description: 'Accelerating delivery with AI-assisted coding, testing, and deployment pipelines',
+    tags: ['Cursor', 'Git', 'Vercel', 'CI/CD', 'Chrome DevTools'],
+    percentage: 87
   },
   {
     icon: '⚡',
-    title: 'Performance & Optimization',
-    description: 'Fast loading and optimized web experiences',
-    tags: ['SEO', 'Lazy Loading', 'Minification', 'Image Optimization', 'Caching'],
-    percentage: 75
+    title: 'Performance & SEO',
+    description: 'Optimizing Core Web Vitals, SEO, and edge-ready frontend architecture',
+    tags: ['Lighthouse', 'Image Optimization', 'Lenis', 'Edge Functions'],
+    percentage: 85
   }
 ];
 
 const standoutFeatures = [
   {
     id: '01',
-    title: 'Web Design Principles',
-    description: 'Modern UI layouts and design standards for excellence',
+    title: 'Frontend-First Mindset',
+    description: 'React & Next.js interfaces built for speed, clarity, and scale',
     useWhiteText: true
   },
   {
     id: '02',
-    title: 'Responsive Design',
-    description: 'Mobile-first approach optimized for all screen sizes',
+    title: 'AI-Powered Products',
+    description: 'Chatbots, smart forms, and LLM features woven into real UIs',
     useWhiteText: true
   },
   {
     id: '03',
-    title: 'CSS Frameworks',
-    description: 'Expertise in Tailwind CSS and Bootstrap development',
+    title: 'SaaS-Ready Builds',
+    description: 'Auth, dashboards, and subscription flows that ship fast',
     useWhiteText: true
   },
   {
     id: '04',
-    title: 'Pixel Perfect',
-    description: 'High attention to detail across multiple browsers',
+    title: 'Pixel-Perfect UI',
+    description: 'Responsive layouts with motion and design-system consistency',
     useWhiteText: true
   },
   {
     id: '05',
-    title: 'Team Collaboration',
-    description: 'Effective coordination and clear communication habits',
+    title: 'AI-Assisted Delivery',
+    description: 'Cursor-driven workflows that cut build time without sacrificing quality',
     useWhiteText: true
   },
   {
     id: '06',
-    title: 'Deadline Driven',
-    description: 'Consistently meeting project completion milestones',
+    title: 'Performance & SEO',
+    description: 'Core Web Vitals, accessibility, and search-ready architecture',
     useWhiteText: true
   }
 ];
@@ -142,10 +145,10 @@ export function About() {
         initial={{ opacity: 0, y: 30 }}
         animate={isCardInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.6, delay: index * 0.1 }}
-        className="skill-card bg-[var(--card-dark)] border border-gray-700 hover:border-[var(--primary-color)] hover:translate-y-[-4px] hover:shadow-[0_10px_30px_rgba(var(--primary-color-rgb),0.2)] transition-all duration-300 p-4 sm:p-5 md:p-6 cursor-pointer rounded-lg sm:rounded-xl relative technical-skill-boxes bg-[var(--card-dark)]/90 backdrop-blur-sm border-1"
+        className="skill-card bg-[var(--card-dark)] border border-2 border-gray-700 hover:border-[var(--text-gradient)] hover:translate-y-[-4px] hover:shadow-[0_10px_30px_rgba(var(--primary-color-rgb),0.2)] transition-all duration-300 p-4 sm:p-5 md:p-6 cursor-pointer rounded-lg sm:rounded-xl relative technical-skill-boxes bg-[var(--card-dark)]/90 backdrop-blur-sm border-1 h-full flex flex-col"
       >
-        <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
-          <div className="flex-1 min-w-0 w-full">
+        <div className="flex flex-col h-full">
+          <div className="flex-1 flex flex-col">
             <div className="top-bar-container mb-2">
               <div className="top-bar h-1 w-12 bg-gradient-to-r from-[var(--primary-color)] to-transparent rounded-full"></div>
             </div>
@@ -178,13 +181,13 @@ export function About() {
                 />
               </div>
             </div>
-
-            <p className="text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4 text-white/80">
+<ScrollRevealBlock delay={0.05}>
+            <p className="text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4 text-white/80 flex-1">
               {skill.description}
             </p>
-
+</ScrollRevealBlock>
             {skill.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 sm:gap-2.5">
+              <div className="flex flex-wrap gap-2 sm:gap-2.5 mt-auto">
                 {skill.tags.map((tag, tagIndex) => (
                   <motion.span
                     key={tagIndex}
@@ -206,7 +209,6 @@ export function About() {
 
   return (
     <section id="about" className="technical-skills-section py-8 sm:py-12 md:py-24 relative overflow-hidden">
-      <AnimatedLines variant="about" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12 sm:mb-16 flex flex-col">
           <motion.h2 
@@ -223,9 +225,9 @@ export function About() {
               ]}
             />
           </motion.h2>
-          <p className="text-base sm:text-lg md:text-xl leading-relaxed text-white">
+          <p className="text-base sm:text-lg md:text-xl leading-relaxed text-white max-w-4xl">
             <ScrollReveal delay={0.2}>
-              Passionate Frontend Developer Crafting Beautiful, Responsive Web Experiences with Modern Technologies.
+              AI-Driven Frontend Developer specialized in building intelligent SaaS platforms and high-performance automation workflows.
             </ScrollReveal>
           </p>
         </div>
@@ -255,30 +257,20 @@ export function About() {
                       </div>
 
                     <div className="space-y-6 text-white/90 !mt-3">
-                      <ScrollRevealBlock delay={0}>
-                        <p>
-                          As a <span className="font-semibold text-primary">Front-End Web Designer</span>, I specialize in creating clean, responsive interfaces that deliver exceptional user experiences across all devices.
+<ScrollRevealBlock delay={0.05}>                        <p>
+                          As an <span className="font-semibold text-primary">AI-Driven Frontend Dev</span>, I bridge the gap between high-end UI design and intelligent SaaS automation, ensuring every interface is as smart as it is beautiful.
                         </p>
                       </ScrollRevealBlock>
-
+ 
                       <ScrollRevealBlock delay={0.05}>
                         <p>
-                          My professional experience began as a <span className="font-semibold text-primary">Front-End Intern</span> at 
-                          <span className="font-semibold text-primary"> Cybernest</span> in 2024, where I collaborated on real-world projects and honed my development skills.
+                          My professional path started as a {" "}<span className="font-semibold text-primary">Front-End Intern</span>{" "}at {" "}<span className="font-semibold text-primary">Cybernest</span>{" "}in 2024, where I first discovered the power of merging clean code with scalable design.
                         </p>
                       </ScrollRevealBlock>
-
-                      <ScrollRevealBlock delay={0.1}>
+ 
+                      <ScrollRevealBlock delay={0.45}>
                         <p>
-                          I've delivered high-quality solutions for notable projects including <span className="font-semibold text-primary">Buoyant Health</span>, 
-                          <span className="font-semibold text-primary"> Jokester</span>, and 
-                          <span className="font-semibold text-primary"> Devstitch</span>, with expertise in transforming startup MVPs into polished digital products.
-                        </p>
-                      </ScrollRevealBlock>
-
-                      <ScrollRevealBlock delay={0.15}>
-                        <p>
-                          Currently seeking opportunities to contribute to innovative companies while expanding my freelance practice, helping clients transform their vision into functional, user-centric web applications.
+                          Since then, I've delivered AI-enhanced solutions for projects like {" "}<span className="font-semibold text-primary">Buoyant Health</span>{" "}and {" "}<span className="font-semibold text-primary">Devstitch</span>, transforming startup MVPs into robust, automated digital products.
                         </p>
                       </ScrollRevealBlock>
                     </div>
@@ -316,9 +308,11 @@ export function About() {
                               <p className="font-semibold text-base text-white">
                                 {feature.title}
                               </p>
+                              <ScrollRevealBlock delay={0.05}>
                               <p className="text-sm mt-1 text-white/90">
                                 {feature.description}
                               </p>
+                              </ScrollRevealBlock>
                             </div>
                           </div>
                         </motion.div>
@@ -329,8 +323,8 @@ export function About() {
               </div>
 
               {/* Right Side - Skills Cards */}
-              <div ref={rightColumnRef} className="right-column w-full lg:w-1/2 flex flex-col relative overflow-hidden lg:h-full mt-12 lg:mt-0">
-                <div className="sticky top-0 z-10 py-4 mb-6 text-center sm:text-left">
+              <div ref={rightColumnRef} className="right-column w-full lg:w-1/2 flex flex-col relative min-h-0 overflow-hidden mt-12 lg:mt-0">
+                <div className="sticky top-0 z-10 shrink-0 py-4 mb-6 text-center sm:text-left">
                   <h3 className="text-xl sm:text-3xl font-bold text-white flex flex-wrap items-center justify-start sm:justify-start gap-x-2">
                     <ScrollFloatText
                       segments={[
@@ -341,11 +335,18 @@ export function About() {
                     />
                   </h3>
                 </div>
-                <div className="scroll-content flex-1 overflow-y-auto pr-2 scrollbar-hide rounded-2xl">
-                  <div className="flex flex-col gap-4 sm:gap-6 pb-4 mt-3">
-                    {skills.map((skill, index) => (
-                      <SkillCard key={index} skill={skill} index={index} />
-                    ))}
+                <div className="relative min-h-0 flex-1 w-full">
+                  <div
+                    className="about-skills-scroll overflow-y-auto overscroll-y-contain pr-2 rounded-2xl max-h-[min(560px,calc(100dvh-12rem))] lg:absolute lg:inset-0 lg:max-h-none"
+                    data-lenis-prevent
+                    data-lenis-prevent-wheel
+                    onWheel={(e) => e.stopPropagation()}
+                  >
+                    <div className="flex flex-col gap-4 sm:gap-6 pb-4 mt-1">
+                      {skills.map((skill, index) => (
+                        <SkillCard key={index} skill={skill} index={index} />
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>

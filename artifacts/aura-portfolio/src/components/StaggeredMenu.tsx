@@ -1,6 +1,17 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { gsap } from 'gsap';
+import type { gsap } from 'gsap';
+import { Github, Linkedin, Twitter, type LucideIcon } from 'lucide-react';
+import './StaggeredMenu.css';
+
+
+const getSocialIcon = (label: string): LucideIcon | null => {
+  const key = label.toLowerCase();
+  if (key.includes('github')) return Github;
+  if (key.includes('linkedin')) return Linkedin;
+  if (key.includes('twitter') || key === 'x') return Twitter;
+  return null;
+};
 
 interface MenuItem {
   label: string;
@@ -25,6 +36,8 @@ interface StaggeredMenuProps {
   changeMenuColorOnOpen?: boolean;
   colors?: string[];
   logoUrl?: string;
+  logoHref?: string;
+  onLogoClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
   accentColor?: string;
   isFixed?: boolean;
   closeOnClickAway?: boolean;
@@ -49,6 +62,8 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   changeMenuColorOnOpen = false,
   colors = ['#B497CF', '#5227FF'],
   logoUrl,
+  logoHref,
+  onLogoClick,
   accentColor = '#5227ff',
   isFixed = false,
   closeOnClickAway = true,
@@ -71,6 +86,8 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   const [isHoverLineVisible, setIsHoverLineVisible] = useState(false);
   const [isScrolledToBottom, setIsScrolledToBottom] = useState(false);
   
+  const lockedScrollY = useRef(0);
+  
   const wrapperRef = useRef<HTMLDivElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
   const textInnerRef = useRef<HTMLDivElement>(null);
@@ -84,15 +101,25 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   const socialRefs = useRef<(HTMLAnchorElement)[]>([]);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const hoverDelayTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const gsapRef = useRef<typeof gsap | null>(null);
+  const [gsapReady, setGsapReady] = useState(false);
   const colorTweenRef = useRef<gsap.core.Tween | null>(null);
   const iconTweenRef = useRef<gsap.core.Timeline | null>(null);
   const textTweenRef = useRef<gsap.core.Tween | null>(null);
   const closeTweenRef = useRef<gsap.core.Tween | null>(null);
 
+  useEffect(() => {
+    import('gsap').then((mod) => {
+      gsapRef.current = mod.gsap;
+      setGsapReady(true);
+    });
+  }, []);
+
   const animateIcon = useCallback((opening: boolean) => {
+    const gsap = gsapRef.current;
     const h = plusHRef.current;
     const v = plusVRef.current;
-    if (!h || !v) return;
+    if (!gsap || !h || !v) return;
 
     iconTweenRef.current?.kill();
     iconTweenRef.current = gsap.timeline({ defaults: { ease: opening ? "power4.out" : "power3.inOut" } });
@@ -102,8 +129,9 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   }, []);
 
   const animateToggleText = useCallback((opening: boolean) => {
+    const gsap = gsapRef.current;
     const textInner = textInnerRef.current;
-    if (!textInner) return;
+    if (!gsap || !textInner) return;
 
     textTweenRef.current?.kill();
     const currentLabel = opening ? "Menu" : "Close";
@@ -130,7 +158,8 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   }, []);
 
   const animateToggleColor = useCallback((opening: boolean) => {
-    if (!toggleBtnRef.current) return;
+    const gsap = gsapRef.current;
+    if (!gsap || !toggleBtnRef.current) return;
     colorTweenRef.current?.kill();
     if (changeMenuColorOnOpen) {
       colorTweenRef.current = gsap.to(toggleBtnRef.current, {
@@ -171,6 +200,8 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
   // Handle menu item click
   const handleItemClick = (item: MenuItem, index: number) => {
+    const gsap = gsapRef.current;
+    if (!gsap) return;
     const tl = gsap.timeline();
     
     // Animate item click
@@ -235,6 +266,8 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
   // Handle social link click
   const handleSocialClick = (social: SocialItem, index: number) => {
+    const gsap = gsapRef.current;
+    if (!gsap) return;
     const tl = gsap.timeline();
     
     tl.to(socialRefs.current[index], {
@@ -251,21 +284,31 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
   // Animate menu open/close
   useEffect(() => {
-    if (!wrapperRef.current || !panelRef.current || !prelayerRef.current) return;
+    const gsap = gsapRef.current;
+    if (!gsap || !wrapperRef.current || !panelRef.current || !prelayerRef.current) return;
 
     const tl = gsap.timeline();
     const isLeft = position === 'left';
     closeTweenRef.current?.kill();
 
     if (isOpen) {
-      // Animate prelayer
-      tl.set(prelayerRef.current, { opacity: 1 })
-        .fromTo(prelayerRef.current, 
+      // Add active classes immediately when opening
+      wrapperRef.current.classList.add('sm-wrapper-active');
+
+      // Animate prelayers sequentially for a breathtaking cascading wave
+      const prelayerChildren = prelayerRef.current.querySelectorAll('.sm-prelayer');
+      tl.set(prelayerRef.current, { opacity: 1, x: '0%' })
+        .fromTo(prelayerChildren, 
           { x: isLeft ? '-100%' : '100%' },
-          { x: '0%', duration: animationDuration, ease: "power3.inOut" }
+          { 
+            x: '0%', 
+            duration: animationDuration, 
+            stagger: 0.08, 
+            ease: "power3.inOut" 
+          }
         )
         
-        // Animate panel
+        // Animate panel following the cascading colors
         .fromTo(panelRef.current, 
           { x: isLeft ? '-100%' : '100%', opacity: 0 },
           { x: '0%', opacity: 1, duration: animationDuration, ease: "power3.inOut" },
@@ -305,6 +348,9 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         );
       }
     } else {
+      // Ensure the wrapper stays active during exit so coordinates don't snap
+      wrapperRef.current.classList.add('sm-wrapper-active');
+
       // Reverse-like exit animation (faster than open)
       tl.to(itemRefs.current, {
         y: 30,
@@ -341,46 +387,75 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         },
         "-=0.05"
       );
+
+      // Clean up the active class ONLY when the exit animation fully completes!
+      tl.call(() => {
+        wrapperRef.current?.classList.remove('sm-wrapper-active');
+      });
     }
 
     return () => {
       tl.kill();
     };
-  }, [isOpen, position, animationDuration, staggerDelay, displaySocials, socialItems.length, className]);
+  }, [gsapReady, isOpen, position, animationDuration, staggerDelay, displaySocials, socialItems.length, className]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
+
     const htmlEl = document.documentElement;
     const bodyEl = document.body;
-    const previousHtmlOverflow = htmlEl.style.overflow;
-    const previousBodyOverflow = bodyEl.style.overflow;
-    const previousBodyTouchAction = bodyEl.style.touchAction;
+    lockedScrollY.current = window.scrollY;
+
+    const savedStyles = {
+      htmlOverflow: htmlEl.style.overflow,
+      bodyOverflow: bodyEl.style.overflow,
+      bodyPosition: bodyEl.style.position,
+      bodyTop: bodyEl.style.top,
+      bodyWidth: bodyEl.style.width,
+      bodyTouchAction: bodyEl.style.touchAction,
+    };
 
     htmlEl.style.overflow = 'hidden';
     bodyEl.style.overflow = 'hidden';
     bodyEl.style.touchAction = 'none';
+    htmlEl.classList.add('sm-menu-open');
+    bodyEl.classList.add('sm-menu-open');
+    bodyEl.style.position = 'fixed';
+    bodyEl.style.top = `-${lockedScrollY.current}px`;
+    bodyEl.style.width = '100%';
 
     return () => {
-      htmlEl.style.overflow = previousHtmlOverflow;
-      bodyEl.style.overflow = previousBodyOverflow;
-      bodyEl.style.touchAction = previousBodyTouchAction;
+      htmlEl.style.overflow = savedStyles.htmlOverflow;
+      bodyEl.style.overflow = savedStyles.bodyOverflow;
+      bodyEl.style.position = savedStyles.bodyPosition;
+      bodyEl.style.top = savedStyles.bodyTop;
+      bodyEl.style.width = savedStyles.bodyWidth;
+      bodyEl.style.touchAction = savedStyles.bodyTouchAction;
+      htmlEl.classList.remove('sm-menu-open');
+      bodyEl.classList.remove('sm-menu-open');
+      window.scrollTo(0, lockedScrollY.current);
     };
   }, [isOpen]);
 
   useEffect(() => {
     if (!closeOnClickAway || !isOpen) return undefined;
-    const handleClickOutside = (event: MouseEvent) => {
+    const handleClickOutside = (event: Event) => {
       const panel = panelRef.current;
       const toggle = toggleBtnRef.current;
       if (!panel || !toggle) return;
-      const target = event.target as Node;
+      const target = event.target as Node | null;
+      if (!target) return;
       if (!panel.contains(target) && !toggle.contains(target)) {
         closeMenu();
       }
     };
 
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
   }, [closeMenu, closeOnClickAway, isOpen]);
 
   // Cleanup timeouts
@@ -442,17 +517,27 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
       <div className="staggered-menu-header">
         {/* Logo */}
         <div className="sm-logo">
-          {logoUrl && (
-            <img 
-              src={logoUrl} 
-              alt="Logo" 
-              className="sm-logo-img"
-            />
-          )}
+          {logoUrl &&
+            (logoHref ? (
+              <a
+                href={logoHref}
+                className="sm-logo-link"
+                aria-label="Go to homepage"
+                onClick={(e) => {
+                  onLogoClick?.(e);
+                  closeMenu();
+                }}
+              >
+                <img src={logoUrl} alt="" className="sm-logo-img" />
+              </a>
+            ) : (
+              <img src={logoUrl} alt="" className="sm-logo-img" />
+            ))}
         </div>
 
         {/* Toggle Button */}
         <button
+          type="button"
           ref={toggleBtnRef}
           onClick={toggleMenu}
           className={`sm-toggle ${menuButtonClassName}`}
@@ -477,6 +562,13 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           </div>
         </button>
       </div>
+
+      {/* Solid backdrop — full viewport, blocks page/scrollbar peek-through */}
+      <div
+        className="sm-menu-backdrop"
+        aria-hidden={!isOpen}
+        onClick={closeMenu}
+      />
 
       {/* Prelayer (background overlay) */}
       <div ref={prelayerRef} className="sm-prelayers">
@@ -550,528 +642,38 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
             <div className="sm-socials">
               <h3 className="sm-socials-title">Connect</h3>
               <ul className="sm-socials-list">
-                {socialItems.map((social, index) => (
-                  <li key={index}>
-                    <a
-                      ref={el => {
-                        if (el) socialRefs.current[index] = el;
-                      }}
-                      href={social.link}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleSocialClick(social, index);
-                      }}
-                      className="sm-socials-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {social.label}
-                    </a>
-                  </li>
-                ))}
+                {socialItems.map((social, index) => {
+                  const Icon = getSocialIcon(social.label);
+                  return (
+                    <li key={index}>
+                      <a
+                        ref={el => {
+                          if (el) socialRefs.current[index] = el;
+                        }}
+                        href={social.link}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleSocialClick(social, index);
+                        }}
+                        className="sm-socials-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.label}
+                      >
+                        {Icon ? (
+                          <Icon className="sm-socials-icon" aria-hidden />
+                        ) : (
+                          social.label
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
         </div>
       </div>
-
-      <style>{`
-        .staggered-menu-wrapper {
-          position: relative;
-          width: auto;
-          height: auto;
-          display: inline-flex;
-          align-items: center;
-          justify-content: flex-end;
-          z-index: 40;
-          pointer-events: auto;
-          overflow: clip;
-        }
-
-        .staggered-menu-wrapper.fixed-wrapper {
-          position: fixed;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          z-index: 40;
-          overflow: hidden;
-          display: block;
-          margin: 0;
-          padding: 0;
-        }
-
-        .staggered-menu-header {
-          position: relative;
-          top: auto;
-          left: auto;
-          width: auto;
-          display: flex;
-          align-items: center;
-          justify-content: flex-end;
-          padding: 0;
-          background: transparent;
-          pointer-events: auto;
-          z-index: 30;
-        }
-
-        .staggered-menu-wrapper.fixed-wrapper .staggered-menu-header {
-          position: fixed;
-          top: 0;
-          left: 0;
-          right: 0;
-          width: 100%;
-          padding: 1rem;
-          justify-content: space-between;
-        }
-
-        .sm-logo {
-          display: none;
-          align-items: center;
-          user-select: none;
-        }
-
-        .sm-logo-img {
-          display: block;
-          height: 32px;
-          width: auto;
-          object-fit: contain;
-        }
-
-        .staggered-menu-wrapper.fixed-wrapper .sm-logo {
-          display: flex;
-        }
-
-        .sm-toggle {
-          position: relative;
-          display: inline-flex;
-          align-items: center;
-          gap: 0.3rem;
-          background: transparent;
-          border: none;
-          cursor: pointer;
-          color: #e9e9ef;
-          font-weight: 500;
-          line-height: 1;
-          overflow: visible;
-          z-index: 30;
-        }
-
-        .sm-toggle:focus-visible {
-          outline: 2px solid #ffffffaa;
-          outline-offset: 4px;
-          border-radius: 4px;
-        }
-
-        .sm-line:last-of-type {
-          margin-top: 6px;
-        }
-
-        .sm-toggle-textWrap {
-          position: relative;
-          display: inline-block;
-          height: 1em;
-          overflow: hidden;
-          white-space: nowrap;
-          width: var(--sm-toggle-width, auto);
-          min-width: var(--sm-toggle-width, auto);
-        }
-
-        .sm-toggle-textInner {
-          display: flex;
-          flex-direction: column;
-          line-height: 1;
-        }
-
-        .sm-toggle-line {
-          display: block;
-          height: 1em;
-          line-height: 1;
-        }
-
-        .sm-icon {
-          position: relative;
-          width: 14px;
-          height: 14px;
-          flex: 0 0 14px;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          will-change: transform;
-        }
-
-        .sm-panel-itemWrap {
-          position: relative;
-          overflow: hidden;
-          line-height: 1;
-        }
-
-        .sm-icon-line {
-          position: absolute;
-          left: 50%;
-          top: 50%;
-          width: 100%;
-          height: 2px;
-          background: currentColor;
-          border-radius: 2px;
-          transform: translate(-50%, -50%);
-          will-change: transform;
-        }
-
-        .sm-icon-line--vertical {
-          transform: translate(-50%, -50%) rotate(90deg);
-        }
-
-        .sm-line {
-          display: none !important;
-        }
-
-        .staggered-menu-panel {
-          position: absolute;
-          top: 0;
-          right: 0;
-          width: clamp(260px, 38vw, 420px);
-          height: 100%;
-          background: white;
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-          display: flex;
-          flex-direction: column;
-          padding: 6em 2em 2em 2em;
-          overflow-y: auto;
-          z-index: 10;
-          pointer-events: none;
-          opacity: 0;
-          visibility: hidden;
-        }
-
-        [data-position='left'] .staggered-menu-panel {
-          right: auto;
-          left: 0;
-        }
-
-        .sm-prelayers {
-          position: absolute;
-          top: 0;
-          right: 0;
-          bottom: 0;
-          width: clamp(260px, 38vw, 420px);
-          pointer-events: none;
-          z-index: 5;
-          opacity: 0;
-          visibility: hidden;
-        }
-
-        .staggered-menu-wrapper[data-open='true'] .staggered-menu-panel {
-          pointer-events: auto;
-          visibility: visible;
-        }
-
-        .staggered-menu-wrapper[data-open='true'] .sm-prelayers {
-          visibility: visible;
-        }
-
-        [data-position='left'] .sm-prelayers {
-          right: auto;
-          left: 0;
-        }
-
-        .sm-prelayer {
-          position: absolute;
-          top: 0;
-          right: 0;
-          height: 100%;
-          width: 100%;
-          transform: translateX(0);
-          opacity: 1;
-        }
-
-        .sm-panel-inner {
-          flex: 1;
-          display: flex;
-          flex-direction: column;
-          gap: 1.25rem;
-        }
-
-        .sm-socials {
-          margin-top: auto;
-          padding-top: 2rem;
-          display: flex;
-          flex-direction: column;
-          gap: 0.75rem;
-        }
-
-        .sm-socials-title {
-          margin: 0;
-          font-size: 1rem;
-          font-weight: 500;
-          color: var(--sm-accent, #ff0000);
-        }
-
-        .sm-socials-list {
-          list-style: none;
-          margin: 0;
-          padding: 0;
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          gap: 1rem;
-          flex-wrap: wrap;
-        }
-
-        .sm-socials-list .sm-socials-link {
-          opacity: 1;
-        }
-
-        .sm-socials-list:hover .sm-socials-link {
-          opacity: 0.35;
-        }
-
-        .sm-socials-list:hover .sm-socials-link:hover {
-          opacity: 1;
-        }
-
-        .sm-socials-link:focus-visible {
-          outline: 2px solid var(--sm-accent, #ff0000);
-          outline-offset: 3px;
-        }
-
-        .sm-socials-list:focus-within .sm-socials-link {
-          opacity: 0.35;
-        }
-
-        .sm-socials-list:focus-within .sm-socials-link:focus-visible {
-          opacity: 1;
-        }
-
-        .sm-socials-link {
-          font-size: 1.2rem;
-          font-weight: 500;
-          color: #111;
-          text-decoration: none;
-          position: relative;
-          padding: 2px 0;
-          display: inline-block;
-          transition:
-            color 0.3s ease,
-            opacity 0.3s ease;
-        }
-
-        .sm-socials-link:hover {
-          color: var(--sm-accent, #ff0000);
-        }
-
-        .sm-panel-title {
-          margin: 0;
-          font-size: 1rem;
-          font-weight: 600;
-          color: #fff;
-          text-transform: uppercase;
-        }
-
-        .sm-panel-list {
-          list-style: none;
-          margin: 0;
-          padding: 0;
-          display: flex;
-          flex-direction: column;
-          gap: 0.5rem;
-        }
-
-        .sm-panel-item {
-          position: relative;
-          color: #000;
-          font-weight: 600;
-          font-size: 3.5rem;
-          cursor: pointer;
-          line-height: 1;
-          letter-spacing: -2px;
-          text-transform: uppercase;
-          transition:
-            background 0.25s,
-            color 0.25s;
-          display: inline-block;
-          text-decoration: none;
-          padding-right: 1.4em;
-        }
-
-        .staggered-menu-panel .sm-socials-list .sm-socials-link {
-          opacity: 1;
-          transition: opacity 0.3s ease;
-        }
-
-        .staggered-menu-panel .sm-socials-list:hover .sm-socials-link:not(:hover) {
-          opacity: 0.35;
-        }
-
-        .staggered-menu-panel .sm-socials-list:focus-within .sm-socials-link:not(:focus-visible) {
-          opacity: 0.35;
-        }
-
-        .staggered-menu-panel .sm-socials-list .sm-socials-link:hover,
-        .staggered-menu-panel .sm-socials-list .sm-socials-link:focus-visible {
-          opacity: 1;
-        }
-
-        .sm-panel-itemLabel {
-          display: inline-block;
-          will-change: transform;
-          transform-origin: 50% 100%;
-        }
-
-        .sm-panel-item:hover {
-          color: var(--sm-accent, #5227ff);
-        }
-
-        .sm-panel-item--active {
-          color: var(--sm-accent, #5227ff);
-        }
-
-        .sm-active-indicator,
-        .sm-hover-indicator {
-          display: none;
-        }
-
-        .staggered-menu-panel {
-          position: absolute;
-          top: 0;
-          right: 0;
-          width: clamp(260px, 38vw, 420px);
-          height: 100%;
-          background: white;
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-          display: flex;
-          flex-direction: column;
-          padding: 6em 2em 2em 2em;
-          overflow-y: auto;
-          z-index: 10;
-          pointer-events: none;
-          opacity: 0;
-          visibility: hidden;
-        }
-
-        .staggered-menu-panel::after {
-          content: '';
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          right: 0;
-          height: 3em;
-          background: linear-gradient(to bottom, transparent, white);
-          pointer-events: none;
-          opacity: 1;
-          transition: opacity 0.3s ease;
-        }
-
-        .staggered-menu-panel--no-fade::after {
-          opacity: 0;
-        }
-
-        .sm-panel-list[data-numbering] {
-          counter-reset: smItem;
-        }
-
-        .sm-panel-list[data-numbering] .sm-panel-item::after {
-          counter-increment: smItem;
-          content: counter(smItem, decimal-leading-zero);
-          position: absolute;
-          top: 0.1em;
-          right: 2.8em;
-          font-size: 18px;
-          font-weight: 400;
-          color: var(--sm-accent, #5227ff);
-          letter-spacing: 0;
-          pointer-events: none;
-          user-select: none;
-          opacity: var(--sm-num-opacity, 0);
-        }
-
-        @media (max-width: 1024px) {
-          .staggered-menu-wrapper.fixed-wrapper .staggered-menu-header {
-            padding: 1rem 1rem 0.75rem 1rem;
-          }
-
-          .staggered-menu-panel {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            padding: 6.25rem 1rem 1.25rem 1rem;
-          }
-
-          .sm-prelayers {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-          }
-
-          .sm-panel-item {
-            font-size: clamp(2.2rem, 9vw, 3rem);
-            letter-spacing: -1px;
-            padding-right: 1.2em;
-          }
-
-          .sm-panel-list[data-numbering] .sm-panel-item::after {
-            right: 2.4em;
-            font-size: 15px;
-          }
-
-          .staggered-menu-wrapper[data-open='true'] .sm-logo-img {
-            filter: invert(100%);
-          }
-
-          .staggered-menu-wrapper[data-open='true'] .sm-toggle {
-            color: #111 !important;
-          }
-        }
-
-        @media (max-width: 640px) {
-          .staggered-menu-wrapper.fixed-wrapper .staggered-menu-header {
-            padding: 0.9rem 0.85rem 0.7rem 0.85rem;
-          }
-
-          .staggered-menu-panel {
-            width: 100%;
-            left: 0;
-            right: 0;
-            padding: 5.7rem 0.85rem 1rem 0.85rem;
-          }
-
-          .sm-panel-list {
-            gap: 0.35rem;
-          }
-
-          .sm-panel-item {
-            font-size: clamp(2rem, 11.2vw, 2.7rem);
-            line-height: 0.95;
-          }
-
-          .sm-panel-list[data-numbering] .sm-panel-item::after {
-            right: 2.05em;
-            font-size: 13px;
-          }
-
-          .sm-socials {
-            padding-top: 1rem;
-            gap: 0.5rem;
-          }
-
-          .sm-socials-link {
-            font-size: 1rem;
-          }
-
-          
-
-          .staggered-menu-wrapper[data-open='true'] .sm-logo-img {
-            filter: invert(100%);
-          }
-
-          .staggered-menu-wrapper[data-open='true'] .sm-toggle {
-            color: #111 !important;
-          }
-        }
-      `}</style>
     </div>
   );
 };

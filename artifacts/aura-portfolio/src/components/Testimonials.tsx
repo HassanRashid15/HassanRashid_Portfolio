@@ -6,6 +6,7 @@ import { Quote, ExternalLink } from "lucide-react";
 import recommendationsData from "@/data/Recommendations.json";
 import { cn } from "@/lib/utils";
 import { ScrollFloatText } from "@/components/ScrollFloatText";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import "./Testimonials.css";
 
 const recommendations = recommendationsData.recommendations;
@@ -127,7 +128,7 @@ export const Testimonials = memo(function Testimonials() {
     <section
       ref={ref}
       id="testimonials"
-      className="py-24 px-4 md:px-8 lg:px-16 bg-transparent relative overflow-hidden"
+      className="py-16 sm:py-24 px-4 md:px-8 lg:px-16 bg-transparent relative overflow-hidden"
     >
       <motion.div
         className="absolute inset-0 -z-10"
@@ -159,8 +160,10 @@ export const Testimonials = memo(function Testimonials() {
             />
           </motion.h2>
 
-          <motion.p className="text-white/90 max-w-2xl mx-auto text-base md:text-lg" variants={itemVariants}>
-            What colleagues and clients say about working with me.
+          <motion.p className="text-white/90 max-w-2xl mx-auto text-sm sm:text-base md:text-lg" variants={itemVariants}>
+            <ScrollReveal delay={0.15}>
+              What colleagues and clients say about working with me.
+            </ScrollReveal>
           </motion.p>
 
           <motion.div
@@ -173,16 +176,16 @@ export const Testimonials = memo(function Testimonials() {
 
         <motion.div
           variants={itemVariants}
-          className="relative -mx-4 md:-mx-8 lg:-mx-16 mb-12 md:mb-8 space-y-10"
+          className="relative mb-12 md:mb-8 space-y-8 sm:space-y-10"
         >
           <div className="relative w-full overflow-hidden testimonials-mask">
-            <div className="flex w-max min-w-full py-3 testimonials-marquee-track testimonials-marquee-outer">
+            <div className="flex w-full min-w-0 md:w-max md:min-w-full py-3 testimonials-marquee-track testimonials-marquee-outer">
               <TestimonialMarqueeGroup items={recommendations} groupId="a" />
               <TestimonialMarqueeGroup items={recommendations} groupId="b" />
             </div>
           </div>
           <div className="relative w-full overflow-hidden testimonials-mask">
-            <div className="flex w-max min-w-full py-3 testimonials-marquee-track testimonials-marquee-outer">
+            <div className="flex w-full min-w-0 md:w-max md:min-w-full py-3 testimonials-marquee-track testimonials-marquee-outer">
               <TestimonialMarqueeGroup items={recommendations} groupId="c" reverse />
               <TestimonialMarqueeGroup items={recommendations} groupId="d" reverse />
             </div>

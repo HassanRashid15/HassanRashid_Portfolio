@@ -16,7 +16,7 @@ function buildBoxShadow(glowColor: string, intensity: number) {
     [0, 0, 1, 0, 60, false], [0, 0, 3, 0, 50, false], [0, 0, 6, 0, 40, false],
     [0, 0, 15, 0, 30, false], [0, 0, 25, 2, 20, false], [0, 0, 50, 2, 10, false],
   ];
-  return layers.map(([x, y, blur, spread, alpha, inset]: [number, number, number, number, number, boolean]) => {
+  return (layers as [number, number, number, number, number, boolean][]).map(([x, y, blur, spread, alpha, inset]) => {
     const a = Math.min(alpha * intensity, 100);
     return `${inset ? 'inset ' : ''}${x}px ${y}px ${blur}px ${spread}px hsl(${base} / ${a}%)`;
   }).join(', ');
@@ -203,7 +203,7 @@ const BorderGlow: React.FC<BorderGlowProps> = ({
         }}
       />
 
-      {/* mesh gradient fill near edges */}
+      {/* mesh gradient near edges */}
       <div
         className="absolute inset-0 rounded-[inherit] -z-[1]"
         style={{
@@ -256,7 +256,7 @@ const BorderGlow: React.FC<BorderGlowProps> = ({
         />
       </span>
 
-      <div className="flex flex-col relative overflow-auto z-[1]">
+      <div className="flex flex-col relative overflow-auto z-[1] h-full min-h-0">
         {children}
       </div>
     </div>

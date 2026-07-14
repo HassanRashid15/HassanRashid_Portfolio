@@ -3,6 +3,7 @@ import { useRef, useMemo, memo } from "react";
 import { cn } from "@/lib/utils";
 import { ScrollFloatText } from "@/components/ScrollFloatText";
 import "./SkillsMarquee.css";
+import { ScrollReveal } from "./ScrollReveal";
 
 const skills = [
   {
@@ -86,14 +87,18 @@ const skills = [
     name: "Shadcn UI",
     icon: "https://ui.shadcn.com/favicon.ico",
   },
+  {
+    name: "ReactBits",
+    icon: "/Assets/Images/reactbits.webp",
+  }
 
   // https://cdn.jsdelivr.net/npm/shadcdn/+esm
 ];
 
 const MemoizedSkillItem = memo(function SkillItem({ skill }: { skill: typeof skills[0] }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 w-40 h-40 border border-border/50 rounded-2xl hover:shadow-lg shadow-lg overflow-hidden backdrop-filter backdrop-blur-sm bg-white/[0.05] group cursor-pointer transition-all duration-300 hover:scale-105">
-      <div className="relative w-16 h-16 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all duration-300 opacity-80 group-hover:opacity-100">
+    <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 w-28 h-28 sm:w-40 sm:h-40 border border-border/50 rounded-2xl hover:shadow-lg shadow-lg overflow-hidden backdrop-filter backdrop-blur-sm bg-white/[0.05] group cursor-pointer transition-all duration-300 hover:scale-105">
+      <div className="relative w-10 h-10 sm:w-16 sm:h-16 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all duration-300 opacity-80 group-hover:opacity-100">
         <img
           src={skill.icon}
           alt={skill.name}
@@ -101,7 +106,7 @@ const MemoizedSkillItem = memo(function SkillItem({ skill }: { skill: typeof ski
           loading="lazy"
         />
       </div>
-      <span className="text-md font-medium text-white/90 group-hover:text-primary transition-colors">
+      <span className="text-xs sm:text-md font-medium text-white/90 group-hover:text-primary transition-colors text-center px-1">
         {skill.name}
       </span>
     </div>
@@ -112,7 +117,7 @@ MemoizedSkillItem.displayName = 'SkillItem';
 
 const MemoizedMarqueeGroup = memo(function MarqueeGroup({ items }: { items: typeof skills }) {
   return (
-    <div className="flex shrink-0 animate-marquee gap-8 pr-8">
+    <div className="flex shrink-0 animate-marquee gap-3 sm:gap-8 pr-3 sm:pr-8">
       {items.map((skill) => (
         <MemoizedSkillItem key={skill.name} skill={skill} />
       ))}
@@ -132,8 +137,8 @@ export const SkillsMarquee = memo(function SkillsMarquee() {
 
   return (
     <section id="skills" className="py-24 bg-transparent overflow-hidden">
-      <div className="container mx-auto px-4 mb-16">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+      <div className="container mx-auto px-4 mb-10 sm:mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
           <motion.div className="flex items-center flex-col"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -152,8 +157,10 @@ export const SkillsMarquee = memo(function SkillsMarquee() {
                 ]}
               />
             </h3>
-            <p className="text-base md:text-lg text-white/90">
-              Constantly learning and adapting to new technologies to build better solutions.
+            <p className="text-sm sm:text-base md:text-lg text-white/90">
+              <ScrollReveal delay={0.15}>
+                Constantly learning and adapting to new technologies to build better solutions.
+              </ScrollReveal>
             </p>
           </motion.div>
         </div>
@@ -168,7 +175,7 @@ export const SkillsMarquee = memo(function SkillsMarquee() {
            the second set (which started at 0) is now at -100%.
            The animation loops back to 0 instantly, creating a seamless effect.
         */}
-        <div className="flex w-max min-w-full py-10 ">
+        <div className="flex w-full min-w-0 md:w-max md:min-w-full py-6 sm:py-10">
           {marqueeContent}
         </div>
       </div>

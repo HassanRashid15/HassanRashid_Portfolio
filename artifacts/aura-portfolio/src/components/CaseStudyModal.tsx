@@ -1,7 +1,11 @@
+
+import './CaseStudyModal.css';
+import { useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { useScrollContext } from "@/components/SmoothScrollProvider";
 
 interface CaseStudy {
   overview: {
@@ -33,10 +37,41 @@ interface CaseStudyModalProps {
 }
 
 export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseStudy, logo, resultScreenshots }: CaseStudyModalProps) {
+  const { lenis } = useScrollContext();
+
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const scrollY = lenis ? lenis.scroll : window.scrollY;
+    document.documentElement.classList.add("modal-open");
+    document.body.classList.add("modal-open");
+    lenis?.stop();
+
+    return () => {
+      document.documentElement.classList.remove("modal-open");
+      document.body.classList.remove("modal-open");
+      if (lenis) {
+        lenis.start();
+        lenis.scrollTo(scrollY, { immediate: true });
+      } else {
+        window.scrollTo(0, scrollY);
+      }
+    };
+  }, [open, lenis]);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[85vh] gap-0 flex flex-col border-border border-white/10 p-0 bg-white/5 backdrop-blur-xl" onPointerDownOutside={(e) => e.preventDefault()}>
-        <div className="overflow-y-auto pr-6 py-6 flex-1 modal-content-scroll pt-24 pl-0">
+      <DialogContent
+        data-lenis-prevent
+        className="flex max-h-[85vh] w-[calc(100vw-1rem)] max-w-3xl flex-col gap-0 overflow-hidden border-border border-white/10 bg-white/5 p-0 backdrop-blur-xl max-md:max-h-[92dvh] sm:w-full"
+        onPointerDownOutside={(e) => e.preventDefault()}
+      >
+        <div
+          className="modal-content-scroll min-h-0 flex-1 overflow-y-auto overscroll-y-contain py-6 pl-0 pr-4 pt-24 sm:pr-6"
+          data-lenis-prevent
+          data-lenis-prevent-wheel
+          onWheel={(e) => e.stopPropagation()}
+        >
           <DialogHeader>
             <div className="flex items-center gap-1 text-left">
               {logo && (
@@ -52,15 +87,15 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
           </DialogHeader>
 
           <Tabs defaultValue="overview" className="mt-0 pl-6">
-            <TabsList className="w-full justify-start gap-1 bg-white/10 backdrop-blur-sm p-1 border border-white/20 text-white font-normal">
-              <TabsTrigger value="overview" className="data-[state=active]:bg-background">Overview</TabsTrigger>
-              <TabsTrigger value="challenge" className="data-[state=active]:bg-background">Challenge</TabsTrigger>
-              <TabsTrigger value="solution" className="data-[state=active]:bg-background">Solution</TabsTrigger>
-              <TabsTrigger value="process" className="data-[state=active]:bg-background">Process</TabsTrigger>
-              <TabsTrigger value="results" className="data-[state=active]:bg-background">Results</TabsTrigger>
-              <TabsTrigger value="technical" className="data-[state=active]:bg-background">Technical</TabsTrigger>
+            <TabsList className="w-full justify-start gap-1 bg-white/5 backdrop-blur-sm p-1 border border-white/10 text-white font-normal">
+              <TabsTrigger value="overview" className="data-[state=active]:bg-[var(--text-gradient)] hover:bg-gradient-to-r hover:from-white/15 hover:via-white/10 hover:to-white/15 transition-colors">Overview</TabsTrigger>
+              <TabsTrigger value="challenge" className="data-[state=active]:bg-[var(--text-gradient)] hover:bg-gradient-to-r hover:from-white/15 hover:via-white/10 hover:to-white/15 transition-colors">Challenge</TabsTrigger>
+              <TabsTrigger value="solution" className="data-[state=active]:bg-[var(--text-gradient)] hover:bg-gradient-to-r hover:from-white/15 hover:via-white/10 hover:to-white/15 transition-colors">Solution</TabsTrigger>
+              <TabsTrigger value="process" className="data-[state=active]:bg-[var(--text-gradient)] hover:bg-gradient-to-r hover:from-white/15 hover:via-white/10 hover:to-white/15 transition-colors">Process</TabsTrigger>
+              <TabsTrigger value="results" className="data-[state=active]:bg-[var(--text-gradient)] hover:bg-gradient-to-r hover:from-white/15 hover:via-white/10 hover:to-white/15 transition-colors">Results</TabsTrigger>
+              <TabsTrigger value="technical" className="data-[state=active]:bg-[var(--text-gradient)] hover:bg-gradient-to-r hover:from-white/15 hover:via-white/10 hover:to-white/15 transition-colors">Technical</TabsTrigger>
               {caseStudy.painPoints && (
-                <TabsTrigger value="painPoints" className="data-[state=active]:bg-background">Pain Points</TabsTrigger>
+                <TabsTrigger value="painPoints" className="data-[state=active]:bg-[var(--text-gradient)] hover:bg-gradient-to-r hover:from-white/15 hover:via-white/10 hover:to-white/15 transition-colors">Pain Points</TabsTrigger>
               )}
             </TabsList>
 
@@ -137,11 +172,11 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
           </Tabs>
         </div>
 
-        <DialogFooter className="p-6 border-t bg-muted/20">
-          <Button className="w-full" asChild>
+        <DialogFooter className="shrink-0 border-t bg-muted/20 p-4 sm:p-6">
+          <Button className="w-full button--calypso" asChild>
             <a href={`/project-detail?id=${id}`}>
               View Detail
-              <ArrowRight className="ml-2 w-4 h-4" />
+              <ArrowRight className="ml-2 w-4 h-4 arrow-icon" />
             </a>
           </Button>
         </DialogFooter>

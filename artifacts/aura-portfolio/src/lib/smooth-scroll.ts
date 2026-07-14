@@ -49,3 +49,21 @@ export const handleSmoothScrollWithRouter = (e: React.MouseEvent<HTMLAnchorEleme
     }
   }
 };
+
+export const smoothScrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+let _pendingScrollToTop = false;
+
+export const markPendingScrollToTop = () => {
+  _pendingScrollToTop = true;
+};
+
+export const consumePendingScrollToTop = (): boolean => {
+  if (_pendingScrollToTop) {
+    _pendingScrollToTop = false;
+    return true;
+  }
+  return false;
+};

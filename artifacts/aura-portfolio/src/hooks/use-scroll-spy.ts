@@ -1,4 +1,4 @@
-import { useLocation } from "wouter";
+import { useLocation } from 'wouter';
 import { useState, useEffect, useCallback, useRef } from "react";
 
 /**
@@ -6,7 +6,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
  * Pass section ids in page order. Caller should pass a stable `sectionIds` array (e.g. module-level const).
  */
 export function useScrollSpy(sectionIds: readonly string[], headerOffsetPx = 96) {
-  const [pathname] = useLocation();
+  const [location] = useLocation();
   const [activeId, setActiveId] = useState<string | null>(null);
   const idsRef = useRef(sectionIds);
   idsRef.current = sectionIds;
@@ -14,7 +14,7 @@ export function useScrollSpy(sectionIds: readonly string[], headerOffsetPx = 96)
 
   const compute = useCallback(() => {
     if (typeof window === "undefined") return;
-    if (pathname !== "/") {
+    if (location !== "/") {
       setActiveId(null);
       return;
     }
@@ -28,10 +28,10 @@ export function useScrollSpy(sectionIds: readonly string[], headerOffsetPx = 96)
       if (top <= y) current = id;
     }
     setActiveId((prev) => (prev === current ? prev : current));
-  }, [pathname, headerOffsetPx]);
+  }, [location, headerOffsetPx]);
 
   useEffect(() => {
-    if (pathname !== "/") {
+    if (location !== "/") {
       setActiveId(null);
       return;
     }
@@ -54,7 +54,7 @@ export function useScrollSpy(sectionIds: readonly string[], headerOffsetPx = 96)
       delayed.forEach(clearTimeout);
       if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
     };
-  }, [pathname, compute]);
+  }, [location, compute]);
 
   return activeId;
 }

@@ -1,26 +1,38 @@
+import React, { useEffect, useState, Suspense, useRef } from 'react';
+import './ServicesAndMetrics.css';
+import { useInViewOnce } from '@/hooks/use-in-view-once';
 
-import React, { useEffect, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { ScrollFloatText } from '@/components/ScrollFloatText';
-import { ScrollReveal } from '@/components/ScrollReveal';
-import BorderGlow from '@/components/BorderGlow';
-import { 
-  FaShieldAlt, 
-  FaCheckCircle, 
-  FaReact, 
-  FaMobileAlt,
-  FaBriefcase,
-  FaUsers,
-  FaUser,
-  FaBuilding,
-  FaCheck
-} from 'react-icons/fa';
+const ScrollFloatText = React.lazy(() => import('@/components/ScrollFloatText').then(mod => ({ default: mod.ScrollFloatText })));
+
+const ScrollReveal = React.lazy(() => import('@/components/ScrollReveal').then(mod => ({ default: mod.ScrollReveal })));
+
+const ScrollRevealBlock = React.lazy(() => import('@/components/ScrollReveal').then(mod => ({ default: mod.ScrollRevealBlock })));
+
+const BorderGlow = React.lazy(() => import('@/components/BorderGlow').then(mod => ({ default: mod.default })));
+import {
+  Shield,
+  CheckCircle,
+  Code2,
+  Smartphone,
+  Briefcase,
+  Users,
+  User,
+  Building2,
+  Check,
+  type LucideIcon,
+} from 'lucide-react';
 import servicesMetricsData from '@/data/services.json';
-import { AnimatedLines } from '@/components/AnimatedLines';
 
-const iconMap: Record<string, React.ComponentType<{ size?: number; style?: React.CSSProperties; className?: string }>> = {
-  FaShieldAlt, FaCheckCircle, FaReact, FaMobileAlt,
-  FaBriefcase, FaUsers, FaUser, FaBuilding, FaCheck,
+const iconMap: Record<string, LucideIcon> = {
+  FaShieldAlt: Shield,
+  FaCheckCircle: CheckCircle,
+  FaReact: Code2,
+  FaMobileAlt: Smartphone,
+  FaBriefcase: Briefcase,
+  FaUsers: Users,
+  FaUser: User,
+  FaBuilding: Building2,
+  FaCheck: Check,
 };
 
 function parseMetricValue(value: string): { num: number; suffix: string } {
@@ -63,13 +75,11 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, technolog
   const delay = index * 0.12;
 
   return (
-    <motion.div
-      className="h-full flex flex-col"
-      initial={{ opacity: 0, y: 40 }}
-      animate={isGridInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+    <div
+      className={`h-full flex flex-col fm-motion ${isGridInView ? 'fm-motion--in' : ''}`}
+      style={{ animationDelay: `${delay}s` }}
     >
-      <motion.div whileHover={{ scale: 1.05, transition: { duration: 0.3 } }}>
+      <div className="h-full group fm-hover transition-transform duration-300 hover:scale-105">
         <BorderGlow
           edgeSensitivity={0}
           glowColor="120 100 40"
@@ -79,45 +89,52 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, technolog
           glowIntensity={0.8}
           coneSpread={25}
           animated={false}
-          colors={['#10b981', '#059669', '#047857']}
+          colors={[color, `${color}80`, `${color}40`]}
           className="h-full flex flex-col"
         >
-          <div className="p-6 flex-1 flex flex-col">
-            {IconComponent && (
-              <motion.div
-                className="mb-4"
-                initial={{ opacity: 0, scale: 0.7 }}
-                animate={isGridInView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ duration: 0.5, delay: delay + 0.2 }}
+          <div className="p-5 flex-1 flex flex-col justify-between">
+            <div className="flex-1 flex flex-col">
+              {IconComponent && (
+                <div
+                  className={`mb-1 fm-motion ${isGridInView ? 'fm-motion--in' : ''}`}
+                  style={{ animationDelay: `${delay + 0.2}s` }}
+                >
+                  <IconComponent size={32} style={{ color }} />
+                </div>
+              )}
+              <h3 className="text-xl font-bold text-white mb-3 mt-3">
+                <ScrollFloatText text={title} />
+              </h3>
+              <div className="h-1 w-8 rounded-full mb-2 transition-all duration-300 group-hover:w-12" style={{ backgroundColor: color }} />
+              <ScrollRevealBlock
+                delay={0.15}
+                className="text-gray-300 text-sm mb-2 flex-grow leading-relaxed"
               >
-                <IconComponent size={32} style={{ color }} />
-              </motion.div>
-            )}
-            <h3 className="text-xl font-bold text-white mb-2 mt-4">
-              <ScrollFloatText text={title} />
-            </h3>
-            <div className="h-1 w-12 rounded-full mb-2 transition-all duration-300 hover:w-16" style={{ backgroundColor: '#10b981' }} />
-            <p className="text-gray-300 text-sm mb-4">{description}</p>
+                {description}
+              </ScrollRevealBlock>
+            </div>
             {technologies && (
               <div className="flex flex-wrap gap-1.5 mt-3">
                 {technologies.split(', ').map((tech, i) => (
-                  <motion.span
+                  <span
                     key={i}
-                    className="px-2 py-1 text-xs font-medium rounded-full border"
-                    style={{ backgroundColor: '#10b98120', borderColor: '#10b98140', color: '#10b981' }}
-                    initial={{ opacity: 0, scale: 0.85 }}
-                    animate={isGridInView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ duration: 0.3, delay: delay + 0.3 + i * 0.04 }}
+                    className={`px-2 py-1 text-xs font-medium rounded-full border fm-motion ${isGridInView ? 'fm-motion--in' : ''}`}
+                    style={{
+                      backgroundColor: `${color}20`,
+                      borderColor: `${color}40`,
+                      color,
+                      animationDelay: `${delay + 0.3 + i * 0.04}s`,
+                    }}
                   >
                     {tech}
-                  </motion.span>
+                  </span>
                 ))}
               </div>
             )}
           </div>
         </BorderGlow>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 };
 
@@ -138,67 +155,77 @@ const Metric: React.FC<MetricProps> = ({ value, label, color, icon, index, isGri
   const delay = index * 0.15;
 
   return (
-    <motion.div
-      className="flex items-center justify-between p-6 rounded-xl shadow-lg overflow-hidden backdrop-filter backdrop-blur-sm bg-white/[0.05] group"
-      initial={{ opacity: 0, y: 30 }}
-      animate={isGridInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+    <div
+      className={`h-full fm-motion ${isGridInView ? 'fm-motion--in' : ''}`}
+      style={{ animationDelay: `${delay}s` }}
     >
-      <div>
-        <motion.p
-          className="text-3xl font-bold mb-2 tabular-nums"
-          style={{ color }}
-          initial={{ opacity: 0 }}
-          animate={isGridInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.4, delay: delay + 0.1 }}
+      <div className="fm-hover transition-transform duration-300 hover:scale-105">
+        <BorderGlow
+          edgeSensitivity={0}
+          glowColor="120 100 40"
+          backgroundColor="#120F17"
+          borderRadius={12}
+          glowRadius={20}
+          glowIntensity={0.8}
+          coneSpread={25}
+          animated={false}
+          colors={[color, `${color}80`, `${color}40`]}
+          className="h-full"
         >
-          {displayValue}
-        </motion.p>
-        <motion.p
-          className="text-gray-300 text-md mb-2"
-          initial={{ opacity: 0 }}
-          animate={isGridInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.4, delay: delay + 0.2 }}
-        >
-          {label}
-        </motion.p>
+          <div className="flex h-full flex-col justify-between p-6">
+            {/* Top row: label + icon */}
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <p className="text-sm font-medium text-gray-300">
+                <ScrollReveal delay={0.25}>{label}</ScrollReveal>
+              </p>
+              {IconComponent && (
+                <div
+                  className={`ml-2 flex justify-center fm-motion ${isGridInView ? 'fm-motion--in' : ''}`}
+                  style={{ animationDelay: `${delay + 0.15}s` }}
+                >
+                  <IconComponent size={20} style={{ color }} />
+                </div>
+              )}
+            </div>
+
+            {/* Main value */}
+            <div className="mt-auto">
+              <p
+                className={`text-3xl font-bold tabular-nums fm-motion ${isGridInView ? 'fm-motion--in' : ''}`}
+                style={{ color, animationDelay: `${delay + 0.1}s` }}
+              >
+                {displayValue}
+              </p>
+            </div>
+          </div>
+        </BorderGlow>
       </div>
-      {IconComponent && (
-        <motion.div
-          className="ml-4 flex justify-center"
-          initial={{ opacity: 0, scale: 0.6, rotate: -15 }}
-          animate={isGridInView ? { opacity: 1, scale: 1, rotate: 0 } : {}}
-          transition={{ duration: 0.5, delay: delay + 0.15, type: 'spring', stiffness: 200 }}
-        >
-          <IconComponent size={32} style={{ color }} />
-        </motion.div>
-      )}
-    </motion.div>
+    </div>
   );
 };
 
 export const ServicesAndMetrics: React.FC = () => {
   const { services, metrics } = servicesMetricsData;
 
-  const servicesGridRef = React.useRef(null);
-  const metricsGridRef = React.useRef(null);
-  const isServicesInView = useInView(servicesGridRef, { once: false, amount: 0.1 });
-  const isMetricsInView = useInView(metricsGridRef, { once: false, amount: 0.1 });
+  const servicesGridRef = useRef<HTMLDivElement>(null);
+  const metricsGridRef = useRef<HTMLDivElement>(null);
+  const isServicesInView = useInViewOnce(servicesGridRef, { amount: 0.1 });
+  const isMetricsInView = useInViewOnce(metricsGridRef, { amount: 0.1 });
 
   return (
     <section className="py-24 relative overflow-hidden">
-      <AnimatedLines variant="services" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-50"
+        style={{
+          background:
+            'radial-gradient(900px 300px at 20% 20%, rgba(16,185,129,0.14), transparent 65%), radial-gradient(800px 280px at 80% 75%, rgba(16,185,129,0.12), transparent 68%)',
+        }}
+      />
       <div className="max-w-7xl mx-auto px-4 relative z-10">
 
-        {/* Services Section */}
         <div className="mb-20">
-          <motion.div
-            className="text-start mb-12 flex flex-col justify-center items-start"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          <div className="text-start mb-12 flex flex-col justify-center items-start animate-fade-in [animation-fill-mode:forwards]">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white flex flex-wrap items-center gap-x-2">
               <ScrollFloatText
                 segments={[
@@ -208,39 +235,34 @@ export const ServicesAndMetrics: React.FC = () => {
                 ]}
               />
             </h2>
-            <p className="text-white/90 text-xl max-w-2xl">
+            <p className="text-white/90 text-xl max-w-2xl mt-2">
               <ScrollReveal delay={0.15}>
                 Comprehensive solutions tailored to transform your business challenges into opportunities
               </ScrollReveal>
             </p>
-          </motion.div>
+          </div>
 
-          <div ref={servicesGridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <div ref={servicesGridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
             {services.map((service, i) => (
-              <div key={service.title} className="h-full flex flex-col">
-                <ServiceCard
-                  title={service.title}
-                  description={service.description}
-                  technologies={service.technologies}
-                  color={service.color}
-                  icon={service.icon}
-                  index={i}
-                  isGridInView={isServicesInView}
-                />
-              </div>
+              <ScrollReveal key={service.title} delay={0.1 + i * 0.1}>
+                <div className="h-full flex flex-col">
+                  <ServiceCard
+                    title={service.title}
+                    description={service.description}
+                    technologies={service.technologies}
+                    color={service.color}
+                    icon={service.icon}
+                    index={i}
+                    isGridInView={isServicesInView}
+                  />
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
 
-        {/* Metrics Section */}
         <div>
-          <motion.div
-            className="text-center mb-12"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          <div className="text-center mb-12 animate-fade-in [animation-fill-mode:forwards]">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white flex flex-wrap items-start gap-x-2">
               <ScrollFloatText
                 segments={[
@@ -250,24 +272,27 @@ export const ServicesAndMetrics: React.FC = () => {
                 ]}
               />
             </h2>
-            <p className="text-white/90 max-w-2xl text-xl">
+            <p className="text-white/90 max-w-2xl text-xl text-start">
               <ScrollReveal delay={0.15}>
                 Quantifiable results that demonstrate expertise and impact
               </ScrollReveal>
             </p>
-          </motion.div>
+          </div>
 
-          <div ref={metricsGridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div ref={metricsGridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
             {metrics.map((metric, i) => (
-              <Metric
-                key={metric.label}
-                value={metric.value}
-                label={metric.label}
-                color={metric.color}
-                icon={metric.icon}
-                index={i}
-                isGridInView={isMetricsInView}
-              />
+              <ScrollReveal key={metric.label} delay={0.1 + i * 0.1}>
+                <div className="h-full flex flex-col">
+                  <Metric 
+                    value={metric.value}
+                    label={metric.label}
+                    color={metric.color}
+                    icon={metric.icon}
+                    index={i}
+                    isGridInView={isMetricsInView}
+                  />
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
