@@ -1,0 +1,58 @@
+{
+  "services": [
+    {
+      "title": "Frontend Development",
+      "description": "Creating responsive, user-friendly, and visually polished web interfaces",
+      "technologies": "HTML, CSS, JavaScript, React, Next.js, Tailwind CSS",
+      "color": "#3B82F6",
+      "icon": "FaShieldAlt"
+    },
+    {
+      "title": "UI Web Design",
+      "description": "Designing modern layouts with strong focus on usability and clean visuals",
+      "technologies": "Figma, Bootstrap, CSS Animations, Responsive Design",
+      "color": "#8B5CF6",
+      "icon": "FaCheckCircle"
+    },
+    {
+      "title": "React & Component-Based Development",
+      "description": "Building reusable components and scalable frontend architectures",
+      "technologies": "React, JSX, Props, State, Hooks",
+      "color": "#10B981",
+      "icon": "FaReact"
+    },
+    {
+      "title": "Mobile App UI Development",
+      "description": "Building clean, responsive, and user-friendly mobile app interfaces",
+      "technologies": "Expo, UI Components, Firebase (Basic)",
+      "color": "#F59E0B",
+      "icon": "FaMobileAlt"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "4+",
+      "label": "Enterprise Projects",
+      "color": "#3B82F6",
+      "icon": "FaBriefcase"
+    },
+    {
+      "value": "2",
+      "label": "Companies Worked With",
+      "color": "#8B5CF6",
+      "icon": "FaBuilding"
+    },
+    {
+      "value": "1.5+",
+      "label": "Years Working With Teams",
+      "color": "#10B981",
+      "icon": "FaUser"
+    },
+    {
+      "value": "100%",
+      "label": "Project Success Rate",
+      "color": "#F59E0B",
+      "icon": "FaCheck"
+    }
+  ]
+}
