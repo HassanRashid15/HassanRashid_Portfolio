@@ -1,3 +1,4 @@
+import React from 'react';
 import './About.css';
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState, Suspense } from "react";

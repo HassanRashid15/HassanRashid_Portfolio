@@ -5,7 +5,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { useScrollContext } from "@/components/SmoothScrollProvider";
 
 interface CaseStudy {
   overview: {
@@ -37,27 +36,19 @@ interface CaseStudyModalProps {
 }
 
 export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseStudy, logo, resultScreenshots }: CaseStudyModalProps) {
-  const { lenis } = useScrollContext();
-
   useEffect(() => {
     if (!open) return undefined;
 
-    const scrollY = lenis ? lenis.scroll : window.scrollY;
+    const scrollY = window.scrollY;
     document.documentElement.classList.add("modal-open");
     document.body.classList.add("modal-open");
-    lenis?.stop();
 
     return () => {
       document.documentElement.classList.remove("modal-open");
       document.body.classList.remove("modal-open");
-      if (lenis) {
-        lenis.start();
-        lenis.scrollTo(scrollY, { immediate: true });
-      } else {
-        window.scrollTo(0, scrollY);
-      }
+      window.scrollTo(0, scrollY);
     };
-  }, [open, lenis]);
+  }, [open]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
