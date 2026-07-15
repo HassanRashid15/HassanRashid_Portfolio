@@ -31,11 +31,11 @@ const skills = [
 
 function SkillCard({ name, icon }: { name: string; icon: string }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 w-28 h-28 sm:w-36 sm:h-36 border border-white/10 rounded-2xl backdrop-blur-sm bg-white/[0.04] hover:bg-white/[0.08] group cursor-pointer transition-all duration-300 hover:scale-105 hover:border-white/20 shadow-lg">
-      <div className="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100">
+    <div className="flex flex-col items-center justify-center gap-3 w-28 h-28 sm:w-36 sm:h-36 border border-white/10 rounded-2xl backdrop-blur-sm bg-white/[0.04] hover:bg-white/[0.08] group/card cursor-pointer transition-all duration-300 hover:scale-105 hover:border-white/20 shadow-lg">
+      <div className="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center grayscale group-hover/card:grayscale-0 transition-all duration-300 opacity-70 group-hover/card:opacity-100">
         <img src={icon} alt={name} className="w-full h-full object-contain" loading="lazy" />
       </div>
-      <span className="text-xs font-medium text-white/70 group-hover:text-white transition-colors text-center px-1 leading-tight">
+      <span className="text-xs font-medium text-white/70 group-hover/card:text-white transition-colors text-center px-1 leading-tight">
         {name}
       </span>
     </div>
