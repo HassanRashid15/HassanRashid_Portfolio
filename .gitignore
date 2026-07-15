@@ -1,10 +1,5 @@
 # See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
-# Next.js
-.next/
-out/
-build/
-
 # compiled output
 dist
 tmp
@@ -14,7 +9,7 @@ out-tsc
 .expo-shared
 
 # dependencies
-node_modules/
+node_modules
 
 # IDEs and editors
 /.idea
@@ -52,7 +47,3 @@ Thumbs.db
 # Replit
 .cache/
 .local/
-
-# Environment
-.env*
-!.env.example
