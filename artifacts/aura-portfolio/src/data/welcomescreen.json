@@ -1,0 +1,104 @@
+{
+  "settings": {
+    "localStorageKey": "welcomeScreenShown",
+    "animationDuration": {
+      "languageChange": 0.8,
+      "languageDelay": 1.5,
+      "buttonDelay": 2500,
+      "dismissDuration": 1.5
+    },
+    "classes": {
+      "active": "welcome-screen-active",
+      "hidden": "welcome-screen-hidden"
+    },
+    "defaultLanguage": "ar"
+  },
+  "languages": [
+    {
+      "text": "Hello",
+      "lang": "English",
+      "code": "en"
+    },
+    {
+      "text": "Bom dia",
+      "lang": "Portuguese",
+      "code": "pt"
+    },
+    {
+      "text": "Buenos días",
+      "lang": "Spanish",
+      "code": "es"
+    },
+    {
+      "text": "Bonjour",
+      "lang": "French",
+      "code": "fr"
+    },
+    {
+      "text": "Buongiorno",
+      "lang": "Italian",
+      "code": "it"
+    },
+    {
+      "text": "Namaste",
+      "lang": "Hindi",
+      "code": "hi"
+    },
+    {
+      "text": "Assalam o Alaikum",
+      "transliteration": "Assalam o Alaikum",
+      "lang": "Arabic",
+      "code": "ar",
+      "default": true
+    },
+    {
+      "text": "Guten Tag",
+      "lang": "German",
+      "code": "de"
+    },
+    {
+      "text": "God dag",
+      "lang": "Swedish",
+      "code": "sv"
+    },
+    {
+      "text": "Zdravstvuyte",
+      "lang": "Russian",
+      "code": "ru"
+    },
+    {
+      "text": "您好",
+      "transliteration": "Nín hǎo",
+      "lang": "Chinese (Mandarin)",
+      "code": "zh"
+    },
+    {
+      "text": "Goedendag",
+      "lang": "Dutch",
+      "code": "nl"
+    }
+  ],
+  "texts": {
+    "continueButton": "Continue",
+    "welcomeMessage": "Welcome"
+  },
+  "styles": {
+    "helloFontSize": {
+      "desktop": "5rem",
+      "tablet": "3.5rem",
+      "mobile": "2.5rem"
+    },
+    "containerHeight": {
+      "desktop": "140px",
+      "tablet": "100px",
+      "mobile": "80px"
+    },
+    "colors": {
+      "primary": "var(--primary-color)",
+      "primaryHover": "var(--primary-color-hover)",
+      "text": "var(--text-color)",
+      "textSecondary": "var(--text-secondary)",
+      "buttonShadow": "rgba(18, 183, 106, 0.3)"
+    }
+  }
+}

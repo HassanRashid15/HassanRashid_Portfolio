@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Aura Portfolio"
+version = "1.0.0"
+id = "artifacts/aura-portfolio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19890
+
+[services.development]
+run = "pnpm --filter @workspace/aura-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/aura-portfolio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/aura-portfolio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19890"
+BASE_PATH = "/"
