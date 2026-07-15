@@ -16,6 +16,13 @@ const QRPage = lazy(() => import("@/pages/qr"));
 const DemoPage = lazy(() => import("@/pages/demo"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
+const HomePage = () => <HomeContent />;
+const ProjectsRoute = () => <ProjectsPage />;
+const ProjectDetailRoute = () => <ProjectDetailPage />;
+const QRRoute = () => <QRPage />;
+const DemoRoute = () => <DemoPage />;
+const NotFoundRoute = () => <NotFound />;
+
 const queryClient = new QueryClient();
 
 function LoadingFallback() {
@@ -37,12 +44,12 @@ function Router() {
   return (
     <Suspense fallback={<LoadingFallback />}>
       <Switch>
-        <Route path="/" component={() => <HomeContent />} />
-        <Route path="/projects" component={() => <ProjectsPage />} />
-        <Route path="/project-detail" component={() => <ProjectDetailPage />} />
-        <Route path="/qr" component={() => <QRPage />} />
-        <Route path="/demo" component={() => <DemoPage />} />
-        <Route component={() => <NotFound />} />
+        <Route path="/" component={HomePage} />
+        <Route path="/projects" component={ProjectsRoute} />
+        <Route path="/project-detail" component={ProjectDetailRoute} />
+        <Route path="/qr" component={QRRoute} />
+        <Route path="/demo" component={DemoRoute} />
+        <Route component={NotFoundRoute} />
       </Switch>
     </Suspense>
   );
