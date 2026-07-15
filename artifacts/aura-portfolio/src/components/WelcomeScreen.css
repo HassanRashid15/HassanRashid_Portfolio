@@ -1,4 +1,4 @@
-/* Hide scrollbar when welcome screen is visible */
+/* ── Scroll lock ── */
 body.welcome-screen-active,
 html.welcome-screen-active {
   overflow: hidden !important;
@@ -13,11 +13,12 @@ html.welcome-screen-active::-webkit-scrollbar {
   height: 0 !important;
 }
 
-/* iPhone-style Welcome Screen */
+/* ── Hidden state ── */
 .welcome-screen-hidden .welcome-screen {
   display: none !important;
 }
 
+/* ── Base overlay ── */
 .welcome-screen {
   position: fixed;
   top: 0;
@@ -31,23 +32,24 @@ html.welcome-screen-active::-webkit-scrollbar {
   opacity: 1;
   transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
+  /* Frosted glass overlay — portfolio content shows through */
+  background: rgba(8, 8, 8, 0.82);
+  backdrop-filter: blur(24px) saturate(0.7);
+  -webkit-backdrop-filter: blur(24px) saturate(0.7);
 }
 
-.welcome-screen.dark {
-  background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
-}
-
+/* ── Subtle radial glow ── */
 .welcome-screen::before {
   content: '';
   position: absolute;
-  width: 150%;
-  height: 150%;
+  width: 60%;
+  height: 60%;
   background: radial-gradient(
     circle at center,
     var(--primary-color, #12b76a) 0%,
     transparent 70%
   );
-  opacity: 0.05;
+  opacity: 0.06;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -55,22 +57,12 @@ html.welcome-screen-active::-webkit-scrollbar {
   animation: bg-pulse 8s infinite alternate ease-in-out;
 }
 
-.welcome-screen.dark::before {
-  opacity: 0.1;
-}
-
 @keyframes bg-pulse {
-  0% {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 0.05;
-  }
-
-  100% {
-    transform: translate(-50%, -50%) scale(1.2);
-    opacity: 0.08;
-  }
+  0%   { transform: translate(-50%, -50%) scale(1);   opacity: 0.06; }
+  100% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.10; }
 }
 
+/* ── Content wrapper ── */
 .welcome-content {
   text-align: center;
   width: 100%;
@@ -81,111 +73,35 @@ html.welcome-screen-active::-webkit-scrollbar {
   align-items: center;
   justify-content: center;
   z-index: 1;
-  perspective: 1000px;
 }
 
+/* ── Hello text container ── */
 .welcome-hello-container {
-  height: 160px;
+  min-height: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  margin: 0px;
+  margin-bottom: 2.5rem;
 }
 
-.welcome-hello-wrapper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
+/* ── Hello text element ── */
 .welcome-hello {
   font-size: 6rem;
   font-weight: 700;
   color: #fff;
   letter-spacing: -0.03em;
   font-family: inherit;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  white-space: nowrap;
-  opacity: 1;
-  will-change: opacity, transform, filter;
-  filter: blur(0px);
+  width: 100%;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: opacity, filter;
 }
 
-.welcome-hello-cycle {
-  animation: welcome-word-in 2.8s ease-in-out forwards;
-}
-
-@keyframes welcome-word-in {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) translateY(24px) scale(0.92);
-    filter: blur(10px);
-  }
-  18%,
-  72% {
-    opacity: 1;
-    transform: translate(-50%, -50%) translateY(0) scale(1);
-    filter: blur(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) translateY(-16px) scale(1.04);
-    filter: blur(8px);
-  }
-}
-
-.welcome-continue-btn--ready {
-  animation: welcome-btn-in 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-@keyframes welcome-btn-in {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.welcome-screen--exit {
-  animation: welcome-screen-out 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-.welcome-screen--exit .welcome-content {
-  animation: welcome-content-out 0.7s ease-in forwards;
-}
-
-@keyframes welcome-screen-out {
-  to {
-    opacity: 0;
-    filter: blur(16px);
-    transform: scale(1.06);
-  }
-}
-
-@keyframes welcome-content-out {
-  to {
-    opacity: 0;
-    transform: scale(0.94);
-  }
-}
-
-.dark .welcome-hello {
-  color: #ffffff;
-}
-
+/* ── Continue button ── */
 .welcome-continue-btn {
-  padding: 0.4rem 5rem;
+  padding: 0.5rem 5rem;
   font-size: 1.2rem;
   font-weight: 600;
   color: white;
@@ -202,6 +118,15 @@ html.welcome-screen-active::-webkit-scrollbar {
   overflow: hidden;
 }
 
+.welcome-continue-btn--ready {
+  animation: welcome-btn-in 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes welcome-btn-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
 .welcome-continue-btn::after {
   content: '';
   position: absolute;
@@ -209,77 +134,47 @@ html.welcome-screen-active::-webkit-scrollbar {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
   transition: 0.5s;
 }
 
-.welcome-continue-btn:hover::after {
-  left: 100%;
-}
+.welcome-continue-btn:hover::after { left: 100%; }
 
 .welcome-continue-btn:hover {
-  background: var(--primary-color, #12b76a);
-  color: white;
   transform: translateY(-5px) scale(1.05);
   box-shadow: 0 15px 40px rgba(18, 183, 106, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.2);
   letter-spacing: 0.1em;
 }
 
-.welcome-continue-btn:active {
-  transform: translateY(-2px) scale(0.98);
+.welcome-continue-btn:active { transform: translateY(-2px) scale(0.98); }
+
+/* ── Exit animation ── */
+.welcome-screen--exit {
+  animation: welcome-screen-out 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
+.welcome-screen--exit .welcome-content {
+  animation: welcome-content-out 0.7s ease-in forwards;
+}
+
+@keyframes welcome-screen-out {
+  to { opacity: 0; filter: blur(16px); transform: scale(1.06); }
+}
+
+@keyframes welcome-content-out {
+  to { opacity: 0; transform: scale(0.94); }
+}
+
+/* ── Responsive ── */
 @media (max-width: 768px) {
-  .welcome-hello {
-    font-size: 3.5rem;
-  }
-
-  .welcome-hello-container {
-    height: 100px;
-    margin-bottom: 3rem;
-  }
-
-  .welcome-continue-btn {
-    padding: 0.7rem 3rem;
-    font-size: 1.1rem;
-  }
+  .welcome-hello { font-size: 3.5rem; }
+  .welcome-hello-container { min-height: 90px; margin-bottom: 2rem; }
+  .welcome-continue-btn { padding: 0.6rem 3rem; font-size: 1.1rem; }
 }
 
 @media (max-width: 480px) {
-  .welcome-hello {
-    font-size: 2.2rem;
-    gap: 0.05em;
-  }
-
-  .welcome-hello-container {
-    height: 80px;
-  }
-
-  .welcome-continue-btn {
-    padding: 0.6rem 2.5rem;
-    font-size: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .welcome-hello {
-    font-size: 2.5rem;
-  }
-
-  .welcome-hello-container {
-    height: 80px;
-    margin-bottom: 1.5rem;
-  }
-
-  .welcome-continue-btn {
-    padding: 0.5rem 2rem;
-    font-size: 0.95rem;
-    margin-top: 0.1rem;
-  }
+  .welcome-hello { font-size: 2.5rem; }
+  .welcome-hello-container { min-height: 70px; margin-bottom: 1.5rem; }
+  .welcome-continue-btn { padding: 0.5rem 2rem; font-size: 0.95rem; }
 }

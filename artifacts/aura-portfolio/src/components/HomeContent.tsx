@@ -17,9 +17,14 @@ const Testimonials = lazy(() => import("@/components/Testimonials").then(mod => 
 const Contact = lazy(() => import("@/components/Contact").then(mod => ({ default: mod.Contact })));
 
 export function HomeContent() {
-  const [showWelcomeScreen, setShowWelcomeScreen] = useState<boolean>(
-    () => !shouldSkipWelcomeScreen() && !isAuditBot()
-  );
+  const [showWelcomeScreen, setShowWelcomeScreen] = useState<boolean>(() => {
+    const show = !shouldSkipWelcomeScreen() && !isAuditBot();
+    if (show && typeof document !== 'undefined') {
+      document.documentElement.classList.add('welcome-screen-active');
+      document.body.classList.add('welcome-screen-active');
+    }
+    return show;
+  });
   const [showConstructionOverlay, setShowConstructionOverlay] = useState(false);
 
   const scrollToHash = useCallback(() => {
