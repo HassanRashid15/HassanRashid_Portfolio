@@ -17,7 +17,9 @@ const Testimonials = lazy(() => import("@/components/Testimonials").then(mod => 
 const Contact = lazy(() => import("@/components/Contact").then(mod => ({ default: mod.Contact })));
 
 export function HomeContent() {
-  const [showWelcomeScreen, setShowWelcomeScreen] = useState(false);
+  const [showWelcomeScreen, setShowWelcomeScreen] = useState<boolean>(
+    () => !shouldSkipWelcomeScreen() && !isAuditBot()
+  );
   const [showConstructionOverlay, setShowConstructionOverlay] = useState(false);
 
   const scrollToHash = useCallback(() => {

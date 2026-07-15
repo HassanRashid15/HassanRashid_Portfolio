@@ -9,6 +9,8 @@ import { BackToTop } from "@/components/BackToTop";
 import { CacheClearButton } from "@/components/CacheClearButton";
 import SplashCursorWrapper from "@/components/SplashCursorWrapper";
 
+const Chatbot = lazy(() => import("@/components/Chatbot"));
+
 const HomeContent = lazy(() => import("@/components/HomeContent").then(m => ({ default: m.HomeContent })));
 const ProjectsPage = lazy(() => import("@/pages/projects"));
 const ProjectDetailPage = lazy(() => import("@/pages/project-detail"));
@@ -67,6 +69,9 @@ function App() {
               <BackToTop />
               <CacheClearButton />
             </div>
+            <Suspense fallback={null}>
+              <Chatbot />
+            </Suspense>
           </WouterRouter>
           <Toaster />
           <Sonner />
