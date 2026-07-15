@@ -65,10 +65,10 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
   return (
     <div
       ref={chatbotWindowRef}
-      className={`fixed bottom-24 right-3 flex max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-[20px] border border-white/8 bg-[#0d0d0d] text-white shadow-[0_24px_64px_rgba(0,0,0,0.6)] transition-all duration-300 ease-out md:right-6 ${
+      className={`fixed bottom-24 right-3 flex flex-col overflow-hidden rounded-[20px] border border-white/8 bg-[#0d0d0d] text-white shadow-[0_24px_64px_rgba(0,0,0,0.6)] transition-all duration-300 ease-out md:right-6 w-[calc(100vw-1.5rem)] sm:w-[390px] ${
         isOpen ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-full opacity-0'
-      } ${hasModalOpen ? '' : 'z-50'} ${isExpanded ? 'h-[700px] w-[560px]' : 'h-[580px] w-[390px]'}`}
-      style={{ transform: 'translate3d(0,0,0)', backfaceVisibility: 'hidden' }}
+      } ${hasModalOpen ? '' : 'z-50'} ${isExpanded ? 'h-[700px]' : 'h-[580px]'}`}
+      style={{ willChange: 'transform', backfaceVisibility: 'hidden' }}
     >
       {/* Header */}
       <ChatbotHeader
