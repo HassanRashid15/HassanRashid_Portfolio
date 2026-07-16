@@ -179,13 +179,13 @@ html.welcome-screen-active::-webkit-scrollbar {
    Exit animation
    ============================================================ */
 .welcome-screen--exit {
-  animation: welcome-exit 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: welcome-exit 0.75s ease-in forwards;
+  pointer-events: none;
 }
 
 @keyframes welcome-exit {
-  0%   { opacity: 1; transform: scale(1); filter: blur(0px); }
-  60%  { opacity: 0.4; transform: scale(1.04); filter: blur(4px); }
-  100% { opacity: 0; transform: scale(1.08); filter: blur(12px); }
+  0%   { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* ============================================================

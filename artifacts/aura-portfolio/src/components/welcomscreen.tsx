@@ -42,20 +42,16 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
       if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))
         e.preventDefault();
     };
-    const prevOverflow = document.body.style.overflow;
-    const prevPosition = document.body.style.position;
-    document.body.style.overflow           = 'hidden';
-    document.body.style.position           = 'fixed';
-    document.body.style.width              = '100%';
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow            = 'hidden';
     document.documentElement.style.overflow = 'hidden';
     window.addEventListener('wheel',     prevent,     { passive: false });
     window.addEventListener('touchmove', prevent,     { passive: false });
     window.addEventListener('keydown',   preventKeys);
     return () => {
-      document.body.style.overflow            = prevOverflow;
-      document.body.style.position            = prevPosition;
-      document.body.style.width               = '';
-      document.documentElement.style.overflow  = '';
+      document.body.style.overflow            = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       window.removeEventListener('wheel',     prevent);
       window.removeEventListener('touchmove', prevent);
       window.removeEventListener('keydown',   preventKeys);
