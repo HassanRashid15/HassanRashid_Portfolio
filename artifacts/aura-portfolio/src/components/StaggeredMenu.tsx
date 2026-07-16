@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import type { gsap } from 'gsap';
 import { Github, Linkedin, Twitter, type LucideIcon } from 'lucide-react';
 import './StaggeredMenu.css';
@@ -75,6 +75,10 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   staggerDelay = 0.1,
   animationDuration = 0.6
 }) => {
+  const CONNECT_PHRASES = useMemo(() => ['Connect', "Let's talk", 'Find me', 'Say hello', 'Reach out'], []);
+  const [connectIdx, setConnectIdx] = useState(0);
+  const [connectVisible, setConnectVisible] = useState(true);
+
   const [isOpen, setIsOpen] = useState(false);
   const openRef = useRef(false);
   const busyRef = useRef(false);
@@ -84,6 +88,19 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   const [hoverLinePosition, setHoverLinePosition] = useState<number | null>(null);
   const [isHoverLineVisible, setIsHoverLineVisible] = useState(false);
   const [isScrolledToBottom, setIsScrolledToBottom] = useState(false);
+
+  // Cycle the bottom label while the menu is open
+  useEffect(() => {
+    if (!isOpen) { setConnectIdx(0); setConnectVisible(true); return; }
+    const cycle = setInterval(() => {
+      setConnectVisible(false);
+      setTimeout(() => {
+        setConnectIdx(i => (i + 1) % CONNECT_PHRASES.length);
+        setConnectVisible(true);
+      }, 280);
+    }, 2400);
+    return () => clearInterval(cycle);
+  }, [isOpen, CONNECT_PHRASES.length]);
   const { lenis } = useScrollContext();
   const lockedScrollY = useRef(0);
   
@@ -642,6 +659,11 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                 >
                   <span className="sm-panel-itemWrap">
                     <span className="sm-panel-itemLabel">{item.label}</span>
+                    {displayItemNumbering && (
+                      <span className="sm-panel-itemNum">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                    )}
                   </span>
                 </a>
               </li>
@@ -651,7 +673,16 @@ const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           {/* Social Links */}
           {displaySocials && socialItems.length > 0 && (
             <div className="sm-socials">
-              <h3 className="sm-socials-title">Connect</h3>
+              <h3
+                className="sm-socials-title"
+                style={{
+                  transition: 'opacity 0.28s ease, transform 0.28s ease',
+                  opacity: connectVisible ? 1 : 0,
+                  transform: connectVisible ? 'translateY(0)' : 'translateY(6px)',
+                }}
+              >
+                {CONNECT_PHRASES[connectIdx]}
+              </h3>
               <ul className="sm-socials-list">
                 {socialItems.map((social, index) => {
                   const Icon = getSocialIcon(social.label);
