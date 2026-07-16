@@ -6,6 +6,9 @@ import { logger } from "./lib/logger";
 
 const app: Express = express();
 
+// Trust Replit's reverse proxy so req.ip / X-Forwarded-For carries the real client IP
+app.set("trust proxy", true);
+
 app.use(
   pinoHttp({
     logger,

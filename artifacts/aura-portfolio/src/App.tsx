@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
+import { useVisitorTracking } from '@/hooks/useVisitorTracking';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -120,6 +121,7 @@ function Router() {
 }
 
 function App() {
+  useVisitorTracking();
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
