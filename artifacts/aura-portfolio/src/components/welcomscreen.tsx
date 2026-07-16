@@ -10,9 +10,9 @@ interface WelcomeScreenProps {
 }
 
 // Delay between each letter (ms)
-const LETTER_DELAY_MS = 70;
+const LETTER_DELAY_MS = 55;
 // How long one letter's blur-in transition takes (s)
-const LETTER_DURATION_S = 0.45;
+const LETTER_DURATION_S = 0.6;
 // How long the greeting is held fully visible before exiting (ms)
 const HOLD_MS = 900;
 // Exit fade duration (ms)
@@ -94,9 +94,9 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
     return clear;
   }, [langIndex, cycleKey, isVisible, runCycle]);
 
-  // Show button after 3 greetings
+  // Show button after 4 greetings
   useEffect(() => {
-    if (langIndex >= 3 && !showButton) setShowButton(true);
+    if (langIndex >= 4 && !showButton) setShowButton(true);
   }, [langIndex, showButton]);
 
   // ── Dismiss ───────────────────────────────────────────────────────────────
@@ -146,22 +146,6 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
               />
             </motion.div>
           </AnimatePresence>
-        </div>
-
-        {/* ── Progress dots ── */}
-        <div className="welcome-dots" aria-hidden="true">
-          {config.languages.map((_, i) => (
-            <motion.span
-              key={i}
-              className="welcome-dot"
-              animate={{
-                scale:           i === langIndex ? 1.2 : 0.7,
-                opacity:         i === langIndex ? 1 : i < langIndex ? 0.4 : 0.2,
-                backgroundColor: i === langIndex ? '#12b76a' : i < langIndex ? '#12b76a66' : '#ffffff22',
-              }}
-              transition={{ duration: 0.25 }}
-            />
-          ))}
         </div>
 
         {/* ── Continue button ── */}

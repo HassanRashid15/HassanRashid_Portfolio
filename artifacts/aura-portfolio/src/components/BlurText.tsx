@@ -45,9 +45,9 @@ const BlurTextAnimator: React.FC<BlurTextAnimatorProps> = ({
   rootMargin = '0px',
   animationFrom,
   animationTo,
-  easing = (t: number) => t,
+  easing = [0.25, 0.1, 0.25, 1],
   onAnimationComplete,
-  stepDuration = 0.38,
+  stepDuration = 0.55,
   autoPlay = false,
 }) => {
   const elements = animateBy === 'words' ? text.split(' ') : text.split('');
