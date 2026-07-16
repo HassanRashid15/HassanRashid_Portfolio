@@ -95,7 +95,7 @@ html.welcome-screen-active::-webkit-scrollbar {
 
 /* BlurText outputs a <p>; style the spans inside it */
 .welcome-hello {
-  font-size: clamp(2rem, 5.5vw, 4.5rem) !important;
+  font-size: clamp(2.5rem, 7.5vw, 6rem) !important;
   font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.035em;
