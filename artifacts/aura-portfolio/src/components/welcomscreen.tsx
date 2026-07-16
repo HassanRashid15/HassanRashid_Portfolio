@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { shouldSkipWelcomeScreen } from '@/lib/audit-detection';
-import BlurText from '@/components/BlurText';
+import BlurTextAnimator from '@/components/BlurText';
 import config from '@/data/welcomescreen.json';
 import './WelcomeScreen.css';
 
@@ -9,106 +9,100 @@ interface WelcomeScreenProps {
   onDismiss?: () => void;
 }
 
-// How long each greeting is fully visible before cycling to the next (ms)
-const HOLD_MS = 1000;
-// How long the blur-in animation runs per word (ms) — must match BlurText timing
-const ENTER_MS = 600;
-// Fade-out duration (ms)
-const EXIT_MS = 450;
-// Delay between words inside one greeting
-const WORD_DELAY = 140;
+// Delay between each letter (ms)
+const LETTER_DELAY_MS = 70;
+// How long one letter's blur-in transition takes (s)
+const LETTER_DURATION_S = 0.45;
+// How long the greeting is held fully visible before exiting (ms)
+const HOLD_MS = 900;
+// Exit fade duration (ms)
+const EXIT_MS = 380;
 
 const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
-  const [isVisible, setIsVisible] = useState(true);
-  const [isExiting, setIsExiting] = useState(false);
-  const [showButton, setShowButton] = useState(false);
-  const [langIndex, setLangIndex] = useState(0);
-  const [phase, setPhase] = useState<'entering' | 'visible' | 'exiting'>('entering');
-  const [wordsDone, setWordsDone] = useState(false);
+  const [isVisible, setIsVisible]     = useState(true);
+  const [isExiting, setIsExiting]     = useState(false);
+  const [showButton, setShowButton]   = useState(false);
+  const [langIndex, setLangIndex]     = useState(0);
+  const [cycleKey, setCycleKey]       = useState(0); // remounts BlurTextAnimator cleanly
+  const [wordExiting, setWordExiting] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const language = config.languages[langIndex] as { text: string; direction?: string };
-  const wordCount = language.text.trim().split(/\s+/).length;
-  // Total time for all words to animate in
-  const enterTotal = ENTER_MS + (wordCount - 1) * WORD_DELAY;
+  const clear = () => { if (timerRef.current) clearTimeout(timerRef.current); };
 
-  // ── Scroll lock ──────────────────────────────────────────────────────────
+  const language = config.languages[langIndex] as { text: string; direction?: string };
+  // Total time for all letters to animate in
+  const letterCount  = language.text.replace(/\s/g, '').length;
+  const enterTotalMs = (letterCount - 1) * LETTER_DELAY_MS + LETTER_DURATION_S * 1000 + 80;
+
+  // ── Scroll lock ───────────────────────────────────────────────────────────
   useEffect(() => {
     if (!isVisible) return;
-
-    const prevent = (e: Event) => e.preventDefault();
+    const prevent     = (e: Event) => e.preventDefault();
     const preventKeys = (e: KeyboardEvent) => {
-      const scrollKeys = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '];
-      if (scrollKeys.includes(e.key)) e.preventDefault();
+      if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))
+        e.preventDefault();
     };
-
-    // Hard-lock scroll
-    const prev = document.body.style.overflow;
-    const prevPos = document.body.style.position;
-    document.body.style.overflow = 'hidden';
-    document.body.style.position = 'fixed';
-    document.body.style.width = '100%';
+    const prevOverflow = document.body.style.overflow;
+    const prevPosition = document.body.style.position;
+    document.body.style.overflow           = 'hidden';
+    document.body.style.position           = 'fixed';
+    document.body.style.width              = '100%';
     document.documentElement.style.overflow = 'hidden';
-
-    window.addEventListener('wheel', prevent, { passive: false });
-    window.addEventListener('touchmove', prevent, { passive: false });
-    window.addEventListener('keydown', preventKeys);
-
+    window.addEventListener('wheel',     prevent,     { passive: false });
+    window.addEventListener('touchmove', prevent,     { passive: false });
+    window.addEventListener('keydown',   preventKeys);
     return () => {
-      document.body.style.overflow = prev;
-      document.body.style.position = prevPos;
-      document.body.style.width = '';
-      document.documentElement.style.overflow = '';
-      window.removeEventListener('wheel', prevent);
+      document.body.style.overflow            = prevOverflow;
+      document.body.style.position            = prevPosition;
+      document.body.style.width               = '';
+      document.documentElement.style.overflow  = '';
+      window.removeEventListener('wheel',     prevent);
       window.removeEventListener('touchmove', prevent);
-      window.removeEventListener('keydown', preventKeys);
+      window.removeEventListener('keydown',   preventKeys);
     };
   }, [isVisible]);
 
-  // ── Skip check ───────────────────────────────────────────────────────────
+  // ── Skip check ────────────────────────────────────────────────────────────
   useEffect(() => {
-    if (shouldSkipWelcomeScreen()) {
-      onDismiss?.();
-    }
+    if (shouldSkipWelcomeScreen()) onDismiss?.();
   }, [onDismiss]);
 
-  // ── Phase machine ─────────────────────────────────────────────────────────
+  // ── Cycle a greeting: enter → hold → exit → next ─────────────────────────
+  const runCycle = useCallback((idx: number, key: number) => {
+    const lang      = config.languages[idx] as { text: string; direction?: string };
+    const letters   = lang.text.replace(/\s/g, '').length;
+    const enterMs   = (letters - 1) * LETTER_DELAY_MS + LETTER_DURATION_S * 1000 + 80;
+
+    // hold after letters finish
+    timerRef.current = setTimeout(() => {
+      setWordExiting(true);
+      // exit animation
+      timerRef.current = setTimeout(() => {
+        const next = (idx + 1) % config.languages.length;
+        setWordExiting(false);
+        setLangIndex(next);
+        setCycleKey(key + 1);
+      }, EXIT_MS);
+    }, enterMs + HOLD_MS);
+  }, []);
+
+  // Start a cycle whenever langIndex / cycleKey change
   useEffect(() => {
     if (!isVisible) return;
+    clear();
+    runCycle(langIndex, cycleKey);
+    return clear;
+  }, [langIndex, cycleKey, isVisible, runCycle]);
 
-    if (phase === 'entering') {
-      // Wait for all words to animate in, then switch to visible (hold)
-      timerRef.current = setTimeout(() => {
-        setPhase('visible');
-        setWordsDone(true);
-      }, enterTotal + 80);
-    }
-
-    if (phase === 'visible') {
-      timerRef.current = setTimeout(() => setPhase('exiting'), HOLD_MS);
-    }
-
-    if (phase === 'exiting') {
-      timerRef.current = setTimeout(() => {
-        const next = (langIndex + 1) % config.languages.length;
-        setLangIndex(next);
-        setWordsDone(false);
-        setPhase('entering');
-      }, EXIT_MS + 80);
-    }
-
-    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [phase, isVisible, enterTotal, langIndex]);
-
-  // ── Show button after a few cycles ───────────────────────────────────────
+  // Show button after 3 greetings
   useEffect(() => {
     if (langIndex >= 3 && !showButton) setShowButton(true);
   }, [langIndex, showButton]);
 
   // ── Dismiss ───────────────────────────────────────────────────────────────
   const handleDismiss = useCallback(() => {
+    clear();
     setIsExiting(true);
-    if (timerRef.current) clearTimeout(timerRef.current);
     setTimeout(() => {
       setIsVisible(false);
       document.documentElement.classList.remove(config.settings.classes.active);
@@ -116,44 +110,37 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
       localStorage.setItem(config.settings.localStorageKey, 'true');
       document.documentElement.classList.add(config.settings.classes.hidden);
       onDismiss?.();
-    }, 900);
+    }, 800);
   }, [onDismiss]);
 
   if (!isVisible) return null;
 
   return (
-    <motion.div
+    <div
       id="welcome-screen"
       className={`welcome-screen dark ${isExiting ? 'welcome-screen--exit' : ''}`}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
     >
-      {/* Ambient radial pulse */}
       <div className="welcome-ambient" aria-hidden="true" />
 
       <div className="welcome-content relative z-10">
 
-        {/* ── Greeting word ── */}
+        {/* ── Greeting letters ── */}
         <div className="welcome-hello-container">
           <AnimatePresence mode="wait">
             <motion.div
-              key={langIndex}
+              key={cycleKey}
               className="welcome-hello-wrapper"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: phase === 'exiting' ? 0 : 1 }}
-              exit={{ opacity: 0, filter: 'blur(8px)', y: -20 }}
+              initial={{ opacity: 1 }}
+              animate={{ opacity: wordExiting ? 0 : 1, filter: wordExiting ? 'blur(10px)' : 'blur(0px)', y: wordExiting ? -18 : 0 }}
               transition={{ duration: EXIT_MS / 1000, ease: 'easeInOut' }}
               dir={language.direction ?? 'ltr'}
             >
-              <BlurText
-                key={`${langIndex}-blur`}
+              <BlurTextAnimator
                 text={language.text}
-                animateBy="words"
+                animateBy="letters"
                 direction="bottom"
-                delay={WORD_DELAY}
-                stepDuration={0.42}
+                delay={LETTER_DELAY_MS}
+                stepDuration={LETTER_DURATION_S}
                 autoPlay
                 className="welcome-hello"
               />
@@ -168,11 +155,11 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
               key={i}
               className="welcome-dot"
               animate={{
-                scale: i === langIndex ? 1 : 0.6,
-                opacity: i === langIndex ? 1 : i < langIndex ? 0.35 : 0.2,
-                backgroundColor: i === langIndex ? '#12b76a' : i < langIndex ? '#12b76a66' : '#ffffff33',
+                scale:           i === langIndex ? 1.2 : 0.7,
+                opacity:         i === langIndex ? 1 : i < langIndex ? 0.4 : 0.2,
+                backgroundColor: i === langIndex ? '#12b76a' : i < langIndex ? '#12b76a66' : '#ffffff22',
               }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.25 }}
             />
           ))}
         </div>
@@ -186,20 +173,21 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
               className="welcome-continue-btn welcome-continue-btn--ready"
               onClick={handleDismiss}
               type="button"
-              initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.7, ease: [0.175, 0.885, 0.32, 1.275] }}
+              initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0,  filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.6, ease: [0.175, 0.885, 0.32, 1.275] }}
               whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
+              whileTap={{ scale: 0.97 }}
             >
               {config.texts.continueButton}
               <span className="welcome-btn-arrow" aria-hidden="true">→</span>
             </motion.button>
           )}
         </AnimatePresence>
+
       </div>
-    </motion.div>
+    </div>
   );
 });
 
