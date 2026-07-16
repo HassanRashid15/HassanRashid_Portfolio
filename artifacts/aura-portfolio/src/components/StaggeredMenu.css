@@ -213,18 +213,19 @@ body.sm-menu-open .site-floating-control {
 }
 
 .sm-panel-itemWrap {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   align-items: flex-start;
+  justify-content: space-between;
   line-height: 1;
 }
 
 .sm-panel-itemNum {
-  font-size: 0.22em;
+  font-size: 0.2em;
   font-weight: 400;
   letter-spacing: 0;
   color: var(--sm-accent, #12b76a);
-  margin-left: 0.35em;
-  margin-top: 0.25em;
+  margin-top: 0.3em;
   line-height: 1;
   opacity: var(--sm-num-opacity, 0);
   pointer-events: none;
@@ -435,7 +436,7 @@ body.sm-menu-open .site-floating-control {
   position: relative;
   color: #ffffff;
   font-weight: 600;
-  font-size: 3.5rem;
+  font-size: 4.2rem;
   cursor: pointer;
   line-height: 1;
   letter-spacing: -2px;
@@ -443,7 +444,8 @@ body.sm-menu-open .site-floating-control {
   transition:
     background 0.25s,
     color 0.25s;
-  display: inline-block;
+  display: block;
+  width: 100%;
   text-decoration: none;
 }
 
@@ -524,7 +526,7 @@ body.sm-menu-open .site-floating-control {
   }
 
   .sm-panel-item {
-    font-size: clamp(2.2rem, 9vw, 3rem);
+    font-size: clamp(2.8rem, 9vw, 3.8rem);
     letter-spacing: -1px;
   }
 
@@ -552,7 +554,7 @@ body.sm-menu-open .site-floating-control {
   }
 
   .sm-panel-item {
-    font-size: clamp(2rem, 11.2vw, 2.7rem);
+    font-size: clamp(2.4rem, 12vw, 3.2rem);
     line-height: 0.95;
   }
 
