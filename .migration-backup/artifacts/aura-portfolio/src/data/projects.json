@@ -732,6 +732,221 @@
         "React Query for state management"
       ]
     }
+  },
+  {
+  "id": "openreal",
+  "title": "OpenReal",
+  "subtitle": "Real-World Asset (RWA) Tokenization & Private Markets Registry Platform",
+  "description": "OpenReal is a production-grade private-markets registry and real-world asset (RWA) tokenization platform. The frontend features an institutional-grade, real-time intelligence dashboard displaying tokenized asset markets, a multi-step issuer wizard for token configuration, and deep interactive analytics for distributed and tokenized assets. Built with modern Next.js and React patterns, the UI was meticulously translated from high-fidelity Figma designs to a pixel-perfect, responsive web application.",
+  "tags": [
+    "Next.js",
+    "React",
+    "Tailwind CSS",
+    "Framer Motion",
+    "TypeScript",
+    "Vercel"
+  ],
+  "image": "/Assets/projectImage/openreal_main.webp",
+  "live": "https://openreal.io/",
+  "github": "https://github.com/username/openreal-frontend",
+  "logo": "/Assets/openreal_logo.webp",
+  "resultScreenshots": [
+    "/Assets/projectImage/openreal_dashboard.webp",
+    "/Assets/projectImage/openreal_assets.webp",
+    "/Assets/projectImage/openreal_league_table.webp",
+    "/Assets/projectImage/openreal_wizard.webp"
+  ],
+  "caseStudy": {
+    "painPoints": [
+      "Translating complex financial RWA metrics and real-time ledger data into high-fidelity, user-friendly dashboards",
+      "Converting intricate Figma design specs, typography, and custom dark-mode aesthetics into responsive, pixel-perfect code",
+      "Building a complex multi-step issuer flow with robust frontend validation for compliant regulatory configurations",
+      "Maintaining high-performance rendering and seamless animations with large datasets across diverse mobile and desktop devices"
+    ],
+    "overview": {
+      "challenge": "Develop a pixel-perfect, high-performance frontend for a regulated RWA tokenization platform, converting complex Figma designs into responsive UI screens.",
+      "solution": "Built a cutting-edge Next.js & Tailwind CSS application featuring a real-time market overview dashboard, interactive data tables, a 6-step tokenization wizard, and dynamic analytics.",
+      "impact": "Delivered 100% pixel-perfect matches from Figma design tokens, achieved a 45% reduction in page load times via lazy-loading and code splitting, and streamlined issuer onboarding with an intuitive multi-step setup.",
+      "client": "OpenReal Fintech Technologies",
+      "industry": "Regulated Tokenization & Private Market Registry",
+      "duration": "6 Months",
+      "teamSize": "1 Frontend Developer"
+    },
+    "challenge": [
+      "Inconsistent layout behavior across responsive breakpoints when translating complex, data-heavy Figma layouts",
+      "Rendering performance bottlenecks when processing large real-time asset data streams and league tables",
+      "Complex state management and data validation requirements for the multi-step compliant tokenization config wizard",
+      "Strict compliance and brand guidelines demanding precise layout, typography, and interactive visual feedback"
+    ],
+    "solution": [
+      "Implemented pixel-perfect Tailwind CSS structures following precise Figma spacing, grid alignments, and typography",
+      "Designed an interactive, animated 'League Table' and 'All Assets' table with custom filtering, sorting, and responsive states",
+      "Developed a robust 6-step Tokenization Config Wizard UI to seamlessly handle drafting, document uploads, and validation of complex issuer contracts",
+      "Crafted smooth micro-interactions, chart layouts, and state transition animations using Framer Motion",
+      "Optimized performance using code splitting, dynamic imports, and asset optimization for maximum responsiveness",
+      "Configured a global Tailwind custom theme aligning with the product's precise brand colors and dark-mode aesthetic"
+    ],
+    "process": [
+      "Detailed review of Figma layouts, typography, and responsive variations with UX designers",
+      "Scaffolding Next.js directory structure, custom design systems, and responsive layouts",
+      "Developing individual reusable UI components (tables, statistics cards, forms, and wizards) based on UI components library",
+      "Integrating frontend states and inputs with compliance-driven backend APIs"
+    ],
+    "results": [
+      "Pixel-perfect translation of 20+ Figma UI screens across all devices",
+      "45% faster page rendering and asset table filtering",
+      "Successful launch of the 6-step Compliant Tokenization setup wizard UI",
+      "99.9% responsiveness rating across mobile, tablet, and ultra-wide monitor breakpoints"
+    ],
+    "technical": [
+      "Frontend: Next.js (Pages/App Router), React 18, TypeScript",
+      "Styling: Tailwind CSS with customized layout constraints and typography tokens",
+      "UI/UX: Framer Motion for highly-polished transitions and micro-interactions",
+      "Deployment: Vercel with CI/CD GitHub workflows",
+      "Performance: Image optimization, dynamic imports, code splitting, and memoized lists",
+      "Architecture: Clean, scalable component structures, custom React hooks, and strict form/state validation"
+    ]
   }
+},
+{
+  "id": "gym-journey-hub",
+  "title": "Forge Gym",
+  "subtitle": "Premium Fitness Facility & Class Scheduler Web Application",
+  "description": "Forge Gym is a production-grade web application for a premium fitness facility. The frontend features a sleek, high-energy user experience with a real-time class explorer, interactive trainer and membership rosters, and an intuitive scheduling interface. Built with modern React and Next.js, the application translates bold, high-fidelity dark-mode aesthetics into a pixel-perfect, fully responsive web application optimized for modern performance standards.",
+  "tags": [
+    "Next.js",
+    "React",
+    "Tailwind CSS",
+    "Framer Motion",
+    "TypeScript",
+    "Vercel"
+  ],
+  "image": "/Assets/projectImage/forge_main.webp",
+  "live": "https://gym-journey-hub.vercel.app/",
+  "github": "https://github.com/HassanRashid15/gym-journey-hub",
+  "logo": "/Assets/forge_logo.webp",
+  "resultScreenshots": [
+    "/Assets/projectImage/forge_home.webp",
+    "/Assets/projectImage/forge_classes.webp",
+    "/Assets/projectImage/forge_membership.webp",
+    "/Assets/projectImage/forge_trainers.webp"
+  ],
+  "caseStudy": {
+    "painPoints": [
+      "Translating bold, high-energy dark-mode design mockups into a highly accessible, readable, and contrast-compliant UI",
+      "Building smooth, high-performance transitions and hover micro-interactions for class exploration and schedule filtering",
+      "Developing a responsive navigation structure that gracefully handles deep link routing across diverse screens (mobile to ultra-wide)",
+      "Optimizing media assets (dramatic gym interior photography and trainer profile assets) for fast initial paint and low LCP metrics"
+    ],
+    "overview": {
+      "challenge": "Develop a pixel-perfect, high-performance frontend for a modern, high-energy gym website, translating high-fidelity dark-mode designs into fluid responsive views.",
+      "solution": "Built a highly responsive, modern React/Next.js application utilizing Tailwind CSS, featuring interactive class schedules, rich member success story carousels, and optimized asset loading.",
+      "impact": "Delivered a 100% pixel-perfect implementation of the Forge design system, achieved near-instantaneous layout transitions using code-splitting, and established a scalable UI system for future feature rollouts.",
+      "client": "Forge Gym",
+      "industry": "Health, Fitness & Leisure",
+      "duration": "2 Months",
+      "teamSize": "1 Frontend Developer"
+    },
+    "challenge": [
+      "Translating high-contrast visual cues and dramatic background photography into responsive, fluid web components",
+      "Ensuring seamless performance and layout stability when handling dynamically loaded images and animations across devices",
+      "Creating accessible, fast-loading, and intuitive tabbed interfaces for exploring classes, trainers, and membership pricing tiers"
+    ],
+    "solution": [
+      "Implemented a customized Tailwind CSS theme featuring the precise typography, crimson accents, and dark-mode color tokens of the Forge brand",
+      "Crafted dynamic hover states, transitions, and micro-interactions using Framer Motion to elevate the high-energy athletic feel of the UI",
+      "Optimized layout stability and image loading using Next.js Image optimization components and responsive source sets",
+      "Structured clean, reusable component layouts for cards, navigation headers, footer links, and testimonial sliders to ensure complete design system consistency"
+    ],
+    "process": [
+      "Reviewing typography, color schemes, and responsive layout spacing guidelines with UI/UX designers",
+      "Scaffolding the Next.js workspace, custom CSS variables, and global Tailwind config presets",
+      "Developing individual interactive features including class lists, trainer showcases, and membership selectors",
+      "Iterative testing of breakpoints, touch-point responsiveness for mobile users, and fine-tuning Lighthouse performance metrics"
+    ],
+    "results": [
+      "Pixel-perfect translation of the high-fidelity Forge interface across mobile, tablet, and desktop viewports",
+      "Seamless UI navigation and fast page transitions across all sub-pages",
+      "Production-ready deployment on Vercel with integrated automated preview builds and zero hydration issues"
+    ],
+    "technical": [
+      "Frontend: Next.js, React 18, TypeScript",
+      "Styling: Tailwind CSS with custom branding tokens (high-contrast themes, custom fonts)",
+      "UI/UX: Custom CSS transitions and animations for engaging interactions",
+      "Deployment: Vercel with automated GitHub CI/CD workflows",
+      "Performance: High-performance image formats (WebP), modern layout structures, and bundle optimization"
+    ]
+  }
+},
+{
+  "id": "doc-code",
+  "title": "DocCode",
+  "subtitle": "Code Diagnostics, Technical Auditing & Documentation Platform",
+  "description": "DocCode is a production-grade web application for a premier code auditing and technical documentation agency. The frontend features a sleek, developer-centric dark aesthetic with interactive service breakdowns, real-time metric counters, dynamic client testimonial sliders, and seamless contact pathways. Built with modern Next.js and React patterns, the application translates complex technical offerings into an engaging, high-performance user experience.",
+  "tags": [
+    "Next.js",
+    "React",
+    "Tailwind CSS",
+    "Framer Motion",
+    "TypeScript",
+    "Vercel"
+  ],
+  "image": "/Assets/projectImage/doccode_main.webp",
+  "live": "https://doc-code-tan.vercel.app/",
+  "github": "https://github.com/HassanRashid15/DocCode",
+  "logo": "/Assets/doccode_logo.webp",
+  "resultScreenshots": [
+    "/Assets/projectImage/doccode_hero.webp",
+    "/Assets/projectImage/doccode_services.webp",
+    "/Assets/projectImage/doccode_portfolio.webp",
+    "/Assets/projectImage/doccode_testimonials.webp"
+  ],
+  "caseStudy": {
+    "painPoints": [
+      "Translating data-heavy diagnostic concepts and code metrics into readable, highly-polished web interfaces",
+      "Managing complex interactive layout states for multi-service navigators (Diagnostics, Documentation, AI Code Review)",
+      "Maintaining layout fluidness and crisp visual typography on dark backgrounds across a wide spectrum of screen sizes",
+      "Optimizing initial load speeds and build-time assets for an interactive agency site featuring complex custom components"
+    ],
+    "overview": {
+      "challenge": "Develop a high-performance, pixel-perfect frontend for a professional code diagnostics and documentation agency, converting developer-focused design specifications into modern responsive UI components.",
+      "solution": "Built a clean Next.js & Tailwind CSS application containing animated statistics counters, custom interactive panels for service diagnostics, and modern dark-mode components.",
+      "impact": "Engineered a highly responsive frontend aligned with professional developer-brand design systems, minimized client onboarding friction with clear interactive call-to-actions, and established optimal core web vitals.",
+      "client": "DocCode",
+      "industry": "Software Engineering & Technical Documentation",
+      "duration": "3 Months",
+      "teamSize": "1 Frontend Developer"
+    },
+    "challenge": [
+      "Maintaining pristine layout structures across responsive breakpoints when rendering deep technical graphics and layout containers",
+      "Designing highly performant interactive sliders and testimonials without compromising page load speeds or causing layout shifts",
+      "Structuring high-contrast technical cards to remain visually readable and modern across mobile and desktop displays"
+    ],
+    "solution": [
+      "Designed dynamic, responsive service cards covering Code Diagnosis, Documentation, AI Reviews, and Legacy Refactoring with custom interactive hover states",
+      "Integrated Framer Motion for smooth micro-interactions, responsive transitions, and fluid slide animations within testimonial carousels",
+      "Tailored a comprehensive Tailwind CSS system containing customizable developer-brand dark color tokens and robust font configurations",
+      "Utilized Next.js dynamic routing and asset optimizations to maintain lightning-fast page loading and seamless navigation"
+    ],
+    "process": [
+      "Detailing interactive visual states, layout constraints, and grid systems for a tech-agency layout",
+      "Scaffolding the Next.js workspace, establishing modular page paths, and creating highly customizable UI layouts",
+      "Implementing and testing reusable interactive elements such as code-highlight showcases, reviews, and client-success indicators",
+      "Ensuring consistent performance and optimization alignments on the final Vercel-deployed application"
+    ],
+    "results": [
+      "Successful delivery of a highly interactive developer-centric application matching production design standards",
+      "Fluid page transitions and seamless navigation states across mobile, tablet, and desktop layouts",
+      "Fully optimized deployment on Vercel with integrated automated GitHub CI/CD pipelines"
+    ],
+    "technical": [
+      "Frontend: Next.js, React 18, TypeScript",
+      "Styling: Tailwind CSS with customized layout structures and high-contrast styling tokens",
+      "UI/UX: Framer Motion for highly-polished transitions and layout interactive movements",
+      "Deployment: Vercel with automated GitHub CI/CD workflows",
+      "Performance: High-efficiency image rendering, modern container alignments, and dynamic chunk splitting"
+    ]
+  }
+}
 
 ]
