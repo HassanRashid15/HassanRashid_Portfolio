@@ -1,0 +1,185 @@
+'use client';
+
+import '@/styles/calypso-button.css';
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
+import { ArrowRight, FileText, ExternalLink, Globe, Cpu, ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CaseStudyModal } from "@/components/CaseStudyModal";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import projectsData from "@/data/projects.json";
+import { getProjectForModal } from "@/lib/project-data";
+import { FaFigma, FaReact, FaNodeJs, FaPython, FaAws, FaDocker, FaGitAlt, FaSass } from "react-icons/fa";
+import { SiTypescript, SiNextdotjs, SiTailwindcss, SiMongodb, SiPostgresql, SiGraphql, SiJest, SiCypress } from "react-icons/si";
+import { ScrollRevealBlock } from "@/components/ScrollReveal";
+
+type ProjectType = 'all' | 'live' | 'figma' | 'ai' | 'request';
+
+interface Project {
+    id: string;
+    title: string;
+    subtitle: string;
+    description: string;
+    tags: string[];
+    image: string;
+    live: string;
+    github: string;
+    logo: string | null;
+    resultScreenshots: string[];
+    caseStudy: {
+        overview: {
+            challenge: string;
+            solution: string;
+            impact: string;
+            client: string;
+            industry: string;
+            duration: string;
+            teamSize: string;
+        };
+        challenge: string[];
+        solution: string[];
+        process: string[];
+        results: string[];
+        technical: string[];
+    };
+}
+
+interface ProjectCardProps {
+    project: Project;
+    index: number;
+    currentPage: number;
+    projectsPerPage: number;
+    onRequestProjects: string[];
+}
+
+function ProjectCard({ project, index, currentPage, projectsPerPage, onRequestProjects }: ProjectCardProps) {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: true, margin: "-100px" });
+    const [modalOpen, setModalOpen] = useState(false);
+    const modalProject = getProjectForModal(project.id) ?? project;
+
+    return (
+        <>
+            <motion.div ref={ref} initial={{ opacity: 0, y: 30 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: index * 0.05 }} className="group h-full">
+                <div className="glass-card p-5 h-full flex flex-col hover:shadow-2xl transition-all duration-300 border border-border/50 hover:border-primary/30 min-h-[600px]">
+                    <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center gap-2">
+                            <span className="text-primary font-mono text-sm">Project {String((currentPage - 1) * projectsPerPage + index + 1).padStart(2, "0")}</span>
+                            <div className="flex items-center gap-1.5">
+                                {project.tags.includes("Figma") && (
+                                    <div className="flex items-center text-xs px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                                        <img src="/Assets/figma.svg" alt="Figma" className="w-3 h-3 mr-1" />Design to Code
+                                    </div>
+                                )}
+                                {(project.tags.includes("AI") || project.tags.includes("Machine Learning")) && (
+                                    <div className="flex items-center text-xs px-2 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20"><Cpu className="w-3 h-3 mr-1" />AI Featured</div>
+                                )}
+                                {project.live !== "#" && !onRequestProjects.includes(project.id) && (
+                                    <div className="flex items-center text-xs px-2 py-1 rounded-full text-white/90 font-semibold border border-green-500/20 relative">
+                                        <div className="absolute inset-0 bg-green-500/20 rounded-full animate-pulse"></div>
+                                        <div className="relative flex items-center gap-1 px-4 py-0.5"><div className="w-2 h-2 bg-green-500 rounded-full mr-1.5 animate-pulse"></div>Live Project</div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                    <div className="relative overflow-hidden rounded-xl mb-6 h-72">
+                        <img src={project.image} alt={project.title} className="w-full h-full transition-transform duration-700 group-hover:scale-110" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-60" />
+                        <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    </div>
+                    <div className="flex-1 flex flex-col">
+                        <div className="mb-1">
+                            <div className="flex items-center gap-3 mb-2">
+                                {project.logo && <div className="w-12 h-12 rounded-lg overflow-hidden group-hover:border-primary/30 transition-colors flex items-center justify-center shrink-0"><img src={project.logo} alt="" className="w-full h-full object-contain" /></div>}
+                                <h3 className="text-2xl font-bold text-white transition-colors">{project.title}<span className="text-primary">.</span></h3>
+                            </div>
+                        </div>
+                        <ScrollRevealBlock delay={0.3}>
+                        <p className="text-white/90 text-[18px] flex-1">{project.description}</p>
+                        </ScrollRevealBlock>
+                        <div className="flex flex-wrap gap-2 mt-auto mb-4">{project.tags.map(tag => (
+                            <span key={tag} className="flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-mono bg-primary/10 text-white/80 rounded-full border border-primary/20 hover:bg-primary/20 transition-colors">{tag}</span>
+                        ))}</div>
+                        <div className="flex items-center gap-3 mt-auto">
+                            <Button variant="default" size="sm" className="glow group/btn flex-1 button--calypso" asChild><a href={`/project-detail?id=${project.id}`}>View Detail <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:translate-x-1 arrow-icon" /></a></Button>
+                            <Button variant="outline" size="sm" className="glass flex-1" onClick={() => setModalOpen(true)}><FileText className="w-4 h-4 mr-2" />Case Study</Button>
+                        </div>
+                    </div>
+                </div>
+            </motion.div>
+            <CaseStudyModal open={modalOpen} onOpenChange={setModalOpen} id={modalProject.id} title={modalProject.title} subtitle={modalProject.subtitle} caseStudy={modalProject.caseStudy} logo={modalProject.logo ?? undefined} resultScreenshots={modalProject.resultScreenshots} />
+        </>
+    );
+}
+
+export default function ProjectsContent() {
+    const ref = useRef(null);
+    const [activeTab, setActiveTab] = useState<ProjectType>('all');
+    const [currentPage, setCurrentPage] = useState(1);
+    const [isMounted, setIsMounted] = useState(false);
+    const projectsPerPage = 4;
+    const onRequestProjects = ['secure-access-hub', 'la-maison-restaurant', 'ai-chat-platform'];
+
+    useEffect(() => { setIsMounted(true); }, []);
+
+    const filteredProjects = (projectsData as unknown as Project[]).filter(project => {
+        switch (activeTab) {
+            case 'live': return project.live !== "#" && !onRequestProjects.includes(project.id);
+            case 'figma': return project.tags.includes("Figma") || project.tags.includes("Design");
+            case 'ai': return project.tags.includes("AI") || project.tags.includes("Machine Learning");
+            case 'request': return onRequestProjects.includes(project.id);
+            default: return true;
+        }
+    });
+
+    const totalPages = Math.ceil(filteredProjects.length / projectsPerPage);
+    const startIndex = (currentPage - 1) * projectsPerPage;
+    const currentProjects = filteredProjects.slice(startIndex, startIndex + projectsPerPage);
+
+    useEffect(() => { setCurrentPage(1); }, [activeTab]);
+
+    if (!isMounted) return null;
+
+    return (
+        <div className="min-h-screen bg-transparent text-foreground">
+            <Header />
+            <section className="py-32 relative !pb-0">
+                <div className="max-w-7xl mx-auto px-4">
+                    <motion.div ref={ref} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+                        <div className="text-center mb-16">
+                            <h1 className="text-3xl md:text-5xl font-bold mb-6 text-white">My <span className="text-primary">Projects</span>.</h1>
+                            <p className="text-white max-w-7xl mx-auto text-lg mb-12">A comprehensive collection of my work, from concept to deployment.</p>
+                            <div className="inline-flex items-center glass p-2 rounded-full mb-3 overflow-x-auto scrollbar-hide max-w-full gap-2 px-3 w-full">
+                                {['all', 'live', 'figma', 'ai', 'request'].map((id) => (
+                                    <button key={id} onClick={() => setActiveTab(id as ProjectType)} className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 whitespace-nowrap ${activeTab === id ? 'bg-primary text-primary-foreground shadow-lg' : 'text-white/80 hover:text-foreground hover:bg-muted/50'}`}>
+                                        <span className="font-medium text-sm capitalize">{id} Projects</span>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    </motion.div>
+                </div>
+            </section>
+            <section className="pb-32">
+                <div className="max-w-7xl mx-auto px-4">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        {currentProjects.map((project, index) => (
+                            <ProjectCard key={project.id} project={project} index={index} currentPage={currentPage} projectsPerPage={projectsPerPage} onRequestProjects={onRequestProjects} />
+                        ))}
+                    </div>
+                    {totalPages > 1 && (
+                        <div className="flex justify-center items-center gap-4 mt-16">
+                            <Button variant="outline" onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} disabled={currentPage === 1} className="glass">Previous</Button>
+                            <span className="text-white">Page {currentPage} of {totalPages}</span>
+                            <Button variant="outline" onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))} disabled={currentPage === totalPages} className="glass">Next</Button>
+                        </div>
+                    )}
+                </div>
+            </section>
+            <Footer />
+        </div>
+    );
+}
