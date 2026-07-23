@@ -7,20 +7,17 @@ import { SmoothScrollProvider } from "./SmoothScrollProvider";
 import { BackToTop } from "./BackToTop";
 
 export function PageFeatureWrapper({ children }: { children: ReactNode }) {
-  const [scrollReady, setScrollReady] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
-    runWhenIdle(() => setScrollReady(true), 1200);
+    runWhenIdle(() => setShowBackToTop(true), 1200);
   }, []);
 
-  if (!scrollReady) {
-    return <>{children}</>;
-  }
-
+  // Always wrap — never remount children when extras become ready (that caused page flash).
   return (
     <SmoothScrollProvider>
       {children}
-      <BackToTop />
+      {showBackToTop ? <BackToTop /> : null}
     </SmoothScrollProvider>
   );
 }

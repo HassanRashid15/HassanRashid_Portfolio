@@ -1,13 +1,10 @@
 'use client';
 import './project-detail.css';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 
-// Lazy load heavy components
 import { CaseStudyModal } from '@/components/CaseStudyModal';
-
-// Lazy load split components
 import { ProjectHeader } from './components/ProjectHeader';
 import { ProjectHero } from './components/ProjectHero';
 import { ProjectMetadata } from './components/ProjectMetadata';
@@ -18,6 +15,7 @@ import { RequestPreviewModal } from './components/RequestPreviewModal';
 
 import { ScrollReveal, ScrollRevealBlock } from '@/components/ScrollReveal';
 import { ArrowRight, X, Quote } from 'lucide-react';
+import projectDataMap from '@/lib/project-data';
 
 interface Project {
   id: string;
@@ -127,42 +125,31 @@ function ProjectCardSimple({ project }: { project: Project }) {
 export default function ProjectDetailContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
-    const [project, setProject] = useState<Project | null>(null);
-    const [moreProjects, setMoreProjects] = useState<Project[]>([]);
-    const [projectData, setProjectData] = useState<Record<string, Project>>({});
+    const projectId = searchParams.get('id');
     const [requestModalOpen, setRequestModalOpen] = useState(false);
     const [previewImage, setPreviewImage] = useState<{ src: string, alt: string } | null>(null);
-    const projectId = searchParams.get('id');
     const moreProjectsRef = useRef<HTMLDivElement>(null);
+
+    const project = projectId ? (projectDataMap[projectId] as Project | undefined) : undefined;
+
+    const moreProjects = useMemo(() => {
+        if (!projectId) return [] as Project[];
+        const otherIds = Object.keys(projectDataMap).filter((id) => id !== projectId);
+        // Stable pick (no Math.random) to avoid remount flash / hydration mismatch
+        return otherIds.slice(0, 3).map((id) => ({ ...projectDataMap[id], id } as Project));
+    }, [projectId]);
 
     // Configuration for projects that need "On Request" handling
     const onRequestProjects = ['secure-access-hub', 'la-maison-restaurant', 'ai-chat-platform'];
 
     useEffect(() => {
-        if (!projectId) {
-            router.push('/projects');
+        if (!projectId || !project) {
+            router.replace('/projects');
             return;
         }
-
-        import('@/lib/project-data').then((module) => {
-            const data = module.default;
-            
-            if (!data[projectId]) {
-                router.push('/projects');
-                return;
-            }
-
-            const currentProject = data[projectId];
-            setProject(currentProject);
-            document.title = `${currentProject.title} — Hassan Rashid`;
-
-            const otherIds = Object.keys(data).filter(id => id !== projectId);
-            const selectedIds = otherIds.sort(() => Math.random() - 0.5).slice(0, 3);
-            setMoreProjects(selectedIds.map(id => ({ ...data[id], id })));
-
-            window.scrollTo(0, 0);
-        });
-    }, [projectId, router]);
+        document.title = `${project.title} — Hassan Rashid`;
+        window.scrollTo(0, 0);
+    }, [projectId, project, router]);
 
     const openImagePreview = (src: string, alt: string) => {
         setPreviewImage({ src, alt });
@@ -173,11 +160,9 @@ export default function ProjectDetailContent() {
         return () => document.documentElement.classList.remove("page-scrollbar-hidden");
     }, []);
 
-    if (!project) return (
-        <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
-            <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
-        </div>
-    );
+    if (!project) {
+        return <div className="min-h-screen bg-black" />;
+    }
 
     return (
         <div className="min-h-screen bg-transparent text-foreground selection:bg-primary/30">

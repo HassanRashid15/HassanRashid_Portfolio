@@ -148,8 +148,8 @@ export function ProjectDetailClient({ projectId }: { projectId: string }) {
             .catch(() => setLoading(false));
     }, [projectId]);
 
-    if (loading) return <div className="min-h-screen bg-[#050505] flex items-center justify-center"><div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin" /></div>;
-    if (!project) return <div className="min-h-screen bg-[#050505] flex items-center justify-center text-white">Project not found.</div>;
+    if (loading) return <div className="min-h-screen bg-black" />;
+    if (!project) return <div className="min-h-screen bg-black flex items-center justify-center text-white">Project not found.</div>;
 
     return <ProjectDetailClientInner project={project} moreProjects={moreProjects} />;
 }
