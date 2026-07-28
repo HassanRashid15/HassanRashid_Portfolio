@@ -14,7 +14,7 @@ import { Footer } from '@/components/Footer';
 import { RequestPreviewModal } from './components/RequestPreviewModal';
 
 import { ScrollReveal, ScrollRevealBlock } from '@/components/ScrollReveal';
-import { ArrowRight, X, Quote } from 'lucide-react';
+import { ArrowRight, X, Quote, Cpu } from 'lucide-react';
 import projectDataMap from '@/lib/project-data';
 
 interface Project {
@@ -62,6 +62,7 @@ interface Project {
 
 function ProjectCardSimple({ project }: { project: Project }) {
     const [modalOpen, setModalOpen] = useState(false);
+    const onRequestProjects = ['secure-access-hub', 'la-maison-restaurant', 'ai-chat-platform'];
 
     return (
         <>
@@ -90,6 +91,28 @@ function ProjectCardSimple({ project }: { project: Project }) {
                                 </div>
                             )}
                             <h3 className="text-2xl font-bold text-white">{project.title}.</h3>
+                        </div>
+                        <div className="flex items-center gap-2 flex-wrap mb-4">
+                            {project.tags?.includes("Figma") && (
+                                <div className="flex items-center text-[10px] px-3 py-1 rounded-full bg-pink-600/30 text-pink-200 border border-pink-600/40">
+                                    <img src="/Assets/figma.svg" alt="Figma" className="w-2 h-2 mr-1" />Design to Code
+                                </div>
+                            )}
+                            {(project.tags?.includes("AI") || project.tags?.includes("Machine Learning")) && (
+                                <div className="flex items-center text-[10px] px-2 py-0.5 rounded-full bg-cyan-600/30 text-cyan-200 border border-cyan-600/40"><Cpu className="w-2 h-2 mr-1" />AI</div>
+                            )}
+                            {project.live !== "#" && !onRequestProjects.includes(project.id) && (
+                                <div className="flex items-center text-[10px] px-2 py-0.5 rounded-full text-white/90 font-semibold border border-emerald-600/40 relative">
+                                    <div className="absolute inset-0 bg-emerald-600/30 rounded-full animate-pulse"></div>
+                                    <div className="relative flex items-center gap-1 px-2 py-0.5"><div className="w-1.5 h-1.5 bg-emerald-600 rounded-full mr-1 animate-pulse"></div>Live</div>
+                                </div>
+                            )}
+                            {onRequestProjects.includes(project.id) && (
+                                <div className="flex items-center text-[10px] px-2 py-0.5 rounded-full text-white/90 font-semibold border border-amber-600/40 relative">
+                                    <div className="absolute inset-0 bg-amber-600/30 rounded-full animate-pulse"></div>
+                                    <div className="relative flex items-center gap-1 px-2 py-0.5"><div className="w-1.5 h-1.5 bg-amber-600 rounded-full mr-1 animate-pulse"></div>Request</div>
+                                </div>
+                            )}
                         </div>
                         <p className="text-white/80 text-sm line-clamp-4 leading-relaxed mb-6">{project.description}</p>
                     </div>
@@ -176,7 +199,7 @@ export default function ProjectDetailContent() {
                         onRequestClick={() => setRequestModalOpen(true)}
                     />
 
-                    <ProjectHero project={project} />
+                    <ProjectHero project={project} onRequestProjects={onRequestProjects} />
 
                     {/* Content Section - 2 columns for metadata and about */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24 max-w-7xl mx-auto">

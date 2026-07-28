@@ -133,7 +133,7 @@ export const ChatbotToggle: React.FC<ChatbotToggleProps> = ({ isOpen, onToggle }
         ref={buttonRef}
         type="button"
         onClick={onToggle}
-        className={`relative flex h-16 w-16 items-center justify-center rounded-full bg-[#212230]/90 shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(0,0,0,0.32)] ${
+        className={`relative flex h-16 w-16 items-center justify-center rounded-full cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(0,0,0,0.32)] ${
           isOpen ? 'scale-95' : 'scale-100'
         }`}
         aria-label={isOpen ? 'Close chat' : 'Open chat'}
@@ -144,7 +144,7 @@ export const ChatbotToggle: React.FC<ChatbotToggleProps> = ({ isOpen, onToggle }
           </span>
         )}
 
-        <div className="flex items-center justify-center gap-1.5" aria-hidden>
+        <div className="flex items-center justify-center gap-1" aria-hidden>
           <div
             ref={leftEyeRef}
             className="relative h-4 w-4 rounded-full border border-gray-900 bg-white origin-center transition-transform duration-100"

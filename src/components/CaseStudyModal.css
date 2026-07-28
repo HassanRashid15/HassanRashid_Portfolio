@@ -17,3 +17,8 @@ body.modal-open {
   overflow: hidden !important;
   overscroll-behavior: none;
 }
+
+/* Ensure modal is centered */
+[data-state="open"] > [role="dialog"] {
+  margin: auto !important;
+}

@@ -15,7 +15,7 @@ import { FaFigma, FaReact, FaNodeJs, FaPython, FaAws, FaDocker, FaGitAlt, FaSass
 import { SiTypescript, SiNextdotjs, SiTailwindcss, SiMongodb, SiPostgresql, SiGraphql, SiJest, SiCypress } from "react-icons/si";
 import { ScrollRevealBlock } from "@/components/ScrollReveal";
 
-type ProjectType = 'all' | 'live' | 'figma' | 'ai' | 'request';
+type ProjectType = 'all' | 'live' | 'figma' | 'ai' | 'mobile' | 'request';
 
 interface Project {
     id: string;
@@ -82,6 +82,12 @@ function ProjectCard({ project, index, currentPage, projectsPerPage, onRequestPr
                                         <div className="relative flex items-center gap-1 px-4 py-0.5"><div className="w-2 h-2 bg-green-500 rounded-full mr-1.5 animate-pulse"></div>Live Project</div>
                                     </div>
                                 )}
+                                {onRequestProjects.includes(project.id) && (
+                                    <div className="flex items-center text-xs px-2 py-1 rounded-full text-white/90 font-semibold border border-orange-500/20 relative">
+                                        <div className="absolute inset-0 bg-orange-500/20 rounded-full animate-pulse"></div>
+                                        <div className="relative flex items-center gap-1 px-4 py-0.5"><div className="w-2 h-2 bg-orange-500 rounded-full mr-1.5 animate-pulse"></div>Request Only</div>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>
@@ -98,14 +104,14 @@ function ProjectCard({ project, index, currentPage, projectsPerPage, onRequestPr
                             </div>
                         </div>
                         <ScrollRevealBlock delay={0.3}>
-                        <p className="text-white/90 text-[18px] flex-1">{project.description}</p>
+                        <p className="text-white/90 text-[18px] flex-1 py-6">{project.description}</p>
                         </ScrollRevealBlock>
-                        <div className="flex flex-wrap gap-2 mt-auto mb-4">{project.tags.map(tag => (
+                        <div className="flex flex-wrap gap-2 mt-auto mb-7">{project.tags.map(tag => (
                             <span key={tag} className="flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-mono bg-primary/10 text-white/80 rounded-full border border-primary/20 hover:bg-primary/20 transition-colors">{tag}</span>
                         ))}</div>
                         <div className="flex items-center gap-3 mt-auto">
                             <Button variant="default" size="sm" className="glow group/btn flex-1 button--calypso" asChild><a href={`/project-detail?id=${project.id}`}>View Detail <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:translate-x-1 arrow-icon" /></a></Button>
-                            <Button variant="outline" size="sm" className="glass flex-1" onClick={() => setModalOpen(true)}><FileText className="w-4 h-4 mr-2" />Case Study</Button>
+                            <Button variant="outline" size="sm" className="glass flex-1 cursor-pointer" onClick={() => setModalOpen(true)}><FileText className="w-4 h-4 mr-2" />Case Study</Button>
                         </div>
                     </div>
                 </div>
@@ -130,6 +136,7 @@ export default function ProjectsContent() {
             case 'live': return project.live !== "#" && !onRequestProjects.includes(project.id);
             case 'figma': return project.tags.includes("Figma") || project.tags.includes("Design");
             case 'ai': return project.tags.includes("AI") || project.tags.includes("Machine Learning");
+            case 'mobile': return project.tags.includes("Mobile Development") || project.tags.includes("React Native") || project.tags.includes("Expo");
             case 'request': return onRequestProjects.includes(project.id);
             default: return true;
         }
@@ -153,8 +160,8 @@ export default function ProjectsContent() {
                             <h1 className="text-3xl md:text-5xl font-bold mb-6 text-white">My <span className="text-primary">Projects</span>.</h1>
                             <p className="text-white max-w-7xl mx-auto text-lg mb-12">A comprehensive collection of my work, from concept to deployment.</p>
                             <div className="inline-flex items-center glass p-2 rounded-full mb-3 overflow-x-auto scrollbar-hide max-w-full gap-2 px-3 w-full">
-                                {['all', 'live', 'figma', 'ai', 'request'].map((id) => (
-                                    <button key={id} onClick={() => setActiveTab(id as ProjectType)} className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 whitespace-nowrap ${activeTab === id ? 'bg-primary text-primary-foreground shadow-lg' : 'text-white/80 hover:text-foreground hover:bg-muted/50'}`}>
+                                {['all', 'live', 'figma', 'ai', 'mobile', 'request'].map((id) => (
+                                    <button key={id} onClick={() => setActiveTab(id as ProjectType)} className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 whitespace-nowrap cursor-pointer ${activeTab === id ? 'bg-primary text-primary-foreground shadow-lg' : 'text-white/80 hover:text-foreground hover:bg-muted/50'}`}>
                                         <span className="font-medium text-sm capitalize">{id} Projects</span>
                                     </button>
                                 ))}
@@ -172,9 +179,9 @@ export default function ProjectsContent() {
                     </div>
                     {totalPages > 1 && (
                         <div className="flex justify-center items-center gap-4 mt-16">
-                            <Button variant="outline" onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} disabled={currentPage === 1} className="glass">Previous</Button>
+                            <Button variant="outline" onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} disabled={currentPage === 1} className="glass cursor-pointer">Previous</Button>
                             <span className="text-white">Page {currentPage} of {totalPages}</span>
-                            <Button variant="outline" onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))} disabled={currentPage === totalPages} className="glass">Next</Button>
+                            <Button variant="outline" onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))} disabled={currentPage === totalPages} className="glass cursor-pointer">Next</Button>
                         </div>
                     )}
                 </div>

@@ -6,7 +6,7 @@ export const Footer = memo(function Footer() {
 
   // ✅ Properly typed social links
   const socialLinks = [
-    { icon: Github, href: "https://github.com/HassanRashid15?tab=repositories", label: "GitHub" },
+    { icon: Github, href: "https://github.com/HassanRashid15", label: "GitHub" },
     { icon: Linkedin, href: "https://www.linkedin.com/in/hassan-rashid-61136823b/", label: "LinkedIn" },
     { icon: Twitter, href: "https://x.com", label: "X" },
   ];
@@ -26,7 +26,7 @@ export const Footer = memo(function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-lg transition-colors hover:text-primary"
+                  className="p-2 rounded-lg transition-colors hover:text-primary cursor-pointer"
                   aria-label={social.label}
                 >
                   <Icon className="w-5 h-5 text-white hover:text-primary transition-colors" />

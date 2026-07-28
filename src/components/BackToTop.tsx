@@ -41,7 +41,7 @@ export function BackToTop() {
   return (
     <button
       onClick={scrollToTop}
-      className="site-floating-control fixed left-8 bottom-8 p-4 bg-primary text-primary-foreground rounded-full shadow-lg hover:bg-primary/90 hover:shadow-xl transition-all duration-300 group z-50"
+      className="site-floating-control flex fixed left-8 bottom-8 p-4 bg-primary text-primary-foreground rounded-full shadow-lg hover:bg-primary/90 hover:shadow-xl transition-all duration-300 group z-50"
       aria-label="Back to top"
     >
       <span className="inline-flex items-center justify-center">

@@ -96,7 +96,8 @@ export function Projects() {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-accent/15 via-blue-500/10 to-primary/15 rounded-full blur-3xl"
+          // className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-accent/15 via-blue-500/10 to-primary/15 rounded-full blur-3xl"
+          className=""
         />
         <motion.div
           animate={{

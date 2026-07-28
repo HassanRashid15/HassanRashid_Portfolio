@@ -182,7 +182,7 @@ function ProjectDetailClientInner({ project, moreProjects }: ProjectDetailClient
                         onRequestClick={() => setRequestModalOpen(true)}
                     />
 
-                    <ProjectHero project={project} />
+                    <ProjectHero project={project} onRequestProjects={onRequestProjects} />
 
                     {/* Content Section - 2 columns for metadata and about */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24 max-w-7xl mx-auto">

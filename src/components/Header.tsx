@@ -65,7 +65,7 @@ const socialItems = [
 
 const navLinkClass = (active: boolean) =>
   cn(
-    "link link--metis relative text-sm font-medium capitalize tracking-wide transition-colors duration-300",
+    "link link--metis relative text-sm font-medium capitalize tracking-wide transition-colors duration-300 cursor-pointer",
     active ? "text-primary" : "text-white/90 hover:text-primary"
   );
 
@@ -194,7 +194,7 @@ export const Header = memo(function Header() {
             aria-current={activeSectionId === "contact" ? "location" : undefined}
             onClick={(e) => handleSmoothScrollWithRouter(e, "/#contact", { push: navigate })}
             className={cn(
-              "p-2 rounded-full transition-colors duration-300",
+              "p-2 rounded-full transition-colors duration-300 cursor-pointer",
               activeSectionId === "contact" && "bg-primary/15 text-primary"
             )}
             aria-label="Contact"

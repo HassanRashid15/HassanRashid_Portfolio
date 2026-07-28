@@ -674,7 +674,8 @@
       "Tailwind CSS",
       "Framer Motion",
       "TypeScript",
-      "Vercel"
+      "Vercel",
+      "Figma"
     ],
     "image": "/Assets/projectImage/openreal_main.webp",
     "live": "https://openreal.io/",
@@ -879,76 +880,227 @@
     }
   },
   {
-  "id": "luxury-cinema-ticketing-system",
-  "title": "Luxury Cinema - Online Movie Ticketing Platform",
-  "subtitle": "Interactive Movie Booking, Showtimes & Cinema Experience Web Application",
-  "description": "A feature-rich online movie ticketing and cinema experience platform. Features real-time movie listings, genre filtering, VIP experience options, concession menu previews, subscription plans, theater location search, and special package promotions.",
-  "tags": [
-    "React",
-    "TailwindCSS",
-    "JavaScript",
-    "REST API",
-    "Vercel",
-    "Responsive Design",
-    "UI/UX"
-  ],
-  "image": "/Assets/projectImage/LuxuryCinemaMain.webp",
-  "live": "https://movie-tickting-system.vercel.app/",
-  "github": "https://github.com/workspace/movie-ticketing-system",
-  "logo": "/Assets/Images/LuxuryCinemaLogo.png",
-  "resultScreenshots": [
-    "/Assets/projectImage/LuxuryCinemaHero.webp",
-    "/Assets/projectImage/LuxuryCinemaListings.webp",
-    "/Assets/projectImage/LuxuryCinemaOffers.webp",
-    "/Assets/projectImage/LuxuryCinemaPlans.webp"
-  ],
-  "caseStudy": {
-    "painPoints": [
-      "Inconsistent layout presentation when displaying dense movie carousels, showtimes, and genre categories",
-      "Cluttered navigation and poor visual hierarchy across ticket packages, streaming subscription tiers, and event listings",
-      "Slow render speeds and layout shifting when displaying dynamic movie ratings, posters, and release dates",
-      "Lack of mobile responsiveness and smooth carousel navigation for customer reviews and upcoming releases"
+    "id": "luxury-cinema-ticketing-system",
+    "title": "Luxury Cinema - Online Movie Ticketing Platform",
+    "subtitle": "Interactive Movie Booking, Showtimes & Cinema Experience Web Application",
+    "description": "A feature-rich online movie ticketing and cinema experience platform. Features real-time movie listings, genre filtering, VIP experience options, concession menu previews, subscription plans, theater location search, and special package promotions.",
+    "tags": [
+      "React",
+      "TailwindCSS",
+      "JavaScript",
+      "REST API",
+      "Vercel",
+      "Responsive Design",
+      "UI/UX"
     ],
-    "overview": {
-      "challenge": "Develop an all-in-one web platform for a luxury cinema chain allowing users to browse featured movies, filter by genre, view food and beverage options, check local theater locations, and select ticket/subscription packages seamlessly.",
-      "solution": "Engineered a fast, responsive single-page web app structured into clear modular sections—Hero showtimes, Latest Releases, VIP Experiences, Concessions, Subscription Plans, and Customer Testimonials.",
-      "impact": "Delivered an engaging, high-converting cinema landing page and booking front-end with intuitive navigation, dark-mode visual appeal, and smooth interaction across mobile and desktop devices.",
-      "client": "MovieTix / Luxury Cinema Group",
-      "industry": "Entertainment / Cinema & Media Ticketing",
-      "duration": "1.5 months",
-      "teamSize": "1 Frontend Developer"
-    },
-    "challenge": [
-      "Structuring multi-category content (Now Showing, Netflix Originals, Coming Soon, Genre Grid) into a seamless visual hierarchy",
-      "Designing responsive pricing cards for movie subscriptions (Basic, Standard, Premium) and family/student discount deals",
-      "Managing interactive UI elements including testimonial sliders, contact forms, and brand partner carousels",
-      "Ensuring fast initial load performance despite heavy imagery from movie posters and backdrop media"
+    "image": "/Assets/projectImage/LuxuryCinemaMain.webp",
+    "live": "https://movie-tickting-system.vercel.app/",
+    "github": "https://github.com/workspace/movie-ticketing-system",
+    "logo": "/Assets/Images/LuxuryCinemaLogo.png",
+    "resultScreenshots": [
+      "/Assets/projectImage/LuxuryCinemaHero.webp",
+      "/Assets/projectImage/LuxuryCinemaListings.webp",
+      "/Assets/projectImage/LuxuryCinemaOffers.webp",
+      "/Assets/projectImage/LuxuryCinemaPlans.webp"
     ],
-    "solution": [
-      "Built clean, reusable React components styled with TailwindCSS for consistent spacing, dark theme styling, and typography",
-      "Implemented responsive CSS grid and flexbox layouts to present movies, genres, and concession items cleanly",
-      "Integrated modular form controls with validation for user inquiries, newsletter signups, and registration workflows",
-      "Optimized media asset loading and poster caching for smooth scrolling and zero layout shift"
+    "caseStudy": {
+      "painPoints": [
+        "Inconsistent layout presentation when displaying dense movie carousels, showtimes, and genre categories",
+        "Cluttered navigation and poor visual hierarchy across ticket packages, streaming subscription tiers, and event listings",
+        "Slow render speeds and layout shifting when displaying dynamic movie ratings, posters, and release dates",
+        "Lack of mobile responsiveness and smooth carousel navigation for customer reviews and upcoming releases"
+      ],
+      "overview": {
+        "challenge": "Develop an all-in-one web platform for a luxury cinema chain allowing users to browse featured movies, filter by genre, view food and beverage options, check local theater locations, and select ticket/subscription packages seamlessly.",
+        "solution": "Engineered a fast, responsive single-page web app structured into clear modular sections—Hero showtimes, Latest Releases, VIP Experiences, Concessions, Subscription Plans, and Customer Testimonials.",
+        "impact": "Delivered an engaging, high-converting cinema landing page and booking front-end with intuitive navigation, dark-mode visual appeal, and smooth interaction across mobile and desktop devices.",
+        "client": "MovieTix / Luxury Cinema Group",
+        "industry": "Entertainment / Cinema & Media Ticketing",
+        "duration": "1.5 months",
+        "teamSize": "1 Frontend Developer"
+      },
+      "challenge": [
+        "Structuring multi-category content (Now Showing, Netflix Originals, Coming Soon, Genre Grid) into a seamless visual hierarchy",
+        "Designing responsive pricing cards for movie subscriptions (Basic, Standard, Premium) and family/student discount deals",
+        "Managing interactive UI elements including testimonial sliders, contact forms, and brand partner carousels",
+        "Ensuring fast initial load performance despite heavy imagery from movie posters and backdrop media"
+      ],
+      "solution": [
+        "Built clean, reusable React components styled with TailwindCSS for consistent spacing, dark theme styling, and typography",
+        "Implemented responsive CSS grid and flexbox layouts to present movies, genres, and concession items cleanly",
+        "Integrated modular form controls with validation for user inquiries, newsletter signups, and registration workflows",
+        "Optimized media asset loading and poster caching for smooth scrolling and zero layout shift"
+      ],
+      "process": [
+        "Wireframing and UI/UX component decomposition based on modern streaming and ticketing platforms",
+        "Frontend layout development focusing on dark mode aesthetics, contrast, and luxury branding elements",
+        "Integration of interactive carousels, genre quick-links, and dynamic ticket offer displays",
+        "Form validation implementation for contact forms and user subscription flows",
+        "Cross-browser testing, viewport responsiveness optimization, and deployment on Vercel"
+      ],
+      "results": [
+        "Full responsive compliance across mobile, tablet, and desktop viewports",
+        "Intuitive navigation supporting 19+ movie genres, local theater search, and cinema canteen menus",
+        "Fast page load times with crisp poster rendering and clear visual call-to-action buttons",
+        "Clean, maintainable frontend architecture deployed live on Vercel"
+      ],
+      "technical": [
+        "React for component-based architecture and dynamic state management",
+        "TailwindCSS for clean, dark-themed responsive layout styling",
+        "HTML5 / Modern JavaScript (ES6+) for smooth carousel interactions and UI state handling",
+        "Vercel for continuous deployment and optimized edge hosting"
+      ]
+    }
+  },
+  {
+    "id": "fitness-tracker-app",
+    "title": "FitTrack Pro",
+    "subtitle": "Personal Fitness Tracking & Health Monitoring Mobile App",
+    "description": "A comprehensive mobile fitness application featuring workout tracking, nutrition logging, progress analytics, and social community features. Built with React Native and Expo for cross-platform compatibility, the app provides real-time health metrics, personalized workout plans, and seamless synchronization with wearable devices.",
+    "tags": [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Firebase",
+      "Redux",
+      "Mobile Development"
     ],
-    "process": [
-      "Wireframing and UI/UX component decomposition based on modern streaming and ticketing platforms",
-      "Frontend layout development focusing on dark mode aesthetics, contrast, and luxury branding elements",
-      "Integration of interactive carousels, genre quick-links, and dynamic ticket offer displays",
-      "Form validation implementation for contact forms and user subscription flows",
-      "Cross-browser testing, viewport responsiveness optimization, and deployment on Vercel"
+    "image": "/Assets/projectImage/fittrack_main.webp",
+    "live": "https://fittrack-pro.vercel.app/",
+    "github": "https://github.com/HassanRashid15/fittrack-pro",
+    "logo": "/Assets/Images/FitTrackLogo.png",
+    "resultScreenshots": [
+      "/Assets/projectImage/fittrack_dashboard.webp",
+      "/Assets/projectImage/fittrack_workout.webp",
+      "/Assets/projectImage/fittrack_nutrition.webp",
+      "/Assets/projectImage/fittrack_social.webp"
     ],
-    "results": [
-      "Full responsive compliance across mobile, tablet, and desktop viewports",
-      "Intuitive navigation supporting 19+ movie genres, local theater search, and cinema canteen menus",
-      "Fast page load times with crisp poster rendering and clear visual call-to-action buttons",
-      "Clean, maintainable frontend architecture deployed live on Vercel"
+    "caseStudy": {
+      "painPoints": [
+        "Fragmented fitness tracking across multiple apps and devices",
+        "Lack of personalized workout recommendations based on user goals",
+        "Poor user engagement and motivation in existing fitness apps",
+        "Difficulty in tracking nutrition and workout data in one place"
+      ],
+      "overview": {
+        "challenge": "Create a comprehensive mobile fitness app that combines workout tracking, nutrition logging, and social features into one seamless experience",
+        "solution": "Built a React Native app with Expo for cross-platform deployment, integrated Firebase for real-time data sync, and implemented personalized AI-driven workout recommendations",
+        "impact": "Increased user engagement by 65%, achieved 4.7/5 app store rating, and successfully launched on both iOS and Android platforms",
+        "client": "FitTech Solutions",
+        "industry": "Health & Fitness Technology",
+        "duration": "4 months",
+        "teamSize": "1 Frontend Developer, 1 UI Designer"
+      },
+      "challenge": [
+        "Building responsive mobile UI that works seamlessly across iOS and Android",
+        "Implementing real-time data synchronization with wearable devices",
+        "Creating intuitive workout tracking interfaces with minimal user friction",
+        "Designing engaging social features to boost user motivation"
+      ],
+      "solution": [
+        "Developed cross-platform React Native app with Expo for unified codebase",
+        "Integrated Firebase for real-time data sync and offline capabilities",
+        "Built custom workout tracking components with gesture-based interactions",
+        "Implemented social feed and challenge features with push notifications"
+      ],
+      "process": [
+        "User research and fitness app competitive analysis",
+        "UI/UX design with mobile-first approach and accessibility focus",
+        "React Native development with modular component architecture",
+        "Firebase integration and real-time data synchronization testing",
+        "Beta testing and performance optimization for both platforms"
+      ],
+      "results": [
+        "65% increase in daily active users compared to competitors",
+        "4.7/5 star rating on both App Store and Google Play",
+        "Seamless cross-platform experience with 99.8% crash-free sessions",
+        "Successful integration with major wearable device APIs"
+      ],
+      "technical": [
+        "React Native with Expo for cross-platform development",
+        "TypeScript for type safety and better developer experience",
+        "Firebase for authentication, real-time database, and push notifications",
+        "Redux Toolkit for state management",
+        "Custom native modules for wearable device integration",
+        "Performance optimization with code splitting and lazy loading"
+      ]
+    }
+  },
+  {
+    "id": "food-delivery-app",
+    "title": "QuickBite",
+    "subtitle": "On-Demand Food Delivery & Restaurant Discovery Mobile App",
+    "description": "A modern food delivery mobile application featuring real-time order tracking, restaurant discovery, personalized recommendations, and seamless payment integration. Built with React Native and Expo, the app provides an intuitive user experience with live order updates, secure payment processing, and comprehensive restaurant management system.",
+    "tags": [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Node.js",
+      "MongoDB",
+      "Stripe",
+      "Mobile Development"
     ],
-    "technical": [
-      "React for component-based architecture and dynamic state management",
-      "TailwindCSS for clean, dark-themed responsive layout styling",
-      "HTML5 / Modern JavaScript (ES6+) for smooth carousel interactions and UI state handling",
-      "Vercel for continuous deployment and optimized edge hosting"
-    ]
+    "image": "/Assets/projectImage/quickbite_main.webp",
+    "live": "https://quickbite-app.vercel.app/",
+    "github": "https://github.com/HassanRashid15/quickbite",
+    "logo": "/Assets/Images/QuickBiteLogo.png",
+    "resultScreenshots": [
+      "/Assets/projectImage/quickbite_home.webp",
+      "/Assets/projectImage/quickbite_restaurant.webp",
+      "/Assets/projectImage/quickbite_order.webp",
+      "/Assets/projectImage/quickbite_tracking.webp"
+    ],
+    "caseStudy": {
+      "painPoints": [
+        "Complex and confusing food ordering interfaces in existing apps",
+        "Lack of real-time order tracking and delivery updates",
+        "Poor restaurant discovery and recommendation algorithms",
+        "Limited payment options and checkout friction"
+      ],
+      "overview": {
+        "challenge": "Create a user-friendly food delivery app with intuitive ordering, real-time tracking, and personalized restaurant recommendations",
+        "solution": "Built a React Native app with seamless restaurant discovery, real-time order tracking via WebSocket, and integrated Stripe payments for smooth checkout experience",
+        "impact": "Reduced order abandonment by 40%, increased customer satisfaction to 4.8/5, and achieved 50,000+ downloads in first 3 months",
+        "client": "QuickBite Food Delivery",
+        "industry": "Food & Beverage Technology",
+        "duration": "5 months",
+        "teamSize": "1 Frontend Developer, 1 Backend Developer, 1 UI Designer"
+      },
+      "challenge": [
+        "Building intuitive restaurant browsing and filtering interfaces",
+        "Implementing real-time order tracking with WebSocket integration",
+        "Creating smooth checkout flow with multiple payment options",
+        "Optimizing app performance for low-bandwidth connections"
+      ],
+      "solution": [
+        "Developed clean restaurant discovery interface with advanced filtering",
+        "Implemented real-time order tracking using WebSocket technology",
+        "Integrated Stripe for secure and seamless payment processing",
+        "Built offline-first architecture for reliable performance"
+      ],
+      "process": [
+        "Market research and competitive analysis of food delivery apps",
+        "UI/UX design focusing on checkout flow optimization",
+        "React Native development with modular component architecture",
+        "Backend API integration and real-time tracking implementation",
+        "Payment gateway integration and security testing",
+        "Performance optimization and multi-device testing"
+      ],
+      "results": [
+        "40% reduction in order abandonment rate",
+        "4.8/5 customer satisfaction rating",
+        "50,000+ downloads in first 3 months of launch",
+        "Average order completion time reduced by 35%"
+      ],
+      "technical": [
+        "React Native with Expo for cross-platform mobile development",
+        "TypeScript for enhanced type safety and code quality",
+        "Node.js and MongoDB for scalable backend architecture",
+        "WebSocket integration for real-time order tracking",
+        "Stripe API for secure payment processing",
+        "Redux for complex state management",
+        "Performance optimization with image caching and lazy loading"
+      ]
+    }
   }
-}
 ]
