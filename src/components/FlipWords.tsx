@@ -11,6 +11,7 @@ interface FlipWordsProps {
   typingSpeed?: number;
   deletingSpeed?: number;
   pauseDuration?: number;
+  onWordChange?: (word: string) => void;
 }
 
 export function FlipWords({
@@ -19,7 +20,8 @@ export function FlipWords({
   className = "",
   typingSpeed = 100,
   deletingSpeed = 100,
-  pauseDuration = 3000
+  pauseDuration = 3000,
+  onWordChange
 }: FlipWordsProps) {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
@@ -62,7 +64,9 @@ export function FlipWords({
         }, deletingSpeed);
       } else {
         setIsDeleting(false);
-        setCurrentWordIndex((prevIndex) => (prevIndex + 1) % words.length);
+        const nextIndex = (currentWordIndex + 1) % words.length;
+        setCurrentWordIndex(nextIndex);
+        onWordChange?.(words[nextIndex]);
       }
     }
 

@@ -3,8 +3,28 @@ import '../index.css'
 import { AppShell } from '@/components/AppShell'
 
 export const metadata: Metadata = {
-  title: 'Hassan Rashid - Portfolio',
-  description: 'Full Stack Developer Portfolio',
+  title: 'Hassan Rashid - AI-Driven Frontend Developer & SaaS Automation Expert',
+  description: 'Full Stack Developer specializing in AI-powered SaaS platforms and intelligent workflow automation. Building high-scale, autonomous digital products with modern frontend architecture.',
+  openGraph: {
+    title: 'Hassan Rashid | AI Frontend Developer & Automation Expert',
+    description: 'Specializing in AI-powered SaaS platforms and intelligent workflow automation.',
+    type: 'website',
+    url: 'https://hassan-rashid-portfolio.vercel.app/',
+    images: [
+      {
+        url: 'https://hassan-rashid-portfolio.vercel.app/Assets/Images/portfolioimg.svg',
+        width: 1200,
+        height: 630,
+        alt: 'Hassan Rashid | AI Frontend Developer & Automation Expert',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Hassan Rashid | AI Frontend Developer & Automation Expert',
+    description: 'Specializing in AI-powered SaaS platforms and intelligent workflow automation.',
+    images: ['https://hassan-rashid-portfolio.vercel.app/Assets/Images/portfolioimg.svg'],
+  },
 }
 
 /** Runs before paint to prevent theme / welcome flash. */

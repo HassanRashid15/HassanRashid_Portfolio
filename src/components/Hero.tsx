@@ -17,6 +17,16 @@ const enterLeft = "opacity-0 animate-slide-in [animation-fill-mode:forwards]";
 
 export function Hero() {
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+  const [article, setArticle] = useState("an");
+
+  const getArticle = (word: string) => {
+    const vowels = /^[aeiou]/i;
+    return vowels.test(word.trim()) ? "an" : "a";
+  };
+
+  const handleWordChange = (word: string) => {
+    setArticle(getArticle(word));
+  };
 
   return (
     <>
@@ -53,16 +63,17 @@ export function Hero() {
                 style={{ animationDelay: "0.3s", animationDuration: "0.6s" }}
               >
                 <div className="text-xl md:text-2xl lg:text-3xl font-medium text-white text-start ">
-                  I'm a{" "}
+                  I'm {article}{" "}
                   <Suspense fallback={<span className="text-white font-semibold">AI Frontend Developer</span>}>
                     <BlurText delay={0.4} duration={0.8} blurAmount={10}>
                       <span className="text-white font-semibold">
                         <FlipWords
-                          words={["AI Frontend Developer", "Frontend React Js Developer" ,"SaaS Builder & Automation" , "Smart Interface Builder", "AI-Enhanced Designer", "Intelligent UX Engineer"]}
+                          words={["AI Frontend Developer", "Frontend React Js Developer", "SaaS Builder & Automation", "Smart Interface Builder", "AI-Enhanced Designer", "Intelligent UX Engineer"]}
                           typingSpeed={150}
                           deletingSpeed={40}
                           pauseDuration={2500}
                           className="inline-block"
+                          onWordChange={handleWordChange}
                         />
                       </span>
                     </BlurText>
