@@ -555,7 +555,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                     >
                       <a href={`/project-detail?id=${project.id}`} className="flex items-center gap-2">
                         <span className="relative z-10 text-sm hidden sm:inline">View Detail</span>
-                        <span className="relative z-10 text-sm sm:hidden">Detail</span>
+                        {/* <span className="relative z-10 text-sm sm:hidden">Detail</span> */}
                         <ArrowRight className="relative z-10 w-5 h-5 sm:ml-2 transition-transform group-hover/btn:translate-x-1 arrow-icon" />
                       </a>
                     </Button>
@@ -565,7 +565,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
                     <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
                       <Button
                         variant="outline"
-                        className="glass px-4 sm:px-6 py-3 h-auto rounded-2xl hover:border-primary/50 transition-all duration-300 font-semibold"
+                        className="glass px-4 sm:px-6 py-3 h-auto rounded-2xl hover:border-primary/50 transition-all duration-300 font-semibold cursor-pointer"
                         onClick={() => setModalOpen(true)}
                       >
                         <FileText className="w-5 h-5 sm:mr-2" />

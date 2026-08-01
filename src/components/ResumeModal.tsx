@@ -5,6 +5,7 @@ import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerFooter, DrawerC
 import { Button } from "@/components/ui/button";
 import { Download, X } from "lucide-react";
 import { useScrollContext } from "@/components/SmoothScrollProvider";
+import { useResumeModalContext } from "@/components/ResumeModalContext";
 import "@/styles/calypso-button.css";
 
 interface ResumeModalProps {
@@ -14,6 +15,11 @@ interface ResumeModalProps {
 
 export function ResumeModal({ open, onOpenChange }: ResumeModalProps) {
   const { lenis } = useScrollContext();
+  const { setIsResumeModalOpen } = useResumeModalContext();
+
+  useEffect(() => {
+    setIsResumeModalOpen(open);
+  }, [open, setIsResumeModalOpen]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -65,11 +71,14 @@ export function ResumeModal({ open, onOpenChange }: ResumeModalProps) {
 
         <DrawerFooter className="shrink-0 border-t border-white/10 bg-white/5 p-4 sm:p-6">
           <Button
-            className="w-full button--calypso"
+            variant="ghost"
+            className="w-full button--calypso cursor-pointer"
             onClick={() => window.open("/api/resume", "_blank")}
           >
-            <Download className="mr-2 h-4 w-4" />
-            Download Resume
+            <span>
+              <Download className="mr-2 h-4 w-4" />
+              Download Resume
+            </span>
           </Button>
         </DrawerFooter>
       </DrawerContent>

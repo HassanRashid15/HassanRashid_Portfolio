@@ -14,13 +14,13 @@ function MetaItem({ label, value, icon, logo }: { label: string, value: string, 
             <div className="text-[15px] capitalize font-semibold tracking-[0px] text-white/90 pb-3">
                 {label}
             </div>
-            <div className="text-sm font-semibold text-white/90 flex items-center gap-2">
+            <div className="text-sm font-semibold text-white/90 flex items-center gap-2 flex-wrap">
                 {logo && (
-                    <div className="w-8 h-8 overflow-hidden rounded relative">
+                    <div className="w-8 h-8 overflow-hidden rounded relative flex-shrink-0">
                         <img src={logo} alt="" style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover"}} className="object-contain" />
                     </div>
                 )}
-                {value}.
+                <span className="flex-1 min-w-0">{value}.</span>
             </div>
         </div>
     );

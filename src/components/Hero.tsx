@@ -119,7 +119,7 @@ export function Hero() {
                   <button
               onClick={() => setIsResumeModalOpen(true)}
               title="Download Resume"
-              className="inline-flex items-center gap-3 px-6 py-3 glass text-primary-foreground rounded-full font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-primary/25 hover:scale-105 active:scale-[0.98] border-none"
+              className="inline-flex items-center gap-3 px-6 py-3 glass text-primary-foreground rounded-full font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-primary/25 hover:scale-105 active:scale-[0.98] border-none cursor-pointer" 
               aria-label="Download Hassan Rashid's Resume"
             >
               <Download className="w-5 h-5" />
@@ -153,7 +153,7 @@ export function Hero() {
               className={`w-full order-1 lg:order-2 ${enterLeft}`}
               style={{ animationDelay: "0.3s", animationDuration: "1.2s" }}
             >
-              <div className="flex justify-center lg:justify-end p-8 pr-8 lg:pr-0 mt-30">
+              <div className="flex justify-center lg:justify-end p-8 pr-8 lg:pr-0 mt-30 md:mt-0 md:pt-0">
                 <CircleImage />
               </div>
             </div>

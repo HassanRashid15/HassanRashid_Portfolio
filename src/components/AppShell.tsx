@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ClientExtras } from "@/components/ClientExtras";
+import { ResumeModalProvider } from "@/components/ResumeModalContext";
 
 /** Client shell that wraps SSR page content without disabling SSR. */
 export function AppShell({ children }: { children: ReactNode }) {
@@ -19,8 +20,10 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <ThemeProvider>
-      <div className="relative z-10 min-h-screen bg-black">{children}</div>
-      <ClientExtras />
+      <ResumeModalProvider>
+        <div className="relative z-10 min-h-screen bg-black">{children}</div>
+        <ClientExtras />
+      </ResumeModalProvider>
     </ThemeProvider>
   );
 }

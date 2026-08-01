@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { useResumeModalContext } from '@/components/ResumeModalContext';
 
 interface ChatbotToggleProps {
   isOpen: boolean;
@@ -10,6 +11,7 @@ interface ChatbotToggleProps {
 const MAX_PUPIL_TRAVEL = 5;
 
 export const ChatbotToggle: React.FC<ChatbotToggleProps> = ({ isOpen, onToggle }) => {
+  const { isResumeModalOpen } = useResumeModalContext();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const leftPupilRef = useRef<HTMLSpanElement>(null);
   const rightPupilRef = useRef<HTMLSpanElement>(null);
@@ -114,7 +116,7 @@ export const ChatbotToggle: React.FC<ChatbotToggleProps> = ({ isOpen, onToggle }
   return (
     <div
       className={`site-floating-control fixed bottom-6 right-6 z-[60] group transition-opacity duration-300 ${
-        isOpen ? 'pointer-events-none opacity-0' : 'opacity-100'
+        isOpen || isResumeModalOpen ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
       <div
