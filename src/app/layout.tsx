@@ -57,7 +57,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: antiFlashScript }} />
       </head>
-      <body className="bg-black text-foreground antialiased">
+      <body className="bg-black text-foreground antialiased" suppressHydrationWarning>
         <AppShell>{children}</AppShell>
       </body>
     </html>

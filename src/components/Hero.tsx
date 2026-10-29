@@ -11,6 +11,7 @@ import { BlurText } from './BlurText';
 import { ScrollReveal } from './ScrollReveal';
 
 import { default as CalypsoButton } from './CalypsoButton';
+import { handleSmoothScroll } from "@/lib/smooth-scroll";
 
 const enter = "opacity-0 animate-fade-in [animation-fill-mode:forwards]";
 const enterLeft = "opacity-0 animate-slide-in [animation-fill-mode:forwards]";
@@ -102,13 +103,14 @@ export function Hero() {
                     { href: "#projects", text: "View My Work", primary: false }
                   ].map((button) => (
                     button.primary ? (
-                      <CalypsoButton key={button.text} href={button.href}>
+                      <CalypsoButton key={button.text} href={button.href} onClick={(e) => e && handleSmoothScroll(e as React.MouseEvent<HTMLAnchorElement>, button.href)}>
                         {button.text}
                       </CalypsoButton>
                     ) : (
                     <a
                       key={button.text}
                       href={button.href}
+                      onClick={(e) => handleSmoothScroll(e, button.href)}
                       className="w-full sm:w-auto px-14 py-2.5 rounded-full font-semibold transition-all duration-200 text-center text-base glass border border-primary border-2 text-white hover:scale-105 hover:bg-primary active:scale-[0.98]"
                     >
                       {button.text}

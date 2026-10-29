@@ -13,6 +13,7 @@ import { ScrollFloatText } from "@/components/ScrollFloatText";
 import { ScrollReveal, ScrollRevealBlock } from "@/components/ScrollReveal";
 import ShinyText from "./ShinyText";
 import { MultiLineShiny } from "./MultiLineShiny";
+import "./SkillsMarquee.css";
 
 // TypeScript interfaces for better type safety
 interface Project {
@@ -50,6 +51,53 @@ const getFeaturedProjects = (projects: Project[], count: number): Project[] => {
   return shuffled.slice(0, count);
 };
 
+// Logo Marquee Component
+const LogoMarquee = memo(function LogoMarquee({ projects }: { projects: Project[] }) {
+  const LogoItem = memo(function LogoItem({ project }: { project: Project }) {
+    return (
+      <div className="flex items-center justify-center w-32 h-20 border border-border/30 rounded-xl hover:shadow-lg backdrop-filter backdrop-blur-sm bg-white/[0.03] group cursor-pointer transition-all duration-300 hover:scale-105 hover:border-primary/30">
+        <img
+          src={project.logo || ''}
+          alt={`${project.title} logo`}
+          className="max-w-full max-h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300 opacity-70 group-hover:opacity-100"
+          loading="lazy"
+        />
+      </div>
+    );
+  });
+
+  LogoItem.displayName = 'LogoItem';
+
+  const MemoizedMarqueeGroup = memo(function MarqueeGroup({ items }: { items: Project[] }) {
+    return (
+      <div className="flex shrink-0 animate-marquee gap-4 pr-4">
+        {items.map((project) => (
+          <LogoItem key={project.id} project={project} />
+        ))}
+      </div>
+    );
+  });
+
+  MemoizedMarqueeGroup.displayName = 'MarqueeGroup';
+
+  const marqueeContent = useMemo(() => (
+    <>
+      <MemoizedMarqueeGroup items={projects} />
+      <MemoizedMarqueeGroup items={projects} />
+    </>
+  ), [projects]);
+
+  return (
+    <div className="relative w-full overflow-hidden mask-linear-gradient mb-16">
+      <div className="flex w-full min-w-0 md:w-max md:min-w-full py-6">
+        {marqueeContent}
+      </div>
+    </div>
+  );
+});
+
+LogoMarquee.displayName = 'LogoMarquee';
+
 
 export function Projects() {
   const ref = useRef(null);
@@ -59,6 +107,10 @@ export function Projects() {
   // Memoized data to prevent unnecessary recalculations
   const allProjects = useMemo(() => projectsData as Project[], []);
   const featuredProjects = useMemo(() => getFeaturedProjects(allProjects, 4), [allProjects]);
+  const logoProjects = useMemo(() => {
+    const allLogos = allProjects.filter(project => project.logo);
+    return allLogos.slice(0, 4); // Limit to 4 logos
+  }, [allProjects]);
   const statsBar = useMemo(() => [
     { value: `${(projectsData as Project[]).length}+`, label: "Total Projects", delay: 0.1 },
     { value: "100%", label: "Client Satisfaction", delay: 0.2 },
@@ -141,6 +193,28 @@ export function Projects() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           style={{ transform: "translate3d(0,0,0)" }}
         >
+          {/* Logo Marquee Section */}
+          {logoProjects.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="mb-12"
+            >
+              <div className="text-center mb-6">
+                <ScrollRevealBlock delay={0.1}>
+                  <p className="text-sm font-semibold text-primary tracking-wide uppercase mb-2">
+                    Trusted By
+                  </p>
+                  <h3 className="text-xl md:text-2xl font-bold text-white">
+                    Brands I've Worked With
+                  </h3>
+                </ScrollRevealBlock>
+              </div>
+              <LogoMarquee projects={logoProjects} />
+            </motion.div>
+          )}
+
           <div className="text-center mb-16 md:mb-14">
             <motion.h2
               initial={{ opacity: 0, y: 30, scale: 0.95 }}

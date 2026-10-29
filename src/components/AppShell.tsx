@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ClientExtras } from "@/components/ClientExtras";
 import { ResumeModalProvider } from "@/components/ResumeModalContext";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 
 /** Client shell that wraps SSR page content without disabling SSR. */
 export function AppShell({ children }: { children: ReactNode }) {
@@ -20,10 +21,12 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <ThemeProvider>
-      <ResumeModalProvider>
-        <div className="relative z-10 min-h-screen bg-black">{children}</div>
-        <ClientExtras />
-      </ResumeModalProvider>
+      <SmoothScrollProvider>
+        <ResumeModalProvider>
+          <div className="relative z-10 min-h-screen bg-black">{children}</div>
+          <ClientExtras />
+        </ResumeModalProvider>
+      </SmoothScrollProvider>
     </ThemeProvider>
   );
 }

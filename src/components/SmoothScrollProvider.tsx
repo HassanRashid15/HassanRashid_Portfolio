@@ -41,6 +41,8 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
         });
 
         registerLenis(lenis);
+        // Make lenis available globally for hash scrolling
+        (window as any).lenisInstance = lenis;
         lenisRef.current = { lenis, ScrollTrigger, cleanup: null };
         setLenisInstance(lenis);
         setGsapModules({ gsap, ScrollTrigger });
@@ -56,6 +58,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
         lenisRef.current.cleanup = () => {
           cancelAnimationFrame(rafId);
           lenis.destroy();
+          (window as any).lenisInstance = null;
           lenisRef.current = null;
           setLenisInstance(null);
         };
@@ -96,6 +99,28 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
     return () => clearTimeout(timer);
   }, [pathname, gsapModules]);
+
+  // Handle hash scrolling when navigating to home with a hash
+  useEffect(() => {
+    if (!lenisRef.current) return;
+
+    const pendingScrollHash = typeof window !== "undefined" && sessionStorage.getItem("pendingScrollHash");
+
+    if (pendingScrollHash && pathname === "/") {
+      sessionStorage.removeItem("pendingScrollHash");
+
+      const attemptScroll = (retries = 0) => {
+        const element = document.getElementById(pendingScrollHash);
+        if (element && lenisRef.current?.lenis) {
+          lenisRef.current.lenis.scrollTo(element, { offset: -88, duration: 1.2 });
+        } else if (retries < 10) {
+          setTimeout(() => attemptScroll(retries + 1), 200);
+        }
+      };
+
+      setTimeout(() => attemptScroll(), 300);
+    }
+  }, [pathname]);
 
   return (
     <ScrollContext.Provider value={{ lenis: lenisInstance }}>

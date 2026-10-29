@@ -48,6 +48,9 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
     const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow            = 'hidden';
     document.documentElement.style.overflow = 'hidden';
+    // Add welcome-screen-active class to hide floating elements
+    document.documentElement.classList.add(config.settings.classes.active);
+    document.body.classList.add(config.settings.classes.active);
     window.addEventListener('wheel',     prevent,     { passive: false });
     window.addEventListener('touchmove', prevent,     { passive: false });
     window.addEventListener('keydown',   preventKeys);

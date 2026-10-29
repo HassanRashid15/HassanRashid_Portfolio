@@ -7,9 +7,28 @@ import { smoothScrollToTop } from "@/lib/smooth-scroll";
 export function BackToTop() {
   const [isVisible, setIsVisible] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const [isWelcomeScreenActive, setIsWelcomeScreenActive] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
+  }, []);
+
+  // Check if welcome screen is active
+  useEffect(() => {
+    const checkWelcomeScreen = () => {
+      const isActive = document.body.classList.contains('welcome-screen-active') ||
+                       document.documentElement.classList.contains('welcome-screen-active');
+      setIsWelcomeScreenActive(isActive);
+    };
+
+    checkWelcomeScreen();
+
+    // Use MutationObserver to detect class changes
+    const observer = new MutationObserver(checkWelcomeScreen);
+    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -34,7 +53,7 @@ export function BackToTop() {
     return null;
   }
 
-  if (!isVisible) {
+  if (!isVisible || isWelcomeScreenActive) {
     return null;
   }
 

@@ -14,8 +14,9 @@ import { getProjectForModal } from "@/lib/project-data";
 import { FaFigma, FaReact, FaNodeJs, FaPython, FaAws, FaDocker, FaGitAlt, FaSass } from "react-icons/fa";
 import { SiTypescript, SiNextdotjs, SiTailwindcss, SiMongodb, SiPostgresql, SiGraphql, SiJest, SiCypress } from "react-icons/si";
 import { ScrollRevealBlock } from "@/components/ScrollReveal";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
-type ProjectType = 'all' | 'live' | 'figma' | 'ai' | 'mobile' | 'request';
+type ProjectType = 'all' | 'live' | 'figma' | 'ai' | 'mobile' | 'request' | 'logos';
 
 interface Project {
     id: string;
@@ -138,6 +139,7 @@ export default function ProjectsContent() {
             case 'ai': return project.tags.includes("AI") || project.tags.includes("Machine Learning");
             case 'mobile': return project.tags.includes("Mobile Development") || project.tags.includes("React Native") || project.tags.includes("Expo");
             case 'request': return onRequestProjects.includes(project.id);
+            case 'logos': return project.logo !== null && project.logo !== undefined;
             default: return true;
         }
     });
@@ -160,7 +162,7 @@ export default function ProjectsContent() {
                             <h1 className="text-3xl md:text-5xl font-bold mb-6 text-white">My <span className="text-primary">Projects</span>.</h1>
                             <p className="text-white max-w-7xl mx-auto text-lg mb-12">A comprehensive collection of my work, from concept to deployment.</p>
                             <div className="inline-flex items-center glass p-2 rounded-full mb-3 overflow-x-auto scrollbar-hide max-w-full gap-2 px-3 w-full">
-                                {['all', 'live', 'figma', 'ai', 'mobile', 'request'].map((id) => (
+                                {['all', 'live', 'figma', 'ai', 'mobile', 'request', 'logos'].map((id) => (
                                     <button key={id} onClick={() => setActiveTab(id as ProjectType)} className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 whitespace-nowrap cursor-pointer ${activeTab === id ? 'bg-primary text-primary-foreground shadow-lg' : 'text-white/80 hover:text-foreground hover:bg-muted/50'}`}>
                                         <span className="font-medium text-sm capitalize">{id} Projects</span>
                                     </button>
@@ -172,17 +174,47 @@ export default function ProjectsContent() {
             </section>
             <section className="pb-32">
                 <div className="max-w-7xl mx-auto px-4">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                        {currentProjects.map((project, index) => (
-                            <ProjectCard key={project.id} project={project} index={index} currentPage={currentPage} projectsPerPage={projectsPerPage} onRequestProjects={onRequestProjects} />
-                        ))}
-                    </div>
-                    {totalPages > 1 && (
-                        <div className="flex justify-center items-center gap-4 mt-16">
-                            <Button variant="outline" onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} disabled={currentPage === 1} className="glass cursor-pointer">Previous</Button>
-                            <span className="text-white">Page {currentPage} of {totalPages}</span>
-                            <Button variant="outline" onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))} disabled={currentPage === totalPages} className="glass cursor-pointer">Next</Button>
-                        </div>
+                    {activeTab === 'logos' ? (
+                        <TooltipProvider>
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                                {filteredProjects.map((project, index) => (
+                                    <Tooltip key={project.id}>
+                                        <TooltipTrigger asChild>
+                                            <motion.div
+                                                initial={{ opacity: 0, scale: 0.8 }}
+                                                animate={{ opacity: 1, scale: 1 }}
+                                                transition={{ duration: 0.4, delay: index * 0.05 }}
+                                                className="glass-card p-6 rounded-xl flex items-center justify-center hover:shadow-xl transition-all duration-300 border border-border/50 hover:border-primary/30 aspect-square cursor-pointer"
+                                            >
+                                                <img
+                                                    src={project.logo || ''}
+                                                    alt={`${project.title} logo`}
+                                                    className="max-w-full max-h-full object-contain"
+                                                />
+                                            </motion.div>
+                                        </TooltipTrigger>
+                                        <TooltipContent>
+                                            <p className="font-semibold">{project.title}</p>
+                                        </TooltipContent>
+                                    </Tooltip>
+                                ))}
+                            </div>
+                        </TooltipProvider>
+                    ) : (
+                        <>
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                {currentProjects.map((project, index) => (
+                                    <ProjectCard key={project.id} project={project} index={index} currentPage={currentPage} projectsPerPage={projectsPerPage} onRequestProjects={onRequestProjects} />
+                                ))}
+                            </div>
+                            {totalPages > 1 && (
+                                <div className="flex justify-center items-center gap-4 mt-16">
+                                    <Button variant="outline" onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} disabled={currentPage === 1} className="glass cursor-pointer">Previous</Button>
+                                    <span className="text-white">Page {currentPage} of {totalPages}</span>
+                                    <Button variant="outline" onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))} disabled={currentPage === totalPages} className="glass cursor-pointer">Next</Button>
+                                </div>
+                            )}
+                        </>
                     )}
                 </div>
             </section>

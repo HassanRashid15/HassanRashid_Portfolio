@@ -178,10 +178,7 @@ export default function ProjectDetailContent() {
         setPreviewImage({ src, alt });
     };
 
-    useEffect(() => {
-        document.documentElement.classList.add("page-scrollbar-hidden");
-        return () => document.documentElement.classList.remove("page-scrollbar-hidden");
-    }, []);
+
 
     if (!project) {
         return <div className="min-h-screen bg-black" />;

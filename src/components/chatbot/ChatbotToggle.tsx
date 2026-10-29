@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useResumeModalContext } from '@/components/ResumeModalContext';
 
 interface ChatbotToggleProps {
@@ -12,6 +12,7 @@ const MAX_PUPIL_TRAVEL = 5;
 
 export const ChatbotToggle: React.FC<ChatbotToggleProps> = ({ isOpen, onToggle }) => {
   const { isResumeModalOpen } = useResumeModalContext();
+  const [isWelcomeScreenActive, setIsWelcomeScreenActive] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const leftPupilRef = useRef<HTMLSpanElement>(null);
   const rightPupilRef = useRef<HTMLSpanElement>(null);
@@ -21,6 +22,24 @@ export const ChatbotToggle: React.FC<ChatbotToggleProps> = ({ isOpen, onToggle }
   const rightEyeRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number | null>(null);
   const pointerRef = useRef({ x: 0, y: 0 });
+
+  // Check if welcome screen is active
+  useEffect(() => {
+    const checkWelcomeScreen = () => {
+      const isActive = document.body.classList.contains('welcome-screen-active') ||
+                       document.documentElement.classList.contains('welcome-screen-active');
+      setIsWelcomeScreenActive(isActive);
+    };
+
+    checkWelcomeScreen();
+
+    // Use MutationObserver to detect class changes
+    const observer = new MutationObserver(checkWelcomeScreen);
+    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const applyPupil = (
@@ -116,7 +135,7 @@ export const ChatbotToggle: React.FC<ChatbotToggleProps> = ({ isOpen, onToggle }
   return (
     <div
       className={`site-floating-control fixed bottom-6 right-6 z-[60] group transition-opacity duration-300 ${
-        isOpen || isResumeModalOpen ? 'pointer-events-none opacity-0' : 'opacity-100'
+        isOpen || isResumeModalOpen || isWelcomeScreenActive ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
       <div

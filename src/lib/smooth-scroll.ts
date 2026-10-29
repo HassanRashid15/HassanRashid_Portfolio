@@ -31,22 +31,24 @@ export const smoothScroll = (targetId: string) => {
     return;
   }
 
-  const run = () => {
+  const attemptScroll = (retries = 0) => {
     const element = document.getElementById(id);
-    if (!element) return;
-
-    if (lenisInstance) {
-      lenisInstance.scrollTo(element, { offset: HEADER_OFFSET, duration: 1.2 });
-    } else {
-      element.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-        inline: "nearest",
-      });
+    if (element) {
+      if (lenisInstance) {
+        lenisInstance.scrollTo(element, { offset: HEADER_OFFSET, duration: 1.2 });
+      } else {
+        element.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+          inline: "nearest",
+        });
+      }
+    } else if (retries < 15) {
+      setTimeout(() => attemptScroll(retries + 1), 200);
     }
   };
 
-  setTimeout(run, 100);
+  setTimeout(() => attemptScroll(), 100);
 };
 
 export const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -76,6 +78,8 @@ export const handleSmoothScrollWithRouter = (
       smoothScroll(targetId);
       window.history.pushState(null, "", href);
     } else {
+      // Mark that we need to scroll to this hash after navigation
+      sessionStorage.setItem("pendingScrollHash", targetId);
       router.push(href);
     }
   }

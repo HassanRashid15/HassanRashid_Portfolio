@@ -166,9 +166,9 @@ export const Header = memo(function Header() {
             const isActive = activeSectionId === link.sectionId || 
                             (isProjectPage && link.sectionId === 'projects');
             return (
-              <li key={link.href} className="flex items-center gap-1">
+              <li key={link.href} className="flex items-center gap-3">
                 {i > 0 && (
-                  <span aria-hidden="true" className="text-white/20 text-xs select-none px-1.5">/</span>
+                  <span aria-hidden="true" className="text-white/20 text-xs select-none px-1.5"></span>
                 )}
                 <a
                   href={link.href}

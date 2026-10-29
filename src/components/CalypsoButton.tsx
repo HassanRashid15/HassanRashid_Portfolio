@@ -7,7 +7,7 @@ import '@/styles/calypso-button.css';
 interface CalypsoButtonProps {
   children: React.ReactNode;
   href?: string;
-  onClick?: () => void;
+  onClick?: (e?: React.MouseEvent<HTMLElement>) => void;
   className?: string;
   disabled?: boolean;
 }
@@ -15,12 +15,18 @@ interface CalypsoButtonProps {
 const CalypsoButton = forwardRef<HTMLElement, CalypsoButtonProps>(
   ({ children, href, onClick, className = '', disabled = false }, ref) => {
     const Component = href ? motion.a : motion.button;
-    
+
+    const handleClick = (e: React.MouseEvent<HTMLElement>) => {
+      if (onClick) {
+        onClick(e);
+      }
+    };
+
     return (
       <Component
         ref={ref as any}
         href={href}
-        onClick={onClick}
+        onClick={handleClick}
         disabled={disabled}
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
