@@ -235,7 +235,10 @@ export default function ProjectDetailContent() {
                                     {project.challenges?.map((item: string, i: number) => (
                                         <ScrollRevealBlock key={i} delay={0.2 + i * 0.05}>
                                             <div className="flex items-start gap-3 p-3 border border-white/10 rounded-lg glass">
-                                                <span className="text-primary mt-1 flex-shrink-0">•</span>
+                                                <span className="relative mt-1.5 flex h-2.5 w-2.5 flex-shrink-0 items-center justify-center">
+                                                    <span className="absolute inset-0 rounded-full bg-primary/30 animate-pulse" />
+                                                    <span className="relative h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+                                                </span>
                                                 <span>{item}</span>
                                             </div>
                                         </ScrollRevealBlock>
@@ -250,7 +253,10 @@ export default function ProjectDetailContent() {
                                     {project.results?.map((item: string, i: number) => (
                                         <ScrollRevealBlock key={i} delay={0.25 + i * 0.05}>
                                             <div className="flex items-start gap-3 p-3 border border-white/10 rounded-lg glass">
-                                                <span className="text-primary mt-1 flex-shrink-0">•</span>
+                                                <span className="relative mt-1.5 flex h-2.5 w-2.5 flex-shrink-0 items-center justify-center">
+                                                    <span className="absolute inset-0 rounded-full bg-primary/30 animate-pulse" />
+                                                    <span className="relative h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+                                                </span>
                                                 <span>{item}</span>
                                             </div>
                                         </ScrollRevealBlock>

@@ -19,7 +19,7 @@ interface ChatbotWindowProps {
   setIsUserTyping: (typing: boolean) => void;
   placeholderText: string;
   onClose: () => void;
-  onClear: () => void;
+  onClear?: () => void;
   onSendMessage: () => void;
   onQuickButtonClick: (action: string) => void;
   onActionButtonClick: (action: string) => void;
@@ -30,6 +30,9 @@ interface ChatbotWindowProps {
   chatbotWindowRef: React.MutableRefObject<HTMLDivElement | null>;
   isExpanded?: boolean;
   onExpand?: () => void;
+  onVoiceNote?: () => void;
+  isRecording?: boolean;
+  onFileUpload?: (file: File) => void;
 }
 
 /* Fixed welcome-screen quick actions matching the reference design */
@@ -62,6 +65,9 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
   chatbotWindowRef,
   isExpanded = false,
   onExpand,
+  onVoiceNote,
+  isRecording = false,
+  onFileUpload,
 }) => {
   const isWelcomeState = messages.length <= 2 && messages.every((m) => !m.isUser);
 
@@ -90,6 +96,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
         onExpand={onExpand}
         isExpanded={isExpanded}
         isTyping={isTyping}
+        isRecording={isRecording}
       />
 
       {/* Messages Container — absolute fill so overflow scroll works inside flex layout */}
@@ -119,7 +126,7 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
                   key={btn.action}
                   type="button"
                   onClick={() => onQuickButtonClick(btn.action)}
-                  className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-left transition-all duration-200 hover:border-white/18 hover:bg-white/[0.07]"
+                  className="w-full rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-left transition-all duration-200 hover:border-white/18 hover:bg-white/[0.07] cursor-pointer"
                 >
                   <span className="block text-[15px] font-semibold text-white">
                     {btn.label}
@@ -166,6 +173,9 @@ export const ChatbotWindow: React.FC<ChatbotWindowProps> = ({
         quickButtons={quickButtons}
         isWelcomeState={isWelcomeState}
         isTyping={isTyping}
+        onVoiceNote={onVoiceNote}
+        isRecording={isRecording}
+        onFileUpload={onFileUpload}
       />
     </div>
   );

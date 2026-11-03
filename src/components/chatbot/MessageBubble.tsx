@@ -7,6 +7,20 @@ interface MessageBubbleProps {
   onActionButtonClick: (action: string) => void;
 }
 
+const renderInlineMarkdown = (text: string) => {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={i} className="font-semibold text-white">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <React.Fragment key={i}>{part}</React.Fragment>;
+  });
+};
+
 export const MessageBubble: React.FC<MessageBubbleProps> = ({
   message,
   actionButtons,
@@ -24,7 +38,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
       >
         {message.text.split('\n').map((line, idx) => (
           <p key={idx} className={idx > 0 ? 'mt-2' : ''}>
-            {line}
+            {line ? renderInlineMarkdown(line) : <br />}
           </p>
         ))}
 
@@ -35,7 +49,7 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({
               <button
                 key={idx}
                 onClick={() => onActionButtonClick(button.action)}
-                className={`w-full rounded-xl px-3 py-2 text-sm transition-all duration-200 ${
+                className={`w-full rounded-xl px-3 py-2 text-sm transition-all duration-200 cursor-pointer ${
                   button.isWhatsApp
                     ? 'bg-emerald-500/90 text-white hover:bg-emerald-500'
                     : 'bg-white/8 text-white/85 hover:bg-white/12'

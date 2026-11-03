@@ -260,7 +260,7 @@ export function About() {
 
                     <div className="space-y-6 text-white/90 !mt-3">
 <ScrollRevealBlock delay={0.05}>                        <p>
-                          As an <span className="font-semibold text-primary">AI-Driven Frontend Dev</span>, I bridge the gap between high-end UI design and intelligent SaaS automation, ensuring every interface is as smart as it is beautiful.
+                          As an <span className="font-semibold text-primary"> AI-Driven Frontend Dev</span>, I bridge the gap between high-end UI design and intelligent SaaS automation, ensuring every interface is as smart as it is beautiful.
                         </p>
                       </ScrollRevealBlock>
  

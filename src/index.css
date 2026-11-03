@@ -598,3 +598,39 @@ h4, h5, h6 { font-weight: 600; letter-spacing: -0.015em; }
 @media (max-width: 768px) {
   .body-custom { overflow-x: hidden; }
 }
+
+/* Services Animation */
+.fm-motion {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.fm-motion--in {
+  animation: fm-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fm-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Marquee Animation */
+.mask-linear-gradient {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { CaseStudyModal } from "@/components/CaseStudyModal";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import JellyRadio from "@/components/JellyRadio";
 import projectsData from "@/data/projects.json";
 import { getProjectForModal } from "@/lib/project-data";
 import { FaFigma, FaReact, FaNodeJs, FaPython, FaAws, FaDocker, FaGitAlt, FaSass } from "react-icons/fa";
@@ -17,6 +18,16 @@ import { ScrollRevealBlock } from "@/components/ScrollReveal";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 type ProjectType = 'all' | 'live' | 'figma' | 'ai' | 'mobile' | 'request' | 'logos';
+
+const PROJECT_FILTERS: { value: ProjectType; label: string }[] = [
+    { value: 'all', label: 'All Projects' },
+    { value: 'live', label: 'Live Projects' },
+    { value: 'figma', label: 'Figma Projects' },
+    { value: 'ai', label: 'AI Projects' },
+    { value: 'mobile', label: 'Mobile Projects' },
+    { value: 'request', label: 'Request Projects' },
+    { value: 'logos', label: 'Logos Projects' },
+];
 
 interface Project {
     id: string;
@@ -111,7 +122,14 @@ function ProjectCard({ project, index, currentPage, projectsPerPage, onRequestPr
                             <span key={tag} className="flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-mono bg-primary/10 text-white/80 rounded-full border border-primary/20 hover:bg-primary/20 transition-colors">{tag}</span>
                         ))}</div>
                         <div className="flex items-center gap-3 mt-auto">
-                            <Button variant="default" size="sm" className="glow group/btn flex-1 button--calypso" asChild><a href={`/project-detail?id=${project.id}`}>View Detail <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:translate-x-1 arrow-icon" /></a></Button>
+                            <Button variant="default" size="sm" className="glow group/btn flex-1 button--calypso" asChild>
+                                <a href={`/project-detail?id=${project.id}`}>
+                                    <span>
+                                        View Detail
+                                        <ArrowRight className="w-4 h-4 arrow-icon" />
+                                    </span>
+                                </a>
+                            </Button>
                             <Button variant="outline" size="sm" className="glass flex-1 cursor-pointer" onClick={() => setModalOpen(true)}><FileText className="w-4 h-4 mr-2" />Case Study</Button>
                         </div>
                     </div>
@@ -161,12 +179,24 @@ export default function ProjectsContent() {
                         <div className="text-center mb-16">
                             <h1 className="text-3xl md:text-5xl font-bold mb-6 text-white">My <span className="text-primary">Projects</span>.</h1>
                             <p className="text-white max-w-7xl mx-auto text-lg mb-12">A comprehensive collection of my work, from concept to deployment.</p>
-                            <div className="inline-flex items-center glass p-2 rounded-full mb-3 overflow-x-auto scrollbar-hide max-w-full gap-2 px-3 w-full">
-                                {['all', 'live', 'figma', 'ai', 'mobile', 'request', 'logos'].map((id) => (
-                                    <button key={id} onClick={() => setActiveTab(id as ProjectType)} className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 whitespace-nowrap cursor-pointer ${activeTab === id ? 'bg-primary text-primary-foreground shadow-lg' : 'text-white/80 hover:text-foreground hover:bg-muted/50'}`}>
-                                        <span className="font-medium text-sm capitalize">{id} Projects</span>
-                                    </button>
-                                ))}
+                            <div className="mb-3 w-full overflow-x-auto scrollbar-hide">
+                                <JellyRadio
+                                    items={PROJECT_FILTERS}
+                                    value={activeTab}
+                                    onChange={(value) => setActiveTab(value as ProjectType)}
+                                    chipColor="#0d0d0d"
+                                    activeColor="#12b76a"
+                                    textColor="rgba(255, 255, 255, 0.6)"
+                                    activeTextColor="#ffffff"
+                                    size="md"
+                                    gap={8}
+                                    radius={18}
+                                    swell={0.06}
+                                    barge={3}
+                                    shrink={0.02}
+                                    ariaLabel="Project filters"
+                                    className="w-full !flex-nowrap !justify-start"
+                                />
                             </div>
                         </div>
                     </motion.div>

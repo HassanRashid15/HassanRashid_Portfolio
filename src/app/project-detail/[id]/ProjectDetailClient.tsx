@@ -216,7 +216,10 @@ function ProjectDetailClientInner({ project, moreProjects }: ProjectDetailClient
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-white/90 leading-relaxed">
                                     {project.challenges?.map((item: string, i: number) => (
                                         <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg glass">
-                                            <span className="text-primary mt-1 flex-shrink-0">•</span>
+                                            <span className="relative mt-1.5 flex h-2.5 w-2.5 flex-shrink-0 items-center justify-center">
+                                                <span className="absolute inset-0 rounded-full bg-primary/30 animate-pulse" />
+                                                <span className="relative h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+                                            </span>
                                             <span>{item}</span>
                                         </div>
                                     ))}
@@ -229,7 +232,10 @@ function ProjectDetailClientInner({ project, moreProjects }: ProjectDetailClient
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-white/90 leading-relaxed">
                                     {project.results?.map((item: string, i: number) => (
                                         <div key={i} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg glass">
-                                            <span className="text-primary mt-1 flex-shrink-0">•</span>
+                                            <span className="relative mt-1.5 flex h-2.5 w-2.5 flex-shrink-0 items-center justify-center">
+                                                <span className="absolute inset-0 rounded-full bg-primary/30 animate-pulse" />
+                                                <span className="relative h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+                                            </span>
                                             <span>{item}</span>
                                         </div>
                                     ))}

@@ -15,6 +15,7 @@ const Footer = lazy(() => import("@/components/Footer").then(mod => ({ default: 
 const Projects = lazy(() => import("@/components/Projects").then(mod => ({ default: mod.Projects })));
 const Testimonials = lazy(() => import("@/components/Testimonials").then(mod => ({ default: mod.Testimonials })));
 const Contact = lazy(() => import("@/components/Contact").then(mod => ({ default: mod.Contact })));
+const TrustedBy = lazy(() => import("@/components/TrustedBy").then(mod => ({ default: mod.TrustedBy })));
 
 export function HomeContent() {
   // null = undecided (avoids flashing hero before welcome decision)
@@ -96,14 +97,20 @@ export function HomeContent() {
           >
             <Header />
             <Hero />
-            <LazyOnView fallback={<div className="py-20" />} minHeight="320px">
+            {/* Proof first: work + brands, then experience, about, skills, social proof, contact */}
+            <LazyOnView fallback={<div className="py-20" />} minHeight="280px">
               <Suspense fallback={<div className="py-20" />}>
-                <ServicesAndMetrics />
+                <TrustedBy />
               </Suspense>
             </LazyOnView>
             <Suspense fallback={<div className="py-20" />}>
               <About />
             </Suspense>
+            <LazyOnView fallback={<div className="py-20" />} minHeight="280px">
+              <Suspense fallback={<div className="py-20" />}>
+                <ServicesAndMetrics />
+              </Suspense>
+            </LazyOnView>
             <Suspense fallback={<div className="py-20" />}>
               <Projects />
             </Suspense>

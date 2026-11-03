@@ -1,12 +1,6 @@
 export const NAV_LOGO_SRC = '/Assets/projectImage/weblogo.png';
 export const WHATSAPP_PHONE = "923349878525";
 
-// Brevo (Sendinblue) email service constants
-export const BREVO_API_KEY = "YOUR_BREVO_API_KEY"; // Replace with actual API key
-export const BREVO_SENDER_EMAIL = "hassanrashid0018@gmail.com";
-export const BREVO_SENDER_NAME = "Hassan Rashid";
-export const BREVO_EMAIL_TEMPLATE = 1; // Template ID from Brevo
-
 export const PLACEHOLDER_PREFIX = 'Ask: ';
 
 export const placeholderSuggestions = [
@@ -28,13 +22,50 @@ export const quickButtons = [
 ];
 
 export const knowledgeBase = {
-  greetings: [
-    "Hello! 👋 How can I help you today?",
-    "Hi there! What would you like to know?",
-    "Hey! I'm here to help. What can I do for you?",
-    "Greetings! How may I assist you?",
-    "Hi! Feel free to ask about services, portfolio, or contact info!"
-  ],
+  greetings: {
+    morning: [
+      "Good morning! ☀️ Hope you're having a great start to the day. How can I help you with Hassan's work?",
+      "Good morning! 👋 Ready when you are — ask about services, portfolio, or getting in touch.",
+      "Morning! Great to see you. What would you like to know about Hassan today?"
+    ],
+    afternoon: [
+      "Good afternoon! 😊 How can I help you today?",
+      "Good afternoon! Happy to help with Hassan's services, projects, or contact details.",
+      "Afternoon! What brings you here — portfolio, services, or a project idea?"
+    ],
+    evening: [
+      "Good evening! 🌙 Hope your day went well. How can I assist you?",
+      "Good evening! I'm here if you want details on Hassan's work, availability, or how to reach him.",
+      "Evening! What would you like to explore — projects, skills, or contacting Hassan?"
+    ],
+    night: [
+      "Hey, burning the midnight oil? 🌙 I'm here — ask me anything about Hassan's services or portfolio.",
+      "Hi there! Late night curiosity welcome. How can I help you with Hassan's work?",
+      "Hello! Still around and ready to help. What would you like to know?"
+    ],
+    hey: [
+      "Hey! 👋 What's up — looking for services, projects, or a way to reach Hassan?",
+      "Hey there! Glad you stopped by. How can I help?",
+      "Hey! Ask me anything about Hassan's frontend work, portfolio, or availability."
+    ],
+    hello: [
+      "Hello! 👋 How can I help you today?",
+      "Hello there! I can walk you through Hassan's services, projects, or contact options.",
+      "Hello! Great to meet you. What would you like to know?"
+    ],
+    hi: [
+      "Hi! 👋 What would you like to know?",
+      "Hi there! Feel free to ask about services, portfolio, or contact info.",
+      "Hi! I'm Hassan's assistant — how can I help?"
+    ],
+    general: [
+      "Hello! 👋 How can I help you today?",
+      "Hi there! What would you like to know?",
+      "Hey! I'm here to help. What can I do for you?",
+      "Greetings! How may I assist you?",
+      "Hi! Feel free to ask about services, portfolio, or contact info!"
+    ]
+  },
   thanks: [
     "You're welcome! 😊 Is there anything else I can help you with?",
     "My pleasure! Let me know if you have other questions.",
@@ -50,7 +81,8 @@ export const knowledgeBase = {
   how_are_you: [
     "I'm doing great, thanks for asking! 😊 Ready to help you with information about Hassan's services.",
     "I'm functioning perfectly! How can I assist you with Hassan's portfolio or services?",
-    "All systems working! What would you like to know about Hassan's web development expertise?"
+    "All systems working! What would you like to know about Hassan's web development expertise?",
+    "Doing well — thanks! How are you? And what can I help you with regarding Hassan's work?"
   ],
   small_talk: [
     "That's a great question. I can best help with Hassan's services, project scope, portfolio details, timelines, and contact options. Tell me what you're planning and I will guide you professionally.",
@@ -68,15 +100,15 @@ export const knowledgeBase = {
     "I can provide high-level information, but not professional legal/medical/financial advice. If your need is project-related, I can guide you through services, deliverables, and next steps."
   ],
   who_is_hassan: [
-    "Hassan Rashid is a passionate Frontend Web Developer specializing in creating modern, responsive web applications. He transforms ideas into beautiful, functional digital experiences using cutting-edge technologies like React, Next.js, and modern JavaScript.\n\nHis focus is on delivering high-quality, user-centric solutions that help businesses succeed online. Would you like to see his portfolio or know more about his services?",
-    "Hassan Rashid is a skilled Frontend Developer with expertise in building modern web applications. He specializes in React, Next.js, and creating exceptional user experiences. His work combines technical excellence with creative design to deliver solutions that exceed client expectations.\n\nInterested in viewing his projects or learning about his services?",
-    "Hassan Rashid is a dedicated Frontend Web Developer who crafts innovative digital solutions. With expertise in modern web technologies and a keen eye for design, he helps businesses establish strong online presence through custom web applications.\n\nWould you like to explore his portfolio or discuss how he can help with your project?"
+    "Hassan Rashid is a Frontend Developer & UI designer in Lahore. He builds React/Next.js products, turns Figma into pixel-perfect UI, and ships with AI-assisted workflows.\n\n💼 Dev Stitch (current) · CyberNest (prev)\n🎓 ADP-CS — University of Central Punjab\n\nWant services, projects, or contact?"
   ],
   what_does_hassan_do: [
-    "Hassan specializes in Frontend Web Development, creating modern and interactive web applications. His core services include:\n\n• Custom Web Application Development\n• React & Next.js Solutions\n• Responsive UI/UX Design\n• E-commerce Platforms\n• Progressive Web Apps\n• Website Optimization\n\nHe turns complex requirements into elegant, user-friendly solutions. Need help with a specific project?",
-    "Hassan is a Frontend Developer who builds modern web experiences. He works with clients to create:\n\n• Dynamic Web Applications\n• Interactive User Interfaces\n• Mobile-Responsive Designs\n• Performance-Optimized Solutions\n• Custom Component Libraries\n\nHis goal is to deliver exceptional digital experiences that drive business results. What type of project are you working on?",
-    "Hassan creates professional web applications as a Frontend Developer. His expertise covers:\n\n• Modern JavaScript Development\n• React & Next.js Applications\n• UI/UX Implementation\n• API Integration\n• Website Performance\n• Cross-Browser Compatibility\n\nHe helps businesses establish strong online presence through custom web solutions. How can he help with your project?"
+    "Hassan builds modern frontend products:\n\n• Business sites & landing pages\n• SaaS apps & dashboards\n• Figma-to-code UI\n• API-backed interfaces\n\nWant project examples or his tech stack?"
   ],
+  experience: {
+    keywords: ["experience", "background", "career", "worked at", "job history", "employment", "resume", "cv", "education"],
+    response: "**Experience**\n• Dev Stitch — Jr Frontend Developer (Oct 2024 – Present)\n• CyberNest — Jr Frontend Developer (Oct 2023 – Sep 2024)\n\n**Education**\n• UCP — ADP-CS Computer Science (2023)\n\nWant services, projects, or contact next?"
+  },
   inappropriate: [
     "I'm here to help with professional inquiries about Hassan's web development services, portfolio, and contact information. Let's keep our conversation respectful and focused on how Hassan can assist with your web development needs.\n\nWhat would you like to know about his services or projects?",
     "I appreciate your interest in connecting! I'm designed to assist with professional questions about Hassan's web development work. Let's maintain a respectful conversation and focus on how I can help you with information about his services, portfolio, or contact details.\n\nWhat specific aspect of Hassan's work would you like to explore?",
@@ -88,36 +120,43 @@ export const knowledgeBase = {
     "I'm here to provide professional assistance about Hassan's web development work. While I understand you may have questions, I'm designed to maintain respectful, professional conversations focused on his services, portfolio, and contact information.\n\nIf you have legitimate questions about Hassan's expertise or projects, I'm happy to help."
   ],
   services: {
-    keywords: ["service", "skill", "technology", "tech", "what can you do", "expertise", "specialize"],
-    response: "Hassan specializes in Frontend Development with expertise in:\n\n• React & Next.js\n• JavaScript (ES6+)\n• HTML5 & CSS3\n• UI/UX Design\n• Responsive Web Design\n• Modern Web Applications\n\nWould you like to know more about any specific technology?"
+    keywords: ["service", "skill", "technology", "tech", "what can you do", "expertise", "specialize", "skills", "offer"],
+    response: "Hassan specializes in **Frontend Development & UI/UX**.\n\n**Core skills**\n• React / Next.js · TypeScript · Tailwind\n• Figma → pixel-perfect UI\n• Framer Motion / GSAP\n• REST APIs · Supabase · Firebase\n\n**He builds**\n• Business & landing sites\n• SaaS apps & dashboards\n• Animated, responsive interfaces\n\nWant the **full skill list**, project examples, or contact?"
+  },
+  servicesFull: {
+    response: "**Full skill snapshot**\n\nFrontend: React, Next.js, JS/TS, HTML/CSS, Tailwind, Bootstrap\nUI/UX: Figma-to-code, Photoshop, design systems, wireframes\nMotion: Framer Motion, GSAP, AOS, Shadcn/UI\nIntegrations: REST, Supabase, Firebase, auth, WordPress frontend\nTools: Git, Vercel, Cursor, AI-assisted workflows, performance tuning\n\nWant projects, experience, or WhatsApp next?"
   },
   availability: {
     keywords: ["available", "hire", "freelance", "project", "work", "collaborate", "when"],
-    response: "Hassan is available for freelance projects and collaborations! 🚀\n\nHe typically responds within 24-48 hours. For urgent inquiries, you can contact him directly via:\n\n• Email: hassanrashid0018@gmail.com\n• WhatsApp: +92-334-9878525\n\nWould you like to discuss a project?"
+    response: "Yes — Hassan is available for freelance projects and professional collaborations.\n\n⏱ Usually replies in 24–48 hours\n📧 hassanrashid0018@gmail.com\n📱 WhatsApp: +92-334-9878525\n\nWant to discuss a project?"
   },
   portfolio: {
     keywords: ["project", "portfolio", "work", "example", "showcase", "what have you built"],
-    response: "Hassan has worked on various projects including:\n\n• DevStitch - Web Development Agency\n• Jokester - Live Comedy Platform\n• Docmed - Medical Appointment Booking\n• SocialConnect - Professional Networking\n\nCheck out the Projects page to see detailed case studies! Would you like to know more about any specific project?"
+    response: "Highlighted work:\n\n• **DevStitch** — agency / product platform\n• **OpenReal** — RWA analytics dashboard\n• **Docmed** — healthcare UI\n• **Fixer** — booking / services app\n\nMore on the Projects page. Tell me your industry and I’ll match closer examples."
   },
   contact: {
-    keywords: ["contact", "email", "phone", "reach", "get in touch", "how to contact"],
-    response: "You can reach Hassan through:\n\n📧 Email: hassanrashid0018@gmail.com\n📱 Phone: +92-334-9878525\n💬 WhatsApp: Click the green button below!\n\nHe usually responds within 24-48 hours. For faster response, use WhatsApp! 😊"
+    keywords: ["contact", "email", "phone", "reach", "get in touch", "how to contact", "linkedin", "github"],
+    response: "Reach Hassan here:\n\n📧 hassanrashid0018@gmail.com\n📱 WhatsApp: +92-334-9878525\n💼 LinkedIn / GitHub linked in the footer\n\nWhatsApp is usually fastest."
   },
   pricing: {
     keywords: ["price", "pricing", "cost", "budget", "quote", "rate", "charges"],
-    response: "Pricing depends on project scope, timeline, and complexity. Hassan shares clear estimates after understanding requirements.\n\nTypical process:\n\n• Quick requirement discussion\n• Scope and timeline alignment\n• Transparent quote with deliverables\n\nIf you share your project idea, I can help you prepare details before contacting him."
+    response: "Pricing depends on scope and timeline. Typical flow:\n\n1. Quick requirements chat\n2. Scope + timeline\n3. Clear quote with deliverables\n\nShare your idea and I can help you prep a short brief."
   },
   timeline: {
     keywords: ["timeline", "deadline", "how long", "duration", "delivery", "eta"],
-    response: "Project timeline depends on scope and features. A typical process is:\n\n• Discovery and planning: 1-3 days\n• UI implementation: 3-10 days\n• Integrations and testing: 2-7 days\n• Final polish and delivery: 1-2 days\n\nFor an accurate timeline, share your requirements and expected launch date."
+    response: "Rough ranges (scope-dependent):\n\n• Planning: 1–3 days\n• UI build: 3–10 days\n• Integrations + QA: 2–7 days\n\nShare your launch target for a tighter estimate."
   },
   tech_stack: {
-    keywords: ["tech stack", "stack", "technology", "framework", "react", "next", "javascript", "typescript"],
-    response: "Hassan primarily works with modern frontend technologies:\n\n• React and Next.js\n• JavaScript / TypeScript\n• Tailwind CSS and modern UI systems\n• API integrations and performance optimization\n\nIf you share your existing stack, I can suggest the best-fit approach."
+    keywords: ["tech stack", "stack", "technology", "framework", "react", "next", "javascript", "typescript", "tailwind", "figma"],
+    response: "Primary stack: **React / Next.js**, TypeScript, Tailwind, Shadcn/UI, Framer Motion, REST + Supabase/Firebase, Vercel.\n\nShare your stack and I’ll suggest the best fit."
   },
   case_studies: {
     keywords: ["case study", "case studies", "examples", "show me work", "past work", "project details"],
-    response: "Here are highlighted project categories Hassan has delivered:\n\n• Agency and business websites\n• Platform-style web applications\n• Appointment and workflow systems\n• Interactive UI-heavy products\n\nYou can open the Projects section for full details, or tell me your industry and I will point to the most relevant examples."
+    response: "Strong categories in his work:\n\n• Agency / business sites\n• Health & booking platforms\n• Data dashboards\n• AI-assisted products\n\nOpen Projects for case studies, or tell me your industry."
   },
-  default: "I'm not sure I understand. Could you rephrase that? You can ask me about:\n\n• Services & Skills\n• Availability\n• Portfolio Projects\n• Contact Information\n\nOr feel free to contact Hassan directly via WhatsApp for more specific questions!"
+  document_upload: {
+    keywords: ["uploaded a document", "extracted content", "uploaded:", "here's the extracted"],
+    response: "Got it — I reviewed your upload. I can check fit for Hassan’s frontend/UI work, suggest a stack, or draft a WhatsApp brief.\n\nWhat should I do next?"
+  },
+  default: "I can help with services, experience, projects, availability, or contact. What do you need?"
 };

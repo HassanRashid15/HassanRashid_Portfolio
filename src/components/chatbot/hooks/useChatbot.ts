@@ -33,6 +33,7 @@ export const useChatbot = () => {
     clientEmail: '',
     subject: 'Portfolio Inquiry',
     message: "Hi Hassan,\n\nI'm interested in your services...",
+    hp_field: '',
   });
   const [isSendingEmail, setIsSendingEmail] = useState<boolean>(false);
 
@@ -83,17 +84,109 @@ export const useChatbot = () => {
     let responseType = 'default';
     let response = '';
     const pickRandom = (items: string[]) => items[Math.floor(Math.random() * items.length)];
+    const hasWord = (term: string) => new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(message);
     const includesAny = (terms: string[]) => terms.some(term => message.includes(term));
+    const hasAnyWord = (terms: string[]) => terms.some(term => hasWord(term));
     const previousIntent = messages.slice().reverse().find(m => !m.isUser)?.responseType || '';
-    const hasPrimaryIntent =
-      knowledgeBase.services.keywords.some(keyword => message.includes(keyword)) ||
-      knowledgeBase.availability.keywords.some(keyword => message.includes(keyword)) ||
-      knowledgeBase.portfolio.keywords.some(keyword => message.includes(keyword)) ||
-      knowledgeBase.contact.keywords.some(keyword => message.includes(keyword)) ||
-      knowledgeBase.pricing.keywords.some(keyword => message.includes(keyword)) ||
-      knowledgeBase.timeline.keywords.some(keyword => message.includes(keyword)) ||
-      knowledgeBase.tech_stack.keywords.some(keyword => message.includes(keyword)) ||
-      knowledgeBase.case_studies.keywords.some(keyword => message.includes(keyword));
+
+    const scoreIntent = (keywords: string[]) =>
+      keywords.reduce((score, keyword) => {
+        if (keyword.includes(' ')) return message.includes(keyword) ? score + 2 : score;
+        return hasWord(keyword) || message.includes(keyword) ? score + 1 : score;
+      }, 0);
+
+    const intentScores = {
+      services: scoreIntent(knowledgeBase.services.keywords),
+      availability: scoreIntent(knowledgeBase.availability.keywords),
+      portfolio: scoreIntent(knowledgeBase.portfolio.keywords),
+      contact: scoreIntent(knowledgeBase.contact.keywords),
+      pricing: scoreIntent(knowledgeBase.pricing.keywords),
+      timeline: scoreIntent(knowledgeBase.timeline.keywords),
+      tech_stack: scoreIntent(knowledgeBase.tech_stack.keywords),
+      case_studies: scoreIntent(knowledgeBase.case_studies.keywords),
+      experience: scoreIntent(knowledgeBase.experience.keywords),
+    };
+    const bestIntent = Object.entries(intentScores).sort((a, b) => b[1] - a[1])[0];
+    const hasPrimaryIntent = !!(bestIntent && bestIntent[1] > 0);
+
+    const getIntentResponse = (intent: string) => {
+      const map: Record<string, { text: string; type: string }> = {
+        services: { text: knowledgeBase.services.response, type: 'services' },
+        availability: { text: knowledgeBase.availability.response, type: 'availability' },
+        portfolio: { text: knowledgeBase.portfolio.response, type: 'portfolio' },
+        contact: { text: knowledgeBase.contact.response, type: 'contact' },
+        pricing: { text: knowledgeBase.pricing.response, type: 'pricing' },
+        timeline: { text: knowledgeBase.timeline.response, type: 'timeline' },
+        tech_stack: { text: knowledgeBase.tech_stack.response, type: 'tech_stack' },
+        case_studies: { text: knowledgeBase.case_studies.response, type: 'case_studies' },
+        experience: { text: knowledgeBase.experience.response, type: 'experience' },
+      };
+      return map[intent];
+    };
+
+    const summarizeUploadedDocument = (raw: string) => {
+      const cleaned = raw
+        .replace(/i'?ve uploaded a document \([^)]+\)\.\s*here'?s the extracted content:\s*/i, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const snippet = cleaned.slice(0, 280) + (cleaned.length > 280 ? '…' : '');
+      const lower = cleaned.toLowerCase();
+      const hints: string[] = [];
+      if (/(react|next\.?js|frontend|ui\/?ux|figma|tailwind)/i.test(lower)) {
+        hints.push('This looks frontend/UI related — a strong match for Hassan’s React / Next.js focus.');
+      }
+      if (/(design|figma|photoshop|brand|landing)/i.test(lower)) {
+        hints.push('Design/brand work noted — Hassan can turn Figma into pixel-perfect code.');
+      }
+      if (/(api|supabase|firebase|auth|dashboard|saas)/i.test(lower)) {
+        hints.push('Integrations / SaaS signals found — he regularly ships API-backed dashboards and apps.');
+      }
+      if (/(budget|timeline|deadline|quote|hire)/i.test(lower)) {
+        hints.push('I can also help outline pricing process, timeline, or a contact message for Hassan.');
+      }
+      return (
+        `${knowledgeBase.document_upload.response}\n\n**From your file (preview):**\n“${snippet}”` +
+        (hints.length ? `\n\n**Quick take:**\n• ${hints.join('\n• ')}` : '')
+      );
+    };
+
+    const getTimeOfDayBucket = () => {
+      const hour = new Date().getHours();
+      if (hour >= 5 && hour < 12) return 'morning' as const;
+      if (hour >= 12 && hour < 17) return 'afternoon' as const;
+      if (hour >= 17 && hour < 22) return 'evening' as const;
+      return 'night' as const;
+    };
+
+    const detectGreetingKind = () => {
+      if (includesAny(['good morning']) || hasWord('morning')) return 'morning' as const;
+      if (includesAny(['good afternoon']) || hasWord('afternoon')) return 'afternoon' as const;
+      if (includesAny(['good evening']) || hasWord('evening')) return 'evening' as const;
+      if (includesAny(['good night', 'goodnight'])) return 'night' as const;
+      if (hasWord('hey') || hasWord('yo') || hasWord('sup')) return 'hey' as const;
+      if (hasWord('hello') || hasWord('hola') || hasWord('greetings')) return 'hello' as const;
+      if (hasWord('hi') || hasWord('hii') || hasWord('hiii') || hasWord('hiya')) return 'hi' as const;
+      if (hasWord('salaam') || hasWord('salam') || includesAny(['assalam', 'asalam', 'as-salam'])) return 'hello' as const;
+      return null;
+    };
+
+    const buildGreetingReply = (kind: NonNullable<ReturnType<typeof detectGreetingKind>>) => {
+      const pool = knowledgeBase.greetings[kind] || knowledgeBase.greetings.general;
+      return pickRandom(pool);
+    };
+
+    const shortGreetingPrefix = (kind: NonNullable<ReturnType<typeof detectGreetingKind>>) => {
+      const prefixes: Record<string, string[]> = {
+        morning: ['Good morning!', 'Morning!'],
+        afternoon: ['Good afternoon!', 'Afternoon!'],
+        evening: ['Good evening!', 'Evening!'],
+        night: ['Hey!', 'Hi there!'],
+        hey: ['Hey!', 'Hey there!'],
+        hello: ['Hello!', 'Hello there!'],
+        hi: ['Hi!', 'Hi there!'],
+      };
+      return pickRandom(prefixes[kind] || ['Hi!']);
+    };
 
     const harmfulOrIllegalTerms = [
       'hack', 'ddos', 'malware', 'virus', 'phishing', 'bypass', 'exploit',
@@ -107,11 +200,26 @@ export const useChatbot = () => {
 
     // Check for abusive/inappropriate language first (highest priority)
     const abusiveWords = ['fuck', 'shit', 'asshole', 'bitch', 'damn', 'hell', 'stupid', 'idiot', 'moron', 'dumb', 'retard', 'crap'];
-    const hasAbusive = abusiveWords.some(word => message.includes(word));
-    
+    const hasAbusive = abusiveWords.some(word => hasWord(word));
+
+    const greetingKind = detectGreetingKind();
+    const isPureGreeting =
+      !!greetingKind &&
+      !hasPrimaryIntent &&
+      message.split(' ').filter(Boolean).length <= 6 &&
+      !includesAny(['who is', 'what does', 'how can', 'tell me', 'show me', 'need', 'want', 'looking for']);
+
     if (hasAbusive) {
       response = pickRandom(knowledgeBase.abusive);
       responseType = 'abusive';
+    }
+    // Uploaded PDF / image text → acknowledge extract and relate to Hassan's services
+    else if (
+      includesAny(knowledgeBase.document_upload.keywords) ||
+      (userMessage.length > 400 && includesAny(['extracted content', 'uploaded']))
+    ) {
+      response = summarizeUploadedDocument(userMessage);
+      responseType = 'document_upload';
     }
     // Check for inappropriate questions
     else if (includesAny(['what are you wearing', 'are you single', 'do you have boyfriend', 'sexy', 'hot', 'date me', 'marry me'])) {
@@ -128,10 +236,26 @@ export const useChatbot = () => {
       response = pickRandom(knowledgeBase.specialist_topics);
       responseType = 'specialist_topics';
     }
-    // Check for "who is hassan" questions
+    // Greeting + real question → short matching greeting, then answer the question
+    else if (greetingKind && hasPrimaryIntent) {
+      const intentReply = getIntentResponse(bestIntent[0]);
+      response = `${shortGreetingPrefix(greetingKind)} ${intentReply.text}`;
+      responseType = intentReply.type;
+    }
+    // Pure / mostly-greeting messages → dynamic greeting matched to their words + time of day
+    else if (isPureGreeting || (greetingKind && !hasPrimaryIntent && message.length < 40 && !includesAny(['who', 'what', 'how', 'when', 'where', 'why', 'which']))) {
+      // Prefer the greeting they used; if it's a generic hi/hello/hey, bias toward current time of day sometimes
+      const timeBucket = getTimeOfDayBucket();
+      const useTimeAware =
+        (greetingKind === 'hi' || greetingKind === 'hello' || greetingKind === 'hey') &&
+        Math.random() > 0.45;
+      response = buildGreetingReply(useTimeAware ? timeBucket : greetingKind);
+      responseType = 'greeting';
+    }
+    // Check for "who is hassan" / about me
     else if (
-      includesAny(['who is hassan', "who's hassan", 'tell me about hassan', 'about hassan']) ||
-      (message.includes('who') && message.includes('hassan'))
+      includesAny(['who is hassan', "who's hassan", 'tell me about hassan', 'about hassan', 'about me', 'who are you']) ||
+      (hasWord('who') && (hasWord('hassan') || hasWord('you')))
     ) {
       response = pickRandom(knowledgeBase.who_is_hassan);
       responseType = 'who_is_hassan';
@@ -139,28 +263,26 @@ export const useChatbot = () => {
     // Check for "what does hassan do" questions
     else if (
       includesAny(['what does hassan do', 'what does he do', 'what is his job', 'what is his profession']) ||
-      ((message.includes('hassan') || message.includes('he')) && includesAny(['do', 'job', 'profession', 'work']))
+      ((hasWord('hassan') || hasWord('he')) && hasAnyWord(['job', 'profession']) ) ||
+      (hasWord('hassan') && hasWord('do') && hasWord('what'))
     ) {
       response = pickRandom(knowledgeBase.what_does_hassan_do);
       responseType = 'what_does_hassan_do';
     }
-    // Check for greetings
-    else if (includesAny(['hi', 'hello', 'hey', 'greetings', 'good morning', 'good afternoon', 'good evening'])) {
-      response = pickRandom(knowledgeBase.greetings);
-      responseType = 'greeting';
-    }
     // Check for thanks
-    else if (includesAny(['thanks', 'thank you', 'ty', 'thx', 'appreciate'])) {
+    else if (hasAnyWord(['thanks', 'ty', 'thx']) || includesAny(['thank you', 'appreciate'])) {
       response = pickRandom(knowledgeBase.thanks);
       responseType = 'thanks';
     }
     // Check for goodbye
-    else if (includesAny(['bye', 'goodbye', 'see you', 'see ya', 'farewell', 'take care'])) {
+    else if (hasAnyWord(['bye', 'goodbye', 'farewell']) || includesAny(['see you', 'see ya', 'take care'])) {
       response = pickRandom(knowledgeBase.goodbye);
       responseType = 'goodbye';
     }
-    // Check for "how are you"
-    else if (includesAny(['how are you', 'how are you doing', "how's it going", "what's up"])) {
+    // Check for "how are you" / what's up
+    else if (
+      includesAny(['how are you', 'how are you doing', "how's it going", "hows it going", "what's up", 'whats up', 'how do you do'])
+    ) {
       response = pickRandom(knowledgeBase.how_are_you);
       responseType = 'how_are_you';
     }
@@ -168,11 +290,15 @@ export const useChatbot = () => {
       const followUpPrompts = ['and', 'also', 'what about', 'more', 'details', 'explain', 'tell me more'];
       const isFollowUpPrompt = includesAny(followUpPrompts) && message.length < 40;
 
-      if (isFollowUpPrompt && previousIntent) {
-        if (previousIntent === 'services') {
-          response = knowledgeBase.tech_stack.response;
-          responseType = 'tech_stack';
-        } else if (previousIntent === 'portfolio') {
+      const wantsFullSkills =
+        includesAny(['full skill', 'full list', 'complete list', 'all skills', 'detailed skills']) ||
+        (previousIntent === 'services' && includesAny(['full', 'complete', 'detailed', 'everything']));
+
+      if (wantsFullSkills || (isFollowUpPrompt && previousIntent === 'services')) {
+        response = knowledgeBase.servicesFull.response;
+        responseType = 'services';
+      } else if (isFollowUpPrompt && previousIntent) {
+        if (previousIntent === 'portfolio') {
           response = knowledgeBase.case_studies.response;
           responseType = 'case_studies';
         } else if (previousIntent === 'availability') {
@@ -184,6 +310,9 @@ export const useChatbot = () => {
         } else if (previousIntent === 'contact') {
           response = knowledgeBase.contact.response;
           responseType = 'contact';
+        } else if (previousIntent === 'tech_stack') {
+          response = knowledgeBase.servicesFull.response;
+          responseType = 'services';
         }
       }
 
@@ -191,29 +320,10 @@ export const useChatbot = () => {
         return { text: response, type: responseType };
       }
 
-      const intentScores = {
-        services: knowledgeBase.services.keywords.filter(keyword => message.includes(keyword)).length,
-        availability: knowledgeBase.availability.keywords.filter(keyword => message.includes(keyword)).length,
-        portfolio: knowledgeBase.portfolio.keywords.filter(keyword => message.includes(keyword)).length,
-        contact: knowledgeBase.contact.keywords.filter(keyword => message.includes(keyword)).length,
-        pricing: knowledgeBase.pricing.keywords.filter(keyword => message.includes(keyword)).length,
-        timeline: knowledgeBase.timeline.keywords.filter(keyword => message.includes(keyword)).length,
-        tech_stack: knowledgeBase.tech_stack.keywords.filter(keyword => message.includes(keyword)).length,
-        case_studies: knowledgeBase.case_studies.keywords.filter(keyword => message.includes(keyword)).length,
-      };
-
-      const bestIntent = Object.entries(intentScores).sort((a, b) => b[1] - a[1])[0];
-
       if (bestIntent && bestIntent[1] > 0) {
-        responseType = bestIntent[0];
-        if (bestIntent[0] === 'services') response = knowledgeBase.services.response;
-        if (bestIntent[0] === 'availability') response = knowledgeBase.availability.response;
-        if (bestIntent[0] === 'portfolio') response = knowledgeBase.portfolio.response;
-        if (bestIntent[0] === 'contact') response = knowledgeBase.contact.response;
-        if (bestIntent[0] === 'pricing') response = knowledgeBase.pricing.response;
-        if (bestIntent[0] === 'timeline') response = knowledgeBase.timeline.response;
-        if (bestIntent[0] === 'tech_stack') response = knowledgeBase.tech_stack.response;
-        if (bestIntent[0] === 'case_studies') response = knowledgeBase.case_studies.response;
+        const intentReply = getIntentResponse(bestIntent[0]);
+        response = intentReply.text;
+        responseType = intentReply.type;
       }
       // Handle small talk and other conversations
       else if (message.length > 3) {
@@ -295,6 +405,11 @@ export const useChatbot = () => {
               { text: 'Send Email', action: 'email' }
             ];
           case 'greeting':
+          case 'how_are_you':
+          case 'who_is_hassan':
+          case 'what_does_hassan_do':
+          case 'experience':
+          case 'document_upload':
             return [
               { text: 'Services', action: 'services' },
               { text: 'Portfolio', action: 'portfolio' },
@@ -379,6 +494,20 @@ export const useChatbot = () => {
           { text: 'Ask More Questions', action: 'continue-chat' }
         );
         break;
+      case 'greeting':
+      case 'how_are_you':
+      case 'who_is_hassan':
+      case 'what_does_hassan_do':
+      case 'experience':
+      case 'document_upload':
+      case 'thanks':
+      case 'small_talk':
+        buttons.push(
+          { text: 'Services', action: 'services' },
+          { text: 'Portfolio', action: 'portfolio' },
+          { text: 'Contact', action: 'contact' }
+        );
+        break;
       default:
         buttons.push(
           { text: 'Services', action: 'services' },
@@ -431,6 +560,9 @@ export const useChatbot = () => {
         break;
       case 'services':
         handleUserMessage('What services do you offer');
+        break;
+      case 'experience':
+        handleUserMessage('Tell me about your experience and education');
         break;
       case 'portfolio':
         handleUserMessage('Show me your portfolio projects');

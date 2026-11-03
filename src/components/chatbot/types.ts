@@ -23,4 +23,6 @@ export interface EmailForm {
   clientEmail: string;
   subject: string;
   message: string;
+  /** Honeypot — must stay empty */
+  hp_field: string;
 }

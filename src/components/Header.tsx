@@ -15,43 +15,43 @@ import { cn } from "@/lib/utils";
 
 import StaggeredMenu from './StaggeredMenu';
 
-const SCROLL_SECTION_IDS = ["about", "projects", "skills", "testimonials", "contact"] as const;
+const SCROLL_SECTION_IDS = ["trusted-by", "about", "services", "projects", "skills", "testimonials", "contact"] as const;
 
 const navLinks = [
-  { href: "/#about", label: "About", sectionId: "about" },
   { href: "/#projects", label: "Projects", sectionId: "projects" },
+  { href: "/#services", label: "Services", sectionId: "services" },
+  { href: "/#about", label: "About", sectionId: "about" },
   { href: "/#skills", label: "Skills", sectionId: "skills" },
-  { href: "/#testimonials", label: "Testimonials", sectionId: "testimonials" },
 ] as const;
 
 const mobileMenuItems = [
-  { 
-    label: 'About', 
-    ariaLabel: 'Learn about us', 
-    link: '/#about',
-    sectionId: 'about'
-  },
-  { 
-    label: 'Projects', 
-    ariaLabel: 'View our projects', 
+  {
+    label: 'Projects',
+    ariaLabel: 'View projects',
     link: '/#projects',
     sectionId: 'projects'
   },
-  { 
-    label: 'Skills', 
-    ariaLabel: 'View our skills', 
+  {
+    label: 'Services',
+    ariaLabel: 'View services',
+    link: '/#services',
+    sectionId: 'services'
+  },
+  {
+    label: 'About',
+    ariaLabel: 'Learn about Hassan',
+    link: '/#about',
+    sectionId: 'about'
+  },
+  {
+    label: 'Skills',
+    ariaLabel: 'View skills',
     link: '/#skills',
     sectionId: 'skills'
   },
-  { 
-    label: 'Testimonials', 
-    ariaLabel: 'Read testimonials', 
-    link: '/#testimonials',
-    sectionId: 'testimonials'
-  },
-  { 
-    label: 'Contact', 
-    ariaLabel: 'Get in touch', 
+  {
+    label: 'Contact',
+    ariaLabel: 'Get in touch',
     link: '/#contact',
     sectionId: 'contact'
   }

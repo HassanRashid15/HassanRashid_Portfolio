@@ -49,9 +49,9 @@ function ScrollFloatWord({ word, index, scrollYProgress, wordClassName }: Scroll
         y,
         opacity,
       }}
-      className={cn("inline-block align-baseline text-start will-change-transform", wordClassName)}
+      className={cn("inline-block align-baseline text-start will-change-transform",wordClassName)}
     >
-      {word}
+    {word}
     </motion.span>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, memo } from 'react';
+import React, { useEffect, useRef, memo, useState } from 'react';
 import {
   ChatbotToggle,
   ChatbotWindow,
@@ -8,15 +8,18 @@ import {
   useChatbot,
   usePlaceholderEffect,
 } from './chatbot/index';
-import {
-  BREVO_API_KEY,
-  BREVO_SENDER_EMAIL,
-  BREVO_SENDER_NAME,
-} from './chatbot/constants';
+import { useVoiceRecording } from './chatbot/hooks/useVoiceRecording';
+import { extractTextFromFile } from '@/lib/document-extractor';
 
 const Chatbot: React.FC = memo(() => {
   // Typewriter ref for stopping animation
   const typewriterRef = useRef<{ stop: () => void } | null>(null);
+
+  // File upload state
+  const [isProcessingFile, setIsProcessingFile] = useState(false);
+
+  // Voice recording hook
+  const { isRecording, transcript, toggleRecording, clearTranscript, shouldAutoSend } = useVoiceRecording();
 
   // Use custom hook for chatbot logic
   const {
@@ -63,72 +66,98 @@ const Chatbot: React.FC = memo(() => {
     setPlaceholderText,
   });
 
+  // Update input value when transcript changes
+  useEffect(() => {
+    if (transcript) {
+      setInputValue(transcript);
+    }
+  }, [transcript, setInputValue]);
+
+  // Auto-send message when recording stops and shouldAutoSend is true
+  useEffect(() => {
+    if (!isRecording && shouldAutoSend && transcript.trim()) {
+      const timer = setTimeout(() => {
+        handleUserMessage(transcript.trim());
+        clearTranscript();
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [isRecording, shouldAutoSend, transcript, handleUserMessage, clearTranscript]);
+
   // Handle expand toggle
   const handleExpand = () => {
     setIsExpanded(!isExpanded);
   };
 
-  // Handle form submit
+  // Handle file upload
+  const handleFileUpload = async (file: File) => {
+    setIsProcessingFile(true);
+    addMessage('📄 Processing your document...', false, 'file-processing');
+
+    try {
+      const extractedText = await extractTextFromFile(file);
+
+      if (extractedText.length > 0) {
+        // Single user message with extract — bot replies using document-aware logic
+        handleUserMessage(
+          `I've uploaded a document (${file.name}). Here's the extracted content:\n\n${extractedText}`
+        );
+      } else {
+        addMessage('⚠️ No text could be extracted from the document. Please try a clearer image or a different file.', false, 'file-error');
+      }
+    } catch (error) {
+      console.error('File processing error:', error);
+      const msg =
+        error instanceof Error
+          ? error.message
+          : 'Failed to process the document. Please try again with a PDF or image file (max 5MB).';
+      addMessage(`❌ ${msg}`, false, 'file-error');
+    } finally {
+      setIsProcessingFile(false);
+    }
+  };
+
+  // Handle form submit — server route keeps Brevo key off the client
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSendingEmail(true);
 
     try {
-      // Send email using Brevo API
-      const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+      const response = await fetch('/api/chatbot-email', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'api-key': BREVO_API_KEY,
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          sender: {
-            email: BREVO_SENDER_EMAIL,
-            name: BREVO_SENDER_NAME,
-          },
-          to: [
-            {
-              email: BREVO_SENDER_EMAIL,
-              name: 'Hassan Rashid',
-            },
-          ],
-          replyTo: {
-            email: emailForm.clientEmail,
-          },
+          clientEmail: emailForm.clientEmail,
           subject: emailForm.subject,
-          htmlContent: `
-            <div style="font-family: 'Product Sans'; max-width: 600px; margin: 0 auto;">
-              <h2 style="color: #333; margin-bottom: 20px;">New Portfolio Inquiry</h2>
-              <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-                <p style="margin: 0 0 10px 0; color: #666;"><strong>From:</strong> ${emailForm.clientEmail}</p>
-                <p style="margin: 0 0 10px 0; color: #666;"><strong>Subject:</strong> ${emailForm.subject}</p>
-                <p style="margin: 0 0 10px 0; color: #666;"><strong>Date:</strong> ${new Date().toLocaleString()}</p>
-              </div>
-              <div style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #eee;">
-                <h3 style="color: #333; margin-top: 0;">Message:</h3>
-                <div style="color: #555; line-height: 1.6; white-space: pre-wrap;">${emailForm.message}</div>
-              </div>
-              <div style="margin-top: 20px; padding: 15px; background: #12b76a; color: white; border-radius: 8px; text-align: center;">
-                <p style="margin: 0; font-size: 14px;">Sent from Hassan Rashid's Portfolio Chatbot</p>
-              </div>
-            </div>
-          `,
+          message: emailForm.message,
+          hp_field: emailForm.hp_field,
         }),
       });
 
-      if (!response.ok) {
-        throw new Error('Failed to send email');
+      const raw = await response.text();
+      let result: { error?: string; success?: boolean } = {};
+      try {
+        result = raw ? JSON.parse(raw) : {};
+      } catch {
+        throw new Error(
+          response.ok
+            ? 'Invalid response from email service'
+            : `Email service unavailable (${response.status})`,
+        );
       }
 
-      // Success
+      if (!response.ok) {
+        throw new Error(result.error || 'Failed to send email');
+      }
+
       setIsEmailModalOpen(false);
       addMessage('✅ Email sent successfully! Hassan will get back to you soon.', false, 'email-success');
-      
-      // Reset form
+
       setEmailForm({
         clientEmail: '',
         subject: 'Portfolio Inquiry',
-        message: "Hi Hassan,\n\nI'm interested in your services..."
+        message: "Hi Hassan,\n\nI'm interested in your services...",
+        hp_field: '',
       });
     } catch (error) {
       console.error('Email sending error:', error);
@@ -169,6 +198,9 @@ const Chatbot: React.FC = memo(() => {
         chatbotWindowRef={chatbotWindowRef}
         isExpanded={isExpanded}
         onExpand={handleExpand}
+        onVoiceNote={toggleRecording}
+        isRecording={isRecording}
+        onFileUpload={handleFileUpload}
       />
 
       {/* Email Modal */}

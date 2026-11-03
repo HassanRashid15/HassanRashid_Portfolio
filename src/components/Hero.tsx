@@ -33,7 +33,7 @@ export function Hero() {
     <>
     {/* <section className="flex items-center justify-center relative overflow-hidden hero-gradient"> */}
     <section className="flex items-center justify-center relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 py-20 pt-0 md:pt-3 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 py-20 pt-0 md:pt-3 relative z-10 pb-0">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-screen mt-0">
             <div

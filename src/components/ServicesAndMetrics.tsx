@@ -1,13 +1,10 @@
 'use client';
 
 import React, { useEffect, useState, Suspense, useRef } from 'react';
-import './ServicesAndMetrics.css';
 import { useInViewOnce } from '@/hooks/use-in-view-once';
 
 import { ScrollFloatText } from '@/components/ScrollFloatText';
-
 import { ScrollReveal } from '@/components/ScrollReveal';
-
 import { ScrollRevealBlock } from '@/components/ScrollReveal';
 
 import { default as BorderGlow } from '@/components/BorderGlow';
@@ -215,7 +212,7 @@ export const ServicesAndMetrics: React.FC = () => {
   const isMetricsInView = useInViewOnce(metricsGridRef, { amount: 0.1 });
 
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section id="services" className="py-24 relative overflow-hidden">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-50"

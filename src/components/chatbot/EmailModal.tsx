@@ -41,8 +41,23 @@ export const EmailModal: React.FC<EmailModalProps> = ({
         </div>
 
         {/* Form */}
-        <form onSubmit={onSubmit} className="p-6">
+        <form onSubmit={onSubmit} className="p-6 relative">
           <div className="space-y-4">
+            <div
+              aria-hidden="true"
+              className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden opacity-0"
+            >
+              <label htmlFor="chatbot-hp-field">Leave blank</label>
+              <input
+                type="text"
+                id="chatbot-hp-field"
+                name="hp_field"
+                tabIndex={-1}
+                autoComplete="off"
+                value={emailForm.hp_field}
+                onChange={(e) => setEmailForm({ ...emailForm, hp_field: e.target.value })}
+              />
+            </div>
             <div>
               <label htmlFor="client-email" className="block text-sm font-medium text-gray-700 mb-1">
                 Your Email *
@@ -50,6 +65,8 @@ export const EmailModal: React.FC<EmailModalProps> = ({
               <input
                 type="email"
                 id="client-email"
+                name="clientEmail"
+                autoComplete="email"
                 required
                 value={emailForm.clientEmail}
                 onChange={(e) => setEmailForm({ ...emailForm, clientEmail: e.target.value })}
@@ -65,6 +82,8 @@ export const EmailModal: React.FC<EmailModalProps> = ({
               <input
                 type="text"
                 id="email-subject"
+                name="subject"
+                autoComplete="off"
                 required
                 value={emailForm.subject}
                 onChange={(e) => setEmailForm({ ...emailForm, subject: e.target.value })}
@@ -79,6 +98,8 @@ export const EmailModal: React.FC<EmailModalProps> = ({
               </label>
               <textarea
                 id="email-message"
+                name="message"
+                autoComplete="off"
                 required
                 rows={5}
                 value={emailForm.message}

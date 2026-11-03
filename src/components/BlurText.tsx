@@ -96,32 +96,87 @@ const BlurTextAnimator: React.FC<BlurTextAnimatorProps> = ({
     stepCount === 1 ? 0 : i / (stepCount - 1)
   );
 
+  const animateKeyframes = buildKeyframes(fromSnapshot, toSnapshots);
+
+  const renderLetter = (segment: string, index: number, isLast: boolean) => {
+    const spanTransition: Transition = {
+      duration: totalDuration,
+      times,
+      delay: (index * delay) / 1000,
+      ease: easing,
+    };
+    return (
+      <motion.span
+        key={index}
+        initial={fromSnapshot}
+        animate={inView ? animateKeyframes : fromSnapshot}
+        transition={spanTransition}
+        onAnimationComplete={isLast ? onAnimationComplete : undefined}
+        style={{ display: 'inline-block', willChange: 'transform, filter, opacity' }}
+      >
+        {segment === ' ' ? '\u00A0' : segment}
+      </motion.span>
+    );
+  };
+
+  // Letter mode: group by word so lines don't break mid-word; normal text spacing (no flex gaps)
+  if (animateBy === 'letters') {
+    const words = text.split(' ');
+    let letterIndex = 0;
+    const lastIndex = Math.max(0, elements.length - 1);
+
+    return (
+      <p
+        ref={ref}
+        className={`blur-text ${className}`}
+        style={{ display: 'block', textAlign: 'center', whiteSpace: 'normal' }}
+      >
+        {words.map((word, wordIndex) => {
+          const chars = word.split('');
+          const node = (
+            <span
+              key={`word-${wordIndex}`}
+              className="whitespace-nowrap"
+              style={{ display: 'inline-block' }}
+            >
+              {chars.map((char) => {
+                const index = letterIndex++;
+                return renderLetter(char, index, index === lastIndex);
+              })}
+              {wordIndex < words.length - 1 ? (
+                <motion.span
+                  key={`space-${letterIndex}`}
+                  initial={fromSnapshot}
+                  animate={inView ? animateKeyframes : fromSnapshot}
+                  transition={{
+                    duration: totalDuration,
+                    times,
+                    delay: (letterIndex * delay) / 1000,
+                    ease: easing,
+                  }}
+                  aria-hidden="true"
+                  style={{ display: 'inline' }}
+                >
+                  {'\u00A0'}
+                </motion.span>
+              ) : null}
+            </span>
+          );
+          if (wordIndex < words.length - 1) letterIndex++;
+          return node;
+        })}
+      </p>
+    );
+  }
+
   return (
     <p ref={ref} className={`blur-text ${className} flex flex-wrap justify-center`}>
-      {elements.map((segment, index) => {
-        const animateKeyframes = buildKeyframes(fromSnapshot, toSnapshots);
-        const spanTransition: Transition = {
-          duration: totalDuration,
-          times,
-          delay: (index * delay) / 1000,
-          ease: easing,
-        };
-        return (
-          <motion.span
-            key={index}
-            initial={fromSnapshot}
-            animate={inView ? animateKeyframes : fromSnapshot}
-            transition={spanTransition}
-            onAnimationComplete={
-              index === elements.length - 1 ? onAnimationComplete : undefined
-            }
-            style={{ display: 'inline-block', willChange: 'transform, filter, opacity' }}
-          >
-            {segment === ' ' ? '\u00A0' : segment}
-            {animateBy === 'words' && index < elements.length - 1 && '\u00A0'}
-          </motion.span>
-        );
-      })}
+      {elements.map((segment, index) => (
+        <React.Fragment key={index}>
+          {renderLetter(segment, index, index === elements.length - 1)}
+          {index < elements.length - 1 ? '\u00A0' : null}
+        </React.Fragment>
+      ))}
     </p>
   );
 };

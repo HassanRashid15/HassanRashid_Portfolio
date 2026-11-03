@@ -15,11 +15,3 @@ export { usePlaceholderEffect } from './hooks/usePlaceholderEffect';
 // Types and constants
 export * from './types';
 export * from './constants';
-
-// Re-export specific Brevo constants for easy access
-export {
-  BREVO_API_KEY,
-  BREVO_SENDER_EMAIL,
-  BREVO_SENDER_NAME,
-  BREVO_EMAIL_TEMPLATE,
-} from './constants';

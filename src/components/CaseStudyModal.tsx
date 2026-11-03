@@ -1,10 +1,10 @@
 'use client';
 
 import './CaseStudyModal.css';
+import '@/styles/calypso-button.css';
 import { useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useScrollContext } from "@/components/SmoothScrollProvider";
 
@@ -103,24 +103,24 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
             <TabsContent value="overview" className="mt-6 space-y-6">
               {/* Summary Card */}
               <div className="rounded-xl border border-primary/20 bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 p-6">
-                <div className="grid md:grid-cols-3 gap-6 ">
-                  <div className="border border-1 p-3 rounded-xl ">
-                    <h4 className="text-primary font-semibold mb-2">Challenge<span className="text-white" >.</span></h4>
+                <div className="grid md:grid-cols-3 gap-2 ">
+                  <div className="border border-1 p-3 rounded-xl border-primary ">
+                    <h4 className="text-white font-semibold mb-2">Challenge<span className="text-primary" >.</span></h4>
                     <p className="text-sm text-white/90">{caseStudy.overview.challenge}</p>
                   </div>
-                  <div className="border border-1 p-3 rounded-xl">
-                    <h4 className="text-primary font-semibold mb-2">Solution<span className="text-white" >.</span></h4>
+                  <div className="border border-1 p-3 rounded-xl border-primary ">
+                    <h4 className="text-white font-semibold mb-2">Solution<span className="text-primary" >.</span></h4>
                     <p className="text-sm text-white/90">{caseStudy.overview.solution}</p>
                   </div>
-                  <div className="border border-1 p-3 rounded-xl ">
-                    <h4 className="text-primary font-semibold mb-2">Impact<span className="text-white" >.</span></h4>
+                  <div className="border border-1 p-3 rounded-xl border-primary ">
+                    <h4 className="text-white font-semibold mb-2">Impact<span className="text-primary" >.</span></h4>
                     <p className="text-sm text-white/90">{caseStudy.overview.impact}</p>
                   </div>
                 </div>
               </div>
 
               {/* Meta Info */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                 <MetaCard label="Client" value={caseStudy.overview.client} />
                 <MetaCard label="Industry" value={caseStudy.overview.industry} />
                 <MetaCard label="Duration" value={caseStudy.overview.duration} />
@@ -143,7 +143,7 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
             <TabsContent value="results" className="mt-6 space-y-6">
               <ContentList items={caseStudy.results} />
               {resultScreenshots && resultScreenshots.length > 0 && (
-                <div className="grid grid-cols-2 gap-4 mt-6">
+                <div className="grid grid-cols-2 gap-2 mt-6">
                   {resultScreenshots.slice(0, 4).map((item, i) => {
                     const srcMatch = (item || "").match(/src="([^"]*)"/);
                     const src = srcMatch ? srcMatch[1] : item;
@@ -174,12 +174,14 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
         </div>
 
         <DialogFooter className="shrink-0 border-t bg-muted/20 p-4 sm:p-6">
-          <a 
+          <a
             href={`/project-detail?id=${id}`}
-            className="w-full button--calypso inline-flex items-center justify-center px-4 py-2 text-white font-semibold rounded-md cursor-pointer"
+            className="button--calypso w-full !px-4 !py-3 !rounded-md !font-semibold !text-sm inline-flex items-center justify-center cursor-pointer"
           >
-            <span>View Detail</span>
-            <ArrowRight className="ml-2 w-4 h-4 arrow-icon" />
+            <span>
+              View Detail
+              <ArrowRight className="w-4 h-4 arrow-icon" />
+            </span>
           </a>
         </DialogFooter>
       </DialogContent>
@@ -190,7 +192,7 @@ export function CaseStudyModal({ open, onOpenChange, id, title, subtitle, caseSt
 function MetaCard({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg bg-transparent border border-primary p-4">
-      <p className="text-md font-semibold text-white mb-1">{label}</p>
+      <p className="text-md font-semibold text-white mb-1">{label}<span className="text-primary" >.</span></p>
       <p className="font-normal text-white/80">{value}</p>
     </div>
   );
@@ -198,12 +200,19 @@ function MetaCard({ label, value }: { label: string; value: string }) {
 
 function ContentList({ items, numbered = false }: { items: string[]; numbered?: boolean }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 gap-2">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
       {items.map((item, index) => (
         <div key={index} className="flex items-start gap-3 p-3 border border-white/10 rounded-lg glass">
-          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 text-primary text-sm flex items-center justify-center font-medium">
-            {numbered ? index + 1 : "•"}
-          </span>
+          {numbered ? (
+            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 text-primary text-sm flex items-center justify-center font-medium">
+              {index + 1}
+            </span>
+          ) : (
+            <span className="relative mt-1.5 flex h-2.5 w-2.5 flex-shrink-0 items-center justify-center">
+              <span className="absolute inset-0 rounded-full bg-primary/30 animate-pulse" />
+              <span className="relative h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+            </span>
+          )}
           <span className="text-white/80">{item}</span>
         </div>
       ))}

@@ -38,6 +38,7 @@ export function RequestPreviewModal({
   const [requestPhone, setRequestPhone] = useState("");
   const [requestOrganization, setRequestOrganization] = useState("");
   const [requestMessage, setRequestMessage] = useState("");
+  const [requestHpField, setRequestHpField] = useState(""); // honeypot
   const [requestSubmitting, setRequestSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successOpen, setSuccessOpen] = useState(false);
@@ -73,6 +74,7 @@ export function RequestPreviewModal({
     setRequestPhone("");
     setRequestOrganization("");
     setRequestMessage("");
+    setRequestHpField("");
     setFormErrors({});
     setSubmitError(null);
   };
@@ -96,6 +98,19 @@ export function RequestPreviewModal({
 
   const handleSubmit = async (e: React.MouseEvent) => {
     e.preventDefault();
+
+    // Honeypot — quiet success for bots
+    if (requestHpField.trim()) {
+      onOpenChange(false);
+      resetForm();
+      setSubmittedSnapshot({
+        name: requestName.trim() || "Visitor",
+        email: requestEmail.trim() || "bot@example.com",
+        projectTitle: project.title,
+      });
+      setSuccessOpen(true);
+      return;
+    }
 
     if (!validateForm() || requestSubmitting) return;
 
@@ -123,10 +138,21 @@ export function RequestPreviewModal({
           phone: requestPhone.trim(),
           organization: requestOrganization.trim(),
           message: composedMessage,
+          hp_field: requestHpField,
         }),
       });
 
-      const result = await response.json();
+      const raw = await response.text();
+      let result: { error?: string; success?: boolean } = {};
+      try {
+        result = raw ? JSON.parse(raw) : {};
+      } catch {
+        throw new Error(
+          response.ok
+            ? "Invalid response from preview request service"
+            : `Preview request service unavailable (${response.status})`,
+        );
+      }
 
       if (!response.ok) {
         throw new Error(result.error || "Failed to send request");
@@ -196,7 +222,21 @@ export function RequestPreviewModal({
               <img src={project.image} alt="" style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover"}} className="object-cover" />
             </div>
 
-            <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-4 relative" onSubmit={(e) => e.preventDefault()}>
+              <div
+                aria-hidden="true"
+                className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden opacity-0"
+              >
+                <Label htmlFor="preview-hp-field">Leave blank</Label>
+                <Input
+                  id="preview-hp-field"
+                  name="hp_field"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={requestHpField}
+                  onChange={(e) => setRequestHpField(e.target.value)}
+                />
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-1">
                 <div>
                   <Label htmlFor="preview-name" className="text-white/80 text-sm">
@@ -204,6 +244,8 @@ export function RequestPreviewModal({
                   </Label>
                   <Input
                     id="preview-name"
+                    name="name"
+                    autoComplete="name"
                     required
                     placeholder="Your full name"
                     value={requestName}
@@ -225,7 +267,9 @@ export function RequestPreviewModal({
                   </Label>
                   <Input
                     id="preview-email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
                     required
                     placeholder="you@example.com"
                     value={requestEmail}

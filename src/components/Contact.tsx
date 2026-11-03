@@ -19,6 +19,7 @@ export function Contact() {
     name: "",
     email: "",
     message: "",
+    hp_field: "", // honeypot — must stay empty (avoid "website"/"url" names — browsers autofill those)
   });
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [showCalendar, setShowCalendar] = useState(false);
@@ -51,7 +52,7 @@ export function Contact() {
       // Auto-redirect back to form when countdown reaches 0
       setTimeout(() => {
         setShowSuccess(false);
-        setFormData({ name: "", email: "", message: "" });
+        setFormData({ name: "", email: "", message: "", hp_field: "" });
         setCountdown(5); // Reset countdown for next time
       }, 100);
       return undefined;
@@ -61,6 +62,13 @@ export function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Honeypot tripped — pretend success path without opening calendar spam
+    if (formData.hp_field.trim()) {
+      setShowSuccess(true);
+      setCountdown(5);
+      return;
+    }
 
     // Only show calendar if form is valid
     if (formData.name && formData.email && formData.message) {
@@ -88,15 +96,31 @@ export function Contact() {
           email: formData.email,
           message: formData.message,
           dateTime: dateTime.toISOString(),
+          hp_field: formData.hp_field,
         }),
       });
 
-      const result = await response.json();
+      const raw = await response.text();
+      let result: { error?: string; success?: boolean } = {};
+      try {
+        result = raw ? JSON.parse(raw) : {};
+      } catch {
+        console.warn(
+          response.ok
+            ? "Invalid response from email service"
+            : `Email service unavailable (${response.status})`,
+        );
+        return;
+      }
+
       if (!response.ok) {
-        throw new Error(result.error || "Failed to dispatch email");
+        console.warn(
+          "Email dispatch failed:",
+          result.error || `HTTP ${response.status}`,
+        );
       }
     } catch (error) {
-      console.error("Error dispatching email via server-side handler:", error);
+      console.warn("Error dispatching email via server-side handler:", error);
       // Fallback: Still show success modal to visitor even if email fails
     }
   };
@@ -403,7 +427,7 @@ export function Contact() {
                         whileTap={{ scale: 0.98 }}
                         onClick={() => {
                           setShowSuccess(false);
-                          setFormData({ name: "", email: "", message: "" });
+                          setFormData({ name: "", email: "", message: "", hp_field: "" });
                         }}
                         className="px-6 py-3 bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-xl font-medium"
                       >
@@ -424,6 +448,8 @@ export function Contact() {
                     exit={{ rotateY: -90, opacity: 0 }}
                     transition={{ duration: 0.6, ease: "easeInOut" }}
                     style={{ transformStyle: "preserve-3d" }}
+                    autoComplete="on"
+                    data-form-type="contact"
                   >
                     {/* Add style tag to handle autofill background */}
                     <style>{`
@@ -454,9 +480,27 @@ export function Contact() {
                       initial="hidden"
                       animate={isInView ? "visible" : "hidden"}
                     >
+                      {/* Honeypot — off-screen; obscure name so Chrome won't autofill / reCAPTCHA it */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden opacity-0"
+                      >
+                        <label htmlFor="contact-hp-field">Leave blank</label>
+                        <input
+                          type="text"
+                          id="contact-hp-field"
+                          name="hp_field"
+                          tabIndex={-1}
+                          autoComplete="off"
+                          autoCorrect="off"
+                          spellCheck={false}
+                          value={formData.hp_field}
+                          onChange={handleChange}
+                        />
+                      </div>
                       {[
-                        { id: "name", label: "Name", type: "text", placeholder: "John Doe" },
-                        { id: "email", label: "Email", type: "email", placeholder: "john@example.com" },
+                        { id: "name", label: "Name", type: "text", placeholder: "John Doe", autoComplete: "name" },
+                        { id: "email", label: "Email", type: "email", placeholder: "john@example.com", autoComplete: "email" },
                       ].map((field) => (
                         <motion.div key={field.id} variants={itemVariants}>
                           <label 
@@ -474,6 +518,7 @@ export function Contact() {
                               type={field.type}
                               id={field.id}
                               name={field.id}
+                              autoComplete={field.autoComplete}
                               value={formData[field.id as keyof typeof formData]}
                               onChange={handleChange}
                               onFocus={() => setFocusedField(field.id)}
@@ -516,6 +561,7 @@ export function Contact() {
                           <textarea
                             id="message"
                             name="message"
+                            autoComplete="off"
                             value={formData.message}
                             onChange={handleChange}
                             onFocus={() => setFocusedField("message")}

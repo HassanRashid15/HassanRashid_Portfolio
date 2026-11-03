@@ -1,9 +1,9 @@
 'use client';
 
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { DayPicker } from "react-day-picker";
-import { format, setHours, setMinutes, startOfDay } from "date-fns";
+import { setHours, setMinutes, startOfDay, startOfMonth } from "date-fns";
 import { Clock, Calendar, Check, ArrowLeft, User, Mail, MessageSquare } from "lucide-react";
 import "react-day-picker/dist/style.css";
 
@@ -29,11 +29,12 @@ export function SchedulingCalendar({ formData, onBack, onComplete }: SchedulingC
   const [selectedTime, setSelectedTime] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Disable past dates and weekends
-  const disabledDays = [
-    { before: startOfDay(new Date()) },
-    { dayOfWeek: [0, 6] } // Disable weekends
-  ];
+  const today = useMemo(() => startOfDay(new Date()), []);
+  const currentMonth = useMemo(() => startOfMonth(today), [today]);
+
+  // Only disable dates before today — today and future stay selectable
+  const isDateDisabled = (date: Date) =>
+    startOfDay(date).getTime() < today.getTime();
 
   const handleTimeSelect = (time: string) => {
     setSelectedTime(time);
@@ -108,23 +109,35 @@ export function SchedulingCalendar({ formData, onBack, onComplete }: SchedulingC
             <Calendar className="w-5 h-5 text-primary" />
             Select a Date
           </h3>
-          <div className="bg-secondary/20 rounded-xl p-4 border border-primary/20">
+          <div className="w-full bg-secondary/20 rounded-xl p-4 border border-primary/20">
             <DayPicker
               mode="single"
               selected={selectedDate}
-              onSelect={setSelectedDate}
-              disabled={disabledDays}
+              onSelect={(date) => {
+                if (!date || isDateDisabled(date)) {
+                  setSelectedDate(undefined);
+                  setSelectedTime("");
+                  return;
+                }
+                setSelectedDate(date);
+              }}
+              disabled={isDateDisabled}
+              startMonth={currentMonth}
+              defaultMonth={currentMonth}
+              today={today}
               modifiers={{
-                selected: selectedDate
+                selected: selectedDate,
+              }}
+              modifiersClassNames={{
+                disabled: "rdp-day-disabled",
               }}
               modifiersStyles={{
                 selected: {
-                  backgroundColor: 'hsl(var(--primary))',
-                  color: 'white',
-                  fontWeight: 'bold'
-                }
+                  backgroundColor: 'transparent',
+                  color: 'inherit',
+                },
               }}
-              className="rdp-custom"
+              className="rdp-custom w-full"
             />
           </div>
         </motion.div>
@@ -214,57 +227,96 @@ export function SchedulingCalendar({ formData, onBack, onComplete }: SchedulingC
 
       <style>{`
         .rdp-custom {
-          --rdp-background-color: transparent;
-          --rdp-selected-color: hsl(var(--primary));
           --rdp-accent-color: hsl(var(--primary));
-          --rdp-outline: 2px solid hsl(var(--primary));
-          --rdp-outline-selected: 2px solid hsl(var(--primary));
-          height: auto;
-          min-height: 280px;
+          --rdp-accent-background-color: hsl(var(--primary) / 0.15);
+          --rdp-today-color: hsl(var(--primary));
+          --rdp-disabled-opacity: 0.35;
+          --rdp-day-width: 100%;
+          --rdp-day-height: 44px;
+          --rdp-day_button-width: 42px;
+          --rdp-day_button-height: 42px;
+          --rdp-day_button-border-radius: 9999px;
+          width: 100%;
+          max-width: 100%;
         }
 
-        .rdp-custom .rdp-head_cell {
-          color: hsl(var(--muted-foreground));
-          font-weight: 500;
-          padding: 8px;
+        .rdp-custom.rdp-root,
+        .rdp-custom .rdp-months,
+        .rdp-custom .rdp-month,
+        .rdp-custom .rdp-month_grid {
+          width: 100%;
+          max-width: 100%;
         }
 
-        .rdp-custom .rdp-cell {
+        .rdp-custom .rdp-month_grid {
+          table-layout: fixed;
+        }
+
+        .rdp-custom .rdp-weekday,
+        .rdp-custom .rdp-day {
+          width: calc(100% / 7);
+        }
+
+        .rdp-custom .rdp-day {
+          text-align: center;
+        }
+
+        .rdp-custom .rdp-day_button {
+          width: 42px;
+          height: 42px;
+          margin: 0 auto;
+          border-radius: 9999px !important;
+        }
+
+        .rdp-custom .rdp-caption_label,
+        .rdp-custom .rdp-month_caption {
           color: hsl(var(--foreground));
-          height: 40px;
-          width: 40px;
-          padding: 0;
-          margin: 2px;
+          font-weight: 600;
         }
 
-        .rdp-custom .rdp-nav_button {
-          color: hsl(var(--foreground));
-          padding: 8px;
+        .rdp-custom .rdp-button_previous,
+        .rdp-custom .rdp-button_next {
+          color: hsl(var(--primary));
         }
 
-        .rdp-custom .rdp-caption {
-          color: hsl(var(--foreground));
-          padding: 8px;
+        .rdp-custom .rdp-button_previous[disabled],
+        .rdp-custom .rdp-button_previous[aria-disabled="true"] {
+          opacity: 0.35;
+          pointer-events: none;
+          cursor: not-allowed;
         }
 
+        .rdp-custom .rdp-selected,
         .rdp-custom .rdp-day_selected {
+          background: transparent !important;
+        }
+
+        .rdp-custom .rdp-selected .rdp-day_button,
+        .rdp-custom .rdp-day_selected .rdp-day_button,
+        .rdp-custom [data-selected="true"] .rdp-day_button,
+        .rdp-custom .rdp-selected .rdp-day_button[aria-selected="true"] {
           background-color: hsl(var(--primary)) !important;
           color: white !important;
-          font-weight: bold;
-          border-radius: 8px;
+          font-weight: 700;
+          border-radius: 9999px !important;
+          width: 42px !important;
+          height: 42px !important;
         }
 
-        .rdp-custom .rdp-day_disabled {
-          color: hsl(var(--muted-foreground) / 0.4) !important;
-          opacity: 0.5;
-          cursor: not-allowed;
+        .rdp-custom .rdp-disabled,
+        .rdp-custom .rdp-day-disabled,
+        .rdp-custom .rdp-disabled .rdp-day_button,
+        .rdp-custom .rdp-day-disabled .rdp-day_button {
+          color: hsl(var(--muted-foreground)) !important;
+          opacity: 0.35 !important;
           cursor: not-allowed !important;
           text-decoration: line-through;
-          border-color: transparent !important;
+          pointer-events: none !important;
         }
-        .rdp-custom .rdp-button[disabled]:hover,
-        .rdp-custom button[disabled]:hover {
-          background: hsl(var(--secondary) / 0.35) !important;
+
+        .rdp-custom .rdp-disabled .rdp-day_button:hover,
+        .rdp-custom .rdp-day-disabled .rdp-day_button:hover {
+          background: transparent !important;
         }
       `}</style>
     </motion.div>
