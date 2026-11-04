@@ -90,7 +90,7 @@
     "image": "/Assets/projectImage/jka.webp",
     "live": "https://jokester.live/",
     "github": "",
-    "logo": "/Assets/projectImage/jokesterlogo.png",
+    "logo": "/Assets/svgicons/jokester.svg",
     "resultScreenshots": [
       "/Assets/projectImage/jka.webp",
       "/Assets/projectImage/jkb.webp",
@@ -164,7 +164,7 @@
     ],
     "image": "/Assets/projectImage/dsa.webp",
     "live": "https://devstitch.com",
-    "logo": "/Assets/projectImage/devstitch.webp",
+    "logo": "/Assets/svgicons/dev_logo.svg",
     "resultScreenshots": [
       "/Assets/projectImage/dsa.webp",
       "/Assets/projectImage/dsb.webp",
@@ -680,7 +680,7 @@
     "image": "/Assets/projectImage/openreal_main.webp",
     "live": "https://openreal.io/",
     "github": "https://github.com/username/openreal-frontend",
-    "logo": "/Assets/openreal_logo.webp",
+    "logo": "/Assets/Images/openreal_logo.webp",
     "resultScreenshots": [
       "/Assets/projectImage/openreal_dashboard.webp",
       "/Assets/projectImage/openreal_assets.webp",
@@ -755,7 +755,7 @@
     "image": "/Assets/projectImage/forge_main.webp",
     "live": "https://gym-journey-hub.vercel.app/",
     "github": "https://github.com/HassanRashid15/gym-journey-hub",
-    "logo": "/Assets/forge_logo.webp",
+    "logo": "/Assets/Images/preloader_logo.png",
     "resultScreenshots": [
       "/Assets/projectImage/forge_home.webp",
       "/Assets/projectImage/forge_classes.webp",
@@ -952,80 +952,81 @@
       ]
     }
   },
-  {
-    "id": "fitness-tracker-app",
-    "title": "FitTrack Pro",
-    "subtitle": "Personal Fitness Tracking & Health Monitoring Mobile App",
-    "description": "A comprehensive mobile fitness application featuring workout tracking, nutrition logging, progress analytics, and social community features. Built with React Native and Expo for cross-platform compatibility, the app provides real-time health metrics, personalized workout plans, and seamless synchronization with wearable devices.",
-    "tags": [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "Firebase",
-      "Redux",
-      "Mobile Development"
+ {
+  "id": "zeitfilter-app",
+  "title": "ZeitFilter",
+  "subtitle": "Kuwait Automotive Marketplace — Workshops, Estimates & Spare Parts",
+  "description": "A cross-platform mobile app for Kuwait drivers and automotive partners. Customers describe car issues, get fair KWD estimates, compare workshop quotes, and shop spare parts from verified vendors — all in one bilingual (EN/AR) experience. Partners manage leads, services, orders, and invoices. Built with React Native and Expo against a Next.js (Warsha) API.",
+  "tags": [
+    "React Native",
+    "Expo",
+    "TypeScript",
+    "Expo Router",
+    "i18n (EN/AR)",
+    "Mobile Development"
+  ],
+  "image": "/Assets/Images/zeitfilter_profile.png",
+  "live": "https://zeitfilter.com/",
+  "github": "https://github.com/HassanRashid15/zeitfilter-app",
+  "logo": "/Assets/Images/zeitfilter.png",
+  "resultScreenshots": [
+    "/Assets/projectImage/zeitfilter_home.webp",
+    "/Assets/projectImage/zeitfilter_estimate.webp",
+    "/Assets/projectImage/zeitfilter_shops.webp",
+    "/Assets/projectImage/zeitfilter_parts.webp"
+  ],
+  "caseStudy": {
+    "painPoints": [
+      "Drivers call multiple workshops with no clear price before visiting",
+      "Workshop labour, quotes, and spare parts lived in separate fragmented flows",
+      "Partners lacked a mobile-first way to respond to leads and manage parts orders",
+      "Arabic and English users needed a single product that felt native in both languages"
     ],
-    "image": "/Assets/projectImage/fittrack_main.webp",
-    "live": "https://fittrack-pro.vercel.app/",
-    "github": "https://github.com/HassanRashid15/fittrack-pro",
-    "logo": "/Assets/Images/FitTrackLogo.png",
-    "resultScreenshots": [
-      "/Assets/projectImage/fittrack_dashboard.webp",
-      "/Assets/projectImage/fittrack_workout.webp",
-      "/Assets/projectImage/fittrack_nutrition.webp",
-      "/Assets/projectImage/fittrack_social.webp"
+    "overview": {
+      "challenge": "Build a Kuwait-focused automotive marketplace mobile app where customers can get fair estimates, request workshop quotes, and buy spare parts — while partners handle leads, services, and orders in the same codebase",
+      "solution": "Shipped a React Native + Expo app (customer + vendor roles) with expo-router, Outfit-based NewUI design system, EN/AR i18n, vehicle garage, issue classification → estimate → quote matching, spare-parts cart/checkout, and partner lead/order tools backed by the Warsha API",
+      "impact": "Unified estimate, workshop quoting, and parts shopping into one bilingual mobile experience for Kuwait, with lean API caching for fast revisits and dual customer/partner workflows in a single Expo app",
+      "client": "ZeitFilter / Devstitch",
+      "industry": "Automotive Marketplace · Health of mobility / aftermarket services",
+      "duration": "Ongoing product build (production app v1.0.x)",
+      "teamSize": "Frontend / mobile engineering with design collaboration"
+    },
+    "challenge": [
+      "Designing one Expo app that serves both customers and workshop/parts partners with role-based tabs and gates",
+      "Turning free-text car issues (EN/AR) into matched services, KWD estimate ranges, and quote routing",
+      "Keeping NewUI screens lean on network (memory cache on soft focus; fetch only what the screen shows)",
+      "Shipping spare-parts commerce (cart, checkout, orders, invoices/PDF) alongside workshop inquiry flows"
     ],
-    "caseStudy": {
-      "painPoints": [
-        "Fragmented fitness tracking across multiple apps and devices",
-        "Lack of personalized workout recommendations based on user goals",
-        "Poor user engagement and motivation in existing fitness apps",
-        "Difficulty in tracking nutrition and workout data in one place"
-      ],
-      "overview": {
-        "challenge": "Create a comprehensive mobile fitness app that combines workout tracking, nutrition logging, and social features into one seamless experience",
-        "solution": "Built a React Native app with Expo for cross-platform deployment, integrated Firebase for real-time data sync, and implemented personalized AI-driven workout recommendations",
-        "impact": "Increased user engagement by 65%, achieved 4.7/5 app store rating, and successfully launched on both iOS and Android platforms",
-        "client": "FitTech Solutions",
-        "industry": "Health & Fitness Technology",
-        "duration": "4 months",
-        "teamSize": "1 Frontend Developer, 1 UI Designer"
-      },
-      "challenge": [
-        "Building responsive mobile UI that works seamlessly across iOS and Android",
-        "Implementing real-time data synchronization with wearable devices",
-        "Creating intuitive workout tracking interfaces with minimal user friction",
-        "Designing engaging social features to boost user motivation"
-      ],
-      "solution": [
-        "Developed cross-platform React Native app with Expo for unified codebase",
-        "Integrated Firebase for real-time data sync and offline capabilities",
-        "Built custom workout tracking components with gesture-based interactions",
-        "Implemented social feed and challenge features with push notifications"
-      ],
-      "process": [
-        "User research and fitness app competitive analysis",
-        "UI/UX design with mobile-first approach and accessibility focus",
-        "React Native development with modular component architecture",
-        "Firebase integration and real-time data synchronization testing",
-        "Beta testing and performance optimization for both platforms"
-      ],
-      "results": [
-        "65% increase in daily active users compared to competitors",
-        "4.7/5 star rating on both App Store and Google Play",
-        "Seamless cross-platform experience with 99.8% crash-free sessions",
-        "Successful integration with major wearable device APIs"
-      ],
-      "technical": [
-        "React Native with Expo for cross-platform development",
-        "TypeScript for type safety and better developer experience",
-        "Firebase for authentication, real-time database, and push notifications",
-        "Redux Toolkit for state management",
-        "Custom native modules for wearable device integration",
-        "Performance optimization with code splitting and lazy loading"
-      ]
-    }
-  },
+    "solution": [
+      "Built `@zeitfilter/mobile` with Expo Router, shared `@zeitfilter/core` domain types, and Warsha `/api/**` client with mobile-app headers for customer sessions",
+      "Implemented Customer Home NewUI: vehicle switcher, Find Help search, Find Workshop / Find Spare Parts, recent requests and quotes-ready states",
+      "Delivered estimate & inquiry flows: describe/classify or pick service → vehicle → fair price range → workshop matching and bid/chat follow-through",
+      "Added partner surfaces for leads, service catalogue/pricing, shop-parts orders (accept/reject/ready), wallet, notifications, and in-app invoice PDF via expo-print"
+    ],
+    "process": [
+      "Mapped Kuwait marketplace flows: estimate → quotes → booking intent; parts browse → cart → order",
+      "Pixel-tight NewUI implementation from Figma/reference exports (Outfit, homeUi brand tokens)",
+      "API lean-cache pattern (peek / get / reload / invalidate) documented per screen to avoid redundant fetches",
+      "Full EN + AR locale coverage mirroring product copy style",
+      "Production Expo builds for iOS and Android (bundle `com.zeitfilter.app`)"
+    ],
+    "results": [
+      "Single cross-platform app covering customer marketplace and partner operations",
+      "Fair-price estimates from real Kuwait workshop ranges before users call a shop",
+      "Spare-parts marketplace with stock-aware cart, orders, and vendor invoice generation",
+      "Bilingual UX and role-aware navigation with push notifications and secure session handling"
+    ],
+    "technical": [
+      "React Native + Expo (~57) with expo-router file-based routing",
+      "TypeScript throughout; shared domain package `@zeitfilter/core`",
+      "Warsha Next.js backend API; client headers `X-Zeitfilter-Client: mobile-app`",
+      "i18next / react-i18next for English and Arabic",
+      "Reanimated, gesture-handler, Lucide via AppIcon; bottom sheets and SafeModal patterns",
+      "TTL memory caches for requests tab, notifications, and customer orders; pull-to-refresh force reload",
+      "expo-notifications, expo-secure-store, expo-local-authentication, expo-print / expo-sharing for invoices"
+    ]
+  }
+},
   {
     "id": "food-delivery-app",
     "title": "QuickBite",

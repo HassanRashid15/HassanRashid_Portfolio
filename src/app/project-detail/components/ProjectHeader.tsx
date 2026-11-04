@@ -23,7 +23,7 @@ export function ProjectHeader({ project, onRequestProjects, onRequestClick }: Pr
             <img src={project.logo} alt="" style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover"}} className="object-contain" />
           </div>
         )}
-        <h1 className="text-3xl md:text-4xl text-white font-bold flex items-center gap-3 w-full justify-between">
+        <h1 className="text-3xl md:text-4xl text-white font-normal flex items-center gap-3 w-full justify-between">
           <div>
             {project.title}<span className="text-primary">.</span>
           </div>

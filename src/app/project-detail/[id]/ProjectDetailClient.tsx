@@ -77,10 +77,10 @@ function ProjectCardSimple({ project }: { project: Project }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
                 {/* Default content - shown on hover out */}
-                <div className="absolute bottom-6 left-6 right-6 flex items-center gap-0 opacity-100 group-hover:opacity-0 transition-opacity duration-300">
+                <div className="absolute bottom-6 left-6 right-6 flex items-center gap-0 opacity-100 group-hover:opacity-0 transition-opacity duration-300 gap-2">
                     {project.logo && (
-                        <div className="w-12 h-12 rounded-lg overflow-hidden p-1.5 relative">
-                            <img src={project.logo} alt="" style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover"}} className="object-contain" />
+                        <div className="w-10 h-10 rounded-lg overflow-hidden p-1.5 relative">
+                            <img src={project.logo} alt="" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}/>
                         </div>
                     )}
                     <div className="text-lg font-bold text-white uppercase tracking-tight">{project.title}<span className="text-primary" >.</span></div>
@@ -89,13 +89,13 @@ function ProjectCardSimple({ project }: { project: Project }) {
                 {/* Hover content - slides up */}
                 <div className="absolute inset-0 bg-primary/80 flex flex-col justify-between p-8 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
                     <div>
-                        <div className="flex items-center gap-3 mb-4">
+                        <div className="flex items-center gap-2 mb-4">
                             {project.logo && (
-                                <div className="w-12 h-12 rounded-xl overflow-hidden p-2 bg-white/90 relative">
-                                    <img src={project.logo} alt="" style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover"}} className="object-contain" />
+                                <div className="w-12 h-12 rounded-xl overflow-hidden p-2 relative">
+                                    <img src={project.logo} alt="" style={{position:"absolute",inset:0,width:"100%",height:"100%"}}/>
                                 </div>
                             )}
-                            <h3 className="text-2xl font-bold text-white">{project.title}.</h3>
+                            <h3 className="text-2xl font-bold text-white">{project.title}<span className="text-2xl font-bold text-white/50">.</span></h3>
                         </div>
                         <p className="text-white/80 text-sm line-clamp-4 leading-relaxed mb-6">{project.description}</p>
                     </div>
@@ -317,7 +317,7 @@ function ProjectDetailClientInner({ project, moreProjects }: ProjectDetailClient
                     className="fixed inset-0 z-[20000] bg-black/50 backdrop-blur-md flex items-center justify-center p-6 md:p-12 cursor-zoom-out"
                     onClick={() => setPreviewImage(null)}
                 >
-                    <button className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors">
+                    <button className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors cursor-pointer">
                         <X size={32} />
                     </button>
                     <img

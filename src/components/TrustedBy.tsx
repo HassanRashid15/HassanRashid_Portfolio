@@ -50,10 +50,10 @@ export const TrustedBy = () => {
               >
                 {logoProjects.map((project) => {
                   const cardClass =
-                    "flex flex-col items-center justify-center gap-2 sm:gap-4 w-28 h-28 sm:w-40 sm:h-40 border border-border/50 rounded-2xl hover:shadow-lg shadow-lg overflow-hidden backdrop-filter backdrop-blur-sm bg-white/[0.05] group cursor-pointer transition-all duration-300 hover:scale-105 shrink-0";
+                    "flex flex-col items-center justify-center gap-2 sm:gap-3 w-28 h-32 sm:w-40 sm:h-44 border border-border/50 rounded-2xl hover:shadow-lg shadow-lg overflow-hidden backdrop-filter backdrop-blur-sm bg-white/[0.05] group cursor-pointer transition-all duration-300 hover:scale-105 shrink-0 p-3";
                   const content = (
                     <>
-                      <div className="relative w-10 h-10 sm:w-16 sm:h-16 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all duration-300 opacity-80 group-hover:opacity-100">
+                      <div className="relative w-10 h-10 sm:w-[50%] sm:h-full flex items-center justify-center grayscale group-hover:grayscale-0 transition-all duration-300 opacity-80 group-hover:opacity-100">
                         <img
                           src={project.logo || ""}
                           alt={project.title}
