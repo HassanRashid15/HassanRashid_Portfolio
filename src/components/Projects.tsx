@@ -9,10 +9,10 @@ import { Button } from "@/components/ui/button";
 import { CaseStudyModal } from "./CaseStudyModal";
 import projectsData from "@/data/projects.json";
 import { getProjectForModal } from "@/lib/project-data";
-import { ScrollFloatText } from "@/components/ScrollFloatText";
-import { ScrollRevealBlock } from "@/components/ScrollReveal";
-import ShinyText from "./ShinyText";
-import { MultiLineShiny } from "./MultiLineShiny";
+import { ScrollFloatText } from "@/components/effects/ScrollFloatText";
+import { ScrollRevealBlock } from "@/components/effects/ScrollReveal";
+import ShinyText from "@/components/effects/ShinyText";
+import { MultiLineShiny } from "@/components/effects/MultiLineShiny";
 import "./SkillsMarquee.css";
 
 // TypeScript interfaces for better type safety

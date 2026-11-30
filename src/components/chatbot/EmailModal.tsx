@@ -8,6 +8,7 @@ interface EmailModalProps {
   emailForm: EmailForm;
   setEmailForm: (form: EmailForm) => void;
   isSendingEmail: boolean;
+  submitError?: string | null;
   onSubmit: (e: React.FormEvent) => void;
 }
 
@@ -17,6 +18,7 @@ export const EmailModal: React.FC<EmailModalProps> = ({
   emailForm,
   setEmailForm,
   isSendingEmail,
+  submitError = null,
   onSubmit,
 }) => {
   if (!isOpen) return null;
@@ -109,6 +111,12 @@ export const EmailModal: React.FC<EmailModalProps> = ({
               />
             </div>
           </div>
+
+          {submitError ? (
+            <p className="mt-4 text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-3 py-2">
+              {submitError}
+            </p>
+          ) : null}
 
           <button
             type="submit"

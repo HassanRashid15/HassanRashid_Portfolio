@@ -16,7 +16,7 @@ interface FormData {
 interface SchedulingCalendarProps {
   formData: FormData;
   onBack: () => void;
-  onComplete: (dateTime: Date) => void;
+  onComplete: (dateTime: Date) => void | Promise<void>;
 }
 
 const timeSlots = [
@@ -41,22 +41,22 @@ export function SchedulingCalendar({ formData, onBack, onComplete }: SchedulingC
   };
 
   const handleConfirm = async () => {
-    if (!selectedDate || !selectedTime) return;
+    if (!selectedDate || !selectedTime || isSubmitting) return;
 
     setIsSubmitting(true);
-    
+
     // Parse the selected time and combine with selected date
     const [time, period] = selectedTime.split(' ');
     const [hours, minutes] = time.split(':').map(Number);
     const periodHours = period === 'PM' && hours !== 12 ? hours + 12 : hours === 12 && period === 'AM' ? 0 : hours;
-    
+
     const scheduledDateTime = setMinutes(setHours(selectedDate, periodHours), minutes);
-    
-    // Simulate processing
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    onComplete(scheduledDateTime);
-    setIsSubmitting(false);
+
+    try {
+      await onComplete(scheduledDateTime);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const isFormValid = selectedDate && selectedTime;

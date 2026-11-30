@@ -15,7 +15,7 @@
     "image": "/Assets/projectImage/dma.webp",
     "live": "https://docmed-2ydp02dba-hassanrashid15s-projects.vercel.app/",
     "github": "https://github.com/username/ecommerce-platform",
-    "logo": "/Assets/docmed.webp",
+    "logo": "/Assets/Images/docmed.png",
     "resultScreenshots": [
       "/Assets/projectImage/dma.webp",
       "/Assets/projectImage/dmb.webp",
@@ -881,14 +881,16 @@
   },
   {
     "id": "luxury-cinema-ticketing-system",
-    "title": "Luxury Cinema - Online Movie Ticketing Platform",
-    "subtitle": "Interactive Movie Booking, Showtimes & Cinema Experience Web Application",
-    "description": "A feature-rich online movie ticketing and cinema experience platform. Features real-time movie listings, genre filtering, VIP experience options, concession menu previews, subscription plans, theater location search, and special package promotions.",
+    "title": "Luxury Cinema — Online Movie Ticketing Platform",
+    "subtitle": "Browse, preview trailers, filter by industry & genre, and book the cinema experience",
+    "description": "A full-stack style movie discovery and ticketing front-end with Netflix-inspired trailer previews, ecommerce-style filters (Hollywood, Bollywood, Lollywood, Asian cinema, year & genre), live TMDB listings, wishlist, and a polished dark luxury UI for browsing showtimes and booking flows.",
     "tags": [
+      "Next.js",
       "React",
+      "TypeScript",
       "TailwindCSS",
-      "JavaScript",
-      "REST API",
+      "TMDB API",
+      "Framer Motion",
       "Vercel",
       "Responsive Design",
       "UI/UX"
@@ -905,50 +907,52 @@
     ],
     "caseStudy": {
       "painPoints": [
-        "Inconsistent layout presentation when displaying dense movie carousels, showtimes, and genre categories",
-        "Cluttered navigation and poor visual hierarchy across ticket packages, streaming subscription tiers, and event listings",
-        "Slow render speeds and layout shifting when displaying dynamic movie ratings, posters, and release dates",
-        "Lack of mobile responsiveness and smooth carousel navigation for customer reviews and upcoming releases"
+        "Dense movie catalogs felt flat without trailer previews or clear “what’s next” browsing",
+        "Users couldn’t filter by industry (Hollywood / Bollywood / Lollywood / Asian) the way they shop on ecommerce sites",
+        "Hero and card media caused layout shift and weak hierarchy across trending, genres, and offers",
+        "Mobile users struggled with carousels, long genre lists, and ticket/package CTAs"
       ],
       "overview": {
-        "challenge": "Develop an all-in-one web platform for a luxury cinema chain allowing users to browse featured movies, filter by genre, view food and beverage options, check local theater locations, and select ticket/subscription packages seamlessly.",
-        "solution": "Engineered a fast, responsive single-page web app structured into clear modular sections—Hero showtimes, Latest Releases, VIP Experiences, Concessions, Subscription Plans, and Customer Testimonials.",
-        "impact": "Delivered an engaging, high-converting cinema landing page and booking front-end with intuitive navigation, dark-mode visual appeal, and smooth interaction across mobile and desktop devices.",
+        "challenge": "Build a luxury cinema web experience where users can discover films via TMDB, preview trailers, filter like a store (industry, genre, year), and move smoothly into booking-related flows.",
+        "solution": "Shipped a modular Next.js + React app: cinematic hero with autoplay trailers & Up Next countdown, hover trailer cards, ecommerce-style filter bar, category rows that update with filters, wishlist, and dark luxury UI sections for VIP, concessions, and plans.",
+        "impact": "Delivered a high-engagement cinema front-end with clearer discovery, stronger conversion paths (Book Now / Wishlist), and a responsive dark UI that feels closer to streaming + ticketing products users already know.",
         "client": "MovieTix / Luxury Cinema Group",
         "industry": "Entertainment / Cinema & Media Ticketing",
         "duration": "1.5 months",
         "teamSize": "1 Frontend Developer"
       },
       "challenge": [
-        "Structuring multi-category content (Now Showing, Netflix Originals, Coming Soon, Genre Grid) into a seamless visual hierarchy",
-        "Designing responsive pricing cards for movie subscriptions (Basic, Standard, Premium) and family/student discount deals",
-        "Managing interactive UI elements including testimonial sliders, contact forms, and brand partner carousels",
-        "Ensuring fast initial load performance despite heavy imagery from movie posters and backdrop media"
+        "Turning multi-section content (Hero, Latest, Netflix Originals, Coming Soon, genres) into one coherent visual system",
+        "Adding real trailer UX (hero Up Next, Replay, card hover preview) without breaking performance or layout",
+        "Designing filters that scale to 100+ genres plus industry/year without cluttering the page",
+        "Keeping poster/backdrop-heavy pages fast and stable across mobile and desktop"
       ],
       "solution": [
-        "Built clean, reusable React components styled with TailwindCSS for consistent spacing, dark theme styling, and typography",
-        "Implemented responsive CSS grid and flexbox layouts to present movies, genres, and concession items cleanly",
-        "Integrated modular form controls with validation for user inquiries, newsletter signups, and registration workflows",
-        "Optimized media asset loading and poster caching for smooth scrolling and zero layout shift"
+        "Reusable React components with Tailwind for a consistent dark luxury theme and spacing system",
+        "TMDB-powered listings with discover filters for industry, genre, and release year applied across category rows",
+        "Interactive trailer layers: muted hero preview, Up Next overlay, and card hover “Show Trailer” player controls",
+        "Optimized image loading (Next Image / sized TMDB assets) to reduce shift and keep scrolling smooth"
       ],
       "process": [
-        "Wireframing and UI/UX component decomposition based on modern streaming and ticketing platforms",
-        "Frontend layout development focusing on dark mode aesthetics, contrast, and luxury branding elements",
-        "Integration of interactive carousels, genre quick-links, and dynamic ticket offer displays",
-        "Form validation implementation for contact forms and user subscription flows",
-        "Cross-browser testing, viewport responsiveness optimization, and deployment on Vercel"
+        "UX mapping against streaming + ticketing patterns (hero → browse → filter → detail → CTA)",
+        "Component build: Hero, MovieCard, HoverTrailerPreview, MoviesCategoryFilter, category pages",
+        "API integration with TMDB (trending, genres, discover by country/language/year)",
+        "Polish: motion, Up Next countdown, filter bar UX, empty-state handling when filters hide rows",
+        "Responsive QA and deployment on Vercel"
       ],
       "results": [
-        "Full responsive compliance across mobile, tablet, and desktop viewports",
-        "Intuitive navigation supporting 19+ movie genres, local theater search, and cinema canteen menus",
-        "Fast page load times with crisp poster rendering and clear visual call-to-action buttons",
-        "Clean, maintainable frontend architecture deployed live on Vercel"
+        "Responsive experience across mobile, tablet, and desktop",
+        "Discovery UX covering industry filters, year filter, and a large genre taxonomy with searchable dropdowns",
+        "Trailer-first browsing (hero + cards) that increases engagement before booking CTAs",
+        "Maintainable Next.js/React architecture live on Vercel"
       ],
       "technical": [
-        "React for component-based architecture and dynamic state management",
-        "TailwindCSS for clean, dark-themed responsive layout styling",
-        "HTML5 / Modern JavaScript (ES6+) for smooth carousel interactions and UI state handling",
-        "Vercel for continuous deployment and optimized edge hosting"
+        "Next.js + React for routing, components, and dynamic movie state",
+        "TypeScript for safer API/filter contracts and route handlers",
+        "TailwindCSS for dark-themed responsive layouts",
+        "TMDB REST API for movies, videos/trailers, and discover queries",
+        "Framer Motion for overlay and UI transitions",
+        "Vercel for CI-friendly deploy and hosting"
       ]
     }
   },

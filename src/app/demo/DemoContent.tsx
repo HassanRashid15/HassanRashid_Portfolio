@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import ShinyText from '@/components/ShinyText';
+import ShinyText from '@/components/effects/ShinyText';
 
 export function DemoContent() {
   return (

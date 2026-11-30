@@ -23,12 +23,14 @@ export async function sendBrevoEmail(
     result = { message: rawBody };
   }
 
-  if (process.env.NODE_ENV !== 'production') {
-    console.log(`[BREVO:${logLabel}] HTTP status:`, response.status);
+  if (!response.ok) {
+    // Log provider detail server-side only — never surface to API clients.
+    console.error(`[BREVO:${logLabel}] HTTP ${response.status}:`, result.message || rawBody);
+    throw new Error(`Failed to dispatch ${logLabel} email`);
   }
 
-  if (!response.ok) {
-    throw new Error(result.message || `Failed to dispatch ${logLabel} email`);
+  if (process.env.NODE_ENV !== "production") {
+    console.log(`[BREVO:${logLabel}] HTTP status:`, response.status);
   }
 
   return result;

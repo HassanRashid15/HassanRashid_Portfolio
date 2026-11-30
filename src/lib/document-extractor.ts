@@ -6,7 +6,7 @@ import { assertSafeUpload, clampExtractedText } from '@/lib/upload-security';
 pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
 
 export async function extractTextFromFile(file: File): Promise<string> {
-  assertSafeUpload(file);
+  await assertSafeUpload(file);
 
   const fileType = file.type;
   let text = '';

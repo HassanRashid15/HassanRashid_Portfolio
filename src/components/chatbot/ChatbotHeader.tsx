@@ -29,7 +29,7 @@ export const ChatbotHeader: React.FC<ChatbotHeaderProps> = ({
       <div className="flex items-center gap-2">
         <Sparkles className="h-3.5 w-3.5" style={{ color: 'var(--text-gradient)' }} strokeWidth={1.5} />
         <p className="text-sm text-white/90">
-          <span className="font-semibold text-white">{isRecording ? 'User' : 'Assistant'}</span>{' '}
+          <span className="font-semibold text-white">{isRecording ? 'Client' : 'Assistant'}</span>{' '}
           {isRecording ? (
             <span
               className="font-medium text-transparent animate-pulse"

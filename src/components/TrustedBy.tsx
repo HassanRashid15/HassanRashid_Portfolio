@@ -2,7 +2,7 @@
 
 import React, { useMemo, useRef } from 'react';
 import { motion, useInView } from "framer-motion";
-import { ScrollRevealBlock } from '@/components/ScrollReveal';
+import { ScrollRevealBlock } from '@/components/effects/ScrollReveal';
 import projectsData from '@/data/projects.json';
 
 interface Project {

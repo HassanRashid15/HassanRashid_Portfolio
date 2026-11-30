@@ -4,12 +4,13 @@ import '@/styles/calypso-button.css';
 import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import { ScrollReveal } from "@/components/ScrollReveal";
+import { ScrollReveal } from "@/components/effects/ScrollReveal";
 import { Mail, MapPin, Phone, Sparkles, CheckCircle, MessageCircle, Send, MessageSquare } from "lucide-react";
 import { SchedulingCalendar } from "./SchedulingCalendar";
 import { format } from "date-fns";
-import { ScrollFloatText } from "@/components/ScrollFloatText";
+import { ScrollFloatText } from "@/components/effects/ScrollFloatText";
 import { PUBLIC_CONTACT_EMAIL } from "@/lib/public-contact";
+import { toast } from "@/components/ui/sonner";
 
 export function Contact() {
   const ref = useRef(null);
@@ -81,12 +82,6 @@ export function Contact() {
   };
 
   const handleMeetingComplete = async (dateTime: Date) => {
-    setScheduledDateTime(dateTime);
-    setShowCalendar(false);
-    setShowSuccess(true);
-    setCountdown(5); // Reset countdown to 5 when success screen shows
-    
-    // Send emails via server-side API endpoint
     try {
       const response = await fetch("/api/send-email", {
         method: "POST",
@@ -105,23 +100,31 @@ export function Contact() {
       try {
         result = raw ? JSON.parse(raw) : {};
       } catch {
-        console.warn(
+        throw new Error(
           response.ok
             ? "Invalid response from email service"
             : `Email service unavailable (${response.status})`,
         );
-        return;
       }
 
       if (!response.ok) {
-        console.warn(
-          "Email dispatch failed:",
-          result.error || `HTTP ${response.status}`,
-        );
+        throw new Error(result.error || `Could not send email (${response.status})`);
       }
+
+      setScheduledDateTime(dateTime);
+      setShowCalendar(false);
+      setShowSuccess(true);
+      setCountdown(5);
+      toast.success("Meeting request sent", {
+        description: "Check your inbox for a confirmation email.",
+      });
     } catch (error) {
-      console.warn("Error dispatching email via server-side handler:", error);
-      // Fallback: Still show success modal to visitor even if email fails
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Could not send your meeting request. Please try again.";
+      toast.error("Failed to send meeting request", { description: message });
+      throw error;
     }
   };
 
@@ -596,15 +599,6 @@ export function Contact() {
                         whileTap={{ scale: 0.98 }}
                       >
                         <span>Send Message <Send className="w-5 h-5" /></span>
-                      </motion.button>
-                      {/* Test button for debugging */}
-                      <motion.button
-                        type="button"
-                        onClick={() => setShowCalendar(true)}
-                        className="w-full px-8 py-2 bg-secondary/30 text-white rounded-xl font-medium text-sm hidden"
-                        variants={itemVariants}
-                      >
-                        Test Calendar (Debug)
                       </motion.button>
                     </motion.div>
                   </motion.form>

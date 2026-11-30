@@ -1,52 +1,90 @@
 'use client';
 
-import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense, type ReactNode } from 'react';
 import { LazyOnView } from '@/components/LazyOnView';
 import { shouldSkipWelcomeScreen } from '@/lib/audit-detection';
 import { PageFeatureWrapper } from '@/components/PageFeatureWrapper';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
-import WelcomeScreen from '@/components/welcomscreen';
+import WelcomeScreen from '@/components/WelcomeScreen';
 
-const About = lazy(() => import("@/components/About").then(mod => ({ default: mod.About })));
-const ServicesAndMetrics = lazy(() => import("@/components/ServicesAndMetrics").then(mod => ({ default: mod.ServicesAndMetrics })));
-const SkillsMarquee = lazy(() => import("@/components/SkillsMarquee").then(mod => ({ default: mod.SkillsMarquee })));
-const Footer = lazy(() => import("@/components/Footer").then(mod => ({ default: mod.Footer })));
-const Projects = lazy(() => import("@/components/Projects").then(mod => ({ default: mod.Projects })));
-const Testimonials = lazy(() => import("@/components/Testimonials").then(mod => ({ default: mod.Testimonials })));
-const Contact = lazy(() => import("@/components/Contact").then(mod => ({ default: mod.Contact })));
-const TrustedBy = lazy(() => import("@/components/TrustedBy").then(mod => ({ default: mod.TrustedBy })));
+const About = lazy(() =>
+  import('@/components/About').then((mod) => ({ default: mod.About })),
+);
+const ServicesAndMetrics = lazy(() =>
+  import('@/components/ServicesAndMetrics').then((mod) => ({
+    default: mod.ServicesAndMetrics,
+  })),
+);
+const SkillsMarquee = lazy(() =>
+  import('@/components/SkillsMarquee').then((mod) => ({ default: mod.SkillsMarquee })),
+);
+const Footer = lazy(() =>
+  import('@/components/Footer').then((mod) => ({ default: mod.Footer })),
+);
+const Projects = lazy(() =>
+  import('@/components/Projects').then((mod) => ({ default: mod.Projects })),
+);
+const Testimonials = lazy(() =>
+  import('@/components/Testimonials').then((mod) => ({ default: mod.Testimonials })),
+);
+const Contact = lazy(() =>
+  import('@/components/Contact').then((mod) => ({ default: mod.Contact })),
+);
+const TrustedBy = lazy(() =>
+  import('@/components/TrustedBy').then((mod) => ({ default: mod.TrustedBy })),
+);
+
+function DeferredSection({
+  children,
+  minHeight = '280px',
+  className = 'py-20',
+}: {
+  children: ReactNode;
+  minHeight?: string;
+  className?: string;
+}) {
+  return (
+    <LazyOnView fallback={<div className={className} />} minHeight={minHeight}>
+      <Suspense fallback={<div className={className} />}>{children}</Suspense>
+    </LazyOnView>
+  );
+}
+
+function scrollToHashTarget() {
+  if (typeof window === 'undefined' || !window.location.hash) return;
+
+  const id = window.location.hash.substring(1);
+
+  const attemptScroll = (retries = 0) => {
+    const element = document.getElementById(id);
+    if (element) {
+      setTimeout(() => {
+        const lenisScroll = (
+          window as Window & {
+            lenisInstance?: { scrollTo: (target: Element, opts?: object) => void };
+          }
+        ).lenisInstance;
+        if (lenisScroll) {
+          lenisScroll.scrollTo(element, { offset: -88, duration: 1.2 });
+        } else {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 200);
+    } else if (retries < 15) {
+      setTimeout(() => attemptScroll(retries + 1), 300);
+    }
+  };
+
+  setTimeout(() => attemptScroll(), 100);
+}
 
 export function HomeContent() {
   // null = undecided (avoids flashing hero before welcome decision)
   const [showWelcomeScreen, setShowWelcomeScreen] = useState<boolean | null>(null);
 
   const scrollToHash = useCallback(() => {
-    if (typeof window !== 'undefined' && window.location.hash) {
-      const id = window.location.hash.substring(1);
-
-      const attemptScroll = (retries = 0) => {
-        const element = document.getElementById(id);
-        if (element) {
-          setTimeout(() => {
-            // Try to use Lenis smooth scroll if available
-            const lenisScroll = (window as any).lenisInstance;
-            if (lenisScroll) {
-              lenisScroll.scrollTo(element, { offset: -88, duration: 1.2 });
-            } else {
-              element.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-              });
-            }
-          }, 200);
-        } else if (retries < 15) {
-          setTimeout(() => attemptScroll(retries + 1), 300);
-        }
-      };
-
-      setTimeout(() => attemptScroll(), 100);
-    }
+    scrollToHashTarget();
   }, []);
 
   useEffect(() => {
@@ -72,6 +110,8 @@ export function HomeContent() {
     });
   }, [scrollToHash]);
 
+  const welcomeActive = showWelcomeScreen === true;
+
   return (
     <Suspense fallback={<div className="min-h-screen bg-background" />}>
       <main className="bg-transparent relative">
@@ -82,35 +122,28 @@ export function HomeContent() {
           Skip to main content
         </a>
 
-        {showWelcomeScreen === true && (
-          <WelcomeScreen onDismiss={handleWelcomeScreenDismiss} />
-        )}
+        {welcomeActive && <WelcomeScreen onDismiss={handleWelcomeScreenDismiss} />}
 
         {/* Always in DOM so PageSpeed / SEO get LCP from Hero (welcome is overlay only) */}
         <PageFeatureWrapper>
           <div
             className={`main-content-wrapper relative z-10 ${
-              showWelcomeScreen === true ? 'pointer-events-none welcome-content-hidden' : ''
+              welcomeActive ? 'pointer-events-none welcome-content-hidden' : ''
             }`}
             id="main-content"
-            inert={showWelcomeScreen === true ? true : undefined}
+            inert={welcomeActive ? true : undefined}
           >
             <Header />
             <Hero />
-            {/* Proof first: work + brands, then experience, about, skills, social proof, contact */}
-            <LazyOnView fallback={<div className="py-20" />} minHeight="280px">
-              <Suspense fallback={<div className="py-20" />}>
-                <TrustedBy />
-              </Suspense>
-            </LazyOnView>
+            <DeferredSection>
+              <TrustedBy />
+            </DeferredSection>
             <Suspense fallback={<div className="py-20" />}>
               <About />
             </Suspense>
-            <LazyOnView fallback={<div className="py-20" />} minHeight="280px">
-              <Suspense fallback={<div className="py-20" />}>
-                <ServicesAndMetrics />
-              </Suspense>
-            </LazyOnView>
+            <DeferredSection>
+              <ServicesAndMetrics />
+            </DeferredSection>
             <Suspense fallback={<div className="py-20" />}>
               <Projects />
             </Suspense>

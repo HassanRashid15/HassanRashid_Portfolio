@@ -10,6 +10,7 @@ import {
 } from './chatbot/index';
 import { useVoiceRecording } from './chatbot/hooks/useVoiceRecording';
 import { extractTextFromFile } from '@/lib/document-extractor';
+import { toast } from '@/components/ui/sonner';
 
 const Chatbot: React.FC = memo(() => {
   // Typewriter ref for stopping animation
@@ -17,6 +18,7 @@ const Chatbot: React.FC = memo(() => {
 
   // File upload state
   const [isProcessingFile, setIsProcessingFile] = useState(false);
+  const [emailSubmitError, setEmailSubmitError] = useState<string | null>(null);
 
   // Voice recording hook
   const { isRecording, transcript, toggleRecording, clearTranscript, shouldAutoSend } = useVoiceRecording();
@@ -121,6 +123,7 @@ const Chatbot: React.FC = memo(() => {
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSendingEmail(true);
+    setEmailSubmitError(null);
 
     try {
       const response = await fetch('/api/chatbot-email', {
@@ -151,7 +154,11 @@ const Chatbot: React.FC = memo(() => {
       }
 
       setIsEmailModalOpen(false);
+      setEmailSubmitError(null);
       addMessage('✅ Email sent successfully! Hassan will get back to you soon.', false, 'email-success');
+      toast.success('Email sent', {
+        description: 'Hassan will get back to you soon.',
+      });
 
       setEmailForm({
         clientEmail: '',
@@ -161,7 +168,14 @@ const Chatbot: React.FC = memo(() => {
       });
     } catch (error) {
       console.error('Email sending error:', error);
-      alert('Failed to send email. Please try WhatsApp instead.');
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'Failed to send email. Please try WhatsApp instead.';
+      setEmailSubmitError(message);
+      toast.error('Could not send email', {
+        description: 'Try again or use WhatsApp from the form.',
+      });
     } finally {
       setIsSendingEmail(false);
     }
@@ -206,10 +220,14 @@ const Chatbot: React.FC = memo(() => {
       {/* Email Modal */}
       <EmailModal
         isOpen={isEmailModalOpen}
-        onClose={() => setIsEmailModalOpen(false)}
+        onClose={() => {
+          setIsEmailModalOpen(false);
+          setEmailSubmitError(null);
+        }}
         emailForm={emailForm}
         setEmailForm={setEmailForm}
         isSendingEmail={isSendingEmail}
+        submitError={emailSubmitError}
         onSubmit={handleEmailSubmit}
       />
     </>

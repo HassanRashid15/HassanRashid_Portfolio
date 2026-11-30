@@ -1,12 +1,12 @@
-import React, { Suspense } from 'react';
-import ProjectsWrapper from './ProjectsWrapper';
-import { PageFeatureWrapper } from '@/components/PageFeatureWrapper';
+import { Suspense } from "react";
+import { PageFeatureWrapper } from "@/components/PageFeatureWrapper";
+import ProjectsContent from "./ProjectsContent";
 
 export default function ProjectsPage() {
   return (
     <PageFeatureWrapper>
       <Suspense fallback={<div className="min-h-screen bg-black" />}>
-        <ProjectsWrapper />
+        <ProjectsContent />
       </Suspense>
     </PageFeatureWrapper>
   );

@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { toast } from "@/components/ui/sonner";
 
 type PreviewProject = {
   id: string;
@@ -167,13 +168,17 @@ export function RequestPreviewModal({
       onOpenChange(false);
       resetForm();
       setSuccessOpen(true);
+      toast.success("Preview request sent", {
+        description: "Check your inbox for a confirmation email.",
+      });
     } catch (error) {
       console.error("Failed to submit preview request", error);
-      setSubmitError(
+      const message =
         error instanceof Error
           ? error.message
-          : "Could not send your request. Please try again.",
-      );
+          : "Could not send your request. Please try again.";
+      setSubmitError(message);
+      toast.error("Could not send request", { description: message });
     } finally {
       setRequestSubmitting(false);
     }

@@ -4,11 +4,11 @@ import './About.css';
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState, Suspense } from "react";
 
-import { ScrollFloatText } from '@/components/ScrollFloatText';
+import { ScrollFloatText } from '@/components/effects/ScrollFloatText';
 
-import { ScrollReveal } from '@/components/ScrollReveal';
+import { ScrollReveal } from '@/components/effects/ScrollReveal';
 
-import { ScrollRevealBlock } from '@/components/ScrollReveal';
+import { ScrollRevealBlock } from '@/components/effects/ScrollReveal';
 
 const skills = [
   {

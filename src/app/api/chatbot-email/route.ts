@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { BrevoConfigError, getBrevoConfig } from "@/lib/brevo-config";
 import { sendBrevoEmail } from "@/lib/brevo-mail";
+import { chatbotAdminEmail } from "@/lib/email-templates";
 import {
+  assertSameOrigin,
   escapeHtml,
   getClientIp,
   hasFilledHoneypot,
@@ -9,23 +11,28 @@ import {
   isValidEmail,
   rateLimit,
   rateLimitResponse,
+  safeErrorResponse,
   sanitizeText,
 } from "@/lib/api-security";
 
 export async function POST(request: Request) {
+  const originBlock = assertSameOrigin(request);
+  if (originBlock) return originBlock;
+
   const ip = getClientIp(request);
-  const limited = rateLimit(`chatbot-email:${ip}`, 5, 60_000);
+  const limited = await rateLimit(`chatbot-email:${ip}`, 5, 60_000);
   if (!limited.ok) return rateLimitResponse(limited.retryAfterSec);
 
   let config;
   try {
     config = getBrevoConfig();
   } catch (error) {
-    const message =
-      error instanceof BrevoConfigError
-        ? error.message
-        : "Brevo email configuration is missing on the server.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return safeErrorResponse(
+      503,
+      "Email service is temporarily unavailable.",
+      "CHATBOT-EMAIL:config",
+      error instanceof BrevoConfigError ? error.message : error,
+    );
   }
 
   let body: Record<string, unknown>;
@@ -54,6 +61,8 @@ export async function POST(request: Request) {
   const safeEmail = escapeHtml(clientEmail);
   const safeSubject = escapeHtml(subject);
   const safeMessage = escapeHtml(message);
+  const safeSite = escapeHtml(config.siteName);
+  const safeWhen = escapeHtml(new Date().toLocaleString());
 
   try {
     await sendBrevoEmail(
@@ -63,25 +72,24 @@ export async function POST(request: Request) {
         replyTo: { email: clientEmail },
         to: [{ email: config.adminEmail, name: config.senderName }],
         subject: `[Chatbot] ${subject}`,
-        htmlContent: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-            <h2>New Portfolio Inquiry</h2>
-            <p><strong>From:</strong> ${safeEmail}</p>
-            <p><strong>Subject:</strong> ${safeSubject}</p>
-            <p><strong>Date:</strong> ${escapeHtml(new Date().toLocaleString())}</p>
-            <div style="white-space: pre-wrap; margin-top: 16px;">${safeMessage}</div>
-          </div>
-        `,
+        htmlContent: chatbotAdminEmail({
+          siteName: safeSite,
+          email: safeEmail,
+          subject: safeSubject,
+          message: safeMessage,
+          when: safeWhen,
+        }),
       },
       "CHATBOT",
     );
 
     return NextResponse.json({ success: true });
   } catch (err) {
-    console.error("[CHATBOT-EMAIL] Error:", err);
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Failed to send email" },
-      { status: 500 },
+    return safeErrorResponse(
+      500,
+      "Unable to send your message. Please try again later.",
+      "CHATBOT-EMAIL",
+      err,
     );
   }
 }

@@ -14,7 +14,7 @@ import projectsData from "@/data/projects.json";
 import { getProjectForModal } from "@/lib/project-data";
 import { FaFigma, FaReact, FaNodeJs, FaPython, FaAws, FaDocker, FaGitAlt, FaSass } from "react-icons/fa";
 import { SiTypescript, SiNextdotjs, SiTailwindcss, SiMongodb, SiPostgresql, SiGraphql, SiJest, SiCypress } from "react-icons/si";
-import { ScrollRevealBlock } from "@/components/ScrollReveal";
+import { ScrollRevealBlock } from "@/components/effects/ScrollReveal";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 type ProjectType = 'all' | 'live' | 'figma' | 'ai' | 'mobile' | 'request' | 'logos';

@@ -13,7 +13,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { RequestPreviewModal } from './components/RequestPreviewModal';
 
-import { ScrollReveal, ScrollRevealBlock } from '@/components/ScrollReveal';
+import { ScrollReveal, ScrollRevealBlock } from '@/components/effects/ScrollReveal';
 import { ArrowRight, X, Quote, Cpu } from 'lucide-react';
 import projectDataMap from '@/lib/project-data';
 

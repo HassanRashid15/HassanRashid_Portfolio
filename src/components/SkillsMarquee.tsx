@@ -3,9 +3,9 @@
 import { motion } from "framer-motion";
 import { useRef, useMemo, memo } from "react";
 import { cn } from "@/lib/utils";
-import { ScrollFloatText } from "@/components/ScrollFloatText";
+import { ScrollFloatText } from "@/components/effects/ScrollFloatText";
 import "./SkillsMarquee.css";
-import { ScrollReveal } from "./ScrollReveal";
+import { ScrollReveal } from "@/components/effects/ScrollReveal";
 
 const skills = [
   {

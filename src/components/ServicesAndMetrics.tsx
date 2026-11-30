@@ -3,11 +3,11 @@
 import React, { useEffect, useState, Suspense, useRef } from 'react';
 import { useInViewOnce } from '@/hooks/use-in-view-once';
 
-import { ScrollFloatText } from '@/components/ScrollFloatText';
-import { ScrollReveal } from '@/components/ScrollReveal';
-import { ScrollRevealBlock } from '@/components/ScrollReveal';
+import { ScrollFloatText } from '@/components/effects/ScrollFloatText';
+import { ScrollReveal } from '@/components/effects/ScrollReveal';
+import { ScrollRevealBlock } from '@/components/effects/ScrollReveal';
 
-import { default as BorderGlow } from '@/components/BorderGlow';
+import { default as BorderGlow } from '@/components/effects/BorderGlow';
 import {
   Shield,
   CheckCircle,

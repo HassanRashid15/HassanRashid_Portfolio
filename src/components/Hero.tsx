@@ -4,14 +4,20 @@ import { Suspense, useState } from "react";
 import { Github, Linkedin, Mail, Download } from "lucide-react";
 import { ResumeModal } from "./ResumeModal";
 
-import { FlipWords } from './FlipWords';
+import { FlipWords } from '@/components/effects/FlipWords';
 
-import { BlurText } from './BlurText';
+import { BlurText } from '@/components/effects/BlurText';
 
-import { ScrollReveal } from './ScrollReveal';
+import { ScrollReveal } from '@/components/effects/ScrollReveal';
 
 import { default as CalypsoButton } from './CalypsoButton';
 import { handleSmoothScroll } from "@/lib/smooth-scroll";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 const enter = "opacity-0 animate-fade-in [animation-fill-mode:forwards]";
 const enterLeft = "opacity-0 animate-slide-in [animation-fill-mode:forwards]";
@@ -31,13 +37,11 @@ export function Hero() {
 
   return (
     <>
-    {/* <section className="flex items-center justify-center relative overflow-hidden hero-gradient"> */}
-    <section className="flex items-center justify-center relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 py-20 pt-0 md:pt-3 relative z-10 pb-0">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-screen mt-0">
+    <section className="flex items-center justify-center relative overflow-x-clip">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 pt-0 md:pt-3 relative z-10 pb-0">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 xl:gap-12 items-center min-h-[100dvh] mt-0">
             <div
-              className={`text-center lg:text-left order-2 lg:order-1 ${enterLeft}`}
+              className={`min-w-0 text-center lg:text-left order-2 lg:order-1 ${enterLeft}`}
               style={{ animationDuration: "1s" }}
             >
                <div className="w-full text-start">
@@ -50,11 +54,11 @@ export function Hero() {
               </div>
  </div>
               <h1
-                className={`text-4xl md:text-6xl lg:text-7xl font-bold mb-2 leading-tight text-start ${enter}`}
+                className={`text-[clamp(2rem,6vw,4.5rem)] font-bold mb-2 leading-[1.1] text-start break-words ${enter}`}
                 style={{ animationDelay: "0.2s", animationDuration: "0.8s" }}
               >
-                <span className="relative">
-                  <span className="text-white" >Hassan<span className="text-gradient glow-text">Rashid</span><span className="text-primary font-bold">.</span></span>
+                <span className="relative inline-block max-w-full">
+                  <span className="text-white">Hassan<span className="text-gradient glow-text">Rashid</span><span className="text-primary font-bold">.</span></span>
                   <span className="sr-only">Hire Hassan | Ai_Driven Frontend Dev | SaaS & Automation</span>
                 </span>
               </h1>
@@ -83,7 +87,7 @@ export function Hero() {
               </div>
 
               <p
-                className={`text-white/90 md:text-base text-start md:text-lg lg:text-xl mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed ${enter}`}
+                className={`text-white/90 md:text-base text-start md:text-lg lg:text-xl mb-10 max-w-full mx-auto lg:mx-0 leading-relaxed ${enter}`}
                 style={{ animationDelay: "0.4s", animationDuration: "0.8s" }}
               >
                 <Suspense fallback={<span>specializing in AI-powered SaaS platforms and intelligent workflow automation.</span>}>
@@ -93,73 +97,84 @@ export function Hero() {
                 </Suspense>
               </p>
 
-              <div
-                className={`flex flex-col sm:flex-row items-center justify-start lg:justify-start gap-3 sm:gap-4 mb-10 w-full flex-wrap ${enter}`}
-                style={{ animationDelay: "0.2s", animationDuration: "0.4s" }}
-              >
-                <Suspense fallback={<button className="px-6 py-3 rounded-full bg-primary text-white">Get in Touch</button>}>
-                  {[
-                    { href: "#contact", text: "Get in Touch", primary: true },
-                    { href: "#projects", text: "View My Work", primary: false }
-                  ].map((button) => (
-                    button.primary ? (
-                      <CalypsoButton key={button.text} href={button.href} onClick={(e) => e && handleSmoothScroll(e as React.MouseEvent<HTMLAnchorElement>, button.href)}>
-                        {button.text}
-                      </CalypsoButton>
-                    ) : (
-                    <a
-                      key={button.text}
-                      href={button.href}
-                      onClick={(e) => handleSmoothScroll(e, button.href)}
-                      className="w-full sm:w-auto px-14 py-2.5 rounded-full font-semibold transition-all duration-200 text-center text-base glass border border-primary border-2 text-white hover:scale-105 hover:bg-primary active:scale-[0.98]"
+              <TooltipProvider delayDuration={150}>
+                <div
+                  className={`flex flex-nowrap items-center justify-start gap-2 sm:gap-3 mb-10 w-full ${enter}`}
+                  style={{ animationDelay: "0.2s", animationDuration: "0.4s" }}
+                >
+                  <Suspense fallback={<button className="px-6 py-3 rounded-full bg-primary text-white shrink-0">Get in Touch</button>}>
+                    <CalypsoButton
+                      href="#contact"
+                      className="!w-auto !px-6 sm:!px-10 shrink-0"
+                      onClick={(e) => e && handleSmoothScroll(e as React.MouseEvent<HTMLAnchorElement>, "#contact")}
                     >
-                      {button.text}
-                    </a>
-                  )
-                ))}
-                </Suspense>
-                  <button
-              onClick={() => setIsResumeModalOpen(true)}
-              title="Download Resume"
-              className="inline-flex items-center gap-3 px-6 py-3 glass text-primary-foreground rounded-full font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-primary/25 hover:scale-105 active:scale-[0.98] border-none cursor-pointer" 
-              aria-label="Download Hassan Rashid's Resume"
-            >
-              <Download className="w-5 h-5" />
-            </button>
-              </div>
+                      Get in Touch
+                    </CalypsoButton>
+                  </Suspense>
 
-              <div
-                className={`flex items-center justify-start lg:justify-start gap-4 ${enter}`}
-                style={{ animationDelay: "0.3s", animationDuration: "0.4s" }}
-              >
-                {[
-                  { icon: Github, href: "https://github.com/HassanRashid15?tab=repositories", label: "GitHub" },
-                  { icon: Linkedin, href: "https://www.linkedin.com/in/hassan-rashid-61136823b/", label: "LinkedIn" },
-                  { icon: Mail, href: "mailto:hassanrashid0018@gmail.com", label: "Email" },
-                ].map((social) => (
                   <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-full transition-all duration-300 group border border-primary/10 hover:-translate-y-0.5 hover:scale-110 active:scale-90"
-                    aria-label={social.label}
+                    href="#projects"
+                    onClick={(e) => handleSmoothScroll(e, "#projects")}
+                    className="shrink-0 px-6 sm:px-10 py-2.5 rounded-full font-semibold transition-all duration-200 text-center text-sm sm:text-base glass border-2 border-primary text-white hover:scale-105 hover:bg-primary active:scale-[0.98] whitespace-nowrap"
                   >
-                    <social.icon className="w-5 h-5 text-white group-hover:text-primary transition-colors" />
+                    View My Work
                   </a>
-                ))}
-              </div>
+
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        type="button"
+                        onClick={() => setIsResumeModalOpen(true)}
+                        className="inline-flex items-center justify-center size-10 sm:size-11 shrink-0 glass text-primary-foreground rounded-full font-semibold transition-all duration-200 hover:shadow-lg hover:shadow-primary/25 hover:scale-105 active:scale-[0.98] border-2 border-primary/40 cursor-pointer"
+                        aria-label="Download Hassan Rashid's Resume"
+                      >
+                        <Download className="w-5 h-5" />
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent side="top" className="bg-background text-foreground border-border">
+                      Download Resume
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+
+                <div
+                  className={`flex items-center justify-start lg:justify-start gap-4 ${enter}`}
+                  style={{ animationDelay: "0.3s", animationDuration: "0.4s" }}
+                >
+                  {[
+                    { icon: Github, href: "https://github.com/HassanRashid15?tab=repositories", label: "GitHub" },
+                    { icon: Linkedin, href: "https://www.linkedin.com/in/hassan-rashid-61136823b/", label: "LinkedIn" },
+                    { icon: Mail, href: "mailto:hassanrashid0018@gmail.com", label: "Email" },
+                  ].map((social) => (
+                    <Tooltip key={social.label}>
+                      <TooltipTrigger asChild>
+                        <a
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-3 rounded-full transition-all duration-300 group border border-primary/10 hover:-translate-y-0.5 hover:scale-110 active:scale-90"
+                          aria-label={social.label}
+                        >
+                          <social.icon className="w-5 h-5 text-white group-hover:text-primary transition-colors" />
+                        </a>
+                      </TooltipTrigger>
+                      <TooltipContent side="top" className="bg-background text-foreground border-border">
+                        {social.label}
+                      </TooltipContent>
+                    </Tooltip>
+                  ))}
+                </div>
+              </TooltipProvider>
             </div>
 
             <div
-              className={`w-full order-1 lg:order-2 ${enterLeft}`}
+              className={`w-full min-w-0 order-1 lg:order-2 ${enterLeft}`}
               style={{ animationDelay: "0.3s", animationDuration: "1.2s" }}
             >
-              <div className="flex justify-center lg:justify-end p-8 pr-8 lg:pr-0 mt-30 md:mt-0 md:pt-0">
+              <div className="flex justify-center lg:justify-end items-center w-full mt-8 md:mt-0">
                 <CircleImage />
               </div>
             </div>
-          </div>
         </div>
       </div>
     </section>
@@ -172,21 +187,25 @@ export function Hero() {
 function CircleImage() {
   return (
     <div
-      className={`inline-block ${enter}`}
+      className={`w-full max-w-[min(100%,28rem)] ${enter}`}
       style={{ animationDelay: "0.5s", animationDuration: "1s" }}
     >
-      <div className="relative cursor-pointer transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] group w-56 h-56 sm:w-80 sm:h-80 lg:w-96 lg:h-96 xl:w-[28rem] xl:h-[28rem]">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full border-2 border-transparent rounded-full transition-all duration-[800ms] ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none group-hover:scale-[1.2] group-hover:border-[4px] group-hover:border-primary group-hover:shadow-[0_0_30px_hsl(var(--primary)/0.4)]" />
+      {/* Outer padding keeps hover glow/ring inside the column on every screen */}
+      <div className="relative w-full aspect-square p-[8%] box-border">
+        <div className="relative w-full h-full cursor-pointer transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] group">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full border-2 border-transparent rounded-full transition-all duration-[800ms] ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none group-hover:scale-[1.12] group-hover:border-[4px] group-hover:border-primary group-hover:shadow-[0_0_30px_hsl(var(--primary)/0.4)]" />
 
-        <div className="w-full h-full relative transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] rounded-full overflow-hidden group-hover:scale-105">
-          <img src="/Assets/Images/portfolioimg.svg"
-            alt="Hire Hassan Rashid - AI-Driven Frontend Dev & Automation Expert"
-            width={448}
-            height={448}
-            className="object-cover w-full h-full"
-          />
+          <div className="w-full h-full relative transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] rounded-full overflow-hidden group-hover:scale-105">
+            <img
+              src="/Assets/Images/portfolioimg.svg"
+              alt="Hire Hassan Rashid - AI-Driven Frontend Dev & Automation Expert"
+              width={448}
+              height={448}
+              className="object-cover w-full h-full"
+            />
 
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-primary/10 opacity-0 transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] rounded-full pointer-events-none group-hover:opacity-100" />
+            <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-primary/10 opacity-0 transition-all duration-[600ms] ease-[cubic-bezier(0.4,0,0.2,1)] rounded-full pointer-events-none group-hover:opacity-100" />
+          </div>
         </div>
       </div>
     </div>

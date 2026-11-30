@@ -1,4 +1,4 @@
-import { ScrollReveal } from '@/components/ScrollReveal';
+import { ScrollReveal } from '@/components/effects/ScrollReveal';
 
 interface Project {
   id: string;

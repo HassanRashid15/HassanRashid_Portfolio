@@ -7,8 +7,8 @@ import { useRef, memo } from "react";
 import { Quote, ExternalLink } from "lucide-react";
 import recommendationsData from "@/data/Recommendations.json";
 import { cn } from "@/lib/utils";
-import { ScrollFloatText } from "@/components/ScrollFloatText";
-import { ScrollReveal } from "@/components/ScrollReveal";
+import { ScrollFloatText } from "@/components/effects/ScrollFloatText";
+import { ScrollReveal } from "@/components/effects/ScrollReveal";
 import "./Testimonials.css";
 
 const recommendations = recommendationsData.recommendations;

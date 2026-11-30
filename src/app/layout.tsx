@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import '../index.css'
+import { headers } from 'next/headers'
+import './globals.css'
 import { AppShell } from '@/components/AppShell'
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   },
 }
 
-/** Runs before paint to prevent theme / welcome flash. */
+/** Runs before paint to prevent theme / welcome flash. Nonced via CSP. */
 const antiFlashScript = `
 (function () {
   try {
@@ -47,15 +48,20 @@ const antiFlashScript = `
 })();
 `
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const nonce = (await headers()).get('x-nonce') ?? undefined
+
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: antiFlashScript }} />
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{ __html: antiFlashScript }}
+        />
       </head>
       <body className="bg-black text-foreground antialiased" suppressHydrationWarning>
         <AppShell>{children}</AppShell>
