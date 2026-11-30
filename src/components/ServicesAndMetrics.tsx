@@ -212,7 +212,7 @@ export const ServicesAndMetrics: React.FC = () => {
   const isMetricsInView = useInViewOnce(metricsGridRef, { amount: 0.1 });
 
   return (
-    <section id="services" className="py-24 relative overflow-hidden">
+    <section id="services" className="py-16 md:py-24 relative overflow-hidden">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-50"

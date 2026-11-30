@@ -825,7 +825,7 @@
     "image": "/Assets/projectImage/doccode_main.webp",
     "live": "https://doc-code-tan.vercel.app/",
     "github": "https://github.com/HassanRashid15/DocCode",
-    "logo": "/Assets/doccode_logo.webp",
+    "logo": "/Assets/doccode_logo.svg",
     "resultScreenshots": [
       "/Assets/projectImage/doccode_hero.webp",
       "/Assets/projectImage/doccode_services.webp",

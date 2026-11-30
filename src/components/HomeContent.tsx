@@ -38,7 +38,7 @@ const TrustedBy = lazy(() =>
 function DeferredSection({
   children,
   minHeight = '280px',
-  className = 'py-20',
+  className = 'py-16 md:py-24',
 }: {
   children: ReactNode;
   minHeight?: string;
@@ -138,22 +138,22 @@ export function HomeContent() {
             <DeferredSection>
               <TrustedBy />
             </DeferredSection>
-            <Suspense fallback={<div className="py-20" />}>
+            <Suspense fallback={<div className="py-16 md:py-24" />}>
               <About />
             </Suspense>
             <DeferredSection>
               <ServicesAndMetrics />
             </DeferredSection>
-            <Suspense fallback={<div className="py-20" />}>
+            <Suspense fallback={<div className="py-16 md:py-24" />}>
               <Projects />
             </Suspense>
-            <Suspense fallback={<div className="py-20" />}>
+            <Suspense fallback={<div className="py-16 md:py-24" />}>
               <SkillsMarquee />
             </Suspense>
-            <Suspense fallback={<div className="py-20" />}>
+            <Suspense fallback={<div className="py-16 md:py-24" />}>
               <Testimonials />
             </Suspense>
-            <Suspense fallback={<div className="py-20" />}>
+            <Suspense fallback={<div className="py-16 md:py-24" />}>
               <Contact />
             </Suspense>
             <Suspense fallback={<div className="h-20" />}>

@@ -23,7 +23,7 @@ export const TrustedBy = () => {
   if (logoProjects.length === 0) return null;
 
   return (
-    <section id="trusted-by" className="py-16 relative overflow-hidden">
+    <section id="trusted-by" className="py-16 md:py-24 relative overflow-hidden">
       <motion.div
         ref={ref}
         initial={{ opacity: 0, y: 20 }}

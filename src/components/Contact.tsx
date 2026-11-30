@@ -201,7 +201,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden">
+    <section id="contact" className="py-16 md:py-24 relative overflow-hidden">
       {/* Background decorations */}
       <motion.div
         className="absolute inset-0 -z-10"

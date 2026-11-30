@@ -9,13 +9,13 @@ import { Button } from "@/components/ui/button";
 import { CaseStudyModal } from "@/components/CaseStudyModal";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import JellyRadio from "@/components/JellyRadio";
+import RubberSegment from "@/components/RubberSegment";
 import projectsData from "@/data/projects.json";
 import { getProjectForModal } from "@/lib/project-data";
 import { FaFigma, FaReact, FaNodeJs, FaPython, FaAws, FaDocker, FaGitAlt, FaSass } from "react-icons/fa";
 import { SiTypescript, SiNextdotjs, SiTailwindcss, SiMongodb, SiPostgresql, SiGraphql, SiJest, SiCypress } from "react-icons/si";
 import { ScrollRevealBlock } from "@/components/effects/ScrollReveal";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import DriftWall from "@/components/effects/DriftWall";
 
 type ProjectType = 'all' | 'live' | 'figma' | 'ai' | 'mobile' | 'request' | 'logos';
 
@@ -140,11 +140,37 @@ function ProjectCard({ project, index, currentPage, projectsPerPage, onRequestPr
     );
 }
 
+function useDriftWallColumns() {
+    const [columns, setColumns] = useState(4);
+
+    useEffect(() => {
+        const mqTablet = window.matchMedia('(min-width: 768px)');
+        const mqDesktop = window.matchMedia('(min-width: 1024px)');
+
+        const sync = () => {
+            if (mqDesktop.matches) setColumns(4);
+            else if (mqTablet.matches) setColumns(2);
+            else setColumns(1);
+        };
+
+        sync();
+        mqTablet.addEventListener('change', sync);
+        mqDesktop.addEventListener('change', sync);
+        return () => {
+            mqTablet.removeEventListener('change', sync);
+            mqDesktop.removeEventListener('change', sync);
+        };
+    }, []);
+
+    return columns;
+}
+
 export default function ProjectsContent() {
     const ref = useRef(null);
     const [activeTab, setActiveTab] = useState<ProjectType>('all');
     const [currentPage, setCurrentPage] = useState(1);
     const [isMounted, setIsMounted] = useState(false);
+    const driftColumns = useDriftWallColumns();
     const projectsPerPage = 4;
     const onRequestProjects = ['secure-access-hub', 'la-maison-restaurant', 'ai-chat-platform'];
 
@@ -180,22 +206,24 @@ export default function ProjectsContent() {
                             <h1 className="text-3xl md:text-5xl font-bold mb-6 text-white">My <span className="text-primary">Projects</span>.</h1>
                             <p className="text-white max-w-7xl mx-auto text-lg mb-12">A comprehensive collection of my work, from concept to deployment.</p>
                             <div className="mb-3 w-full overflow-x-auto scrollbar-hide">
-                                <JellyRadio
+                                <RubberSegment
                                     items={PROJECT_FILTERS}
                                     value={activeTab}
                                     onChange={(value) => setActiveTab(value as ProjectType)}
+                                    variant="chips"
                                     chipColor="#0d0d0d"
-                                    activeColor="#12b76a"
+                                    thumbColor="#12b76a"
                                     textColor="rgba(255, 255, 255, 0.6)"
                                     activeTextColor="#ffffff"
                                     size="md"
                                     gap={8}
                                     radius={18}
-                                    swell={0.06}
-                                    barge={3}
-                                    shrink={0.02}
-                                    ariaLabel="Project filters"
-                                    className="w-full !flex-nowrap !justify-start"
+                                    stretch={100}
+                                    squash={3}
+                                    draggable
+                                    equalSlots={false}
+                                    aria-label="Project filters"
+                                    className="w-max min-w-0"
                                 />
                             </div>
                         </div>
@@ -205,31 +233,37 @@ export default function ProjectsContent() {
             <section className="pb-32">
                 <div className="max-w-7xl mx-auto px-4">
                     {activeTab === 'logos' ? (
-                        <TooltipProvider>
-                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                                {filteredProjects.map((project, index) => (
-                                    <Tooltip key={project.id}>
-                                        <TooltipTrigger asChild>
-                                            <motion.div
-                                                initial={{ opacity: 0, scale: 0.8 }}
-                                                animate={{ opacity: 1, scale: 1 }}
-                                                transition={{ duration: 0.4, delay: index * 0.05 }}
-                                                className="glass-card p-6 rounded-xl flex items-center justify-center hover:shadow-xl transition-all duration-300 border border-border/50 hover:border-primary/30 aspect-square cursor-pointer"
-                                            >
-                                                <img
-                                                    src={project.logo || ''}
-                                                    alt={`${project.title} logo`}
-                                                    className="max-w-full max-h-full object-contain"
-                                                />
-                                            </motion.div>
-                                        </TooltipTrigger>
-                                        <TooltipContent>
-                                            <p className="font-semibold">{project.title}</p>
-                                        </TooltipContent>
-                                    </Tooltip>
-                                ))}
-                            </div>
-                        </TooltipProvider>
+                        <div
+                            className="relative w-full overflow-hidden bg-transparent"
+                            style={{ height: 'clamp(480px, 70vh, 760px)' }}
+                        >
+                            <DriftWall
+                                key={driftColumns}
+                                items={filteredProjects
+                                    .filter((p) => Boolean(p.logo))
+                                    .map((p) => ({
+                                        image: p.logo as string,
+                                        title: p.title,
+                                        href: `/project-detail?id=${p.id}`,
+                                    }))}
+                                columns={driftColumns}
+                                fitToContainer
+                                gap={driftColumns === 1 ? 16 : 18}
+                                radius={16}
+                                tilt={driftColumns === 1 ? 6 : driftColumns === 2 ? 10 : 12}
+                                turn={driftColumns === 1 ? -4 : driftColumns === 2 ? -8 : -10}
+                                depth={driftColumns === 1 ? 40 : 80}
+                                speed={38}
+                                variance={0.35}
+                                parallax={0.45}
+                                lift={48}
+                                fade={0.35}
+                                dim={0.62}
+                                overlayColor="#050505"
+                                imageBlendMode="normal"
+                                className="h-full w-full"
+                            />
+                        </div>
                     ) : (
                         <>
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

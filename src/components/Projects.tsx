@@ -13,6 +13,7 @@ import { ScrollFloatText } from "@/components/effects/ScrollFloatText";
 import { ScrollRevealBlock } from "@/components/effects/ScrollReveal";
 import ShinyText from "@/components/effects/ShinyText";
 import { MultiLineShiny } from "@/components/effects/MultiLineShiny";
+import BorderGlow from "@/components/effects/BorderGlow";
 import "./SkillsMarquee.css";
 
 // TypeScript interfaces for better type safety
@@ -75,7 +76,7 @@ export function Projects() {
   };
 
   return (
-    <section id="projects" className="py-20 md:py-24 relative overflow-hidden max-w-7xl mx-auto">
+    <section id="projects" className="py-16 md:py-24 relative overflow-hidden max-w-7xl mx-auto">
       {/* Enhanced background with sophisticated gradients */}
       <div>
         {/* Animated gradient orbs */}
@@ -274,65 +275,48 @@ export function Projects() {
           stiffness: 50,
           damping: 20
         }}
-        className="container mx-auto px-4 mt-24 md:mt-32"
+        className="container mx-auto px-4 mt-16 md:mt-24"
       >
-        <motion.div
-          className="glass-card rounded-2xl p-6 md:p-8 relative overflow-hidden group"
-          whileHover={{
-            scale: 1.02,
-            boxShadow: "0 20px 40px rgba(59, 130, 246, 0.1)"
-          }}
-          transition={{ type: "spring", stiffness: 400, damping: 10 }}
+        <BorderGlow
+          edgeSensitivity={0}
+          glowColor="120 100 40"
+          backgroundColor="#120F17"
+          borderRadius={16}
+          glowRadius={24}
+          glowIntensity={1}
+          coneSpread={25}
+          animated={false}
+          colors={['#12b76a', '#12b76a99', '#12b76a55']}
+          className="w-full"
         >
-          {/* Animated background gradient */}
-          <motion.div
-            animate={{
-              background: [
-                "linear-gradient(45deg, transparent, rgba(59, 130, 246, 0.05), transparent)",
-                "linear-gradient(45deg, transparent, rgba(168, 85, 247, 0.05), transparent)",
-                "linear-gradient(45deg, transparent, rgba(59, 130, 246, 0.05), transparent)"
-              ]
-            }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "linear"
-            }}
-            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-          />
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 relative z-10">
-            {statsBar.map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: false }}
-                transition={{
-                  delay: stat.delay,
-                  duration: 0.6,
-                  type: "spring",
-                  stiffness: 100,
-                  damping: 10
-                }}
-
-                className="text-center"
-              >
-                <motion.p
-                  className="text-3xl md:text-4xl font-bold text-primary mb-2"
-                  whileHover={{
-                    textShadow: "0 0 20px rgba(59, 130, 246, 0.5)"
+          <div className="p-6 md:p-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {statsBar.map((stat, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: false }}
+                  transition={{
+                    delay: stat.delay,
+                    duration: 0.6,
+                    type: "spring",
+                    stiffness: 100,
+                    damping: 10
                   }}
+                  className="text-center"
                 >
-                  {stat.value}
-                </motion.p>
-                <ScrollRevealBlock delay={stat.delay + 0.1}>
-                  <p className="text-sm md:text-base text-muted-foreground">{stat.label}</p>
-                </ScrollRevealBlock>
-              </motion.div>
-            ))}
+                  <p className="text-3xl md:text-4xl font-bold text-primary mb-2">
+                    {stat.value}
+                  </p>
+                  <ScrollRevealBlock delay={stat.delay + 0.1}>
+                    <p className="text-sm md:text-base text-muted-foreground">{stat.label}</p>
+                  </ScrollRevealBlock>
+                </motion.div>
+              ))}
+            </div>
           </div>
-        </motion.div>
+        </BorderGlow>
       </motion.div>
     </section>
   );
@@ -380,10 +364,18 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
         className="w-full relative group"
         style={{ transform: "translate3d(0,0,0)", backfaceVisibility: "hidden" }}
       >
-        {/* Enhanced background hover effect */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/8 via-accent/5 to-primary/8 opacity-0 group-hover:opacity-100 transition-all duration-700 rounded-3xl blur-sm" />
-        <div className="absolute inset-0 border border-primary/0 group-hover:border-primary/20 rounded-3xl transition-all duration-500" />
-
+        <BorderGlow
+          edgeSensitivity={0}
+          glowColor="120 100 40"
+          backgroundColor="#120F17"
+          borderRadius={24}
+          glowRadius={24}
+          glowIntensity={1}
+          coneSpread={25}
+          animated={false}
+          colors={['#12b76a', '#12b76a99', '#12b76a55']}
+          className="w-full"
+        >
         <div
           className={`flex flex-col ${isReversed ? "lg:flex-row-reverse" : "lg:flex-row"} min-h-[500px] lg:min-h-[600px] relative p-2 md:p-6`}
         >
@@ -584,6 +576,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, isReversed, isLa
             </div>
           </div>
         </div>
+        </BorderGlow>
       </motion.div>
 
       {/* Case Study Modal */}

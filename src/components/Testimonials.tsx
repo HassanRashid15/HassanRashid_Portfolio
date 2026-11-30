@@ -9,6 +9,7 @@ import recommendationsData from "@/data/Recommendations.json";
 import { cn } from "@/lib/utils";
 import { ScrollFloatText } from "@/components/effects/ScrollFloatText";
 import { ScrollReveal } from "@/components/effects/ScrollReveal";
+import BorderGlow from "@/components/effects/BorderGlow";
 import "./Testimonials.css";
 
 const recommendations = recommendationsData.recommendations;
@@ -51,52 +52,63 @@ const TestimonialMarqueeGroup = memo(function TestimonialMarqueeGroup({
       {items.map((testimonial) => (
         <motion.div
           key={`${groupId}-${testimonial.name}`}
-          className="testimonial-card glass-card border border-white/10 rounded-2xl p-6 w-[min(100vw-2rem,320px)] shrink-0 flex flex-col shadow-sm relative overflow-hidden bg-white/5 backdrop-blur-sm"
+          className="testimonial-card w-[min(100vw-2rem,320px)] shrink-0"
           whileHover={{ y: -5, scale: 1.02 }}
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+          <BorderGlow
+            edgeSensitivity={0}
+            glowColor="120 100 40"
+            backgroundColor="#120F17"
+            borderRadius={16}
+            glowRadius={20}
+            glowIntensity={1}
+            coneSpread={25}
+            animated={false}
+            colors={['#12b76a', '#12b76a99', '#12b76a55']}
+            className="h-full flex flex-col"
+          >
+            <div className="p-6 flex flex-col flex-1 min-h-0">
+              <div className="mb-4">
+                <Quote className="w-8 h-8 text-primary/40" />
+              </div>
 
-          <div className="relative z-10 flex flex-col flex-1 min-h-0">
-            <div className="mb-4">
-              <Quote className="w-8 h-8 text-primary/40" />
-            </div>
+              <div className="flex-grow min-h-[100px] mb-6">
+                <p className="text-white/90 leading-relaxed text-sm md:text-base font-medium">
+                  &ldquo;{getConciseQuote(testimonial.text, testimonial.name)}&rdquo;
+                </p>
+              </div>
 
-            <div className="flex-grow min-h-[100px] mb-6">
-              <p className="text-white/90 leading-relaxed text-sm md:text-base font-medium">
-                &ldquo;{getConciseQuote(testimonial.text, testimonial.name)}&rdquo;
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-white/20 mt-auto">
-              <div className="flex items-center gap-3">
-                <div className="flex-shrink-0">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-primary font-semibold border-2 border-primary/20 text-sm">
-                    {testimonial.name.split(" ").map((n) => n[0]).join("").toUpperCase()}
+              <div className="pt-4 border-t border-white/20 mt-auto">
+                <div className="flex items-center gap-3">
+                  <div className="flex-shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center text-primary font-semibold border-2 border-primary/20 text-sm">
+                      {testimonial.name.split(" ").map((n) => n[0]).join("").toUpperCase()}
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex-1 min-w-0">
-                  <div className="font-bold text-white/90 text-sm">{testimonial.name}</div>
-                  <p className="text-xs text-white/70 line-clamp-1">{testimonial.title}</p>
-                  <p className="text-xs font-semibold text-white/60 mt-1">{testimonial.company}</p>
-                </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="font-bold text-white/90 text-sm">{testimonial.name}</div>
+                    <p className="text-xs text-white/70 line-clamp-1">{testimonial.title}</p>
+                    <p className="text-xs font-semibold text-white/60 mt-1">{testimonial.company}</p>
+                  </div>
 
-                {testimonial.linkedInUrl && (
-                  <motion.a
-                    href={testimonial.linkedInUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-shrink-0 text-primary hover:text-primary/80 transition-colors"
-                    aria-label={`View ${testimonial.name}'s LinkedIn profile`}
-                    whileHover={{ scale: 1.2, rotate: 5 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                  </motion.a>
-                )}
+                  {testimonial.linkedInUrl && (
+                    <motion.a
+                      href={testimonial.linkedInUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-shrink-0 text-primary hover:text-primary/80 transition-colors"
+                      aria-label={`View ${testimonial.name}'s LinkedIn profile`}
+                      whileHover={{ scale: 1.2, rotate: 5 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                    </motion.a>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
+          </BorderGlow>
         </motion.div>
       ))}
     </div>
@@ -130,7 +142,7 @@ export const Testimonials = memo(function Testimonials() {
     <section
       ref={ref}
       id="testimonials"
-      className="py-16 sm:py-24 px-4 md:px-8 lg:px-16 bg-transparent relative overflow-hidden"
+      className="py-16 md:py-24 px-4 md:px-8 lg:px-16 bg-transparent relative overflow-hidden"
     >
       <motion.div
         className="absolute inset-0 -z-10"

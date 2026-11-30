@@ -138,7 +138,7 @@ export const SkillsMarquee = memo(function SkillsMarquee() {
   ), []);
 
   return (
-    <section id="skills" className="py-24 bg-transparent overflow-hidden">
+    <section id="skills" className="py-16 md:py-24 bg-transparent overflow-hidden">
       <div className="container mx-auto px-4 mb-10 sm:mb-16">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
           <motion.div className="flex items-center flex-col"
