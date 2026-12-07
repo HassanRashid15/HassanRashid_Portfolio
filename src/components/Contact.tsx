@@ -314,19 +314,14 @@ export function Contact() {
                         key={item.label}
                         className="flex items-center gap-4"
                         variants={itemVariants}
-                        whileHover={{ x: 10 }}
-                        transition={{ duration: 0.2 }}
                       >
-                        <motion.div
-                          className="p-3 bg-primary/10 rounded-xl"
-                          whileHover={{ scale: 1.1, backgroundColor: "hsl(var(--primary) / 0.2)" }}
-                        >
+                        <div className="p-3 bg-primary/10 rounded-xl">
                           <item.icon className="w-5 h-5 text-white" />
-                        </motion.div>
+                        </div>
                         <div>
                           <p className="text-md font-semibold text-white">{item.label}</p>
                           {item.href ? (
-                            <motion.button
+                            <button
                               onClick={() => {
                                 if (item.label === "Email") {
                                   handleEmailClick(item.value);
@@ -336,8 +331,7 @@ export function Contact() {
                                   window.location.href = item.href;
                                 }
                               }}
-                              className="font-medium text-md text-white/90 hover:text-primary transition-colors text-left"
-                              whileHover={{ scale: 1.00 }}
+                              className="font-medium text-md text-white/90 hover:text-primary hover:translate-x-1 transition-all duration-200 text-left inline-block"
                             >
                               {item.value}
                               {copiedValue === item.value && (
@@ -349,9 +343,11 @@ export function Contact() {
                                   Copied!
                                 </motion.span>
                               )}
-                            </motion.button>
+                            </button>
                           ) : (
-                            <p className="font-medium text-white text-sm">{item.value}</p>
+                            <p className="font-medium text-white/90 text-sm hover:text-primary hover:translate-x-1 transition-all duration-200 inline-block cursor-default">
+                              {item.value}
+                            </p>
                           )}
                         </div>
                       </motion.div>

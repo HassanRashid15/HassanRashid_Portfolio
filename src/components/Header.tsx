@@ -60,7 +60,7 @@ const mobileMenuItems = [
 const socialItems = [
   { label: 'GitHub', link: 'https://github.com/HassanRashid15?tab=repositories' },
   { label: 'LinkedIn', link: 'https://www.linkedin.com/in/hassan-rashid-61136823b/' },
-  { label: 'Twitter', link: 'https://x.com' },
+  { label: 'X', link: 'https://x.com' },
 ];
 
 const navLinkClass = (active: boolean) =>

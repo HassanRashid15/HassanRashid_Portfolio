@@ -14,6 +14,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/sonner";
+import { useScrollContext } from "@/components/SmoothScrollProvider";
+import "@/components/CaseStudyModal.css";
 
 type PreviewProject = {
   id: string;
@@ -34,6 +36,7 @@ export function RequestPreviewModal({
   open,
   onOpenChange,
 }: RequestPreviewModalProps) {
+  const { lenis } = useScrollContext();
   const [requestName, setRequestName] = useState("");
   const [requestEmail, setRequestEmail] = useState("");
   const [requestPhone, setRequestPhone] = useState("");
@@ -50,6 +53,28 @@ export function RequestPreviewModal({
   } | null>(null);
   const [formErrors, setFormErrors] = useState<{ name?: string; email?: string }>({});
   const [successCountdown, setSuccessCountdown] = useState(5);
+
+  const isAnyModalOpen = open || successOpen;
+
+  useEffect(() => {
+    if (!isAnyModalOpen) return undefined;
+
+    const scrollY = lenis ? lenis.scroll : window.scrollY;
+    document.documentElement.classList.add("modal-open");
+    document.body.classList.add("modal-open");
+    lenis?.stop();
+
+    return () => {
+      document.documentElement.classList.remove("modal-open");
+      document.body.classList.remove("modal-open");
+      if (lenis) {
+        lenis.start();
+        lenis.scrollTo(scrollY, { immediate: true });
+      } else {
+        window.scrollTo(0, scrollY);
+      }
+    };
+  }, [isAnyModalOpen, lenis]);
 
   useEffect(() => {
     if (!successOpen) {
@@ -197,7 +222,9 @@ export function RequestPreviewModal({
     <>
       <Dialog open={open} onOpenChange={handleRequestModalChange} modal>
         <DialogContent
-          className="max-w-lg w-full glass py-6 h-5/6 flex flex-col border-white/80 bg-transparent rounded-none"
+          data-lenis-prevent
+          aria-describedby={undefined}
+          className="max-w-lg w-[calc(100vw-1rem)] max-h-[85vh] sm:max-h-[90vh] glass py-6 flex flex-col gap-0 overflow-hidden border-white/80 bg-transparent rounded-none"
           onPointerDownOutside={(e) => e.preventDefault()}
         >
           <DialogHeader className="flex-shrink-0 left-0">
@@ -207,8 +234,11 @@ export function RequestPreviewModal({
           </DialogHeader>
 
           <div
-            className="flex-grow overflow-y-auto scrollbar-hide space-y-5"
+            className="modal-content-scroll min-h-0 flex-1 overflow-y-auto overscroll-y-contain space-y-5"
             style={{ paddingTop: "3rem", paddingBottom: "1rem" }}
+            data-lenis-prevent
+            data-lenis-prevent-wheel
+            onWheel={(e) => e.stopPropagation()}
           >
             <span className="text-xs md:text-lg font-semibold text-white">
               {project.title}
@@ -365,7 +395,11 @@ export function RequestPreviewModal({
       </Dialog>
 
       <Dialog open={successOpen} onOpenChange={setSuccessOpen} modal>
-        <DialogContent className="max-w-[440px] w-[calc(100%-2rem)] p-0 overflow-hidden gap-0 border border-white/10 bg-[#0b0b0b] rounded-xl sm:rounded-xl [&>button]:hidden">
+        <DialogContent
+          data-lenis-prevent
+          aria-describedby={undefined}
+          className="max-w-[440px] w-[calc(100%-2rem)] p-0 overflow-hidden gap-0 border border-white/10 bg-[#0b0b0b] rounded-xl sm:rounded-xl [&>button]:hidden"
+        >
           <div className="relative flex items-center justify-center bg-primary px-4 py-3.5 pr-12">
             <h2 className="text-base sm:text-lg font-bold text-white text-center leading-snug">
               Request Submitted Successfully

@@ -3,8 +3,8 @@
 import '@/styles/calypso-button.css';
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
-import { ArrowRight, FileText, ExternalLink, Globe, Cpu, ChevronLeft, ChevronRight } from "lucide-react";
+import { useRef, useState, useEffect, type ReactNode } from "react";
+import { ArrowRight, FileText, ExternalLink, Globe, Cpu, ChevronLeft, ChevronRight, LayoutGrid, Smartphone, Send, Palette } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CaseStudyModal } from "@/components/CaseStudyModal";
 import { Header } from "@/components/Header";
@@ -19,14 +19,16 @@ import DriftWall from "@/components/effects/DriftWall";
 
 type ProjectType = 'all' | 'live' | 'figma' | 'ai' | 'mobile' | 'request' | 'logos';
 
-const PROJECT_FILTERS: { value: ProjectType; label: string }[] = [
-    { value: 'all', label: 'All Projects' },
-    { value: 'live', label: 'Live Projects' },
-    { value: 'figma', label: 'Figma Projects' },
-    { value: 'ai', label: 'AI Projects' },
-    { value: 'mobile', label: 'Mobile Projects' },
-    { value: 'request', label: 'Request Projects' },
-    { value: 'logos', label: 'Logos Projects' },
+const filterIconClass = "w-3.5 h-3.5 shrink-0";
+
+const PROJECT_FILTERS: { value: ProjectType; label: string; icon: ReactNode }[] = [
+    { value: 'all', label: 'All Projects', icon: <LayoutGrid className={filterIconClass} aria-hidden /> },
+    { value: 'live', label: 'Live Projects', icon: <Globe className={filterIconClass} aria-hidden /> },
+    { value: 'figma', label: 'Figma Projects', icon: <FaFigma className={filterIconClass} aria-hidden /> },
+    { value: 'ai', label: 'AI Projects', icon: <Cpu className={filterIconClass} aria-hidden /> },
+    { value: 'mobile', label: 'Mobile Projects', icon: <Smartphone className={filterIconClass} aria-hidden /> },
+    { value: 'request', label: 'Request Projects', icon: <Send className={filterIconClass} aria-hidden /> },
+    { value: 'logos', label: 'Logos Projects', icon: <Palette className={filterIconClass} aria-hidden /> },
 ];
 
 interface Project {
@@ -202,10 +204,12 @@ export default function ProjectsContent() {
             <section className="py-32 relative !pb-0">
                 <div className="max-w-7xl mx-auto px-4">
                     <motion.div ref={ref} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-                        <div className="text-center mb-16">
-                            <h1 className="text-3xl md:text-5xl font-bold mb-6 text-white">My <span className="text-primary">Projects</span>.</h1>
-                            <p className="text-white max-w-7xl mx-auto text-lg mb-12">A comprehensive collection of my work, from concept to deployment.</p>
-                            <div className="mb-3 w-full overflow-x-auto scrollbar-hide">
+                        <div className="mb-16">
+                            <div className="text-center">
+                                <h1 className="text-3xl md:text-5xl font-bold mb-6 text-white">My <span className="text-primary">Projects</span>.</h1>
+                                <p className="text-white max-w-7xl mx-auto text-lg mb-12">A comprehensive collection of my work, from concept to deployment.</p>
+                            </div>
+                            <div className="mb-3 w-full overflow-x-auto scrollbar-hide flex justify-start">
                                 <RubberSegment
                                     items={PROJECT_FILTERS}
                                     value={activeTab}
@@ -230,7 +234,7 @@ export default function ProjectsContent() {
                     </motion.div>
                 </div>
             </section>
-            <section className="pb-32">
+            <section className="pb-0">
                 <div className="max-w-7xl mx-auto px-4">
                     {activeTab === 'logos' ? (
                         <div
@@ -272,10 +276,30 @@ export default function ProjectsContent() {
                                 ))}
                             </div>
                             {totalPages > 1 && (
-                                <div className="flex justify-center items-center gap-4 mt-16">
-                                    <Button variant="outline" onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))} disabled={currentPage === 1} className="glass cursor-pointer">Previous</Button>
-                                    <span className="text-white">Page {currentPage} of {totalPages}</span>
-                                    <Button variant="outline" onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))} disabled={currentPage === totalPages} className="glass cursor-pointer">Next</Button>
+                                <div className="flex justify-end items-center gap-2 sm:gap-2 mt-10">
+                                    {currentPage > 1 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                                            className="inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-medium text-white bg-white/5 border border-primary/40 transition-all duration-200 hover:border-primary hover:shadow-[0_0_16px_hsl(var(--primary)/0.35)] cursor-pointer"
+                                        >
+                                            <ChevronLeft className="w-4 h-4" aria-hidden />
+                                        </button>
+                                    )}
+                                    <span className="text-sm sm:text-base text-white whitespace-nowrap">
+                                        {/* Page  */}
+                                        <span className="text-primary font-bold text-base sm:text-lg">{currentPage}</span>{" "}
+                                        <span className="text-xs sm:text-sm text-white/70">of {totalPages}</span>
+                                    </span>
+                                    {currentPage < totalPages && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                                            className="inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-medium text-white bg-white/5 border border-primary/40 transition-all duration-200 hover:border-primary hover:shadow-[0_0_16px_hsl(var(--primary)/0.35)] cursor-pointer"
+                                        >
+                                            <ChevronRight className="w-4 h-4" aria-hidden />
+                                        </button>
+                                    )}
                                 </div>
                             )}
                         </>

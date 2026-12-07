@@ -38,6 +38,175 @@ html.welcome-screen-active .site-floating-control {
   overflow: hidden;
 }
 
+/* ============================================================
+   Neon shapes
+   ============================================================ */
+.welcome-neon-shape {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.welcome-neon-shape--top-left {
+  top: 0;
+  left: 0;
+}
+
+.welcome-neon-shape--bottom-right {
+  bottom: 0;
+  right: 0;
+}
+
+.neon-inner-shadow {
+  opacity: 0;
+  animation: neon-inner-shadow-in 1.4s ease-out 0.55s forwards, neon-inner-shadow-pulse 3.5s ease-in-out infinite alternate 2s;
+}
+
+.neon-inset-shadow {
+  opacity: 0;
+  mix-blend-mode: multiply;
+  animation: neon-inset-in 1.5s ease-out 0.7s forwards, neon-inset-pulse 3.5s ease-in-out infinite alternate 2.2s;
+}
+
+@keyframes neon-inset-in {
+  0% { opacity: 0; }
+  100% { opacity: 0.32; }
+}
+
+@keyframes neon-inset-pulse {
+  0% { opacity: 0.24; }
+  100% { opacity: 0.36; }
+}
+
+.neon-path-outer {
+  filter: drop-shadow(0 0 8px rgba(18, 183, 106, 0.75))
+          drop-shadow(0 0 18px rgba(18, 183, 106, 0.45));
+  stroke-dasharray: 550;
+  stroke-dashoffset: 550;
+  opacity: 0.45;
+  animation: neon-draw-outer 2.2s ease-out 0.25s forwards, neon-pulse-outer 3.5s ease-in-out infinite alternate 2.4s;
+}
+
+.neon-path-bloom {
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  filter: blur(3.5px)
+          drop-shadow(0 0 16px rgba(18, 183, 106, 1))
+          drop-shadow(0 0 36px rgba(18, 183, 106, 0.9))
+          drop-shadow(0 0 64px rgba(57, 255, 136, 0.6));
+  animation: neon-draw-bloom 2s ease-out forwards, neon-pulse-bloom 3s ease-in-out infinite alternate 2s;
+}
+
+.neon-path {
+  filter: drop-shadow(0 0 6px rgba(18, 183, 106, 1))
+          drop-shadow(0 0 14px rgba(18, 183, 106, 1))
+          drop-shadow(0 0 28px rgba(18, 183, 106, 0.85))
+          drop-shadow(0 0 48px rgba(57, 255, 136, 0.55))
+          drop-shadow(0 0 72px rgba(18, 183, 106, 0.35));
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  animation: neon-draw 2s ease-out forwards, neon-pulse 3s ease-in-out infinite alternate 2s;
+}
+
+.neon-path-inner {
+  /* Sharp bright core — no blur */
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.95))
+          drop-shadow(0 0 6px rgba(184, 255, 212, 0.9))
+          drop-shadow(0 0 12px rgba(57, 255, 136, 0.7));
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  animation: neon-draw 2s ease-out forwards, neon-pulse-inner 3s ease-in-out infinite alternate 2s;
+}
+
+@keyframes neon-draw {
+  0% {
+    stroke-dashoffset: 440;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes neon-draw-bloom {
+  0% {
+    stroke-dashoffset: 440;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.5;
+  }
+}
+
+@keyframes neon-pulse-bloom {
+  0% { opacity: 0.4; }
+  100% { opacity: 0.65; }
+}
+
+@keyframes neon-draw-outer {
+  0% {
+    stroke-dashoffset: 550;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.45;
+  }
+}
+
+@keyframes neon-inner-shadow-in {
+  0% { opacity: 0; }
+  100% { opacity: 0.7; }
+}
+
+@keyframes neon-inner-shadow-pulse {
+  0% { opacity: 0.55; }
+  100% { opacity: 0.75; }
+}
+
+@keyframes neon-pulse {
+  0% {
+    filter: drop-shadow(0 0 6px rgba(18, 183, 106, 1))
+            drop-shadow(0 0 14px rgba(18, 183, 106, 1))
+            drop-shadow(0 0 28px rgba(18, 183, 106, 0.85))
+            drop-shadow(0 0 48px rgba(57, 255, 136, 0.55))
+            drop-shadow(0 0 72px rgba(18, 183, 106, 0.35));
+    opacity: 1;
+  }
+  100% {
+    filter: drop-shadow(0 0 8px rgba(18, 183, 106, 1))
+            drop-shadow(0 0 18px rgba(18, 183, 106, 1))
+            drop-shadow(0 0 36px rgba(57, 255, 136, 0.95))
+            drop-shadow(0 0 60px rgba(57, 255, 136, 0.7))
+            drop-shadow(0 0 90px rgba(18, 183, 106, 0.45));
+    opacity: 1;
+  }
+}
+
+@keyframes neon-pulse-outer {
+  0% { opacity: 0.35; }
+  100% { opacity: 0.55; }
+}
+
+@keyframes neon-pulse-inner {
+  0% {
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.95))
+            drop-shadow(0 0 6px rgba(184, 255, 212, 0.9))
+            drop-shadow(0 0 12px rgba(57, 255, 136, 0.7));
+    opacity: 0.92;
+  }
+  100% {
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 1))
+            drop-shadow(0 0 8px rgba(184, 255, 212, 1))
+            drop-shadow(0 0 16px rgba(57, 255, 136, 0.9));
+    opacity: 1;
+  }
+}
+
 /* Radial ambient glow */
 .welcome-ambient {
   position: absolute;

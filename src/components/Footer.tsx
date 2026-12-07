@@ -1,7 +1,8 @@
 "use client";
 
 import { memo } from "react";
-import { Linkedin, Twitter, Github, Heart } from "lucide-react";
+import { Linkedin, Github, Heart, Instagram, Mail } from "lucide-react";
+import { FaXTwitter } from "react-icons/fa6";
 import {
   Tooltip,
   TooltipContent,
@@ -13,9 +14,11 @@ export const Footer = memo(function Footer() {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
-    { icon: Github, href: "https://github.com/HassanRashid15", label: "GitHub" },
+    { icon: Github, href: "https://github.com/HassanRashid15?tab=repositories", label: "GitHub" },
     { icon: Linkedin, href: "https://www.linkedin.com/in/hassan-rashid-61136823b/", label: "LinkedIn" },
-    { icon: Twitter, href: "https://x.com", label: "X" },
+    { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
+    { icon: FaXTwitter, href: "https://x.com", label: "X" },
+    { icon: Mail, href: "mailto:hassanrashid0018@gmail.com", label: "Email" },
   ];
 
   return (

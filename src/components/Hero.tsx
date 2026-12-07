@@ -1,7 +1,8 @@
 'use client';
 
 import { Suspense, useState } from "react";
-import { Github, Linkedin, Mail, Download } from "lucide-react";
+import { Github, Linkedin, Mail, Download, Instagram } from "lucide-react";
+import { FaXTwitter } from "react-icons/fa6";
 import { ResumeModal } from "./ResumeModal";
 
 import { FlipWords } from '@/components/effects/FlipWords';
@@ -46,11 +47,27 @@ export function Hero() {
             >
                <div className="w-full text-start">
               <div
-                className={`inline-flex items-center gap-2 px-4 py-2 mb-2 glass rounded-full ${enter}`}
+                className={`inline-flex items-center gap-2.5 px-4 py-2 mb-3 glass rounded-full ${enter}`}
                 style={{ animationDelay: "0.1s", animationDuration: "0.6s" }}
               >
-                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse border-1 border-white/90" />
-                <span className="text-green-400 font-semibold font-mono text-sm">Available for work</span>
+                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse border-1 border-white/90 shrink-0" />
+                <span className="text-green-400 font-semibold font-mono text-sm whitespace-nowrap">Available for work</span>
+                <svg
+                  viewBox="0 0 72 20"
+                  className="h-4 w-14 overflow-visible shrink-0"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M1 10 H14 L20 10 L26 3 L34 17 L42 6 L48 10 H71"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="text-primary hero-heartbeat-line"
+                  />
+                </svg>
               </div>
  </div>
               <h1
@@ -144,6 +161,8 @@ export function Hero() {
                   {[
                     { icon: Github, href: "https://github.com/HassanRashid15?tab=repositories", label: "GitHub" },
                     { icon: Linkedin, href: "https://www.linkedin.com/in/hassan-rashid-61136823b/", label: "LinkedIn" },
+                    { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
+                    { icon: FaXTwitter, href: "https://x.com", label: "X" },
                     { icon: Mail, href: "mailto:hassanrashid0018@gmail.com", label: "Email" },
                   ].map((social) => (
                     <Tooltip key={social.label}>

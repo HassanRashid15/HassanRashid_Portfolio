@@ -2,15 +2,17 @@
 
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import type { gsap } from 'gsap';
-import { Github, Linkedin, Twitter, type LucideIcon } from 'lucide-react';
+import { Github, Linkedin, type LucideIcon } from 'lucide-react';
+import { FaXTwitter } from 'react-icons/fa6';
+import type { IconType } from 'react-icons';
 import './StaggeredMenu.css';
 import { useScrollContext } from '@/components/SmoothScrollProvider';
 
-const getSocialIcon = (label: string): LucideIcon | null => {
+const getSocialIcon = (label: string): LucideIcon | IconType | null => {
   const key = label.toLowerCase();
   if (key.includes('github')) return Github;
   if (key.includes('linkedin')) return Linkedin;
-  if (key.includes('twitter') || key === 'x') return Twitter;
+  if (key.includes('twitter') || key === 'x') return FaXTwitter;
   return null;
 };
 

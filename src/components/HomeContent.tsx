@@ -7,6 +7,7 @@ import { PageFeatureWrapper } from '@/components/PageFeatureWrapper';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import WelcomeScreen from '@/components/WelcomeScreen';
+import { NeonCornerCurves } from '@/components/effects/NeonCornerCurves';
 
 const About = lazy(() =>
   import('@/components/About').then((mod) => ({ default: mod.About })),
@@ -126,6 +127,7 @@ export function HomeContent() {
 
         {/* Always in DOM so PageSpeed / SEO get LCP from Hero (welcome is overlay only) */}
         <PageFeatureWrapper>
+          {!welcomeActive && <NeonCornerCurves />}
           <div
             className={`main-content-wrapper relative z-10 ${
               welcomeActive ? 'pointer-events-none welcome-content-hidden' : ''

@@ -123,6 +123,64 @@ const WelcomeScreen = memo(({ onDismiss }: WelcomeScreenProps) => {
     >
       <div className="welcome-ambient" aria-hidden="true" />
 
+      {/* Neon shapes */}
+      <div className="welcome-neon-shape welcome-neon-shape--top-left" aria-hidden="true">
+        <svg viewBox="0 0 350 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="circle-inside-tl">
+              <path d="M 0 0 L 140 0 A 140 140 0 0 1 0 140 Z" />
+            </clipPath>
+            <radialGradient id="inner-shadow-tl" cx="0" cy="0" r="140" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#000000" stopOpacity="0.4" />
+              <stop offset="55%" stopColor="#000000" stopOpacity="0.18" />
+              <stop offset="82%" stopColor="#000000" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+            </radialGradient>
+            <filter id="inset-blur-tl" x="-20%" y="-20%" width="140%" height="140%" filterUnits="objectBoundingBox">
+              <feGaussianBlur stdDeviation="7" />
+            </filter>
+          </defs>
+          {/* Shadow clipped strictly inside the circle */}
+          <g clipPath="url(#circle-inside-tl)">
+            <path d="M 0 0 L 140 0 A 140 140 0 0 1 0 140 Z" fill="url(#inner-shadow-tl)" className="neon-inner-shadow" />
+            <path d="M 125 0 A 125 125 0 0 1 0 125" stroke="#000000" strokeWidth="16" fill="none" className="neon-inset-shadow" strokeLinecap="round" filter="url(#inset-blur-tl)" />
+          </g>
+          <path d="M 175 0 A 175 175 0 0 1 0 175" stroke="#12b76a" strokeWidth="1.5" fill="none" className="neon-path-outer" strokeLinecap="round" />
+          {/* Neon tube: soft bloom + sharp bright core */}
+          <path d="M 140 0 A 140 140 0 0 1 0 140" stroke="#12b76a" strokeWidth="8" fill="none" className="neon-path-bloom" strokeLinecap="round" />
+          <path d="M 140 0 A 140 140 0 0 1 0 140" stroke="#12b76a" strokeWidth="3.5" fill="none" className="neon-path" strokeLinecap="round" />
+          <path d="M 140 0 A 140 140 0 0 1 0 140" stroke="#b8ffd4" strokeWidth="1.25" fill="none" className="neon-path-inner" strokeLinecap="round" />
+        </svg>
+      </div>
+      <div className="welcome-neon-shape welcome-neon-shape--bottom-right" aria-hidden="true">
+        <svg viewBox="0 0 350 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="circle-inside-br">
+              <path d="M 350 350 L 210 350 A 140 140 0 0 1 350 210 Z" />
+            </clipPath>
+            <radialGradient id="inner-shadow-br" cx="350" cy="350" r="140" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#000000" stopOpacity="0.4" />
+              <stop offset="55%" stopColor="#000000" stopOpacity="0.18" />
+              <stop offset="82%" stopColor="#000000" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+            </radialGradient>
+            <filter id="inset-blur-br" x="-20%" y="-20%" width="140%" height="140%" filterUnits="objectBoundingBox">
+              <feGaussianBlur stdDeviation="7" />
+            </filter>
+          </defs>
+          {/* Shadow clipped strictly inside the circle */}
+          <g clipPath="url(#circle-inside-br)">
+            <path d="M 350 350 L 210 350 A 140 140 0 0 1 350 210 Z" fill="url(#inner-shadow-br)" className="neon-inner-shadow" />
+            <path d="M 225 350 A 125 125 0 0 1 350 225" stroke="#000000" strokeWidth="16" fill="none" className="neon-inset-shadow" strokeLinecap="round" filter="url(#inset-blur-br)" />
+          </g>
+          <path d="M 175 350 A 175 175 0 0 1 350 175" stroke="#12b76a" strokeWidth="1.5" fill="none" className="neon-path-outer" strokeLinecap="round" />
+          {/* Neon tube: soft bloom + sharp bright core */}
+          <path d="M 210 350 A 140 140 0 0 1 350 210" stroke="#12b76a" strokeWidth="8" fill="none" className="neon-path-bloom" strokeLinecap="round" />
+          <path d="M 210 350 A 140 140 0 0 1 350 210" stroke="#12b76a" strokeWidth="3.5" fill="none" className="neon-path" strokeLinecap="round" />
+          <path d="M 210 350 A 140 140 0 0 1 350 210" stroke="#b8ffd4" strokeWidth="1.25" fill="none" className="neon-path-inner" strokeLinecap="round" />
+        </svg>
+      </div>
+
       <div className="welcome-content relative z-10">
 
         {/* ── Greeting letters ── */}
