@@ -439,6 +439,9 @@
 :root {
   --text-gradient: #12b76a;
   --glow-color: #12b76a;
+  --primary-color: #12b76a;
+  --primary-color-rgb: 18, 183, 106;
+  --card-dark: #0d0d0d;
   --glass-bg: hsl(0 0% 100% / 0.05);
   --glass-border: hsl(0 0% 100% / 0.1);
 }

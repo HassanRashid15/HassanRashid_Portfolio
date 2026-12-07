@@ -50,7 +50,7 @@ export const TrustedBy = () => {
               >
                 {logoProjects.map((project) => {
                   const cardClass =
-                    "flex flex-col items-center justify-center gap-2 sm:gap-3 w-28 h-32 sm:w-40 sm:h-44 border border-border/50 rounded-2xl hover:shadow-lg shadow-lg overflow-hidden backdrop-filter backdrop-blur-sm bg-white/[0.05] group cursor-pointer transition-all duration-300 hover:scale-105 shrink-0 p-3";
+                    "skill-card technical-skill-boxes group relative flex flex-col items-center justify-center gap-2 sm:gap-3 w-28 h-32 sm:w-40 sm:h-44 shrink-0 overflow-hidden bg-[var(--card-dark)]/90 backdrop-blur-sm hover:shadow-[0_10px_30px_rgba(var(--primary-color-rgb),0.2)] transition-all duration-300 p-4 sm:p-5 md:p-6 cursor-pointer rounded-lg sm:rounded-xl";
                   const content = (
                     <>
                       <div className="relative w-10 h-10 sm:w-[50%] sm:h-full flex items-center justify-center grayscale group-hover:grayscale-0 transition-all duration-300 opacity-80 group-hover:opacity-100">

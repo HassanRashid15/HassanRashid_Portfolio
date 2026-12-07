@@ -303,13 +303,20 @@ const DriftWall = ({
     'w-full h-[calc(var(--dw-tile-h)+var(--dw-gap))] [transform-style:preserve-3d]'
   );
   const innerClass = cx(
-    'pointer-events-none absolute inset-[calc(var(--dw-gap)/2)] block overflow-hidden bg-[#0b0b12]',
-    'rounded-[var(--dw-radius)] opacity-[var(--dw-dim)] [transform:translateZ(0)]',
-    'transition-[transform,opacity,box-shadow] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]',
+    'skill-card technical-skill-boxes pointer-events-none absolute inset-[calc(var(--dw-gap)/2)] overflow-hidden',
+    'bg-[var(--card-dark)]/90 backdrop-blur-sm border-2 border-gray-700',
+    'rounded-lg sm:rounded-xl relative flex flex-col h-full',
+    'p-4 sm:p-5 md:p-6 cursor-pointer',
+    'opacity-[var(--dw-dim)] [transform:translateZ(0)]',
+    'transition-all duration-300',
+    'hover:border-[var(--text-gradient)] hover:translate-y-[-4px]',
+    'hover:shadow-[0_10px_30px_rgba(var(--primary-color-rgb),0.2)]',
     'group-[.is-active]/tile:opacity-100 group-[.is-active]/tile:[transform:translateZ(var(--dw-lift))]',
-    'group-[.is-active]/tile:shadow-[0_24px_60px_-18px_rgba(0,0,0,0.7)]',
+    'group-[.is-active]/tile:border-[var(--text-gradient)]',
+    'group-[.is-active]/tile:shadow-[0_10px_30px_rgba(var(--primary-color-rgb),0.2)]',
     'group-focus-visible/tile:opacity-100 group-focus-visible/tile:[transform:translateZ(var(--dw-lift))]',
-    'group-focus-visible/tile:shadow-[0_24px_60px_-18px_rgba(0,0,0,0.7),0_0_0_2px_rgba(255,255,255,0.9)]'
+    'group-focus-visible/tile:border-[var(--text-gradient)]',
+    'group-focus-visible/tile:shadow-[0_10px_30px_rgba(var(--primary-color-rgb),0.2)]'
   );
   const imgClass = cx(
     'block h-[72%] w-[78%] select-none object-contain mx-auto my-auto absolute inset-0 m-auto',

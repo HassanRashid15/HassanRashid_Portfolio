@@ -47,7 +47,7 @@ export function Hero() {
             >
                <div className="w-full text-start">
               <div
-                className={`inline-flex items-center gap-2.5 px-4 py-2 mb-3 glass rounded-full ${enter}`}
+                className={`skill-card technical-skill-boxes group relative inline-flex flex-row items-center justify-center gap-2 sm:gap-3 w-fit shrink-0 overflow-hidden bg-[var(--card-dark)]/90 backdrop-blur-sm hover:shadow-[0_10px_30px_rgba(var(--primary-color-rgb),0.2)] transition-all duration-300 p-3.5 sm:p-3.5 md:p-3.5 cursor-pointer sm:rounded-full ${enter}`}
                 style={{ animationDelay: "0.1s", animationDuration: "0.6s" }}
               >
                 <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse border-1 border-white/90 shrink-0" />
