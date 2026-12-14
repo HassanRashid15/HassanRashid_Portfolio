@@ -13,8 +13,6 @@ function applyApiGuards(request: NextRequest, requestHeaders: Headers) {
   }
 
   const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
-
   if (!origin) {
     if (process.env.NODE_ENV === "production") {
       return {
@@ -25,15 +23,12 @@ function applyApiGuards(request: NextRequest, requestHeaders: Headers) {
     return { ok: true as const, requestId };
   }
 
-  if (!host) {
-    return {
-      ok: false as const,
-      response: NextResponse.json({ error: "Forbidden" }, { status: 403 }),
-    };
-  }
-
   try {
-    if (new URL(origin).host !== host) {
+    const host = request.headers.get("host");
+    const protocol = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim()
+      || new URL(request.url).protocol.replace(":", "");
+    if (!host || (protocol !== "http" && protocol !== "https")) throw new Error("Invalid request origin");
+    if (new URL(origin).origin !== new URL(`${protocol}://${host}`).origin) {
       return {
         ok: false as const,
         response: NextResponse.json({ error: "Forbidden" }, { status: 403 }),

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
+import { isIP } from "node:net";
+import { resolveRateLimitBackendFailure } from "@/lib/rate-limit-fallback";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
 
@@ -32,11 +34,15 @@ function getUpstashLimiter(limit: number, windowMs: number): Ratelimit | null {
 }
 
 export function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0]?.trim() || "unknown";
-  const realIp = request.headers.get("x-real-ip");
-  if (realIp) return realIp.trim();
-  return "unknown";
+  // Only read a header that the deployment proxy is configured to overwrite.
+  // Vercel supplies x-vercel-forwarded-for; self-hosted deployments can name
+  // their trusted proxy header explicitly. Never fall back to a client header.
+  const trustedHeader = process.env.TRUSTED_CLIENT_IP_HEADER?.trim().toLowerCase()
+    || (process.env.VERCEL === "1" ? "x-vercel-forwarded-for" : "");
+  if (!trustedHeader) return "unknown";
+
+  const forwarded = request.headers.get(trustedHeader)?.split(",")[0]?.trim();
+  return forwarded && isIP(forwarded) ? forwarded : "unknown";
 }
 
 function memoryRateLimit(
@@ -71,10 +77,17 @@ export async function rateLimit(
   key: string,
   limit: number,
   windowMs: number,
-): Promise<{ ok: true } | { ok: false; retryAfterSec: number }> {
+): Promise<
+  | { ok: true }
+  | { ok: false; retryAfterSec: number }
+  | { ok: false; retryAfterSec: number; reason: "unavailable" }
+> {
   const upstash = getUpstashLimiter(limit, windowMs);
   if (!upstash) {
-    return memoryRateLimit(key, limit, windowMs);
+    return resolveRateLimitBackendFailure(
+      process.env.NODE_ENV === "production",
+      () => memoryRateLimit(key, limit, windowMs),
+    );
   }
 
   try {
@@ -86,18 +99,91 @@ export async function rateLimit(
     );
     return { ok: false, retryAfterSec };
   } catch (err) {
-    console.error("[rateLimit] Upstash error, falling back to memory:", err);
-    return memoryRateLimit(key, limit, windowMs);
+    console.error("[rateLimit] Upstash error:", err);
+    return resolveRateLimitBackendFailure(
+      process.env.NODE_ENV === "production",
+      () => memoryRateLimit(key, limit, windowMs),
+    );
   }
 }
 
-export function rateLimitResponse(retryAfterSec: number) {
+export function rateLimitResponse(retryAfterSec: number, unavailable = false) {
   return NextResponse.json(
-    { error: "Too many requests. Please try again later." },
     {
-      status: 429,
+      error: unavailable
+        ? "Service is temporarily unavailable. Please try again later."
+        : "Too many requests. Please try again later.",
+    },
+    {
+      status: unavailable ? 503 : 429,
       headers: { "Retry-After": String(retryAfterSec) },
     },
+  );
+}
+
+export type JsonObjectResult =
+  | { ok: true; body: Record<string, unknown> }
+  | { ok: false; reason: "invalid_json" | "too_large" };
+
+/** Read a JSON object with a hard byte cap, including chunked requests. */
+export async function readJsonObject(
+  request: Request,
+  maxBytes = 16 * 1024,
+): Promise<JsonObjectResult> {
+  const contentType = request.headers.get("content-type")?.split(";", 1)[0]?.trim().toLowerCase();
+  if (contentType !== "application/json" && !contentType?.endsWith("+json")) {
+    return { ok: false, reason: "invalid_json" };
+  }
+
+  const contentLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+    return { ok: false, reason: "too_large" };
+  }
+
+  const reader = request.body?.getReader();
+  if (!reader) return { ok: false, reason: "invalid_json" };
+
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxBytes) {
+        await reader.cancel();
+        return { ok: false, reason: "too_large" };
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return { ok: false, reason: "invalid_json" };
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  try {
+    const parsed: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return { ok: false, reason: "invalid_json" };
+    }
+    return { ok: true, body: parsed as Record<string, unknown> };
+  } catch {
+    return { ok: false, reason: "invalid_json" };
+  }
+}
+
+export function jsonBodyErrorResponse(reason: "invalid_json" | "too_large") {
+  return NextResponse.json(
+    { error: reason === "too_large" ? "Request body too large" : "Invalid JSON body" },
+    { status: reason === "too_large" ? 413 : 400 },
   );
 }
 
@@ -157,25 +243,26 @@ export function honeypotOkResponse() {
  */
 export function assertSameOrigin(request: Request): NextResponse | null {
   const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
 
   if (!origin) {
     if (process.env.NODE_ENV !== "production") return null;
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  if (!host) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  }
-
-  let originHost: string;
+  let originValue: string;
+  let requestOrigin: string;
   try {
-    originHost = new URL(origin).host;
+    originValue = new URL(origin).origin;
+    const host = request.headers.get("host");
+    const protocol = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim()
+      || new URL(request.url).protocol.replace(":", "");
+    if (!host || (protocol !== "http" && protocol !== "https")) throw new Error("Invalid request origin");
+    requestOrigin = new URL(`${protocol}://${host}`).origin;
   } catch {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
-  if (originHost !== host) {
+  if (originValue !== requestOrigin) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
@@ -206,5 +293,31 @@ export function normalizeAllowedAssetUrl(
     return url.toString();
   } catch {
     return "";
+  }
+}
+
+/** Use deployment configuration for public asset URLs; never trust a production Host header. */
+export function getTrustedSiteOrigin(request: Request): string | null {
+  const configured = process.env.PUBLIC_SITE_URL?.trim()
+    || process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const vercelHost = process.env.VERCEL_URL?.trim();
+  const candidate = configured
+    || (vercelHost ? (/^https?:\/\//i.test(vercelHost) ? vercelHost : `https://${vercelHost}`) : "")
+    || (process.env.NODE_ENV === "production" ? "" : request.url);
+  if (!candidate) return null;
+
+  try {
+    const url = new URL(candidate);
+    if (
+      (url.protocol !== "https:" && url.protocol !== "http:") ||
+      url.username ||
+      url.password ||
+      (process.env.NODE_ENV === "production" && url.protocol !== "https:")
+    ) {
+      return null;
+    }
+    return url.origin;
+  } catch {
+    return null;
   }
 }

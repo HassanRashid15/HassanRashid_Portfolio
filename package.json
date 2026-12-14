@@ -10,6 +10,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
+    "test": "node \"test cases/run.mjs\"",
+    "test:auto": "node \"test cases/run.mjs\"",
     "generate:qr": "node scripts/generate-qr.js",
     "generate:icons": "node scripts/generate-icons.js"
   },

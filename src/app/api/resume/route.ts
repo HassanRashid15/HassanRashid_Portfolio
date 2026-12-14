@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getClientIp, rateLimit, rateLimitResponse } from "@/lib/api-security";
+import { getClientIp, getTrustedSiteOrigin, rateLimit, rateLimitResponse } from "@/lib/api-security";
 
 const RESUME_FILENAME = "Hassan-Rashid-CV.pdf";
 /** Static file in /public — fetched (not fs.readFile) so Turbopack NFT stays clean. */
@@ -8,10 +8,12 @@ const RESUME_PUBLIC_PATH = "/Hassan%20Rashid%20CV.pdf";
 export async function GET(request: Request) {
   const ip = getClientIp(request);
   const limited = await rateLimit(`resume:${ip}`, 20, 60_000);
-  if (!limited.ok) return rateLimitResponse(limited.retryAfterSec);
+  if (!limited.ok) return rateLimitResponse(limited.retryAfterSec, "reason" in limited);
 
   try {
-    const pdfUrl = new URL(RESUME_PUBLIC_PATH, request.url);
+    const siteOrigin = getTrustedSiteOrigin(request);
+    if (!siteOrigin) return new NextResponse("Resume unavailable", { status: 503 });
+    const pdfUrl = new URL(RESUME_PUBLIC_PATH, siteOrigin);
     const pdfRes = await fetch(pdfUrl, { cache: "force-cache" });
 
     if (!pdfRes.ok) {

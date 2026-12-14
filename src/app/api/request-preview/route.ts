@@ -2,16 +2,20 @@ import { NextRequest, NextResponse } from "next/server";
 import { BrevoConfigError, getBrevoConfig } from "@/lib/brevo-config";
 import { sendBrevoEmail } from "@/lib/brevo-mail";
 import { previewAdminEmail, previewUserEmail } from "@/lib/email-templates";
+import projectDataMap from "@/lib/project-data";
 import {
   assertSameOrigin,
   escapeHtml,
   getClientIp,
+  getTrustedSiteOrigin,
   hasFilledHoneypot,
   honeypotOkResponse,
   isValidEmail,
+  jsonBodyErrorResponse,
   normalizeAllowedAssetUrl,
   rateLimit,
   rateLimitResponse,
+  readJsonObject,
   safeErrorResponse,
   sanitizeText,
 } from "@/lib/api-security";
@@ -22,31 +26,48 @@ export async function POST(req: NextRequest) {
 
   const ip = getClientIp(req);
   const limited = await rateLimit(`request-preview:${ip}`, 5, 60_000);
-  if (!limited.ok) return rateLimitResponse(limited.retryAfterSec);
+  if (!limited.ok) return rateLimitResponse(limited.retryAfterSec, "reason" in limited);
 
-  let body: Record<string, unknown>;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
-  }
+  const parsedBody = await readJsonObject(req);
+  if (!parsedBody.ok) return jsonBodyErrorResponse(parsedBody.reason);
+  const { body } = parsedBody;
 
   if (hasFilledHoneypot(body)) {
     return honeypotOkResponse();
   }
 
   const projectId = sanitizeText(body.projectId, 120);
-  const projectTitle = sanitizeText(body.projectTitle, 160);
-  const projectDescription = sanitizeText(body.projectDescription, 1000);
-  const projectImage = sanitizeText(body.projectImage, 500);
   const name = sanitizeText(body.name, 100);
   const email = sanitizeText(body.email, 254).toLowerCase();
   const phone = sanitizeText(body.phone, 40);
   const organization = sanitizeText(body.organization, 120);
   const message = sanitizeText(body.message, 2000);
 
-  if (!projectId || !projectTitle || !name || !email) {
+  if (!projectId || !name || !email) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+  }
+
+  const requestableProjectIds = new Set([
+    "secure-access-hub",
+    "la-maison-restaurant",
+    "ai-chat-platform",
+  ]);
+  const project = projectDataMap[projectId];
+  if (!project || !requestableProjectIds.has(projectId)) {
+    return NextResponse.json({ error: "Project preview is unavailable" }, { status: 404 });
+  }
+
+  const projectTitle = project.title;
+  const projectDescription = project.description || "";
+  const projectImage = project.image;
+
+  const siteOrigin = getTrustedSiteOrigin(req);
+  if (!siteOrigin) {
+    return safeErrorResponse(
+      503,
+      "Email service is temporarily unavailable.",
+      "REQUEST-PREVIEW:site-origin",
+    );
   }
 
   if (!isValidEmail(email)) {
@@ -66,10 +87,7 @@ export async function POST(req: NextRequest) {
   }
 
   const emailSubject = `Project Preview Request: ${projectTitle.slice(0, 80)} by ${name.slice(0, 60)}`;
-  const normalizedImage = normalizeAllowedAssetUrl(
-    projectImage,
-    req.nextUrl.origin,
-  );
+  const normalizedImage = normalizeAllowedAssetUrl(projectImage, siteOrigin);
 
   const safe = {
     projectTitle: escapeHtml(projectTitle),
@@ -133,12 +151,14 @@ export async function POST(req: NextRequest) {
     );
 
     return NextResponse.json({ success: true });
-  } catch (error: unknown) {
+  } catch {
+    if (process.env.QUIET_TEST_EMAIL_LOGS !== "1") {
+      console.error("[REQUEST-PREVIEW] Email delivery failed");
+    }
     return safeErrorResponse(
       500,
       "Unable to send your request. Please try again later.",
       "REQUEST-PREVIEW",
-      error,
     );
   }
 }

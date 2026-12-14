@@ -91,6 +91,7 @@ export function Contact() {
           email: formData.email,
           message: formData.message,
           dateTime: dateTime.toISOString(),
+          timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
           hp_field: formData.hp_field,
         }),
       });

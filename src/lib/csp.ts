@@ -18,7 +18,15 @@ export function buildCspHeader(nonce: string): string {
       .filter(Boolean)
       .join(" "),
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https:",
+    [
+      "img-src 'self' data: blob:",
+      "https://cdn.jsdelivr.net",
+      "https://static.cdnlogo.com",
+      "https://cursor.sh",
+      "https://ui.shadcn.com",
+      "https://ui-avatars.com",
+      "https://picsum.photos",
+    ].join(" "),
     "font-src 'self' data:",
     "connect-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com blob:",
     "worker-src 'self' blob: https://cdnjs.cloudflare.com",

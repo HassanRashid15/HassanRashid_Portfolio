@@ -9,8 +9,10 @@ import {
   hasFilledHoneypot,
   honeypotOkResponse,
   isValidEmail,
+  jsonBodyErrorResponse,
   rateLimit,
   rateLimitResponse,
+  readJsonObject,
   safeErrorResponse,
   sanitizeText,
 } from "@/lib/api-security";
@@ -21,26 +23,11 @@ export async function POST(request: Request) {
 
   const ip = getClientIp(request);
   const limited = await rateLimit(`chatbot-email:${ip}`, 5, 60_000);
-  if (!limited.ok) return rateLimitResponse(limited.retryAfterSec);
+  if (!limited.ok) return rateLimitResponse(limited.retryAfterSec, "reason" in limited);
 
-  let config;
-  try {
-    config = getBrevoConfig();
-  } catch (error) {
-    return safeErrorResponse(
-      503,
-      "Email service is temporarily unavailable.",
-      "CHATBOT-EMAIL:config",
-      error instanceof BrevoConfigError ? error.message : error,
-    );
-  }
-
-  let body: Record<string, unknown>;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
-  }
+  const parsedBody = await readJsonObject(request);
+  if (!parsedBody.ok) return jsonBodyErrorResponse(parsedBody.reason);
+  const { body } = parsedBody;
 
   if (hasFilledHoneypot(body)) {
     return honeypotOkResponse();
@@ -56,6 +43,18 @@ export async function POST(request: Request) {
 
   if (!isValidEmail(clientEmail)) {
     return NextResponse.json({ error: "Invalid email address" }, { status: 400 });
+  }
+
+  let config;
+  try {
+    config = getBrevoConfig();
+  } catch (error) {
+    return safeErrorResponse(
+      503,
+      "Email service is temporarily unavailable.",
+      "CHATBOT-EMAIL:config",
+      error instanceof BrevoConfigError ? error.message : error,
+    );
   }
 
   const safeEmail = escapeHtml(clientEmail);
@@ -84,12 +83,14 @@ export async function POST(request: Request) {
     );
 
     return NextResponse.json({ success: true });
-  } catch (err) {
+  } catch {
+    if (process.env.QUIET_TEST_EMAIL_LOGS !== "1") {
+      console.error("[CHATBOT-EMAIL] Email delivery failed");
+    }
     return safeErrorResponse(
       500,
       "Unable to send your message. Please try again later.",
       "CHATBOT-EMAIL",
-      err,
     );
   }
 }
