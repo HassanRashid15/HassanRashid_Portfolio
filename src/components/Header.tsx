@@ -17,45 +17,13 @@ import StaggeredMenu from './StaggeredMenu';
 
 const SCROLL_SECTION_IDS = ["trusted-by", "about", "services", "projects", "skills", "testimonials", "contact"] as const;
 
-const navLinks = [
-  { href: "/#projects", label: "Projects", sectionId: "projects" },
-  { href: "/#services", label: "Services", sectionId: "services" },
-  { href: "/#about", label: "About", sectionId: "about" },
-  { href: "/#skills", label: "Skills", sectionId: "skills" },
+const navItems = [
+  { href: "/#about", label: "About", sectionId: "about", ariaLabel: "Learn about Hassan" },
+  { href: "/#services", label: "Services", sectionId: "services", ariaLabel: "View services" },
+  { href: "/#projects", label: "Projects", sectionId: "projects", ariaLabel: "View projects" },
+  { href: "/#skills", label: "Skills", sectionId: "skills", ariaLabel: "View skills" },
+  { href: "/#contact", label: "Contact", sectionId: "contact", ariaLabel: "Get in touch" },
 ] as const;
-
-const mobileMenuItems = [
-  {
-    label: 'Projects',
-    ariaLabel: 'View projects',
-    link: '/#projects',
-    sectionId: 'projects'
-  },
-  {
-    label: 'Services',
-    ariaLabel: 'View services',
-    link: '/#services',
-    sectionId: 'services'
-  },
-  {
-    label: 'About',
-    ariaLabel: 'Learn about Hassan',
-    link: '/#about',
-    sectionId: 'about'
-  },
-  {
-    label: 'Skills',
-    ariaLabel: 'View skills',
-    link: '/#skills',
-    sectionId: 'skills'
-  },
-  {
-    label: 'Contact',
-    ariaLabel: 'Get in touch',
-    link: '/#contact',
-    sectionId: 'contact'
-  }
-];
 
 const socialItems = [
   { label: 'GitHub', link: 'https://github.com/HassanRashid15?tab=repositories' },
@@ -127,7 +95,7 @@ export const Header = memo(function Header() {
 
   // Check if we're on a project-related page to mark Projects nav as active
   const isProjectPage = pathname.startsWith('/project-detail');
-  const activeMobileItemIndex = mobileMenuItems.findIndex((item) => {
+  const activeMobileItemIndex = navItems.filter(item => item.sectionId !== 'contact').findIndex((item) => {
     if (isProjectPage && item.sectionId === 'projects') return true;
     return item.sectionId === activeSectionId;
   });
@@ -141,12 +109,12 @@ export const Header = memo(function Header() {
           WebkitBackdropFilter: "blur(14px)",
         }}
         className={cn(
-          "rounded-full mx-auto py-2 md:py-2 border flex items-center justify-between min-h-[48px] md:min-h-[52px] pl-0 md:pl-0 bg-background/70",
+          "rounded-full mx-auto py-2 md:py-2 border flex items-center justify-between min-h-[48px] md:min-h-[52px] bg-background/70",
         )}
       >
         <Link
           href="/"
-          className="flex items-center shrink-0 ps-1.5 pe-2 min-w-0"
+          className="flex items-center shrink-0"
           aria-label="Go to homepage"
           onClick={handleLogoClick}
         >
@@ -162,8 +130,8 @@ export const Header = memo(function Header() {
 
         {/* Desktop Nav */}
         <ul className="hidden md:flex items-center gap-1">
-          {navLinks.map((link, i) => {
-            const isActive = activeSectionId === link.sectionId || 
+          {navItems.filter(item => item.sectionId !== 'contact').map((link, i) => {
+            const isActive = activeSectionId === link.sectionId ||
                             (isProjectPage && link.sectionId === 'projects');
             return (
               <li key={link.href} className="flex items-center gap-3">
@@ -187,8 +155,28 @@ export const Header = memo(function Header() {
           })}
         </ul>
 
-        <div className="flex items-center gap-2">
-          {/* Contact Icon */}
+        {/* Contact Icon - Desktop only */}
+        <a
+          href="/#contact"
+          aria-current={activeSectionId === "contact" ? "location" : undefined}
+          onClick={(e) => handleSmoothScrollWithRouter(e, "/#contact", { push: navigate })}
+          className={cn(
+            "hidden md:block p-2 rounded-full transition-colors duration-300 cursor-pointer",
+            activeSectionId === "contact" && "bg-primary/15 text-primary"
+          )}
+          aria-label="Contact"
+        >
+          <MessageCircle
+            className={cn(
+              "w-5 h-5 transition-colors",
+              activeSectionId === "contact" ? "text-primary" : "text-white hover:text-primary"
+            )}
+          />
+        </a>
+
+        {/* Mobile Right Section */}
+        <div className="flex items-center gap-2 md:hidden">
+          {/* Contact Icon - Mobile only */}
           <a
             href="/#contact"
             aria-current={activeSectionId === "contact" ? "location" : undefined}
@@ -208,31 +196,34 @@ export const Header = memo(function Header() {
           </a>
 
           {/* Mobile Staggered Menu */}
-          <div className="md:hidden">
-            <StaggeredMenu
-              position="right"
-              logoUrl="/Assets/projectImage/NavLogo.png"
-              logoHref="/"
-              onLogoClick={handleLogoClick}
-              items={mobileMenuItems.map(item => ({
-                ...item,
-                onClick: () => {
-                  handleMobileMenuNavigation(item.link!);
-                }
-              }))}
-              socialItems={socialItems}
-              displaySocials={true}
-              displayItemNumbering={true}
-              menuButtonColor="#ffffff"
-              openMenuButtonColor="#111111"
-              changeMenuColorOnOpen={true}
-              colors={['#9BE7C4', '#12B76A']}
-              activeItemIndex={activeMobileItemIndex >= 0 ? activeMobileItemIndex : null}
-              accentColor="#12B76A"
-              isFixed={false}
-              onMenuOpen={() => {}}
-              onMenuClose={() => {}}
-            />
+          <div>
+          <StaggeredMenu
+            position="right"
+            logoUrl="/Assets/projectImage/NavLogo.png"
+            logoHref="/"
+            onLogoClick={handleLogoClick}
+            items={navItems.filter(item => item.sectionId !== 'contact').map(item => ({
+              label: item.label,
+              ariaLabel: item.ariaLabel,
+              link: item.href,
+              sectionId: item.sectionId,
+              onClick: () => {
+                handleMobileMenuNavigation(item.href);
+              }
+            }))}
+            socialItems={socialItems}
+            displaySocials={true}
+            displayItemNumbering={true}
+            menuButtonColor="#ffffff"
+            openMenuButtonColor="#111111"
+            changeMenuColorOnOpen={true}
+            colors={['#9BE7C4', '#12B76A']}
+            activeItemIndex={activeMobileItemIndex >= 0 ? activeMobileItemIndex : null}
+            accentColor="#12B76A"
+            isFixed={false}
+            onMenuOpen={() => {}}
+            onMenuClose={() => {}}
+          />
           </div>
         </div>
       </nav>
